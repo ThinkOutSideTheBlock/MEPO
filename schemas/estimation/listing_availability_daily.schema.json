@@ -1,0 +1,127 @@
+{
+  "additionalProperties": false,
+  "description": "One row per listing per snapshot date; historical availability is crucial.",
+  "properties": {
+    "snapshot_date": {
+      "format": "date",
+      "title": "Snapshot Date",
+      "type": "string"
+    },
+    "listing_id": {
+      "minLength": 1,
+      "title": "Listing Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "listing_active": {
+      "title": "Listing Active",
+      "type": "boolean"
+    },
+    "available_units": {
+      "minimum": 0,
+      "title": "Available Units",
+      "type": "integer"
+    },
+    "asking_rental_amount_per_day_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asking Rental Amount Per Day Toman"
+    },
+    "minimum_rental_days": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Minimum Rental Days",
+      "type": "integer"
+    },
+    "snapshot_source": {
+      "enum": [
+        "system_export",
+        "owner_confirmation",
+        "manual_reconstruction"
+      ],
+      "title": "Snapshot Source",
+      "type": "string"
+    },
+    "unavailability_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "none",
+            "rented",
+            "maintenance",
+            "owner_blocked",
+            "not_listed",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unavailability Reason"
+    },
+    "confidence_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence Note"
+    }
+  },
+  "required": [
+    "snapshot_date",
+    "listing_id",
+    "asset_id",
+    "owner_id",
+    "equipment_category",
+    "location_id",
+    "channel",
+    "listing_active",
+    "available_units",
+    "snapshot_source"
+  ],
+  "title": "ListingAvailabilitySnapshot",
+  "type": "object"
+}

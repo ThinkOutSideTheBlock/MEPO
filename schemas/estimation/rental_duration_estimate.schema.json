@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "KaplanMeierStep": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_days": {
+          "ge": 0,
+          "title": "Duration Days",
+          "type": "number"
+        },
+        "at_risk": {
+          "minimum": 1,
+          "title": "At Risk",
+          "type": "integer"
+        },
+        "returned_events": {
+          "minimum": 0,
+          "title": "Returned Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Survival Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_days",
+        "at_risk",
+        "returned_events",
+        "right_censored",
+        "survival_probability"
+      ],
+      "title": "KaplanMeierStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "observations": {
+      "minimum": 1,
+      "title": "Observations",
+      "type": "integer"
+    },
+    "completed_returns": {
+      "minimum": 0,
+      "title": "Completed Returns",
+      "type": "integer"
+    },
+    "right_censored_rentals": {
+      "minimum": 0,
+      "title": "Right Censored Rentals",
+      "type": "integer"
+    },
+    "median_duration_days": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Median Duration Days"
+    },
+    "restricted_mean_duration_days": {
+      "ge": 0,
+      "title": "Restricted Mean Duration Days",
+      "type": "number"
+    },
+    "restriction_horizon_days": {
+      "gt": 0,
+      "title": "Restriction Horizon Days",
+      "type": "number"
+    },
+    "survival_curve": {
+      "items": {
+        "$ref": "#/$defs/KaplanMeierStep"
+      },
+      "title": "Survival Curve",
+      "type": "array"
+    },
+    "estimator": {
+      "default": "kaplan_meier_with_right_censoring",
+      "title": "Estimator",
+      "type": "string"
+    },
+    "interpretation_warning": {
+      "default": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon.",
+      "title": "Interpretation Warning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "equipment_category",
+    "location_id",
+    "channel",
+    "observations",
+    "completed_returns",
+    "right_censored_rentals",
+    "median_duration_days",
+    "restricted_mean_duration_days",
+    "restriction_horizon_days",
+    "survival_curve"
+  ],
+  "title": "RentalDurationEstimate",
+  "type": "object"
+}

@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "description": "One row per maintenance/cleaning/inspection episode affecting availability.",
+  "properties": {
+    "service_event_id": {
+      "minLength": 1,
+      "title": "Service Event Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "service_type": {
+      "enum": [
+        "preventive_maintenance",
+        "repair",
+        "cleaning",
+        "inspection",
+        "calibration",
+        "other"
+      ],
+      "title": "Service Type",
+      "type": "string"
+    },
+    "unavailable_from": {
+      "format": "date-time",
+      "title": "Unavailable From",
+      "type": "string"
+    },
+    "available_again_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Available Again At"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "ongoing",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "cost_event_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Event Id"
+    },
+    "issue_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issue Category"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "service_event_id",
+    "asset_id",
+    "service_type",
+    "unavailable_from",
+    "status"
+  ],
+  "title": "AssetServiceEventRecord",
+  "type": "object"
+}

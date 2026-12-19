@@ -1,0 +1,1 @@
+extension_event_id,rental_id,requested_at,previous_planned_return_at,new_planned_return_at,outcome,incremental_rental_amount_toman,decision_reason

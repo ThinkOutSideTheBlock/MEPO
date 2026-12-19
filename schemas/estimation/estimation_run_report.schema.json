@@ -1,0 +1,546 @@
+{
+  "$defs": {
+    "KaplanMeierStep": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_days": {
+          "ge": 0,
+          "title": "Duration Days",
+          "type": "number"
+        },
+        "at_risk": {
+          "minimum": 1,
+          "title": "At Risk",
+          "type": "integer"
+        },
+        "returned_events": {
+          "minimum": 0,
+          "title": "Returned Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Survival Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_days",
+        "at_risk",
+        "returned_events",
+        "right_censored",
+        "survival_probability"
+      ],
+      "title": "KaplanMeierStep",
+      "type": "object"
+    },
+    "ModelRunMetadata": {
+      "additionalProperties": true,
+      "properties": {
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.2.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "optimality_scope": {
+          "minLength": 1,
+          "title": "Optimality Scope",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "input_contract_version": {
+          "default": "0.2.0",
+          "title": "Input Contract Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "config_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "solver_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Name"
+        },
+        "solver_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Version"
+        },
+        "termination_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Termination Status"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Gap"
+        },
+        "time_limit_seconds": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Limit Seconds"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Random Seed"
+        }
+      },
+      "required": [
+        "model_name",
+        "optimality_scope",
+        "input_hash",
+        "config_hash"
+      ],
+      "title": "ModelRunMetadata",
+      "type": "object"
+    },
+    "MonthlyDemandEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "period_start": {
+          "format": "date",
+          "title": "Period Start",
+          "type": "string"
+        },
+        "period_end_exclusive": {
+          "format": "date",
+          "title": "Period End Exclusive",
+          "type": "string"
+        },
+        "exposure_days": {
+          "ge": 0,
+          "title": "Exposure Days",
+          "type": "number"
+        },
+        "calendar_days": {
+          "gt": 0,
+          "title": "Calendar Days",
+          "type": "number"
+        },
+        "coverage_fraction": {
+          "ge": 0,
+          "le": 1,
+          "title": "Coverage Fraction",
+          "type": "number"
+        },
+        "coverage_status": {
+          "enum": [
+            "complete",
+            "partial",
+            "not_observed"
+          ],
+          "title": "Coverage Status",
+          "type": "string"
+        },
+        "request_count": {
+          "minimum": 0,
+          "title": "Request Count",
+          "type": "integer"
+        },
+        "converted_count": {
+          "minimum": 0,
+          "title": "Converted Count",
+          "type": "integer"
+        },
+        "unavailable_loss_count": {
+          "minimum": 0,
+          "title": "Unavailable Loss Count",
+          "type": "integer"
+        },
+        "price_loss_count": {
+          "minimum": 0,
+          "title": "Price Loss Count",
+          "type": "integer"
+        },
+        "delivery_time_loss_count": {
+          "minimum": 0,
+          "title": "Delivery Time Loss Count",
+          "type": "integer"
+        },
+        "other_or_unknown_count": {
+          "minimum": 0,
+          "title": "Other Or Unknown Count",
+          "type": "integer"
+        },
+        "requests_per_30_days": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Requests Per 30 Days"
+        },
+        "confidence_level": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "poisson_ci_low_per_30_days": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Poisson Ci Low Per 30 Days"
+        },
+        "poisson_ci_high_per_30_days": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Poisson Ci High Per 30 Days"
+        },
+        "conversion_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conversion Rate"
+        },
+        "unavailability_loss_share": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unavailability Loss Share"
+        },
+        "estimator": {
+          "default": "constant_rate_poisson_mle_with_exact_poisson_interval",
+          "title": "Estimator",
+          "type": "string"
+        },
+        "interpretation_warning": {
+          "default": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast.",
+          "title": "Interpretation Warning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "location_id",
+        "period_start",
+        "period_end_exclusive",
+        "exposure_days",
+        "calendar_days",
+        "coverage_fraction",
+        "coverage_status",
+        "request_count",
+        "converted_count",
+        "unavailable_loss_count",
+        "price_loss_count",
+        "delivery_time_loss_count",
+        "other_or_unknown_count",
+        "requests_per_30_days",
+        "confidence_level",
+        "poisson_ci_low_per_30_days",
+        "poisson_ci_high_per_30_days",
+        "conversion_rate",
+        "unavailability_loss_share"
+      ],
+      "title": "MonthlyDemandEstimate",
+      "type": "object"
+    },
+    "RentalDurationEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "observations": {
+          "minimum": 1,
+          "title": "Observations",
+          "type": "integer"
+        },
+        "completed_returns": {
+          "minimum": 0,
+          "title": "Completed Returns",
+          "type": "integer"
+        },
+        "right_censored_rentals": {
+          "minimum": 0,
+          "title": "Right Censored Rentals",
+          "type": "integer"
+        },
+        "median_duration_days": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Duration Days"
+        },
+        "restricted_mean_duration_days": {
+          "ge": 0,
+          "title": "Restricted Mean Duration Days",
+          "type": "number"
+        },
+        "restriction_horizon_days": {
+          "gt": 0,
+          "title": "Restriction Horizon Days",
+          "type": "number"
+        },
+        "survival_curve": {
+          "items": {
+            "$ref": "#/$defs/KaplanMeierStep"
+          },
+          "title": "Survival Curve",
+          "type": "array"
+        },
+        "estimator": {
+          "default": "kaplan_meier_with_right_censoring",
+          "title": "Estimator",
+          "type": "string"
+        },
+        "interpretation_warning": {
+          "default": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon.",
+          "title": "Interpretation Warning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "location_id",
+        "channel",
+        "observations",
+        "completed_returns",
+        "right_censored_rentals",
+        "median_duration_days",
+        "restricted_mean_duration_days",
+        "restriction_horizon_days",
+        "survival_curve"
+      ],
+      "title": "RentalDurationEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "model_name": {
+      "minLength": 1,
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "default": "0.4.0",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "observation_start": {
+      "format": "date",
+      "title": "Observation Start",
+      "type": "string"
+    },
+    "observation_end_exclusive": {
+      "format": "date",
+      "title": "Observation End Exclusive",
+      "type": "string"
+    },
+    "demand_request_records": {
+      "minimum": 0,
+      "title": "Demand Request Records",
+      "type": "integer"
+    },
+    "rental_episode_records": {
+      "minimum": 0,
+      "title": "Rental Episode Records",
+      "type": "integer"
+    },
+    "rental_duration_records_excluded_competing_risks": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Rental Duration Records Excluded Competing Risks",
+      "type": "integer"
+    },
+    "source_record_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Source Record Counts",
+      "type": "object"
+    },
+    "validation_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Warnings",
+      "type": "array"
+    },
+    "demand_estimates": {
+      "items": {
+        "$ref": "#/$defs/MonthlyDemandEstimate"
+      },
+      "title": "Demand Estimates",
+      "type": "array"
+    },
+    "rental_duration_estimates": {
+      "items": {
+        "$ref": "#/$defs/RentalDurationEstimate"
+      },
+      "title": "Rental Duration Estimates",
+      "type": "array"
+    },
+    "run_metadata": {
+      "$ref": "#/$defs/ModelRunMetadata"
+    }
+  },
+  "required": [
+    "report_id",
+    "model_name",
+    "data_provenance",
+    "data_provenance_note",
+    "observation_start",
+    "observation_end_exclusive",
+    "demand_request_records",
+    "rental_episode_records",
+    "demand_estimates",
+    "rental_duration_estimates",
+    "run_metadata"
+  ],
+  "title": "EstimationRunReport",
+  "type": "object"
+}

@@ -1,0 +1,1 @@
+resource_id,provider_id,resource_type,vehicle_type,capacity_units,shift_start_minute_local,shift_end_minute_local,fixed_activation_cost_toman,cost_per_km_toman,driver_cost_per_hour_toman,effective_from,effective_to_exclusive

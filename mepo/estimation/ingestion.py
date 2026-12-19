@@ -1,0 +1,71 @@
+"""Small, deterministic CSV ingestion helpers for canonical MEPO data contracts."""
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+from typing import TypeVar, Type
+
+from pydantic import BaseModel, ValidationError
+
+T = TypeVar("T", bound=BaseModel)
+
+
+class CSVValidationError(ValueError):
+    """Raised with row-level context when a CSV fails its model contract."""
+
+
+def read_validated_csv(path: str | Path, model: Type[T]) -> list[T]:
+    path = Path(path)
+    records: list[T] = []
+    errors: list[str] = []
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames:
+            raise CSVValidationError(f"{path}: missing CSV header")
+        if len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise CSVValidationError(f"{path}: duplicate CSV column names")
+        expected = set(model.model_fields)
+        missing = expected - set(reader.fieldnames)
+        extra = set(reader.fieldnames) - expected
+        if missing or extra:
+            raise CSVValidationError(
+                f"{path}: schema columns mismatch; missing={sorted(missing)}, extra={sorted(extra)}"
+            )
+        for row_number, raw in enumerate(reader, start=2):
+            payload = {}
+            for key, value in raw.items():
+                if value == "" and not model.model_fields[key].is_required():
+                    # Empty optional/defaulted cells mean "not supplied"; let
+                    # Pydantic apply its declared default (often None or 1.0).
+                    continue
+                if value == "":
+                    payload[key] = None
+                elif (model.model_fields[key].annotation is int and
+                      any(getattr(meta, "strict", False) for meta in model.model_fields[key].metadata)):
+                    if not re.fullmatch(r"[+-]?\d+", value.strip()):
+                        payload[key] = value  # Pydantic will produce a strict integer error.
+                    else:
+                        payload[key] = int(value)
+                else:
+                    payload[key] = value
+            try:
+                records.append(model.model_validate(payload))
+            except ValidationError as exc:
+                errors.append(f"row {row_number}: {exc}")
+    if errors:
+        raise CSVValidationError(f"{path}: {len(errors)} invalid row(s):\n" + "\n".join(errors))
+    return records
+
+
+def write_records_csv(path: str | Path, records: list[BaseModel], columns: list[str] | None = None) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if columns is None:
+        columns = list(type(records[0]).model_fields) if records else []
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        for record in records:
+            payload = record.model_dump(mode="json")
+            writer.writerow({key: payload.get(key) if payload.get(key) is not None else "" for key in columns})

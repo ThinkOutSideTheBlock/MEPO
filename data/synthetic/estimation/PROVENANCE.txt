@@ -1,0 +1,8 @@
+SYNTHETIC DATA ONLY
+seed=20261219
+observation_start=2026-01-01
+observation_end_exclusive=2026-07-01
+requests=482
+rental_episodes=312
+coverage_rows=24
+No generated value is an empirical market estimate.

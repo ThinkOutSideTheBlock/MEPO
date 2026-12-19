@@ -1,0 +1,57 @@
+"""Regenerate the canonical JSON Schemas for MEPO's estimation contracts."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from mepo.estimation.contracts import (
+    AssetRegistryRecord, AssetServiceEventRecord, CostEventRecord, DemandRequestRecord,
+    FinancialTransactionRecord, ListingAvailabilitySnapshot, ListingExposureRecord,
+    LogisticsCapacityRecord, LogisticsObservationRecord, LocationZoneRecord,
+    ObservationMetadataRecord, PurchaseQuoteRecord, RentalDurationRecord,
+    RentalExtensionRecord, SegmentMonthCoverageRecord, SupplierContractRecord,
+    TravelTimeMatrixRecord,
+)
+from mepo.estimation.demand import MonthlyDemandEstimate
+from mepo.estimation.duration import KaplanMeierStep, RentalDurationEstimate
+from mepo.estimation.results import EstimationRunReport
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "schemas" / "estimation"
+MODELS = {
+    "demand_requests.schema.json": DemandRequestRecord,
+    "rental_episodes.schema.json": RentalDurationRecord,
+    "listing_exposures.schema.json": ListingExposureRecord,
+    "listing_availability_daily.schema.json": ListingAvailabilitySnapshot,
+    "cost_events.schema.json": CostEventRecord,
+    "asset_registry.schema.json": AssetRegistryRecord,
+    "logistics_legs.schema.json": LogisticsObservationRecord,
+    "supplier_contracts.schema.json": SupplierContractRecord,
+    "purchase_quotes.schema.json": PurchaseQuoteRecord,
+    "financial_transactions.schema.json": FinancialTransactionRecord,
+    "location_zones.schema.json": LocationZoneRecord,
+    "travel_time_matrix.schema.json": TravelTimeMatrixRecord,
+    "logistics_capacity.schema.json": LogisticsCapacityRecord,
+    "rental_extensions.schema.json": RentalExtensionRecord,
+    "asset_service_events.schema.json": AssetServiceEventRecord,
+    "observation_metadata.schema.json": ObservationMetadataRecord,
+    "segment_month_coverage.schema.json": SegmentMonthCoverageRecord,
+    "monthly_demand_estimate.schema.json": MonthlyDemandEstimate,
+    "kaplan_meier_step.schema.json": KaplanMeierStep,
+    "rental_duration_estimate.schema.json": RentalDurationEstimate,
+    "estimation_run_report.schema.json": EstimationRunReport,
+}
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for filename, model in MODELS.items():
+        payload = model.model_json_schema(mode="validation")
+        (OUT / filename).write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    print(f"Exported {len(MODELS)} estimation schemas to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

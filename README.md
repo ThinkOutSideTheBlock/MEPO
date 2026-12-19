@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
-**Project type:** modular analytical research kernel / decision laboratory.  
-**Current baseline:** 0.3.1.  
+**Project type:** modular analytical research kernel / decision laboratory.
+**Current baseline:** 0.4.0.
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -17,9 +17,9 @@ MEPO helps a medical-equipment rental business decide **what equipment to own, h
 
 ## What the current model solves
 
-Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, it chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
+Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, it chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
 
-This is conditional on supplied inputs. It does **not** yet estimate demand, customer choice, owner participation, or how buying more owned equipment changes the channel mix.
+This is conditional on supplied inputs. The portfolio model still does **not** infer channel choice, supplier response, or how buying more owned equipment changes the channel mix. The 0.4 estimation layer adds descriptive demand and rental-duration estimates, but not seasonal forecasts, causal stockout correction, customer choice or supplier response.
 
 ## What the completed framework is intended to solve
 
@@ -52,7 +52,7 @@ The long-run objective is to maximize the platform's risk-adjusted economic valu
 - `reports/` — audit and decision reports.
 - `outputs/` — reproducible example outputs.
 
-Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, and `docs/MEPO_GOVERNANCE.md`.
+Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, and `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`.
 
 ## Reproduce the current baseline
 
@@ -61,11 +61,20 @@ python -m pip install -c constraints.txt -e '.[test]'
 python -m examples.portfolio.build_toy_scenario
 python -m examples.portfolio.run_toy_portfolio
 python -m examples.portfolio.run_toy_sensitivity
+python -m examples.estimation.generate_synthetic_estimation_data
+python -m examples.estimation.run_synthetic_estimators
+# After the team prepares a de-identified P0 batch:
+python -m examples.estimation.validate_real_data --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json
+python -m examples.estimation.run_real_data_estimators --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json --output-dir /path/to/estimation-results
 python -m examples.inventory.run_toy_inventory
 python -m pytest -q
 pytest -q
 ```
 
+## MEPO 0.4 estimation baseline
+
+The current estimation layer reports descriptive demand rates and Kaplan-Meier rental-duration summaries. It does not yet estimate seasonal demand forecasts, causal stockout effects, customer choice, price elasticity, or supplier response. For real data, follow `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md` and the Persian team handoff `docs/MEPO_0.4_TEAM_DATA_HANDOFF_FA.md`; start with the seven P0 templates under `data/templates/estimation/`.
+
 ## Evidence and decision-readiness warning
 
-All published toy portfolio numbers are synthetic. Solver optimality only certifies the implemented deterministic model under its supplied data and stated formulation. It does not certify forecast quality, customer response, supplier response, accounting policy, medical suitability, or actual profitability. Before recommending real asset purchases, use reconciled real data and the collection guide in `docs/MEPO_0.3_REAL_DATA_COLLECTION_GUIDE.md`.
+All published toy portfolio numbers are synthetic. Solver optimality only certifies the implemented deterministic model under its supplied data and stated formulation. It does not certify forecast quality, customer response, supplier response, accounting policy, medical suitability, or actual profitability. Before recommending real asset purchases, use reconciled real data and the collection specification in `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`.

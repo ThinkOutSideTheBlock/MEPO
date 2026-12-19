@@ -1,0 +1,15 @@
+{
+  "dataset_id": "replace_with_export_batch_id",
+  "data_provenance": "observed",
+  "source_system": "replace_with_source_system",
+  "extraction_timestamp": "YYYY-MM-DDTHH:MM:SS+03:30",
+  "observation_start": "YYYY-MM-DD",
+  "observation_end_exclusive": "YYYY-MM-DD",
+  "timezone": "Asia/Tehran",
+  "currency": "TOMAN",
+  "coverage_notes": "Describe included categories, areas, channels, source systems and known gaps.",
+  "known_missing_periods": [],
+  "transformation_notes": [],
+  "prepared_by_role": "operations_or_finance_team",
+  "contains_direct_personal_identifiers": false
+}

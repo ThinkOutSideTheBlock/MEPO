@@ -1,0 +1,1381 @@
+{
+  "report_id": "synthetic-estimation-demo-2026-12-19",
+  "model_name": "MEPO 0.4.0 demand and rental-duration estimation baseline",
+  "model_version": "0.4.0",
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Generated test observations; not empirical market evidence.",
+  "observation_start": "2026-01-01",
+  "observation_end_exclusive": "2026-07-01",
+  "demand_request_records": 482,
+  "rental_episode_records": 312,
+  "rental_duration_records_excluded_competing_risks": 0,
+  "source_record_counts": {
+    "demand_requests.csv": 482,
+    "rental_episodes.csv": 312,
+    "segment_month_coverage.csv": 24
+  },
+  "validation_warnings": [],
+  "demand_estimates": [
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "period_start": "2026-01-01",
+      "period_end_exclusive": "2026-02-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 29,
+      "converted_count": 18,
+      "unavailable_loss_count": 5,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 3,
+      "requests_per_30_days": 28.064516129032256,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 18.795246907304456,
+      "poisson_ci_high_per_30_days": 40.3053265534709,
+      "conversion_rate": 0.6206896551724138,
+      "unavailability_loss_share": 0.1724137931034483,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "period_start": "2026-02-01",
+      "period_end_exclusive": "2026-03-01",
+      "exposure_days": 28.0,
+      "calendar_days": 28.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 32,
+      "converted_count": 16,
+      "unavailable_loss_count": 5,
+      "price_loss_count": 8,
+      "delivery_time_loss_count": 2,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 34.285714285714285,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 23.45140319066203,
+      "poisson_ci_high_per_30_days": 48.40119865652193,
+      "conversion_rate": 0.5,
+      "unavailability_loss_share": 0.15625,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "period_start": "2026-03-01",
+      "period_end_exclusive": "2026-04-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 42,
+      "converted_count": 31,
+      "unavailable_loss_count": 4,
+      "price_loss_count": 3,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 3,
+      "requests_per_30_days": 40.64516129032258,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 29.29345716046229,
+      "poisson_ci_high_per_30_days": 54.9404504307974,
+      "conversion_rate": 0.7380952380952381,
+      "unavailability_loss_share": 0.09523809523809523,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "period_start": "2026-04-01",
+      "period_end_exclusive": "2026-05-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 32,
+      "converted_count": 22,
+      "unavailable_loss_count": 6,
+      "price_loss_count": 3,
+      "delivery_time_loss_count": 0,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 32.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 21.887976311284564,
+      "poisson_ci_high_per_30_days": 45.17445207942047,
+      "conversion_rate": 0.6875,
+      "unavailability_loss_share": 0.1875,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "period_start": "2026-05-01",
+      "period_end_exclusive": "2026-06-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 24,
+      "converted_count": 15,
+      "unavailable_loss_count": 4,
+      "price_loss_count": 4,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 23.225806451612904,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 14.881212440019155,
+      "poisson_ci_high_per_30_days": 34.558158961696655,
+      "conversion_rate": 0.625,
+      "unavailability_loss_share": 0.16666666666666666,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "period_start": "2026-06-01",
+      "period_end_exclusive": "2026-07-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 25,
+      "converted_count": 16,
+      "unavailable_loss_count": 5,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 25.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 16.178681847829328,
+      "poisson_ci_high_per_30_days": 36.904931697530365,
+      "conversion_rate": 0.64,
+      "unavailability_loss_share": 0.2,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "period_start": "2026-01-01",
+      "period_end_exclusive": "2026-02-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 13,
+      "converted_count": 8,
+      "unavailable_loss_count": 1,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 12.580645161290324,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 6.698663700971421,
+      "poisson_ci_high_per_30_days": 21.513286372411812,
+      "conversion_rate": 0.6153846153846154,
+      "unavailability_loss_share": 0.07692307692307693,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "period_start": "2026-02-01",
+      "period_end_exclusive": "2026-03-01",
+      "exposure_days": 28.0,
+      "calendar_days": 28.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 12,
+      "converted_count": 9,
+      "unavailable_loss_count": 1,
+      "price_loss_count": 1,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 12.857142857142856,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 6.643473330773806,
+      "poisson_ci_high_per_30_days": 22.458841123046746,
+      "conversion_rate": 0.75,
+      "unavailability_loss_share": 0.08333333333333333,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "period_start": "2026-03-01",
+      "period_end_exclusive": "2026-04-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 19,
+      "converted_count": 13,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 3,
+      "requests_per_30_days": 18.387096774193548,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 11.070233384871035,
+      "poisson_ci_high_per_30_days": 28.713729262824764,
+      "conversion_rate": 0.6842105263157895,
+      "unavailability_loss_share": 0.10526315789473684,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "period_start": "2026-04-01",
+      "period_end_exclusive": "2026-05-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 21,
+      "converted_count": 15,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 21.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 12.999330984076186,
+      "poisson_ci_high_per_30_days": 32.100730734943404,
+      "conversion_rate": 0.7142857142857143,
+      "unavailability_loss_share": 0.09523809523809523,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "period_start": "2026-05-01",
+      "period_end_exclusive": "2026-06-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 21,
+      "converted_count": 15,
+      "unavailable_loss_count": 1,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 2,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 20.32258064516129,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 12.579997726525342,
+      "poisson_ci_high_per_30_days": 31.065223291880713,
+      "conversion_rate": 0.7142857142857143,
+      "unavailability_loss_share": 0.047619047619047616,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "period_start": "2026-06-01",
+      "period_end_exclusive": "2026-07-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 17,
+      "converted_count": 11,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 1,
+      "delivery_time_loss_count": 2,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 17.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 9.903126469607294,
+      "poisson_ci_high_per_30_days": 27.218646815906613,
+      "conversion_rate": 0.6470588235294118,
+      "unavailability_loss_share": 0.11764705882352941,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "period_start": "2026-01-01",
+      "period_end_exclusive": "2026-02-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 20,
+      "converted_count": 11,
+      "unavailable_loss_count": 5,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 3,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 19.35483870967742,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 11.82243830845543,
+      "poisson_ci_high_per_30_days": 29.89197861549155,
+      "conversion_rate": 0.55,
+      "unavailability_loss_share": 0.25,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "period_start": "2026-02-01",
+      "period_end_exclusive": "2026-03-01",
+      "exposure_days": 28.0,
+      "calendar_days": 28.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 17,
+      "converted_count": 12,
+      "unavailable_loss_count": 0,
+      "price_loss_count": 1,
+      "delivery_time_loss_count": 0,
+      "other_or_unknown_count": 4,
+      "requests_per_30_days": 18.21428571428571,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 10.610492646007815,
+      "poisson_ci_high_per_30_days": 29.162835874185657,
+      "conversion_rate": 0.7058823529411765,
+      "unavailability_loss_share": 0.0,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "period_start": "2026-03-01",
+      "period_end_exclusive": "2026-04-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 23,
+      "converted_count": 13,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 3,
+      "delivery_time_loss_count": 5,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 22.258064516129032,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 14.10970358423679,
+      "poisson_ci_high_per_30_days": 33.398025382096485,
+      "conversion_rate": 0.5652173913043478,
+      "unavailability_loss_share": 0.08695652173913043,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "period_start": "2026-04-01",
+      "period_end_exclusive": "2026-05-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 23,
+      "converted_count": 12,
+      "unavailable_loss_count": 5,
+      "price_loss_count": 4,
+      "delivery_time_loss_count": 2,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 23.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 14.580027037044683,
+      "poisson_ci_high_per_30_days": 34.51129289483303,
+      "conversion_rate": 0.5217391304347826,
+      "unavailability_loss_share": 0.21739130434782608,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "period_start": "2026-05-01",
+      "period_end_exclusive": "2026-06-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 20,
+      "converted_count": 15,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 19.35483870967742,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 11.82243830845543,
+      "poisson_ci_high_per_30_days": 29.89197861549155,
+      "conversion_rate": 0.75,
+      "unavailability_loss_share": 0.1,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "period_start": "2026-06-01",
+      "period_end_exclusive": "2026-07-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 28,
+      "converted_count": 20,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 5,
+      "delivery_time_loss_count": 0,
+      "other_or_unknown_count": 1,
+      "requests_per_30_days": 28.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 18.60579665585753,
+      "poisson_ci_high_per_30_days": 40.46779594326819,
+      "conversion_rate": 0.7142857142857143,
+      "unavailability_loss_share": 0.07142857142857142,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "period_start": "2026-01-01",
+      "period_end_exclusive": "2026-02-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 12,
+      "converted_count": 7,
+      "unavailable_loss_count": 1,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 2,
+      "other_or_unknown_count": 2,
+      "requests_per_30_days": 11.612903225806452,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 6.000556556827955,
+      "poisson_ci_high_per_30_days": 20.285404885332543,
+      "conversion_rate": 0.5833333333333334,
+      "unavailability_loss_share": 0.08333333333333333,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "period_start": "2026-02-01",
+      "period_end_exclusive": "2026-03-01",
+      "exposure_days": 28.0,
+      "calendar_days": 28.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 9,
+      "converted_count": 5,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 0,
+      "other_or_unknown_count": 2,
+      "requests_per_30_days": 9.642857142857144,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 4.409328318619644,
+      "poisson_ci_high_per_30_days": 18.305146555091966,
+      "conversion_rate": 0.5555555555555556,
+      "unavailability_loss_share": 0.2222222222222222,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "period_start": "2026-03-01",
+      "period_end_exclusive": "2026-04-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 13,
+      "converted_count": 9,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 2,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 12.580645161290324,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 6.698663700971421,
+      "poisson_ci_high_per_30_days": 21.513286372411812,
+      "conversion_rate": 0.6923076923076923,
+      "unavailability_loss_share": 0.15384615384615385,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "period_start": "2026-04-01",
+      "period_end_exclusive": "2026-05-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 13,
+      "converted_count": 9,
+      "unavailable_loss_count": 1,
+      "price_loss_count": 2,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 13.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 6.921952491003801,
+      "poisson_ci_high_per_30_days": 22.230395918158873,
+      "conversion_rate": 0.6923076923076923,
+      "unavailability_loss_share": 0.07692307692307693,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "period_start": "2026-05-01",
+      "period_end_exclusive": "2026-06-01",
+      "exposure_days": 31.0,
+      "calendar_days": 31.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 9,
+      "converted_count": 6,
+      "unavailable_loss_count": 2,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 8.70967741935484,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 3.982619126495162,
+      "poisson_ci_high_per_30_days": 16.533680759437903,
+      "conversion_rate": 0.6666666666666666,
+      "unavailability_loss_share": 0.2222222222222222,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "period_start": "2026-06-01",
+      "period_end_exclusive": "2026-07-01",
+      "exposure_days": 30.0,
+      "calendar_days": 30.0,
+      "coverage_fraction": 1.0,
+      "coverage_status": "complete",
+      "request_count": 8,
+      "converted_count": 6,
+      "unavailable_loss_count": 1,
+      "price_loss_count": 0,
+      "delivery_time_loss_count": 1,
+      "other_or_unknown_count": 0,
+      "requests_per_30_days": 8.0,
+      "confidence_level": 0.95,
+      "poisson_ci_low_per_30_days": 3.4538321767485023,
+      "poisson_ci_high_per_30_days": 15.763189220193313,
+      "conversion_rate": 0.75,
+      "unavailability_loss_share": 0.125,
+      "estimator": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "interpretation_warning": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast."
+    }
+  ],
+  "rental_duration_estimates": [
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "channel": "owned_listing",
+      "observations": 45,
+      "completed_returns": 45,
+      "right_censored_rentals": 0,
+      "median_duration_days": 4.0,
+      "restricted_mean_duration_days": 4.622222222222222,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 45,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 45,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.9111111111111111
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 41,
+          "returned_events": 12,
+          "right_censored": 0,
+          "survival_probability": 0.6444444444444444
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 29,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.5999999999999999
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 27,
+          "returned_events": 6,
+          "right_censored": 0,
+          "survival_probability": 0.46666666666666656
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 21,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.3777777777777777
+        },
+        {
+          "duration_days": 6.0,
+          "at_risk": 17,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.2888888888888888
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 13,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.17777777777777773
+        },
+        {
+          "duration_days": 8.0,
+          "at_risk": 8,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.08888888888888886
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 4,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.06666666666666665
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "central",
+      "channel": "third_party_listing",
+      "observations": 72,
+      "completed_returns": 69,
+      "right_censored_rentals": 3,
+      "median_duration_days": 5.0,
+      "restricted_mean_duration_days": 5.427816901408452,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 72,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 0.2076388888888889,
+          "at_risk": 72,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 71,
+          "returned_events": 6,
+          "right_censored": 0,
+          "survival_probability": 0.9154929577464789
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 65,
+          "returned_events": 8,
+          "right_censored": 0,
+          "survival_probability": 0.8028169014084507
+        },
+        {
+          "duration_days": 2.1,
+          "at_risk": 57,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.8028169014084507
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 56,
+          "returned_events": 10,
+          "right_censored": 0,
+          "survival_probability": 0.6594567404426559
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 46,
+          "returned_events": 9,
+          "right_censored": 0,
+          "survival_probability": 0.5304325955734406
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 37,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.4587525150905432
+        },
+        {
+          "duration_days": 6.0,
+          "at_risk": 32,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.38707243460764584
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 27,
+          "returned_events": 8,
+          "right_censored": 0,
+          "survival_probability": 0.27238430583501005
+        },
+        {
+          "duration_days": 8.0,
+          "at_risk": 19,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.21504024144869216
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 15,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.1863682092555332
+        },
+        {
+          "duration_days": 10.0,
+          "at_risk": 13,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.15769617706237427
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "channel": "owned_listing",
+      "observations": 33,
+      "completed_returns": 31,
+      "right_censored_rentals": 2,
+      "median_duration_days": 5.0,
+      "restricted_mean_duration_days": 5.396551724137931,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 33,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 0.0006944444444444445,
+          "at_risk": 33,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 32,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.9375
+        },
+        {
+          "duration_days": 1.20625,
+          "at_risk": 30,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.9375
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 29,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.8405172413793104
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 26,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.6788793103448276
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 21,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.5172413793103449
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 16,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.3556034482758621
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 11,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.29094827586206895
+        },
+        {
+          "duration_days": 8.0,
+          "at_risk": 9,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.22629310344827586
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 7,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.1939655172413793
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "bilirubin_device",
+      "location_id": "west",
+      "channel": "third_party_listing",
+      "observations": 38,
+      "completed_returns": 36,
+      "right_censored_rentals": 2,
+      "median_duration_days": 5.0,
+      "restricted_mean_duration_days": 5.9303405572755405,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 38,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 38,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.9210526315789473
+        },
+        {
+          "duration_days": 1.320138888888889,
+          "at_risk": 35,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.9210526315789473
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 34,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.8397832817337461
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 31,
+          "returned_events": 6,
+          "right_censored": 0,
+          "survival_probability": 0.6772445820433436
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 25,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.5688854489164086
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 21,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.4876160990712074
+        },
+        {
+          "duration_days": 6.0,
+          "at_risk": 18,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.4605263157894736
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 17,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.4063467492260061
+        },
+        {
+          "duration_days": 8.0,
+          "at_risk": 15,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.35216718266253866
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 13,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.21671826625386995
+        },
+        {
+          "duration_days": 10.0,
+          "at_risk": 8,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.16253869969040247
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "channel": "owned_listing",
+      "observations": 34,
+      "completed_returns": 31,
+      "right_censored_rentals": 3,
+      "median_duration_days": 4.0,
+      "restricted_mean_duration_days": 4.594276094276093,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 34,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 0.09305555555555556,
+          "at_risk": 34,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 33,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.8484848484848485
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 28,
+          "returned_events": 6,
+          "right_censored": 0,
+          "survival_probability": 0.6666666666666666
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 22,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.5757575757575757
+        },
+        {
+          "duration_days": 3.015972222222222,
+          "at_risk": 19,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.5757575757575757
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 18,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.44781144781144777
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 14,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.3838383838383838
+        },
+        {
+          "duration_days": 6.0,
+          "at_risk": 12,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.2558922558922559
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 8,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.15993265993265993
+        },
+        {
+          "duration_days": 8.0,
+          "at_risk": 5,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.12794612794612795
+        },
+        {
+          "duration_days": 8.704166666666667,
+          "at_risk": 4,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.12794612794612795
+        },
+        {
+          "duration_days": 10.0,
+          "at_risk": 3,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.08529741863075198
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "central",
+      "channel": "third_party_listing",
+      "observations": 48,
+      "completed_returns": 46,
+      "right_censored_rentals": 2,
+      "median_duration_days": 5.0,
+      "restricted_mean_duration_days": 5.378961516694963,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 48,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 48,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.8958333333333334
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 43,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.8125000000000001
+        },
+        {
+          "duration_days": 2.1479166666666667,
+          "at_risk": 39,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.8125000000000001
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 38,
+          "returned_events": 6,
+          "right_censored": 0,
+          "survival_probability": 0.6842105263157895
+        },
+        {
+          "duration_days": 3.5381944444444446,
+          "at_risk": 32,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 0.6842105263157895
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 31,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.5738539898132429
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 26,
+          "returned_events": 8,
+          "right_censored": 0,
+          "survival_probability": 0.3972835314091681
+        },
+        {
+          "duration_days": 6.0,
+          "at_risk": 18,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.3310696095076401
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 15,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.30899830220713076
+        },
+        {
+          "duration_days": 8.0,
+          "at_risk": 14,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.24278438030560273
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 11,
+          "returned_events": 5,
+          "right_censored": 0,
+          "survival_probability": 0.13242784380305603
+        },
+        {
+          "duration_days": 10.0,
+          "at_risk": 6,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.04414261460101868
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "channel": "owned_listing",
+      "observations": 16,
+      "completed_returns": 15,
+      "right_censored_rentals": 1,
+      "median_duration_days": 5.0,
+      "restricted_mean_duration_days": 5.333333333333334,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 16,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 0.2833333333333333,
+          "at_risk": 16,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 15,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.9333333333333333
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 14,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.8666666666666667
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 13,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.7333333333333334
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 11,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.6
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 9,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.3333333333333333
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 5,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.19999999999999998
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 3,
+          "returned_events": 1,
+          "right_censored": 0,
+          "survival_probability": 0.13333333333333333
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    },
+    {
+      "equipment_category": "hospital_bed",
+      "location_id": "west",
+      "channel": "third_party_listing",
+      "observations": 26,
+      "completed_returns": 25,
+      "right_censored_rentals": 1,
+      "median_duration_days": 5.0,
+      "restricted_mean_duration_days": 5.68,
+      "restriction_horizon_days": 10.0,
+      "survival_curve": [
+        {
+          "duration_days": 0.0,
+          "at_risk": 26,
+          "returned_events": 0,
+          "right_censored": 0,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 0.09652777777777778,
+          "at_risk": 26,
+          "returned_events": 0,
+          "right_censored": 1,
+          "survival_probability": 1.0
+        },
+        {
+          "duration_days": 1.0,
+          "at_risk": 25,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.92
+        },
+        {
+          "duration_days": 2.0,
+          "at_risk": 23,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.8400000000000001
+        },
+        {
+          "duration_days": 3.0,
+          "at_risk": 21,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.68
+        },
+        {
+          "duration_days": 4.0,
+          "at_risk": 17,
+          "returned_events": 4,
+          "right_censored": 0,
+          "survival_probability": 0.52
+        },
+        {
+          "duration_days": 5.0,
+          "at_risk": 13,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.44
+        },
+        {
+          "duration_days": 7.0,
+          "at_risk": 11,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.32
+        },
+        {
+          "duration_days": 9.0,
+          "at_risk": 8,
+          "returned_events": 3,
+          "right_censored": 0,
+          "survival_probability": 0.2
+        },
+        {
+          "duration_days": 10.0,
+          "at_risk": 5,
+          "returned_events": 2,
+          "right_censored": 0,
+          "survival_probability": 0.12
+        }
+      ],
+      "estimator": "kaplan_meier_with_right_censoring",
+      "interpretation_warning": "The curve estimates time from physical delivery to return under non-informative censoring; lost assets and informative censoring require separate treatment. RMST is only reported within the observed follow-up horizon."
+    }
+  ],
+  "run_metadata": {
+    "model_name": "mepo.estimation.synthetic_baseline",
+    "model_version": "0.4.0",
+    "optimality_scope": "descriptive estimators; no optimization solver is used",
+    "assumptions": [
+      "Each demand_requests row is one distinct customer rental-intent event.",
+      "Observation window is complete for the declared categories and locations.",
+      "Kaplan-Meier censoring is non-informative within each category/location/channel group.",
+      "Synthetic data are used only to validate software mechanics."
+    ],
+    "limitations": [
+      "No seasonality-adjusted forecast is fitted.",
+      "No customer-choice or price-elasticity model is fitted.",
+      "No causal stockout correction is attempted; lost-no-availability is counted only when explicitly recorded.",
+      "No market recommendation can be inferred from synthetic data."
+    ],
+    "input_contract_version": "0.4.0",
+    "input_hash": "ff48ee8264432fe55e5380e5f961861a74a08ff90769e29f024dfc6c49e26429",
+    "config_hash": "8a80465d23543f3963258c5507e056e011c1386988013d6ac63c3dd17ab26a0c",
+    "solver_name": null,
+    "solver_version": null,
+    "termination_status": null,
+    "solver_gap": null,
+    "time_limit_seconds": null,
+    "random_seed": 20261219
+  }
+}

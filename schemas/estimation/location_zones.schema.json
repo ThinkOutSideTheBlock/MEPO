@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "description": "An anonymized planning zone; never store a customer's street address here.",
+  "properties": {
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "city_id": {
+      "minLength": 1,
+      "title": "City Id",
+      "type": "string"
+    },
+    "zone_name": {
+      "minLength": 1,
+      "title": "Zone Name",
+      "type": "string"
+    },
+    "latitude_centroid": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latitude Centroid"
+    },
+    "longitude_centroid": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Longitude Centroid"
+    },
+    "zone_definition": {
+      "enum": [
+        "neighbourhood_cluster",
+        "postal_area",
+        "grid_cell",
+        "manual_zone"
+      ],
+      "title": "Zone Definition",
+      "type": "string"
+    },
+    "source_reference": {
+      "minLength": 1,
+      "title": "Source Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "location_id",
+    "city_id",
+    "zone_name",
+    "zone_definition",
+    "source_reference"
+  ],
+  "title": "LocationZoneRecord",
+  "type": "object"
+}

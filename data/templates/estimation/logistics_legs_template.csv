@@ -1,0 +1,1 @@
+logistics_event_id,rental_id,leg_type,planned_at,actual_departure_at,actual_arrival_at,distance_km,driver_paid_minutes,service_minutes,vehicle_id,logistics_provider_id,actual_cost_toman,cost_record_reference

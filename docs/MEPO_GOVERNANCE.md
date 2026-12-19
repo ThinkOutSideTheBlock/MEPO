@@ -1,8 +1,8 @@
 # MEPO Governance — Authoritative Project Charter
 
-**Project:** Medical Equipment Marketplace Optimization Framework (MEPO)  
-**Current release:** 0.3.1  
-**Project class:** modular analytical research kernel / decision laboratory  
+**Project:** Medical Equipment Marketplace Optimization Framework (MEPO)
+**Current release:** 0.4.0
+**Project class:** modular analytical research kernel / decision laboratory
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## 1. Mission
@@ -44,7 +44,11 @@ Small booking/task examples may exist as analytical adapters or fixtures. They m
 
 Each model is a separately validated module. MEPO does not require one monolithic formulation combining all model classes.
 
-## 4. Model-development protocol
+## 4. Current estimation capability (0.4.0)
+
+MEPO 0.4.0 adds canonical empirical-data contracts, row-level CSV validation, monthly descriptive demand-arrival rates with Poisson confidence intervals, and Kaplan-Meier duration estimates with right-censored active rentals. These are baseline estimators, not seasonal/causal forecasts. Customer choice, supplier response, price elasticity and repair survival remain deferred until adequate historical observations are available.
+
+## 5. Model-development protocol
 
 Every model must include:
 
@@ -60,7 +64,7 @@ Every model must include:
 
 `optimal` certifies only the mathematical formulation and scope passed to the solver. It does not validate data quality, real-world feasibility, or omitted assumptions.
 
-## 5. Canonical numeric and unit policy
+## 6. Canonical numeric and unit policy
 
 - All numerical inputs must be finite; NaN and ±Inf are invalid.
 - Booleans are not numeric inputs.
@@ -72,7 +76,7 @@ Every model must include:
 - Priority weights are management scores, not currency or clinical triage.
 - Financial cash flow basis (nominal/real), discount-rate basis, timing convention and exclusions must be explicit.
 
-## 6. Shared model-result contract
+## 7. Shared model-result contract
 
 Every result must expose, where applicable:
 
@@ -85,9 +89,9 @@ Every result must expose, where applicable:
 - candidate/route-column counts for enumeration-based models;
 - random seed and replication count for stochastic/simulation models.
 
-## 7. Current research kernel — 0.3.1
+## 8. Current research kernel — 0.4.0
 
-### 7.1 Inherited 0.1-G integrity kernel
+### 8.1 Inherited 0.1-G integrity kernel
 
 - Pydantic contracts for analytical booking-feasibility, pricing, finance and routing inputs.
 - Rejection of non-finite, Boolean-as-number and domain-invalid values.
@@ -95,11 +99,11 @@ Every result must expose, where applicable:
 - Explicit financial inputs and reporting-treatment metadata.
 - Deterministic single-day homogeneous-fleet pickup-and-delivery routing with signed stop-level load, DP route generation and set-partitioning MILP. Optimality is scoped to the generated columns and documented dominance assumptions.
 
-### 7.2 Inherited 0.2.0 inventory model
+### 8.2 Inherited 0.2.0 inventory model
 
 `mepo.operations.inventory.solve_deterministic_inventory` solves a deterministic, single-category, single-location, finite-horizon inventory allocation model with known demand cohorts, known rental start/return periods and known exogenous supply arrivals/returns. It maximizes weighted fulfilled demand subject to integer stock balances. Weights are management service-priority scores, not clinical triage or a monetary objective.
 
-### 7.3 0.3.1 asset portfolio economics model
+### 8.3 0.3.1 asset portfolio economics model
 
 `mepo.economics.portfolio.solve_asset_portfolio` solves a deterministic multi-segment MILP. It chooses the number of new owned assets purchased at time zero and aggregate fulfilment quantities for demand cohorts whose listing channel is already specified as owned or third-party.
 
@@ -118,19 +122,30 @@ The model does **not** substitute between customer-selected channels, estimate c
 
 The 0.3 synthetic toy result is not a real investment recommendation. Real use requires observed demand, channel selection, supplier capacity, quotes, acquisition/lifecycle costs and calibrated logistics/service/risk inputs.
 
-## 8. Roadmap
+### 8.4 0.4.0 empirical estimation baseline
+
+`mepo.estimation` adds canonical source-data contracts and strict CSV ingestion for demand requests, rental episodes, listing exposures, daily availability, assets, supplier contracts, financial transactions, costs, logistics observations, purchase quotes, extensions and service events. It implements:
+
+- monthly descriptive request rates per 30 observed calendar days, including lost/no-availability requests and exact Poisson intervals;
+- explicit segment-month exposure-day denominators so incomplete source coverage is not mistaken for zero demand;
+- Kaplan-Meier rental-duration survival estimates with active rentals right-censored at the observation cutoff, plus restricted mean duration;
+- a real-data batch validator and synthetic reproducible demonstration.
+
+These are baseline descriptive estimators. They do not yet provide seasonal/weekday forecasts, causal stockout correction, customer-choice/price-elasticity estimates, supplier-response models or informative-censoring/competing-risk treatment. The data handoff contract is `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`.
+
+## 9. Roadmap
 
 - **0.1-G — Mathematical integrity and data contracts:** complete hardening baseline; no new model.
 - **0.2.0 — Deterministic multi-period inventory bridge:** delivered narrow model; one category/location, known demand/returns, no stochasticity or sourcing choice.
 - **0.3.1 — Deterministic owned-asset portfolio economics:** delivered first purchase-vs-fixed-third-party-capacity planning model with NPV, lifecycle proxy costs, cash-flow ledger, baseline and one-factor sensitivity.
-- **0.4 — Empirical estimation and demand response:** demand and rental duration, customer choice/channel share, extensions/returns, supplier capacity/participation, repair/failure; out-of-sample validation and censored-demand treatment.
-- **0.5 — Integrated deterministic and stochastic sourcing/inventory planning:** add supplier capacity commitments or incentives and connect inventory, procurement and routing after each module is independently validated.
-- **0.6 — Digital twin and simulation optimization:** calibrated event simulation and controlled policy experiments.
-- **0.7 — Marketplace economics and game theory:** supplier response, customer choice, commission, participation and incentive mechanisms grounded in observed or defensibly estimated behaviour.
-- **0.8 — Robust optimization and risk:** chance-constrained and distributionally robust models with defensible uncertainty sets.
+- **0.4.0 — Empirical data contracts and baseline estimation:** implemented descriptive demand-rate and Kaplan-Meier duration estimators with explicit coverage and censoring semantics.
+- **0.5 — Behavioural and supply estimation:** customer choice/price response from listing exposures; supplier capacity reliability, participation and response; maintenance/repair behaviour. Requires sufficiently complete observed data.
+- **0.6 — Integrated deterministic sourcing/inventory and lifecycle planning:** connect calibrated demand, channel choice, supplier capacity, owned investment, inventory, and routing.
+- **0.7 — Digital twin and simulation optimization:** calibrated event simulation and controlled policy experiments.
+- **0.8 — Marketplace economics, game theory and risk-aware optimization:** supplier response, commission/incentive mechanisms, stochastic and robust policies.
 - **1.0 — Integrated research decision framework:** model registry, experiment runner and comparable reproducible decision reports.
 
-## 9. Unresolved data and business assumptions
+## 10. Unresolved data and business assumptions
 
 - Empirical demand and customer choice between owned and independent listings.
 - Independent-owner capacity reliability, participation and response to commissions/incentives.
@@ -142,6 +157,6 @@ The 0.3 synthetic toy result is not a real investment recommendation. Real use r
 - Discount-rate basis consistent with nominal/real cash flows; inflation/escalation treatment for longer horizons.
 - Cash timing for rental receipts, supplier remittance, logistics, cleaning and collection.
 
-## 10. Governance rule
+## 11. Governance rule
 
 This file is the single source of truth for MEPO mission, scope, methods and roadmap. Model specifications may add detail but may not weaken shared input, unit, reproducibility or evidence standards. Historical audit documents are retained as history, not active specifications.

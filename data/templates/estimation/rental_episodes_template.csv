@@ -1,0 +1,1 @@
+rental_id,request_id,asset_id,listing_id,equipment_category,location_id,channel,delivered_at,planned_return_at,actual_return_at,observed_through_at,termination_status,competing_event_at

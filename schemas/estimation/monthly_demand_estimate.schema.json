@@ -1,0 +1,180 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "period_start": {
+      "format": "date",
+      "title": "Period Start",
+      "type": "string"
+    },
+    "period_end_exclusive": {
+      "format": "date",
+      "title": "Period End Exclusive",
+      "type": "string"
+    },
+    "exposure_days": {
+      "ge": 0,
+      "title": "Exposure Days",
+      "type": "number"
+    },
+    "calendar_days": {
+      "gt": 0,
+      "title": "Calendar Days",
+      "type": "number"
+    },
+    "coverage_fraction": {
+      "ge": 0,
+      "le": 1,
+      "title": "Coverage Fraction",
+      "type": "number"
+    },
+    "coverage_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "not_observed"
+      ],
+      "title": "Coverage Status",
+      "type": "string"
+    },
+    "request_count": {
+      "minimum": 0,
+      "title": "Request Count",
+      "type": "integer"
+    },
+    "converted_count": {
+      "minimum": 0,
+      "title": "Converted Count",
+      "type": "integer"
+    },
+    "unavailable_loss_count": {
+      "minimum": 0,
+      "title": "Unavailable Loss Count",
+      "type": "integer"
+    },
+    "price_loss_count": {
+      "minimum": 0,
+      "title": "Price Loss Count",
+      "type": "integer"
+    },
+    "delivery_time_loss_count": {
+      "minimum": 0,
+      "title": "Delivery Time Loss Count",
+      "type": "integer"
+    },
+    "other_or_unknown_count": {
+      "minimum": 0,
+      "title": "Other Or Unknown Count",
+      "type": "integer"
+    },
+    "requests_per_30_days": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Requests Per 30 Days"
+    },
+    "confidence_level": {
+      "ge": 0,
+      "le": 1,
+      "title": "Confidence Level",
+      "type": "number"
+    },
+    "poisson_ci_low_per_30_days": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Poisson Ci Low Per 30 Days"
+    },
+    "poisson_ci_high_per_30_days": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Poisson Ci High Per 30 Days"
+    },
+    "conversion_rate": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Conversion Rate"
+    },
+    "unavailability_loss_share": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unavailability Loss Share"
+    },
+    "estimator": {
+      "default": "constant_rate_poisson_mle_with_exact_poisson_interval",
+      "title": "Estimator",
+      "type": "string"
+    },
+    "interpretation_warning": {
+      "default": "Descriptive rate conditional on the supplied observation window; not a seasonality-adjusted forecast.",
+      "title": "Interpretation Warning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "equipment_category",
+    "location_id",
+    "period_start",
+    "period_end_exclusive",
+    "exposure_days",
+    "calendar_days",
+    "coverage_fraction",
+    "coverage_status",
+    "request_count",
+    "converted_count",
+    "unavailable_loss_count",
+    "price_loss_count",
+    "delivery_time_loss_count",
+    "other_or_unknown_count",
+    "requests_per_30_days",
+    "confidence_level",
+    "poisson_ci_low_per_30_days",
+    "poisson_ci_high_per_30_days",
+    "conversion_rate",
+    "unavailability_loss_share"
+  ],
+  "title": "MonthlyDemandEstimate",
+  "type": "object"
+}

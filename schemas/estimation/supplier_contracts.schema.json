@@ -1,0 +1,99 @@
+{
+  "additionalProperties": false,
+  "description": "One row per owner/category contract version and effective period.",
+  "properties": {
+    "contract_id": {
+      "minLength": 1,
+      "title": "Contract Id",
+      "type": "string"
+    },
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "effective_from": {
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_to_exclusive": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective To Exclusive"
+    },
+    "commission_rate": {
+      "ge": 0,
+      "le": 1,
+      "title": "Commission Rate",
+      "type": "number"
+    },
+    "commission_base": {
+      "const": "equipment_rental_amount",
+      "default": "equipment_rental_amount",
+      "title": "Commission Base",
+      "type": "string"
+    },
+    "maintenance_responsibility": {
+      "enum": [
+        "platform",
+        "owner",
+        "shared",
+        "unknown"
+      ],
+      "title": "Maintenance Responsibility",
+      "type": "string"
+    },
+    "cleaning_responsibility": {
+      "enum": [
+        "platform",
+        "owner",
+        "shared",
+        "unknown"
+      ],
+      "title": "Cleaning Responsibility",
+      "type": "string"
+    },
+    "delivery_cost_responsibility": {
+      "enum": [
+        "platform",
+        "owner",
+        "shared",
+        "unknown"
+      ],
+      "title": "Delivery Cost Responsibility",
+      "type": "string"
+    },
+    "settlement_cycle_days": {
+      "minimum": 0,
+      "title": "Settlement Cycle Days",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "contract_id",
+    "owner_id",
+    "equipment_category",
+    "effective_from",
+    "commission_rate",
+    "maintenance_responsibility",
+    "cleaning_responsibility",
+    "delivery_cost_responsibility",
+    "settlement_cycle_days"
+  ],
+  "title": "SupplierContractRecord",
+  "type": "object"
+}

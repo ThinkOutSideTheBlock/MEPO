@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "description": "One row per supplier quote for a specified equipment model/location.",
+  "properties": {
+    "quote_id": {
+      "minLength": 1,
+      "title": "Quote Id",
+      "type": "string"
+    },
+    "quote_date": {
+      "format": "date",
+      "title": "Quote Date",
+      "type": "string"
+    },
+    "vendor_id": {
+      "minLength": 1,
+      "title": "Vendor Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "model_name": {
+      "minLength": 1,
+      "title": "Model Name",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "purchase_price_toman": {
+      "ge": 0,
+      "title": "Purchase Price Toman",
+      "type": "number"
+    },
+    "setup_cost_toman": {
+      "ge": 0,
+      "title": "Setup Cost Toman",
+      "type": "number"
+    },
+    "delivery_installation_cost_toman": {
+      "ge": 0,
+      "title": "Delivery Installation Cost Toman",
+      "type": "number"
+    },
+    "purchase_lead_days": {
+      "minimum": 0,
+      "title": "Purchase Lead Days",
+      "type": "integer"
+    },
+    "warranty_months": {
+      "minimum": 0,
+      "title": "Warranty Months",
+      "type": "integer"
+    },
+    "expected_useful_life_months": {
+      "anyOf": [
+        {
+          "gt": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Useful Life Months"
+    },
+    "expected_residual_value_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Residual Value Toman"
+    },
+    "quote_valid_until": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quote Valid Until"
+    },
+    "source_reference": {
+      "minLength": 1,
+      "title": "Source Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "quote_id",
+    "quote_date",
+    "vendor_id",
+    "equipment_category",
+    "model_name",
+    "location_id",
+    "purchase_price_toman",
+    "setup_cost_toman",
+    "delivery_installation_cost_toman",
+    "purchase_lead_days",
+    "warranty_months",
+    "source_reference"
+  ],
+  "title": "PurchaseQuoteRecord",
+  "type": "object"
+}

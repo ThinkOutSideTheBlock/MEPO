@@ -1,0 +1,185 @@
+{
+  "additionalProperties": false,
+  "description": "One row per cash movement, settlement allocation, or accounting entry.\n\n``transaction_role`` distinguishes actual money movement from allocations\nand recognition entries. This prevents a commission allocation from being\ncounted as additional cash on top of the gross customer receipt.",
+  "properties": {
+    "transaction_id": {
+      "minLength": 1,
+      "title": "Transaction Id",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "transaction_role": {
+      "enum": [
+        "cash_movement",
+        "settlement_allocation",
+        "revenue_recognition",
+        "cost_recognition",
+        "adjustment"
+      ],
+      "title": "Transaction Role",
+      "type": "string"
+    },
+    "transaction_type": {
+      "enum": [
+        "customer_rental_payment",
+        "supplier_payout",
+        "platform_commission",
+        "delivery_fee_collected",
+        "delivery_provider_payment",
+        "deposit_received",
+        "deposit_refunded",
+        "customer_refund",
+        "payment_processor_fee",
+        "tax_collected",
+        "chargeback",
+        "other"
+      ],
+      "title": "Transaction Type",
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "inflow",
+        "outflow"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "amount_toman": {
+      "ge": 0,
+      "title": "Amount Toman",
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "settled",
+        "pending",
+        "failed",
+        "reversed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "booking_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Booking Id"
+    },
+    "rental_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rental Id"
+    },
+    "owner_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Id"
+    },
+    "asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "channel": {
+      "anyOf": [
+        {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel"
+    },
+    "payment_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Payment Method"
+    },
+    "record_basis": {
+      "enum": [
+        "bank_statement",
+        "payment_processor",
+        "accounting_record",
+        "cash_receipt",
+        "estimate"
+      ],
+      "title": "Record Basis",
+      "type": "string"
+    },
+    "external_reference": {
+      "minLength": 1,
+      "title": "External Reference",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "transaction_id",
+    "occurred_at",
+    "transaction_role",
+    "transaction_type",
+    "direction",
+    "amount_toman",
+    "status",
+    "record_basis",
+    "external_reference"
+  ],
+  "title": "FinancialTransactionRecord",
+  "type": "object"
+}

@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "description": "Observed/road-network travel impedance between anonymized zones.",
+  "properties": {
+    "origin_location_id": {
+      "minLength": 1,
+      "title": "Origin Location Id",
+      "type": "string"
+    },
+    "destination_location_id": {
+      "minLength": 1,
+      "title": "Destination Location Id",
+      "type": "string"
+    },
+    "departure_period": {
+      "enum": [
+        "all_day",
+        "off_peak",
+        "morning_peak",
+        "evening_peak"
+      ],
+      "title": "Departure Period",
+      "type": "string"
+    },
+    "distance_km": {
+      "ge": 0,
+      "title": "Distance Km",
+      "type": "number"
+    },
+    "travel_minutes": {
+      "ge": 0,
+      "title": "Travel Minutes",
+      "type": "number"
+    },
+    "source": {
+      "enum": [
+        "road_network_api",
+        "gps_observed",
+        "manual_estimate"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "observation_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Observation Count",
+      "type": "integer"
+    },
+    "observed_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed On"
+    }
+  },
+  "required": [
+    "origin_location_id",
+    "destination_location_id",
+    "departure_period",
+    "distance_km",
+    "travel_minutes",
+    "source"
+  ],
+  "title": "TravelTimeMatrixRecord",
+  "type": "object"
+}

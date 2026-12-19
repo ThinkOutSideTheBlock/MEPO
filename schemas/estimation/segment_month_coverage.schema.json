@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "description": "Observed exposure days for a category/location/month demand denominator.",
+  "properties": {
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "period_start": {
+      "format": "date",
+      "title": "Period Start",
+      "type": "string"
+    },
+    "calendar_days": {
+      "exclusiveMinimum": 0,
+      "title": "Calendar Days",
+      "type": "integer"
+    },
+    "observed_days": {
+      "minimum": 0,
+      "title": "Observed Days",
+      "type": "integer"
+    },
+    "coverage_source": {
+      "minLength": 1,
+      "title": "Coverage Source",
+      "type": "string"
+    },
+    "missing_period_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Missing Period Note"
+    }
+  },
+  "required": [
+    "equipment_category",
+    "location_id",
+    "period_start",
+    "calendar_days",
+    "observed_days",
+    "coverage_source"
+  ],
+  "title": "SegmentMonthCoverageRecord",
+  "type": "object"
+}

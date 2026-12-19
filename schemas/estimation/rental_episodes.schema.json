@@ -1,0 +1,125 @@
+{
+  "additionalProperties": false,
+  "description": "One row per rental episode that physically reached customer delivery.\n\nReturned episodes are events. Ongoing episodes are administratively right-censored.\nLost/written-off/other terminal outcomes are competing events and are retained\nin the dataset but excluded from the simple Kaplan-Meier return estimator.",
+  "properties": {
+    "rental_id": {
+      "minLength": 1,
+      "title": "Rental Id",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "listing_id": {
+      "minLength": 1,
+      "title": "Listing Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "delivered_at": {
+      "format": "date-time",
+      "title": "Delivered At",
+      "type": "string"
+    },
+    "planned_return_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Planned Return At"
+    },
+    "actual_return_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Return At"
+    },
+    "observed_through_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed Through At"
+    },
+    "termination_status": {
+      "enum": [
+        "returned",
+        "ongoing",
+        "lost",
+        "written_off",
+        "other_terminal_event"
+      ],
+      "title": "Termination Status",
+      "type": "string"
+    },
+    "competing_event_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Competing Event At"
+    }
+  },
+  "required": [
+    "rental_id",
+    "request_id",
+    "asset_id",
+    "listing_id",
+    "equipment_category",
+    "location_id",
+    "channel",
+    "delivered_at",
+    "termination_status"
+  ],
+  "title": "RentalDurationRecord",
+  "type": "object"
+}

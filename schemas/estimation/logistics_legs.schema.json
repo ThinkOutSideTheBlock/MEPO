@@ -1,0 +1,159 @@
+{
+  "additionalProperties": false,
+  "description": "One row per actual delivery/collection leg, not a route plan.",
+  "properties": {
+    "logistics_event_id": {
+      "minLength": 1,
+      "title": "Logistics Event Id",
+      "type": "string"
+    },
+    "rental_id": {
+      "minLength": 1,
+      "title": "Rental Id",
+      "type": "string"
+    },
+    "leg_type": {
+      "enum": [
+        "supplier_to_customer",
+        "customer_to_supplier",
+        "depot_transfer"
+      ],
+      "title": "Leg Type",
+      "type": "string"
+    },
+    "planned_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Planned At"
+    },
+    "actual_departure_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Departure At"
+    },
+    "actual_arrival_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Arrival At"
+    },
+    "distance_km": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Distance Km"
+    },
+    "driver_paid_minutes": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Driver Paid Minutes"
+    },
+    "service_minutes": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Service Minutes"
+    },
+    "vehicle_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vehicle Id"
+    },
+    "logistics_provider_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Logistics Provider Id"
+    },
+    "actual_cost_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Cost Toman"
+    },
+    "cost_record_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Record Reference"
+    }
+  },
+  "required": [
+    "logistics_event_id",
+    "rental_id",
+    "leg_type"
+  ],
+  "title": "LogisticsObservationRecord",
+  "type": "object"
+}

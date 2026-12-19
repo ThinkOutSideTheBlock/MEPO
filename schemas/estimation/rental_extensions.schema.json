@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "description": "One row per extension request/decision for a delivered rental.",
+  "properties": {
+    "extension_event_id": {
+      "minLength": 1,
+      "title": "Extension Event Id",
+      "type": "string"
+    },
+    "rental_id": {
+      "minLength": 1,
+      "title": "Rental Id",
+      "type": "string"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "title": "Requested At",
+      "type": "string"
+    },
+    "previous_planned_return_at": {
+      "format": "date-time",
+      "title": "Previous Planned Return At",
+      "type": "string"
+    },
+    "new_planned_return_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Planned Return At"
+    },
+    "outcome": {
+      "enum": [
+        "accepted",
+        "rejected",
+        "withdrawn",
+        "pending"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "incremental_rental_amount_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Incremental Rental Amount Toman"
+    },
+    "decision_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decision Reason"
+    }
+  },
+  "required": [
+    "extension_event_id",
+    "rental_id",
+    "requested_at",
+    "previous_planned_return_at",
+    "outcome"
+  ],
+  "title": "RentalExtensionRecord",
+  "type": "object"
+}

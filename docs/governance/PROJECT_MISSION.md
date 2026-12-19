@@ -28,9 +28,9 @@ Given limited capital, demand across equipment categories and geographic areas, 
 
 The long-run ambition is to maximize the platform's risk-adjusted economic value while respecting capital, capacity, service, quality, and safety constraints. Platform profit, supplier economics, customer outcomes, and total marketplace welfare must be reported separately; they must not be collapsed into one metric without an explicit normative choice.
 
-## What is being solved now (MEPO 0.3.1)
+## What is being solved now (MEPO 0.4.0)
 
-The current portfolio model is a deterministic, multi-segment asset portfolio planning problem. It chooses the number of new platform-owned assets to purchase at time zero and the aggregate fulfilment quantities for demand cohorts whose channel (owned or third-party) is already specified. It maximizes pre-tax, unlevered, nominal management cash-flow NPV before working capital over a fixed horizon, conditional on supplied demand, prices, costs, and third-party capacity.
+The 0.3.1 portfolio model is a deterministic, multi-segment asset portfolio planning problem. It chooses the number of new platform-owned assets to purchase at time zero and the aggregate fulfilment quantities for demand cohorts whose channel (owned or third-party) is already specified. It maximizes pre-tax, unlevered, nominal management cash-flow NPV before working capital over a fixed horizon, conditional on supplied demand, prices, costs, and third-party capacity.
 
 This is a conditional planning model, not a causal model of how customer choice or supplier behaviour changes when the platform buys more assets.
 

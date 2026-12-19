@@ -1,0 +1,156 @@
+{
+  "additionalProperties": false,
+  "description": "One row per listing alternative shown in a customer decision set.\n\nNeeded for future customer-choice and price-elasticity estimation. A row is\nan exposure, not a click or a booking.",
+  "properties": {
+    "choice_set_id": {
+      "minLength": 1,
+      "title": "Choice Set Id",
+      "type": "string"
+    },
+    "customer_anon_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Customer Anon Id"
+    },
+    "exposed_at": {
+      "format": "date-time",
+      "title": "Exposed At",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "requested_start_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Start At"
+    },
+    "requested_duration_days": {
+      "anyOf": [
+        {
+          "gt": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Duration Days"
+    },
+    "listing_id": {
+      "minLength": 1,
+      "title": "Listing Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "displayed": {
+      "title": "Displayed",
+      "type": "boolean"
+    },
+    "chosen": {
+      "title": "Chosen",
+      "type": "boolean"
+    },
+    "displayed_rank": {
+      "minimum": 1,
+      "title": "Displayed Rank",
+      "type": "integer"
+    },
+    "quoted_rental_amount_toman": {
+      "ge": 0,
+      "title": "Quoted Rental Amount Toman",
+      "type": "number"
+    },
+    "quoted_delivery_fee_toman": {
+      "ge": 0,
+      "title": "Quoted Delivery Fee Toman",
+      "type": "number"
+    },
+    "platform_service_fee_toman": {
+      "ge": 0,
+      "title": "Platform Service Fee Toman",
+      "type": "number"
+    },
+    "refundable_deposit_toman": {
+      "ge": 0,
+      "title": "Refundable Deposit Toman",
+      "type": "number"
+    },
+    "quoted_total_toman": {
+      "ge": 0,
+      "title": "Quoted Total Toman",
+      "type": "number"
+    },
+    "expected_delivery_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Delivery Hours"
+    },
+    "availability_confirmed_at_exposure": {
+      "title": "Availability Confirmed At Exposure",
+      "type": "boolean"
+    },
+    "quality_verified_at_exposure": {
+      "title": "Quality Verified At Exposure",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "choice_set_id",
+    "exposed_at",
+    "equipment_category",
+    "location_id",
+    "listing_id",
+    "channel",
+    "displayed",
+    "chosen",
+    "displayed_rank",
+    "quoted_rental_amount_toman",
+    "quoted_delivery_fee_toman",
+    "platform_service_fee_toman",
+    "refundable_deposit_toman",
+    "quoted_total_toman",
+    "availability_confirmed_at_exposure",
+    "quality_verified_at_exposure"
+  ],
+  "title": "ListingExposureRecord",
+  "type": "object"
+}

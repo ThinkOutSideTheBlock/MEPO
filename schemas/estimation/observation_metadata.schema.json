@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "description": "Dataset-level provenance and coverage description.",
+  "properties": {
+    "dataset_id": {
+      "minLength": 1,
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "source_system": {
+      "minLength": 1,
+      "title": "Source System",
+      "type": "string"
+    },
+    "extraction_timestamp": {
+      "format": "date-time",
+      "title": "Extraction Timestamp",
+      "type": "string"
+    },
+    "observation_start": {
+      "format": "date",
+      "title": "Observation Start",
+      "type": "string"
+    },
+    "observation_end_exclusive": {
+      "format": "date",
+      "title": "Observation End Exclusive",
+      "type": "string"
+    },
+    "timezone": {
+      "minLength": 1,
+      "title": "Timezone",
+      "type": "string"
+    },
+    "currency": {
+      "const": "TOMAN",
+      "default": "TOMAN",
+      "title": "Currency",
+      "type": "string"
+    },
+    "coverage_notes": {
+      "minLength": 1,
+      "title": "Coverage Notes",
+      "type": "string"
+    },
+    "known_missing_periods": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Known Missing Periods",
+      "type": "array"
+    },
+    "transformation_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Transformation Notes",
+      "type": "array"
+    },
+    "prepared_by_role": {
+      "minLength": 1,
+      "title": "Prepared By Role",
+      "type": "string"
+    },
+    "contains_direct_personal_identifiers": {
+      "title": "Contains Direct Personal Identifiers",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "data_provenance",
+    "source_system",
+    "extraction_timestamp",
+    "observation_start",
+    "observation_end_exclusive",
+    "timezone",
+    "coverage_notes",
+    "prepared_by_role",
+    "contains_direct_personal_identifiers"
+  ],
+  "title": "ObservationMetadataRecord",
+  "type": "object"
+}

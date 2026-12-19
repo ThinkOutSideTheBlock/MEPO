@@ -1,0 +1,179 @@
+{
+  "additionalProperties": false,
+  "description": "One row per observed or explicitly estimated cost/revenue event.",
+  "properties": {
+    "cost_event_id": {
+      "minLength": 1,
+      "title": "Cost Event Id",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "delivery",
+        "collection",
+        "cleaning",
+        "inspection",
+        "maintenance",
+        "repair",
+        "insurance",
+        "storage",
+        "payment_fee",
+        "support",
+        "acquisition",
+        "setup",
+        "damage_loss",
+        "other"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "amount_toman": {
+      "ge": 0,
+      "title": "Amount Toman",
+      "type": "number"
+    },
+    "quantity": {
+      "default": 1.0,
+      "gt": 0,
+      "title": "Quantity",
+      "type": "number"
+    },
+    "booking_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Booking Id"
+    },
+    "rental_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rental Id"
+    },
+    "financial_transaction_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Financial Transaction Id"
+    },
+    "asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "listing_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Listing Id"
+    },
+    "equipment_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Category"
+    },
+    "location_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Id"
+    },
+    "payer": {
+      "enum": [
+        "platform",
+        "independent_owner",
+        "customer",
+        "shared"
+      ],
+      "title": "Payer",
+      "type": "string"
+    },
+    "record_basis": {
+      "enum": [
+        "actual_invoice",
+        "actual_cash_payment",
+        "accounting_record",
+        "estimate"
+      ],
+      "title": "Record Basis",
+      "type": "string"
+    },
+    "source_reference": {
+      "minLength": 1,
+      "title": "Source Reference",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "cost_event_id",
+    "occurred_at",
+    "event_type",
+    "amount_toman",
+    "payer",
+    "record_basis",
+    "source_reference"
+  ],
+  "title": "CostEventRecord",
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "duration_days": {
+      "ge": 0,
+      "title": "Duration Days",
+      "type": "number"
+    },
+    "at_risk": {
+      "minimum": 1,
+      "title": "At Risk",
+      "type": "integer"
+    },
+    "returned_events": {
+      "minimum": 0,
+      "title": "Returned Events",
+      "type": "integer"
+    },
+    "right_censored": {
+      "minimum": 0,
+      "title": "Right Censored",
+      "type": "integer"
+    },
+    "survival_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Survival Probability",
+      "type": "number"
+    }
+  },
+  "required": [
+    "duration_days",
+    "at_risk",
+    "returned_events",
+    "right_censored",
+    "survival_probability"
+  ],
+  "title": "KaplanMeierStep",
+  "type": "object"
+}

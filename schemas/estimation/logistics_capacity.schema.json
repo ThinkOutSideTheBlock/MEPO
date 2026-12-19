@@ -1,0 +1,92 @@
+{
+  "additionalProperties": false,
+  "description": "Capacity/cost input for owned or contracted delivery resources.",
+  "properties": {
+    "resource_id": {
+      "minLength": 1,
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "provider_id": {
+      "minLength": 1,
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "resource_type": {
+      "enum": [
+        "platform_owned_vehicle",
+        "contracted_vehicle"
+      ],
+      "title": "Resource Type",
+      "type": "string"
+    },
+    "vehicle_type": {
+      "minLength": 1,
+      "title": "Vehicle Type",
+      "type": "string"
+    },
+    "capacity_units": {
+      "gt": 0,
+      "title": "Capacity Units",
+      "type": "number"
+    },
+    "shift_start_minute_local": {
+      "ge": 0,
+      "title": "Shift Start Minute Local",
+      "type": "number"
+    },
+    "shift_end_minute_local": {
+      "ge": 0,
+      "title": "Shift End Minute Local",
+      "type": "number"
+    },
+    "fixed_activation_cost_toman": {
+      "ge": 0,
+      "title": "Fixed Activation Cost Toman",
+      "type": "number"
+    },
+    "cost_per_km_toman": {
+      "ge": 0,
+      "title": "Cost Per Km Toman",
+      "type": "number"
+    },
+    "driver_cost_per_hour_toman": {
+      "ge": 0,
+      "title": "Driver Cost Per Hour Toman",
+      "type": "number"
+    },
+    "effective_from": {
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_to_exclusive": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective To Exclusive"
+    }
+  },
+  "required": [
+    "resource_id",
+    "provider_id",
+    "resource_type",
+    "vehicle_type",
+    "capacity_units",
+    "shift_start_minute_local",
+    "shift_end_minute_local",
+    "fixed_activation_cost_toman",
+    "cost_per_km_toman",
+    "driver_cost_per_hour_toman",
+    "effective_from"
+  ],
+  "title": "LogisticsCapacityRecord",
+  "type": "object"
+}
