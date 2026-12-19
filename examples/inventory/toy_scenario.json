@@ -1,0 +1,14 @@
+{
+  "scenario_id": "hand-calculated-priority-allocation",
+  "equipment_category": "bilirubin_device",
+  "location_id": "city_a",
+  "horizon_periods": 4,
+  "initial_available_units": 1,
+  "exogenous_arrivals_by_period": [0, 0, 0, 0],
+  "exogenous_returns_by_period": [0, 0, 0, 0],
+  "demand_cohorts": [
+    {"cohort_id": "A", "demand_units": 1, "start_period": 1, "return_period": 3, "priority_weight": 10},
+    {"cohort_id": "B", "demand_units": 1, "start_period": 2, "return_period": 4, "priority_weight": 1},
+    {"cohort_id": "C", "demand_units": 1, "start_period": 3, "return_period": 4, "priority_weight": 2}
+  ]
+}

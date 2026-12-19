@@ -1,0 +1,18 @@
+MEPO 0.1-G test validation
+Date: 2026-12-19
+
+Command: python -m pytest -q
+Result: 62 passed
+
+Command: pytest -q
+Result: 62 passed
+
+Included suites:
+- test_0_1_g_contracts.py
+- test_booking_finance.py
+- test_booking_workflow.py
+- test_data_generation.py
+- test_route_exhaustive_oracle.py
+- test_routing.py
+
+The eight exhaustive-oracle cases compare DP-generated route-column sets and costs with independent brute-force enumeration for supported small instances.

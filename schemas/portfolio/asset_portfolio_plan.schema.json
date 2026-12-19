@@ -1,0 +1,778 @@
+{
+  "$defs": {
+    "CohortPortfolioAllocation": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort_id": {
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "demand_units": {
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "start_day": {
+          "title": "Start Day",
+          "type": "integer"
+        },
+        "return_day_exclusive": {
+          "title": "Return Day Exclusive",
+          "type": "integer"
+        },
+        "asset_release_day_exclusive": {
+          "title": "Asset Release Day Exclusive",
+          "type": "integer"
+        },
+        "rental_amount_per_unit_toman": {
+          "ge": 0,
+          "title": "Rental Amount Per Unit Toman",
+          "type": "number"
+        },
+        "platform_contribution_per_unit_toman": {
+          "title": "Platform Contribution Per Unit Toman",
+          "type": "number"
+        },
+        "undiscounted_platform_contribution_toman": {
+          "title": "Undiscounted Platform Contribution Toman",
+          "type": "number"
+        },
+        "discounted_platform_contribution_toman": {
+          "title": "Discounted Platform Contribution Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cohort_id",
+        "segment_id",
+        "channel",
+        "demand_units",
+        "accepted_units",
+        "unmet_units",
+        "start_day",
+        "return_day_exclusive",
+        "asset_release_day_exclusive",
+        "rental_amount_per_unit_toman",
+        "platform_contribution_per_unit_toman",
+        "undiscounted_platform_contribution_toman",
+        "discounted_platform_contribution_toman"
+      ],
+      "title": "CohortPortfolioAllocation",
+      "type": "object"
+    },
+    "ModelRunMetadata": {
+      "additionalProperties": true,
+      "properties": {
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.2.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "optimality_scope": {
+          "minLength": 1,
+          "title": "Optimality Scope",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "input_contract_version": {
+          "default": "0.2.0",
+          "title": "Input Contract Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "config_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "solver_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Name"
+        },
+        "solver_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Version"
+        },
+        "termination_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Termination Status"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Gap"
+        },
+        "time_limit_seconds": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Limit Seconds"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Random Seed"
+        }
+      },
+      "required": [
+        "model_name",
+        "optimality_scope",
+        "input_hash",
+        "config_hash"
+      ],
+      "title": "ModelRunMetadata",
+      "type": "object"
+    },
+    "PortfolioCashflowEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "timing": {
+          "enum": [
+            "time_zero",
+            "day_start",
+            "horizon_end"
+          ],
+          "title": "Timing",
+          "type": "string"
+        },
+        "owned_rental_revenue_toman": {
+          "title": "Owned Rental Revenue Toman",
+          "type": "number"
+        },
+        "third_party_commission_revenue_toman": {
+          "title": "Third Party Commission Revenue Toman",
+          "type": "number"
+        },
+        "third_party_rental_cash_collected_toman": {
+          "title": "Third Party Rental Cash Collected Toman",
+          "type": "number"
+        },
+        "third_party_supplier_remittance_toman": {
+          "title": "Third Party Supplier Remittance Toman",
+          "type": "number"
+        },
+        "delivery_fee_cash_collected_toman": {
+          "title": "Delivery Fee Cash Collected Toman",
+          "type": "number"
+        },
+        "logistics_cost_toman": {
+          "title": "Logistics Cost Toman",
+          "type": "number"
+        },
+        "payment_processor_cost_toman": {
+          "title": "Payment Processor Cost Toman",
+          "type": "number"
+        },
+        "owned_service_cost_toman": {
+          "title": "Owned Service Cost Toman",
+          "type": "number"
+        },
+        "third_party_service_cost_toman": {
+          "title": "Third Party Service Cost Toman",
+          "type": "number"
+        },
+        "expected_risk_cost_toman": {
+          "title": "Expected Risk Cost Toman",
+          "type": "number"
+        },
+        "existing_owned_fixed_cost_toman": {
+          "title": "Existing Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "new_owned_fixed_cost_toman": {
+          "title": "New Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "acquisition_capex_toman": {
+          "title": "Acquisition Capex Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_toman": {
+          "title": "Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "net_cash_flow_toman": {
+          "title": "Net Cash Flow Toman",
+          "type": "number"
+        },
+        "discount_factor": {
+          "gt": 0,
+          "title": "Discount Factor",
+          "type": "number"
+        },
+        "discounted_net_cash_flow_toman": {
+          "title": "Discounted Net Cash Flow Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "event_id",
+        "day_index",
+        "timing",
+        "owned_rental_revenue_toman",
+        "third_party_commission_revenue_toman",
+        "third_party_rental_cash_collected_toman",
+        "third_party_supplier_remittance_toman",
+        "delivery_fee_cash_collected_toman",
+        "logistics_cost_toman",
+        "payment_processor_cost_toman",
+        "owned_service_cost_toman",
+        "third_party_service_cost_toman",
+        "expected_risk_cost_toman",
+        "existing_owned_fixed_cost_toman",
+        "new_owned_fixed_cost_toman",
+        "acquisition_capex_toman",
+        "terminal_residual_value_toman",
+        "net_cash_flow_toman",
+        "discount_factor",
+        "discounted_net_cash_flow_toman"
+      ],
+      "title": "PortfolioCashflowEvent",
+      "type": "object"
+    },
+    "PortfolioDayBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "title": "Day",
+          "type": "integer"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "owned_fleet_units": {
+          "title": "Owned Fleet Units",
+          "type": "integer"
+        },
+        "maintenance_unavailable_units": {
+          "title": "Maintenance Unavailable Units",
+          "type": "integer"
+        },
+        "usable_owned_capacity": {
+          "title": "Usable Owned Capacity",
+          "type": "integer"
+        },
+        "active_owned_rentals": {
+          "title": "Active Owned Rentals",
+          "type": "integer"
+        },
+        "owned_idle_capacity": {
+          "title": "Owned Idle Capacity",
+          "type": "integer"
+        },
+        "third_party_capacity": {
+          "title": "Third Party Capacity",
+          "type": "integer"
+        },
+        "active_third_party_rentals": {
+          "title": "Active Third Party Rentals",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "day",
+        "segment_id",
+        "owned_fleet_units",
+        "maintenance_unavailable_units",
+        "usable_owned_capacity",
+        "active_owned_rentals",
+        "owned_idle_capacity",
+        "third_party_capacity",
+        "active_third_party_rentals"
+      ],
+      "title": "PortfolioDayBalance",
+      "type": "object"
+    },
+    "PortfolioFinancialSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "owned_rental_revenue_toman": {
+          "title": "Owned Rental Revenue Toman",
+          "type": "number"
+        },
+        "third_party_rental_gmv_toman": {
+          "title": "Third Party Rental Gmv Toman",
+          "type": "number"
+        },
+        "third_party_commission_revenue_toman": {
+          "title": "Third Party Commission Revenue Toman",
+          "type": "number"
+        },
+        "third_party_supplier_remittance_toman": {
+          "title": "Third Party Supplier Remittance Toman",
+          "type": "number"
+        },
+        "delivery_fee_cash_collected_toman": {
+          "title": "Delivery Fee Cash Collected Toman",
+          "type": "number"
+        },
+        "logistics_cost_toman": {
+          "title": "Logistics Cost Toman",
+          "type": "number"
+        },
+        "payment_processor_cost_toman": {
+          "title": "Payment Processor Cost Toman",
+          "type": "number"
+        },
+        "owned_service_cost_toman": {
+          "title": "Owned Service Cost Toman",
+          "type": "number"
+        },
+        "third_party_service_cost_toman": {
+          "title": "Third Party Service Cost Toman",
+          "type": "number"
+        },
+        "expected_risk_cost_toman": {
+          "title": "Expected Risk Cost Toman",
+          "type": "number"
+        },
+        "existing_owned_fixed_cost_toman": {
+          "title": "Existing Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "new_owned_fixed_cost_toman": {
+          "title": "New Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "acquisition_capex_toman": {
+          "title": "Acquisition Capex Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_toman": {
+          "title": "Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "undiscounted_rental_transaction_contribution_before_fixed_asset_costs_and_capex_toman": {
+          "title": "Undiscounted Rental Transaction Contribution Before Fixed Asset Costs And Capex Toman",
+          "type": "number"
+        },
+        "optimized_npv_toman": {
+          "title": "Optimized Npv Toman",
+          "type": "number"
+        },
+        "baseline_npv_no_new_purchase_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Npv No New Purchase Toman"
+        },
+        "incremental_npv_from_new_purchases_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incremental Npv From New Purchases Toman"
+        },
+        "delivery_fee_treatment": {
+          "enum": [
+            "gross_principal",
+            "net_pass_through"
+          ],
+          "title": "Delivery Fee Treatment",
+          "type": "string"
+        },
+        "delivery_fee_reported_revenue_toman": {
+          "title": "Delivery Fee Reported Revenue Toman",
+          "type": "number"
+        },
+        "delivery_fee_net_pass_through_result_toman": {
+          "title": "Delivery Fee Net Pass Through Result Toman",
+          "type": "number"
+        },
+        "contribution_measure": {
+          "const": "management_cash_contribution_not_external_revenue_recognition",
+          "default": "management_cash_contribution_not_external_revenue_recognition",
+          "title": "Contribution Measure",
+          "type": "string"
+        },
+        "npv_basis": {
+          "const": "pre_tax_unlevered_nominal_cashflow_before_working_capital",
+          "default": "pre_tax_unlevered_nominal_cashflow_before_working_capital",
+          "title": "Npv Basis",
+          "type": "string"
+        },
+        "cashflow_timing_convention": {
+          "const": "transaction_cashflows_at_cohort_start_capex_at_time_zero_daily_carry_at_day_start_residual_at_horizon_end",
+          "default": "transaction_cashflows_at_cohort_start_capex_at_time_zero_daily_carry_at_day_start_residual_at_horizon_end",
+          "title": "Cashflow Timing Convention",
+          "type": "string"
+        },
+        "comparison_scope": {
+          "const": "conditional_on_supplied_prices_costs_demand_and_supply_capacity",
+          "default": "conditional_on_supplied_prices_costs_demand_and_supply_capacity",
+          "title": "Comparison Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "owned_rental_revenue_toman",
+        "third_party_rental_gmv_toman",
+        "third_party_commission_revenue_toman",
+        "third_party_supplier_remittance_toman",
+        "delivery_fee_cash_collected_toman",
+        "logistics_cost_toman",
+        "payment_processor_cost_toman",
+        "owned_service_cost_toman",
+        "third_party_service_cost_toman",
+        "expected_risk_cost_toman",
+        "existing_owned_fixed_cost_toman",
+        "new_owned_fixed_cost_toman",
+        "acquisition_capex_toman",
+        "terminal_residual_value_toman",
+        "undiscounted_rental_transaction_contribution_before_fixed_asset_costs_and_capex_toman",
+        "optimized_npv_toman",
+        "baseline_npv_no_new_purchase_toman",
+        "incremental_npv_from_new_purchases_toman",
+        "delivery_fee_treatment",
+        "delivery_fee_reported_revenue_toman",
+        "delivery_fee_net_pass_through_result_toman"
+      ],
+      "title": "PortfolioFinancialSummary",
+      "type": "object"
+    },
+    "SegmentPortfolioDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "initial_owned_units": {
+          "title": "Initial Owned Units",
+          "type": "integer"
+        },
+        "recommended_new_purchase_units": {
+          "title": "Recommended New Purchase Units",
+          "type": "integer"
+        },
+        "owned_units_available_after_procurement": {
+          "title": "Owned Units Available After Procurement",
+          "type": "integer"
+        },
+        "purchase_lead_days": {
+          "title": "Purchase Lead Days",
+          "type": "integer"
+        },
+        "acquisition_capex_toman": {
+          "ge": 0,
+          "title": "Acquisition Capex Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "fulfilled_owned_rental_units": {
+          "title": "Fulfilled Owned Rental Units",
+          "type": "integer"
+        },
+        "fulfilled_third_party_rental_units": {
+          "title": "Fulfilled Third Party Rental Units",
+          "type": "integer"
+        },
+        "unserved_owned_listing_demand_units": {
+          "title": "Unserved Owned Listing Demand Units",
+          "type": "integer"
+        },
+        "unserved_third_party_listing_demand_units": {
+          "title": "Unserved Third Party Listing Demand Units",
+          "type": "integer"
+        },
+        "optimized_segment_npv_toman": {
+          "title": "Optimized Segment Npv Toman",
+          "type": "number"
+        },
+        "baseline_segment_npv_no_purchase_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Segment Npv No Purchase Toman"
+        },
+        "incremental_npv_due_to_purchase_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incremental Npv Due To Purchase Toman"
+        }
+      },
+      "required": [
+        "segment_id",
+        "initial_owned_units",
+        "recommended_new_purchase_units",
+        "owned_units_available_after_procurement",
+        "purchase_lead_days",
+        "acquisition_capex_toman",
+        "terminal_residual_value_toman",
+        "fulfilled_owned_rental_units",
+        "fulfilled_third_party_rental_units",
+        "unserved_owned_listing_demand_units",
+        "unserved_third_party_listing_demand_units",
+        "optimized_segment_npv_toman"
+      ],
+      "title": "SegmentPortfolioDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "infeasible",
+        "time_limit_no_incumbent",
+        "solver_error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "objective_unit": {
+      "const": "discounted_toman_npv",
+      "default": "discounted_toman_npv",
+      "title": "Objective Unit",
+      "type": "string"
+    },
+    "objective_npv_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Npv Toman"
+    },
+    "solver_gap": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Solver Gap"
+    },
+    "segment_decisions": {
+      "items": {
+        "$ref": "#/$defs/SegmentPortfolioDecision"
+      },
+      "title": "Segment Decisions",
+      "type": "array"
+    },
+    "cohort_allocations": {
+      "items": {
+        "$ref": "#/$defs/CohortPortfolioAllocation"
+      },
+      "title": "Cohort Allocations",
+      "type": "array"
+    },
+    "day_balances": {
+      "items": {
+        "$ref": "#/$defs/PortfolioDayBalance"
+      },
+      "title": "Day Balances",
+      "type": "array"
+    },
+    "cashflow_events": {
+      "items": {
+        "$ref": "#/$defs/PortfolioCashflowEvent"
+      },
+      "title": "Cashflow Events",
+      "type": "array"
+    },
+    "financial_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PortfolioFinancialSummary"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseline_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baseline Status"
+    },
+    "baseline_message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baseline Message"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "run_metadata": {
+      "$ref": "#/$defs/ModelRunMetadata"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "objective_npv_toman",
+    "solver_gap",
+    "segment_decisions",
+    "cohort_allocations",
+    "day_balances",
+    "cashflow_events",
+    "financial_summary",
+    "baseline_status",
+    "baseline_message",
+    "data_provenance",
+    "data_provenance_note",
+    "run_metadata"
+  ],
+  "title": "AssetPortfolioPlan",
+  "type": "object"
+}

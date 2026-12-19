@@ -1,0 +1,108 @@
+{
+  "status": "optimal",
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective_score": 12.0,
+  "objective_unit": "weighted_fulfilled_demand_units",
+  "accepted_by_cohort": [
+    {
+      "cohort_id": "A",
+      "demand_units": 1,
+      "accepted_units": 1,
+      "unmet_units": 0,
+      "start_period": 1,
+      "return_period_exclusive": 3,
+      "priority_weight": 10.0,
+      "weighted_fulfilment": 10.0
+    },
+    {
+      "cohort_id": "B",
+      "demand_units": 1,
+      "accepted_units": 0,
+      "unmet_units": 1,
+      "start_period": 2,
+      "return_period_exclusive": 4,
+      "priority_weight": 1.0,
+      "weighted_fulfilment": 0.0
+    },
+    {
+      "cohort_id": "C",
+      "demand_units": 1,
+      "accepted_units": 1,
+      "unmet_units": 0,
+      "start_period": 3,
+      "return_period_exclusive": 4,
+      "priority_weight": 2.0,
+      "weighted_fulfilment": 2.0
+    }
+  ],
+  "inventory_balance": [
+    {
+      "period": 1,
+      "opening_inventory": 1,
+      "exogenous_arrivals": 0,
+      "exogenous_returns": 0,
+      "returns_from_accepted_cohorts": 0,
+      "accepted_rentals_started": 1,
+      "closing_available_inventory": 0
+    },
+    {
+      "period": 2,
+      "opening_inventory": 0,
+      "exogenous_arrivals": 0,
+      "exogenous_returns": 0,
+      "returns_from_accepted_cohorts": 0,
+      "accepted_rentals_started": 0,
+      "closing_available_inventory": 0
+    },
+    {
+      "period": 3,
+      "opening_inventory": 0,
+      "exogenous_arrivals": 0,
+      "exogenous_returns": 0,
+      "returns_from_accepted_cohorts": 1,
+      "accepted_rentals_started": 1,
+      "closing_available_inventory": 0
+    },
+    {
+      "period": 4,
+      "opening_inventory": 0,
+      "exogenous_arrivals": 0,
+      "exogenous_returns": 0,
+      "returns_from_accepted_cohorts": 1,
+      "accepted_rentals_started": 0,
+      "closing_available_inventory": 1
+    }
+  ],
+  "solver_gap": 0.0,
+  "run_metadata": {
+    "model_name": "deterministic_single_category_single_location_multi_period_inventory",
+    "model_version": "0.2.0",
+    "optimality_scope": "global_milp_optimum_for_deterministic_integer_inventory_balance_model",
+    "assumptions": [
+      "single equipment category and single location",
+      "finite deterministic planning horizon",
+      "demand cohorts have known integer quantity, start period and exclusive return period",
+      "exogenous arrivals and existing-rental returns occur at the beginning of each period",
+      "accepted rental cohorts return at the beginning of their exclusive return period",
+      "partial cohort fulfilment is allowed in integer asset units",
+      "priority weights are management service scores, not money or clinical urgency",
+      "no procurement, transfers, pricing, stochasticity, maintenance downtime or routing decisions"
+    ],
+    "limitations": [
+      "no empirical calibration is included; all example data are synthetic",
+      "no asset-level heterogeneity within the modeled equipment category",
+      "no storage capacity, lead-time decision or investment decision",
+      "an optimal MILP result certifies this stated deterministic formulation only",
+      "alternative optimal allocations may exist; no lexicographic tie-breaker is imposed"
+    ],
+    "input_contract_version": "0.2.0",
+    "input_hash": "00a36462c9e76ab0d13343196ae507b9f3a69e62b20cd6f7f0bdaa3d7e51ea01",
+    "config_hash": "2aeea2af525341874131911c940de0c96a732399f534896ac53007f0d027e5c5",
+    "solver_name": "scipy.optimize.milp/HiGHS",
+    "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+    "termination_status": "optimal",
+    "solver_gap": 0.0,
+    "time_limit_seconds": 30.0,
+    "random_seed": null
+  }
+}

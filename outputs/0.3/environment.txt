@@ -1,0 +1,15 @@
+MEPO 0.3.1 validation environment
+
+python: 3.13.5
+mepo: 0.3.1
+numpy: 2.3.5
+scipy: 1.17.0
+pydantic: 2.13.5
+pytest: 9.0.2
+setuptools: 82.0.1
+solver: SciPy 1.17.0; HiGHS 1.8.0
+portfolio_status: optimal
+portfolio_npv_toman: 7924618.7143872585
+baseline_npv_toman: 7532295.98086426
+incremental_npv_toman: 392322.73352299817
+input_hash: 835ec5323ca9eaafd392432ffd255d09bf01761387e644d45e75d36ccea7f073

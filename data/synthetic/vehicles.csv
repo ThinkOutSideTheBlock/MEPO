@@ -1,0 +1,4 @@
+﻿vehicle_id,capacity_units,shift_start_min,shift_end_min,fixed_activation_cost_toman,cost_per_km_toman,driver_cost_per_hour_toman
+VEH-01,7,480,1020,120000,4500,90000
+VEH-02,7,480,1020,120000,4500,90000
+VEH-03,7,480,1020,120000,4500,90000

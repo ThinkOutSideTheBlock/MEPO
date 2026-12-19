@@ -1,0 +1,8 @@
+jsonschema==4.26.0
+numpy==2.3.5
+pytest==9.0.2
+scipy==1.17.0
+setuptools==82.0.1
+
+Editable install: successful in the pre-provisioned controlled Python environment.
+A completely isolated clean-venv dependency download was not verified because package-index network/DNS is unavailable in this execution sandbox.

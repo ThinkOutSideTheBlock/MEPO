@@ -1,0 +1,11 @@
+﻿asset_id,owner_id,ownership_type,equipment_type,model,location_id,verification_status,operational_status,capability_tags,capacity_units,prep_buffer_hours,owner_daily_price_toman,region,vehicle_load_units,pre_start_buffer_hours
+AST-001,OWN-PLATFORM,owned,bilirubin_device,BILI-HOME-A,DEPOT,verified,available,home_phototherapy;LED;newborn_use,2,3,,central,2,0.0
+AST-002,OWN-A,third_party,bilirubin_device,BILI-HOME-B,LOC-OWN-A,verified,available,home_phototherapy;LED;newborn_use,2,3,300000,east,2,0.0
+AST-003,OWN-B,third_party,bilirubin_device,BILI-HOME-C,LOC-OWN-B,verified,available,home_phototherapy;LED;newborn_use,2,3,285000,west,2,0.0
+AST-004,OWN-C,third_party,bilirubin_device,BILI-HOME-D,LOC-OWN-C,verified,available,home_phototherapy;LED;newborn_use,2,3,310000,south,2,0.0
+AST-005,OWN-A,third_party,bilirubin_device,BILI-HOME-E,LOC-OWN-A,verified,available,home_phototherapy;LED;newborn_use,2,3,295000,east,2,0.0
+AST-006,OWN-PLATFORM,owned,hospital_bed,BED-ELECTRIC-A,DEPOT,verified,available,electric_bed;adjustable_height;side_rails,5,8,,central,5,0.0
+AST-007,OWN-B,third_party,hospital_bed,BED-ELECTRIC-B,LOC-OWN-B,verified,available,electric_bed;adjustable_height;side_rails,5,8,180000,west,5,0.0
+AST-008,OWN-C,third_party,hospital_bed,BED-MANUAL-A,LOC-OWN-C,verified,available,manual_bed;adjustable_height;side_rails,5,8,145000,south,5,0.0
+AST-009,OWN-PLATFORM,owned,wheelchair,WC-FOLD-A,DEPOT,verified,available,manual_wheelchair;foldable;adult,1,2,,central,1,0.0
+AST-010,OWN-C,third_party,wheelchair,WC-FOLD-B,LOC-OWN-C,pending,available,manual_wheelchair;foldable;adult,1,2,65000,south,1,0.0

@@ -1,0 +1,11 @@
+{
+  "scenario_id": "replace_with_city_category_horizon",
+  "currency": "TOMAN",
+  "horizon_days": 90,
+  "annual_discount_rate": null,
+  "capital_budget_toman": null,
+  "payment_processor_fee_rate": null,
+  "delivery_fee_treatment": "gross_principal",
+  "data_provenance": "observed",
+  "data_provenance_note": "Describe source system, extraction date, coverage period, missingness and any transformations."
+}

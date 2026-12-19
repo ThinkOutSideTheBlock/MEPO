@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "InventoryDemandCohort": {
+      "additionalProperties": false,
+      "description": "A group of interchangeable equipment units demanded over one rental interval.\n\nRental occupancy is [start_period, return_period). The units return and\nbecome available at the beginning of ``return_period``.",
+      "properties": {
+        "cohort_id": {
+          "minLength": 1,
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "demand_units": {
+          "exclusiveMinimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "start_period": {
+          "minimum": 1,
+          "title": "Start Period",
+          "type": "integer"
+        },
+        "return_period": {
+          "minimum": 2,
+          "title": "Return Period",
+          "type": "integer"
+        },
+        "priority_weight": {
+          "gt": 0,
+          "title": "Priority Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cohort_id",
+        "demand_units",
+        "start_period",
+        "return_period",
+        "priority_weight"
+      ],
+      "title": "InventoryDemandCohort",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Canonical input for a single-category, single-location inventory model.",
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "horizon_periods": {
+      "exclusiveMinimum": 0,
+      "title": "Horizon Periods",
+      "type": "integer"
+    },
+    "initial_available_units": {
+      "minimum": 0,
+      "title": "Initial Available Units",
+      "type": "integer"
+    },
+    "exogenous_arrivals_by_period": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Exogenous Arrivals By Period",
+      "type": "array"
+    },
+    "exogenous_returns_by_period": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Exogenous Returns By Period",
+      "type": "array"
+    },
+    "demand_cohorts": {
+      "items": {
+        "$ref": "#/$defs/InventoryDemandCohort"
+      },
+      "title": "Demand Cohorts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "equipment_category",
+    "location_id",
+    "horizon_periods",
+    "initial_available_units",
+    "exogenous_arrivals_by_period",
+    "exogenous_returns_by_period",
+    "demand_cohorts"
+  ],
+  "title": "InventoryScenario",
+  "type": "object"
+}

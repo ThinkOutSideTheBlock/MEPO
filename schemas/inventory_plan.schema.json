@@ -1,0 +1,321 @@
+{
+  "$defs": {
+    "AcceptedCohortResult": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort_id": {
+          "minLength": 1,
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "demand_units": {
+          "exclusiveMinimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "minimum": 0,
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "start_period": {
+          "minimum": 1,
+          "title": "Start Period",
+          "type": "integer"
+        },
+        "return_period_exclusive": {
+          "minimum": 2,
+          "title": "Return Period Exclusive",
+          "type": "integer"
+        },
+        "priority_weight": {
+          "gt": 0,
+          "title": "Priority Weight",
+          "type": "number"
+        },
+        "weighted_fulfilment": {
+          "ge": 0,
+          "title": "Weighted Fulfilment",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cohort_id",
+        "demand_units",
+        "accepted_units",
+        "unmet_units",
+        "start_period",
+        "return_period_exclusive",
+        "priority_weight",
+        "weighted_fulfilment"
+      ],
+      "title": "AcceptedCohortResult",
+      "type": "object"
+    },
+    "InventoryBalancePeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "opening_inventory": {
+          "minimum": 0,
+          "title": "Opening Inventory",
+          "type": "integer"
+        },
+        "exogenous_arrivals": {
+          "minimum": 0,
+          "title": "Exogenous Arrivals",
+          "type": "integer"
+        },
+        "exogenous_returns": {
+          "minimum": 0,
+          "title": "Exogenous Returns",
+          "type": "integer"
+        },
+        "returns_from_accepted_cohorts": {
+          "minimum": 0,
+          "title": "Returns From Accepted Cohorts",
+          "type": "integer"
+        },
+        "accepted_rentals_started": {
+          "minimum": 0,
+          "title": "Accepted Rentals Started",
+          "type": "integer"
+        },
+        "closing_available_inventory": {
+          "minimum": 0,
+          "title": "Closing Available Inventory",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "period",
+        "opening_inventory",
+        "exogenous_arrivals",
+        "exogenous_returns",
+        "returns_from_accepted_cohorts",
+        "accepted_rentals_started",
+        "closing_available_inventory"
+      ],
+      "title": "InventoryBalancePeriod",
+      "type": "object"
+    },
+    "ModelRunMetadata": {
+      "additionalProperties": true,
+      "properties": {
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.2.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "optimality_scope": {
+          "minLength": 1,
+          "title": "Optimality Scope",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "input_contract_version": {
+          "default": "0.2.0",
+          "title": "Input Contract Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "config_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "solver_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Name"
+        },
+        "solver_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Version"
+        },
+        "termination_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Termination Status"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Gap"
+        },
+        "time_limit_seconds": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Limit Seconds"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Random Seed"
+        }
+      },
+      "required": [
+        "model_name",
+        "optimality_scope",
+        "input_hash",
+        "config_hash"
+      ],
+      "title": "ModelRunMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "infeasible",
+        "time_limit_no_incumbent",
+        "solver_error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "objective_score": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Score"
+    },
+    "objective_unit": {
+      "const": "weighted_fulfilled_demand_units",
+      "default": "weighted_fulfilled_demand_units",
+      "title": "Objective Unit",
+      "type": "string"
+    },
+    "accepted_by_cohort": {
+      "items": {
+        "$ref": "#/$defs/AcceptedCohortResult"
+      },
+      "title": "Accepted By Cohort",
+      "type": "array"
+    },
+    "inventory_balance": {
+      "items": {
+        "$ref": "#/$defs/InventoryBalancePeriod"
+      },
+      "title": "Inventory Balance",
+      "type": "array"
+    },
+    "solver_gap": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Solver Gap"
+    },
+    "run_metadata": {
+      "$ref": "#/$defs/ModelRunMetadata"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "objective_score",
+    "accepted_by_cohort",
+    "inventory_balance",
+    "solver_gap",
+    "run_metadata"
+  ],
+  "title": "InventoryPlan",
+  "type": "object"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "optimal",
+  "objective_npv_toman": 7924618.7143872585,
+  "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+  "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+  "segment_decisions": [
+    {
+      "segment_id": "bilirubin_central",
+      "initial_owned_units": 1,
+      "recommended_new_purchase_units": 1,
+      "owned_units_available_after_procurement": 2,
+      "purchase_lead_days": 0,
+      "acquisition_capex_toman": 18000000.0,
+      "terminal_residual_value_toman": 12000000.0,
+      "fulfilled_owned_rental_units": 16,
+      "fulfilled_third_party_rental_units": 3,
+      "unserved_owned_listing_demand_units": 0,
+      "unserved_third_party_listing_demand_units": 0,
+      "optimized_segment_npv_toman": 7766872.921666237,
+      "baseline_segment_npv_no_purchase_toman": 7374550.188143237,
+      "incremental_npv_due_to_purchase_toman": 392322.73352300003
+    },
+    {
+      "segment_id": "hospital_bed_central",
+      "initial_owned_units": 0,
+      "recommended_new_purchase_units": 0,
+      "owned_units_available_after_procurement": 0,
+      "purchase_lead_days": 10,
+      "acquisition_capex_toman": 0.0,
+      "terminal_residual_value_toman": 0.0,
+      "fulfilled_owned_rental_units": 0,
+      "fulfilled_third_party_rental_units": 1,
+      "unserved_owned_listing_demand_units": 1,
+      "unserved_third_party_listing_demand_units": 0,
+      "optimized_segment_npv_toman": 157745.7927210237,
+      "baseline_segment_npv_no_purchase_toman": 157745.7927210237,
+      "incremental_npv_due_to_purchase_toman": 0.0
+    }
+  ],
+  "solver_gap": 0.0,
+  "input_hash": "835ec5323ca9eaafd392432ffd255d09bf01761387e644d45e75d36ccea7f073"
+}

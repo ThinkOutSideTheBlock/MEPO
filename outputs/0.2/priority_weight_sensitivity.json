@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic sensitivity only; priority weights are management scores, not money or clinical urgency.",
+  "base": {
+    "priority_weights": {
+      "A": 10,
+      "B": 1,
+      "C": 2
+    },
+    "objective_score": 12.0,
+    "accepted": {
+      "A": 1,
+      "B": 0,
+      "C": 1
+    }
+  },
+  "high_B": {
+    "priority_weights": {
+      "A": 10,
+      "B": 13,
+      "C": 2
+    },
+    "objective_score": 13.0,
+    "accepted": {
+      "A": 0,
+      "B": 1,
+      "C": 0
+    }
+  }
+}

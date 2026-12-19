@@ -1,0 +1,2 @@
+segment_id,equipment_category,location_id,initial_owned_units,max_new_purchase_units,acquisition_cost_per_unit_toman,purchase_lead_days,useful_life_days,terminal_residual_value_per_new_unit_toman,fixed_owned_cost_per_unit_per_day_toman,commission_rate
+bilirubin_central,bilirubin_device,central,0,0,,,,,,0.15

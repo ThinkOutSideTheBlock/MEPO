@@ -1,0 +1,15 @@
+MEPO 0.2.0 validation snapshot
+Date: 2026-12-19
+
+........................................................................ [ 76%]
+......................                                                   [100%]
+95 passed in 6.84s
+
+........................................................................ [ 76%]
+......................                                                   [100%]
+95 passed in 6.77s
+
+Inventory model: hand-calculated objective 12; A=1, B=0, C=1.
+Inventory oracle cases: 8/8. Priority-weight sensitivity: PASS. Routing oracle cases inherited from 0.1-G: 8/8.
+Inventory input and output JSON Schemas: PASS / PASS.
+All data in examples are synthetic; no empirical business conclusions are supported.

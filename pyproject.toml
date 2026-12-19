@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mepo"
+version = "0.3.1"
+description = "Medical Equipment Marketplace Optimization Framework research kernel"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==2.3.5",
+  "scipy==1.17.0",
+  "pydantic==2.13.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2", "jsonschema==4.26.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mepo*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

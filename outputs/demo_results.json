@@ -1,0 +1,2212 @@
+{
+  "booking_results": [
+    {
+      "booking_request_id": "REQ-001",
+      "selected_asset_id": "AST-001",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": false,
+      "next_status": "eligible_for_booking_hold",
+      "estimated_direct_travel_min": 14.6,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "13fb13f8962bb702351fd5163d28158882d2126d61eb99a9433384aff6d3a2b9",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-002",
+      "selected_asset_id": "AST-002",
+      "feasible": false,
+      "reasons": [
+        "asset_calendar_conflict:EX-002"
+      ],
+      "requires_owner_confirmation": null,
+      "next_status": "rejected_or_needs_resolution",
+      "estimated_direct_travel_min": 19.2,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "67c186a58b0a60aa3bfccd7d5880390c728f2f59b9996523a2437f9af0da9e26",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-003",
+      "selected_asset_id": "AST-003",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 18.7,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "d55a28bb8caacaac22d1a4a65104da8b81921de91599e21173c40508ae3e6ce2",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-004",
+      "selected_asset_id": "AST-004",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 23.6,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "c74ab55b358dfeb81f06c43478c5b5a5d0a637523c0f5a122c48f00d5692e40e",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-005",
+      "selected_asset_id": "AST-005",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 5.4,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "10009ed5a1b58691d4521f6f46863b9a2a26a2c2c85aa5e6e8736ab12b6e4179",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-006",
+      "selected_asset_id": "AST-006",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": false,
+      "next_status": "eligible_for_booking_hold",
+      "estimated_direct_travel_min": 15.2,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "29c42def8465495c89ac74986116bab38da13eb15b87dd1a1aa8cad324ce21d3",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-007",
+      "selected_asset_id": "AST-007",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 13.6,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "7d702f2513c95d5bb31a8655e2b9c55f69690b253bc31d3290f7a877063f13de",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-008",
+      "selected_asset_id": "AST-008",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 24.1,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "0625351bf1ebeb7e58ccf3fd6053da2d975703cc71eb0742ad1a8a5ade6b22d3",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-009",
+      "selected_asset_id": "AST-009",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": false,
+      "next_status": "eligible_for_booking_hold",
+      "estimated_direct_travel_min": 14.6,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "b8390bfc20b4922664f471cf61f9f5d35b31c0c9788d38e7ff3eb5609d9e9598",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-010",
+      "selected_asset_id": "AST-010",
+      "feasible": false,
+      "reasons": [
+        "asset_not_verified"
+      ],
+      "requires_owner_confirmation": null,
+      "next_status": "rejected_or_needs_resolution",
+      "estimated_direct_travel_min": 12.9,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "6b72ed55190f523050ac8e43334d9a1f287c9da25a83bf13366f54306797ca85",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-011",
+      "selected_asset_id": "AST-001",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": false,
+      "next_status": "eligible_for_booking_hold",
+      "estimated_direct_travel_min": 17.0,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "a6a67a9ba4fa927756ee8f86103711dd0eac9bc3890e2f77c09c73024fc51587",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-012",
+      "selected_asset_id": "AST-002",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 19.2,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "8d5a2267a3f5e8bdb797a9be9d906913a46041e5ab165a652303fae8c1aaf4f9",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-013",
+      "selected_asset_id": "AST-003",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 16.1,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "07032ba5b24204acab787f39ccb2209183584216a73412c55781fc822a8dc4f2",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-014",
+      "selected_asset_id": "AST-004",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 24.7,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "8d6aa552247013460fcb279031aa10cb417c5f1ed6eb5e2c584e3e53f6fdb562",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-015",
+      "selected_asset_id": "AST-005",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 10.7,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "dc31f7bff53b6360bf0c0a2dce3ba26973de9ed8c18c88b12a4eaf622297cc4d",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-016",
+      "selected_asset_id": "AST-006",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": false,
+      "next_status": "eligible_for_booking_hold",
+      "estimated_direct_travel_min": 10.7,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "7f9e398c736c6ae79ecf7393ef320dfadc9caee058495e579cf1f4ec71e695ac",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-017",
+      "selected_asset_id": "AST-007",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": true,
+      "next_status": "awaiting_owner_confirmation",
+      "estimated_direct_travel_min": 21.6,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "f4b0b2901b74b1d8f3cb9074a558200b3ff2a70254b50b7941474abbb62cce40",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-018",
+      "selected_asset_id": "AST-008",
+      "feasible": false,
+      "reasons": [
+        "technical_capability_mismatch"
+      ],
+      "requires_owner_confirmation": null,
+      "next_status": "rejected_or_needs_resolution",
+      "estimated_direct_travel_min": 20.4,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "13072017138817e35e6fdd3072ba25eccc4e0c9ad40bd8225add5216bd1958b8",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-019",
+      "selected_asset_id": "AST-001",
+      "feasible": false,
+      "reasons": [
+        "asset_calendar_conflict:EX-001"
+      ],
+      "requires_owner_confirmation": null,
+      "next_status": "rejected_or_needs_resolution",
+      "estimated_direct_travel_min": 12.9,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "819dcfc9c3b6cba43867e4d9dccf36236b09521d725c582895c97879d75ffb75",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    },
+    {
+      "booking_request_id": "REQ-020",
+      "selected_asset_id": "AST-009",
+      "feasible": true,
+      "reasons": [],
+      "requires_owner_confirmation": false,
+      "next_status": "eligible_for_booking_hold",
+      "estimated_direct_travel_min": 12.9,
+      "run_metadata": {
+        "model_name": "selected_asset_booking_feasibility",
+        "model_version": "0.2.0",
+        "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+        "assumptions": [
+          "customer-selected asset is immutable",
+          "eligibility conditions are hard gates"
+        ],
+        "limitations": [
+          "no transactional concurrency control",
+          "direct travel estimate is informational only"
+        ],
+        "input_contract_version": "0.2.0",
+        "input_hash": "f78276ce8fffd66ec19089a3dab180b7bfbc0f8008844136610d268b88bd2c8a",
+        "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+        "solver_name": null,
+        "solver_version": null,
+        "termination_status": null,
+        "solver_gap": null,
+        "time_limit_seconds": null,
+        "random_seed": null
+      }
+    }
+  ],
+  "config_validation": {
+    "valid": true,
+    "numeric_values_finite": true,
+    "supported_financial_policy": true,
+    "run_metadata": {
+      "model_name": "scenario_configuration_validation",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_contract_validation_not_optimization",
+      "assumptions": [
+        "all numeric configuration leaves must be finite",
+        "only explicitly supported financial treatments are accepted"
+      ],
+      "limitations": [
+        "does not validate real-world market calibration or legal/accounting suitability"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "rate_card_validation": {
+    "valid": true,
+    "max_days_checked": 60,
+    "categories_checked": 3,
+    "run_metadata": {
+      "model_name": "owned_rate_card_validation",
+      "model_version": "0.2.0",
+      "optimality_scope": "exhaustive_integer_duration_validation_over_configured_categories_and_regions",
+      "assumptions": [
+        "marginal rates are finite, non-negative and non-increasing",
+        "total price is non-decreasing and average daily price is non-increasing"
+      ],
+      "limitations": [
+        "validation establishes mathematical monotonicity, not market-optimal pricing"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "booking_workflow": [
+    {
+      "booking_id": "BOOK-REQ-001",
+      "booking_request_id": "REQ-001",
+      "selected_asset_id": "AST-001",
+      "ownership_type": "owned",
+      "customer_location_id": "LOC-C01",
+      "requested_start": "2027-01-09T09:00:00",
+      "requested_end": "2027-01-11T09:00:00",
+      "delivery_window_start": "2027-01-09T09:00:00",
+      "delivery_window_end": "2027-01-09T12:00:00",
+      "state": "confirmed",
+      "terminal": false,
+      "hold_active": false,
+      "hold_created_at": "2027-01-01T08:00:00",
+      "hold_expires_at": "2027-01-01T08:15:00",
+      "requires_owner_confirmation": false,
+      "logistics_tasks_generated": true,
+      "selected_asset_immutable": true,
+      "history": [
+        "requested",
+        "feasibility_passed",
+        "temporary_hold",
+        "payment_pending",
+        "payment_authorized",
+        "confirmed",
+        "logistics_tasks_generated"
+      ],
+      "confirmed_at": "2027-01-01T08:02:05"
+    },
+    {
+      "booking_id": "BOOK-REQ-003",
+      "booking_request_id": "REQ-003",
+      "selected_asset_id": "AST-003",
+      "ownership_type": "third_party",
+      "customer_location_id": "LOC-C03",
+      "requested_start": "2027-01-10T09:00:00",
+      "requested_end": "2027-01-13T09:00:00",
+      "delivery_window_start": "2027-01-10T09:00:00",
+      "delivery_window_end": "2027-01-10T14:00:00",
+      "state": "confirmed",
+      "terminal": false,
+      "hold_active": false,
+      "hold_created_at": "2027-01-01T08:00:00",
+      "hold_expires_at": "2027-01-01T08:15:00",
+      "requires_owner_confirmation": true,
+      "logistics_tasks_generated": true,
+      "selected_asset_immutable": true,
+      "history": [
+        "requested",
+        "feasibility_passed",
+        "temporary_hold",
+        "owner_pending",
+        "owner_accepted",
+        "payment_pending",
+        "payment_authorized",
+        "confirmed",
+        "logistics_tasks_generated"
+      ],
+      "confirmed_at": "2027-01-01T08:02:05"
+    }
+  ],
+  "workflow_confirmed_rentals": [
+    {
+      "booking_id": "BOOK-REQ-001",
+      "asset_id": "AST-001",
+      "customer_location_id": "LOC-C01",
+      "rental_start": "2027-01-09T09:00:00",
+      "rental_end": "2027-01-11T09:00:00",
+      "status": "confirmed",
+      "delivery_window_start": "2027-01-09T09:00:00",
+      "delivery_window_end": "2027-01-09T12:00:00",
+      "delivery_earliest_min": 540,
+      "delivery_latest_min": 720
+    },
+    {
+      "booking_id": "BOOK-REQ-003",
+      "asset_id": "AST-003",
+      "customer_location_id": "LOC-C03",
+      "rental_start": "2027-01-10T09:00:00",
+      "rental_end": "2027-01-13T09:00:00",
+      "status": "confirmed",
+      "delivery_window_start": "2027-01-10T09:00:00",
+      "delivery_window_end": "2027-01-10T14:00:00",
+      "delivery_earliest_min": 540,
+      "delivery_latest_min": 840
+    }
+  ],
+  "end_to_end_pipeline": {
+    "tasks_by_planning_date": {
+      "2027-01-09": [
+        {
+          "task_id": "BOOK-REQ-001-SOURCE-PICKUP",
+          "task_type": "supplier_pickup",
+          "x_km": 0.0,
+          "y_km": 0.0,
+          "service_min": 15.0,
+          "earliest_min": 480.0,
+          "latest_min": 630.0,
+          "load_units": 2.0,
+          "load_delta": 2.0,
+          "pair_id": "BOOK-REQ-001-DELIVERY",
+          "pair_role": "pickup",
+          "location_id": "DEPOT",
+          "booking_id": "BOOK-REQ-001"
+        },
+        {
+          "task_id": "BOOK-REQ-001-CUSTOMER-DELIVERY",
+          "task_type": "customer_delivery",
+          "x_km": 6.0,
+          "y_km": 1.0,
+          "service_min": 20.0,
+          "earliest_min": 540.0,
+          "latest_min": 720.0,
+          "load_units": 2.0,
+          "load_delta": -2.0,
+          "pair_id": "BOOK-REQ-001-DELIVERY",
+          "pair_role": "delivery",
+          "location_id": "LOC-C01",
+          "booking_id": "BOOK-REQ-001"
+        }
+      ],
+      "2027-01-10": [
+        {
+          "task_id": "BOOK-REQ-003-SOURCE-PICKUP",
+          "task_type": "supplier_pickup",
+          "x_km": -3.0,
+          "y_km": 1.0,
+          "service_min": 15.0,
+          "earliest_min": 480.0,
+          "latest_min": 630.0,
+          "load_units": 2.0,
+          "load_delta": 2.0,
+          "pair_id": "BOOK-REQ-003-DELIVERY",
+          "pair_role": "pickup",
+          "location_id": "LOC-OWN-B",
+          "booking_id": "BOOK-REQ-003"
+        },
+        {
+          "task_id": "BOOK-REQ-003-CUSTOMER-DELIVERY",
+          "task_type": "customer_delivery",
+          "x_km": 2.0,
+          "y_km": -5.0,
+          "service_min": 20.0,
+          "earliest_min": 540.0,
+          "latest_min": 840.0,
+          "load_units": 2.0,
+          "load_delta": -2.0,
+          "pair_id": "BOOK-REQ-003-DELIVERY",
+          "pair_role": "delivery",
+          "location_id": "LOC-C03",
+          "booking_id": "BOOK-REQ-003"
+        }
+      ],
+      "2027-01-11": [
+        {
+          "task_id": "BOOK-REQ-001-CUSTOMER-PICKUP",
+          "task_type": "customer_pickup",
+          "x_km": 6.0,
+          "y_km": 1.0,
+          "service_min": 15.0,
+          "earliest_min": 540.0,
+          "latest_min": 840.0,
+          "load_units": 2.0,
+          "load_delta": 2.0,
+          "pair_id": "BOOK-REQ-001-RETURN",
+          "pair_role": "pickup",
+          "location_id": "LOC-C01",
+          "booking_id": "BOOK-REQ-001"
+        },
+        {
+          "task_id": "BOOK-REQ-001-ASSET-RETURN",
+          "task_type": "supplier_return",
+          "x_km": 0.0,
+          "y_km": 0.0,
+          "service_min": 10.0,
+          "earliest_min": 630.0,
+          "latest_min": 960.0,
+          "load_units": 2.0,
+          "load_delta": -2.0,
+          "pair_id": "BOOK-REQ-001-RETURN",
+          "pair_role": "delivery",
+          "location_id": "DEPOT",
+          "booking_id": "BOOK-REQ-001"
+        }
+      ],
+      "2027-01-13": [
+        {
+          "task_id": "BOOK-REQ-003-CUSTOMER-PICKUP",
+          "task_type": "customer_pickup",
+          "x_km": 2.0,
+          "y_km": -5.0,
+          "service_min": 15.0,
+          "earliest_min": 540.0,
+          "latest_min": 840.0,
+          "load_units": 2.0,
+          "load_delta": 2.0,
+          "pair_id": "BOOK-REQ-003-RETURN",
+          "pair_role": "pickup",
+          "location_id": "LOC-C03",
+          "booking_id": "BOOK-REQ-003"
+        },
+        {
+          "task_id": "BOOK-REQ-003-ASSET-RETURN",
+          "task_type": "supplier_return",
+          "x_km": -3.0,
+          "y_km": 1.0,
+          "service_min": 10.0,
+          "earliest_min": 630.0,
+          "latest_min": 960.0,
+          "load_units": 2.0,
+          "load_delta": -2.0,
+          "pair_id": "BOOK-REQ-003-RETURN",
+          "pair_role": "delivery",
+          "location_id": "LOC-OWN-B",
+          "booking_id": "BOOK-REQ-003"
+        }
+      ]
+    },
+    "routes_by_planning_date": {
+      "2027-01-09": {
+        "status": "optimal",
+        "objective_toman": 316642.8078817576,
+        "solver_gap": 0.0,
+        "diagnostics": {
+          "dp_state_count": 2,
+          "dp_label_count": 2,
+          "route_columns_generated": 1,
+          "selected_routes": 1,
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "dominance_assumptions_documented": true,
+          "mid_route_depot_reload_supported": false,
+          "task_count": 2,
+          "vehicle_count": 3,
+          "input_hash": "c761a512767c4634a639d4cfedc8f2afd504566337025e00489a61d4161e4fbe",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "time_limit_seconds": 30.0
+        },
+        "run_metadata": {
+          "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+          "model_version": "0.2.0",
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "assumptions": [
+            "static deterministic Euclidean travel times",
+            "free waiting and linear shift-based driver cost",
+            "fixed service durations and fixed additive task load deltas",
+            "one common depot, homogeneous vehicles, no mid-route reload",
+            "paired pickup and delivery tasks remain on the same planning-day route"
+          ],
+          "limitations": [
+            "optimality is scoped to the DP-generated route columns",
+            "not a universal proof for extended routing assumptions or larger instances",
+            "not a road-network ETA or production dispatch plan"
+          ],
+          "input_contract_version": "0.2.0",
+          "input_hash": "c761a512767c4634a639d4cfedc8f2afd504566337025e00489a61d4161e4fbe",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "termination_status": "optimal",
+          "solver_gap": 0.0,
+          "time_limit_seconds": 30.0,
+          "random_seed": null
+        },
+        "routes": [
+          {
+            "vehicle_id": "VEH-01",
+            "stops": [
+              {
+                "task_id": "BOOK-REQ-001-SOURCE-PICKUP",
+                "task_type": "supplier_pickup",
+                "booking_id": "BOOK-REQ-001",
+                "pair_id": "BOOK-REQ-001-DELIVERY",
+                "pair_role": "pickup",
+                "location_id": "DEPOT",
+                "service_start_min": 480.0,
+                "service_min": 15.0,
+                "load_units": 2.0,
+                "load_delta": 2.0,
+                "load_after_units": 2.0
+              },
+              {
+                "task_id": "BOOK-REQ-001-CUSTOMER-DELIVERY",
+                "task_type": "customer_delivery",
+                "booking_id": "BOOK-REQ-001",
+                "pair_id": "BOOK-REQ-001-DELIVERY",
+                "pair_role": "delivery",
+                "location_id": "LOC-C01",
+                "service_start_min": 540.0,
+                "service_min": 20.0,
+                "load_units": 2.0,
+                "load_delta": -2.0,
+                "load_after_units": 0.0
+              }
+            ],
+            "total_distance_km": 12.1655,
+            "total_travel_min": 29.1973,
+            "elapsed_route_min_including_service_and_wait": 94.5986,
+            "max_load_units": 2.0,
+            "capacity_units": 7.0,
+            "estimated_route_cost_toman": 316642.81,
+            "cost_components": {
+              "activation_toman": 120000.0,
+              "distance_toman": 54744.86,
+              "paid_shift_toman": 141897.95,
+              "paid_shift_basis": "shift_start_to_return_to_depot"
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "BOOK-REQ-001-SOURCE-PICKUP",
+            "task_type": "supplier_pickup",
+            "x_km": 0.0,
+            "y_km": 0.0,
+            "service_min": 15.0,
+            "earliest_min": 480.0,
+            "latest_min": 630.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "pair_id": "BOOK-REQ-001-DELIVERY",
+            "pair_role": "pickup",
+            "location_id": "DEPOT",
+            "booking_id": "BOOK-REQ-001"
+          },
+          {
+            "task_id": "BOOK-REQ-001-CUSTOMER-DELIVERY",
+            "task_type": "customer_delivery",
+            "x_km": 6.0,
+            "y_km": 1.0,
+            "service_min": 20.0,
+            "earliest_min": 540.0,
+            "latest_min": 720.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "pair_id": "BOOK-REQ-001-DELIVERY",
+            "pair_role": "delivery",
+            "location_id": "LOC-C01",
+            "booking_id": "BOOK-REQ-001"
+          }
+        ]
+      },
+      "2027-01-10": {
+        "status": "optimal",
+        "objective_toman": 332996.2079501271,
+        "solver_gap": 0.0,
+        "diagnostics": {
+          "dp_state_count": 2,
+          "dp_label_count": 2,
+          "route_columns_generated": 1,
+          "selected_routes": 1,
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "dominance_assumptions_documented": true,
+          "mid_route_depot_reload_supported": false,
+          "task_count": 2,
+          "vehicle_count": 3,
+          "input_hash": "7b0fa1031d651594495105e699c547e0189865f4544fa8bfccdbe8b16f069e04",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "time_limit_seconds": 30.0
+        },
+        "run_metadata": {
+          "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+          "model_version": "0.2.0",
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "assumptions": [
+            "static deterministic Euclidean travel times",
+            "free waiting and linear shift-based driver cost",
+            "fixed service durations and fixed additive task load deltas",
+            "one common depot, homogeneous vehicles, no mid-route reload",
+            "paired pickup and delivery tasks remain on the same planning-day route"
+          ],
+          "limitations": [
+            "optimality is scoped to the DP-generated route columns",
+            "not a universal proof for extended routing assumptions or larger instances",
+            "not a road-network ETA or production dispatch plan"
+          ],
+          "input_contract_version": "0.2.0",
+          "input_hash": "7b0fa1031d651594495105e699c547e0189865f4544fa8bfccdbe8b16f069e04",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "termination_status": "optimal",
+          "solver_gap": 0.0,
+          "time_limit_seconds": 30.0,
+          "random_seed": null
+        },
+        "routes": [
+          {
+            "vehicle_id": "VEH-01",
+            "stops": [
+              {
+                "task_id": "BOOK-REQ-003-SOURCE-PICKUP",
+                "task_type": "supplier_pickup",
+                "booking_id": "BOOK-REQ-003",
+                "pair_id": "BOOK-REQ-003-DELIVERY",
+                "pair_role": "pickup",
+                "location_id": "LOC-OWN-B",
+                "service_start_min": 487.5895,
+                "service_min": 15.0,
+                "load_units": 2.0,
+                "load_delta": 2.0,
+                "load_after_units": 2.0
+              },
+              {
+                "task_id": "BOOK-REQ-003-CUSTOMER-DELIVERY",
+                "task_type": "customer_delivery",
+                "booking_id": "BOOK-REQ-003",
+                "pair_id": "BOOK-REQ-003-DELIVERY",
+                "pair_role": "delivery",
+                "location_id": "LOC-C03",
+                "service_start_min": 540.0,
+                "service_min": 20.0,
+                "load_units": 2.0,
+                "load_delta": -2.0,
+                "load_after_units": 0.0
+              }
+            ],
+            "total_distance_km": 16.3577,
+            "total_travel_min": 39.2585,
+            "elapsed_route_min_including_service_and_wait": 92.9244,
+            "max_load_units": 2.0,
+            "capacity_units": 7.0,
+            "estimated_route_cost_toman": 332996.21,
+            "cost_components": {
+              "activation_toman": 120000.0,
+              "distance_toman": 73609.61,
+              "paid_shift_toman": 139386.59,
+              "paid_shift_basis": "shift_start_to_return_to_depot"
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "BOOK-REQ-003-SOURCE-PICKUP",
+            "task_type": "supplier_pickup",
+            "x_km": -3.0,
+            "y_km": 1.0,
+            "service_min": 15.0,
+            "earliest_min": 480.0,
+            "latest_min": 630.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "pair_id": "BOOK-REQ-003-DELIVERY",
+            "pair_role": "pickup",
+            "location_id": "LOC-OWN-B",
+            "booking_id": "BOOK-REQ-003"
+          },
+          {
+            "task_id": "BOOK-REQ-003-CUSTOMER-DELIVERY",
+            "task_type": "customer_delivery",
+            "x_km": 2.0,
+            "y_km": -5.0,
+            "service_min": 20.0,
+            "earliest_min": 540.0,
+            "latest_min": 840.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "pair_id": "BOOK-REQ-003-DELIVERY",
+            "pair_role": "delivery",
+            "location_id": "LOC-C03",
+            "booking_id": "BOOK-REQ-003"
+          }
+        ]
+      },
+      "2027-01-11": {
+        "status": "optimal",
+        "objective_toman": 414744.86277268396,
+        "solver_gap": 0.0,
+        "diagnostics": {
+          "dp_state_count": 2,
+          "dp_label_count": 2,
+          "route_columns_generated": 1,
+          "selected_routes": 1,
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "dominance_assumptions_documented": true,
+          "mid_route_depot_reload_supported": false,
+          "task_count": 2,
+          "vehicle_count": 3,
+          "input_hash": "595ab605ad21bc81b3c62db9b6988cb6c79191cd2d05df8d548b32365b9492f0",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "time_limit_seconds": 30.0
+        },
+        "run_metadata": {
+          "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+          "model_version": "0.2.0",
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "assumptions": [
+            "static deterministic Euclidean travel times",
+            "free waiting and linear shift-based driver cost",
+            "fixed service durations and fixed additive task load deltas",
+            "one common depot, homogeneous vehicles, no mid-route reload",
+            "paired pickup and delivery tasks remain on the same planning-day route"
+          ],
+          "limitations": [
+            "optimality is scoped to the DP-generated route columns",
+            "not a universal proof for extended routing assumptions or larger instances",
+            "not a road-network ETA or production dispatch plan"
+          ],
+          "input_contract_version": "0.2.0",
+          "input_hash": "595ab605ad21bc81b3c62db9b6988cb6c79191cd2d05df8d548b32365b9492f0",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "termination_status": "optimal",
+          "solver_gap": 0.0,
+          "time_limit_seconds": 30.0,
+          "random_seed": null
+        },
+        "routes": [
+          {
+            "vehicle_id": "VEH-01",
+            "stops": [
+              {
+                "task_id": "BOOK-REQ-001-CUSTOMER-PICKUP",
+                "task_type": "customer_pickup",
+                "booking_id": "BOOK-REQ-001",
+                "pair_id": "BOOK-REQ-001-RETURN",
+                "pair_role": "pickup",
+                "location_id": "LOC-C01",
+                "service_start_min": 540.0,
+                "service_min": 15.0,
+                "load_units": 2.0,
+                "load_delta": 2.0,
+                "load_after_units": 2.0
+              },
+              {
+                "task_id": "BOOK-REQ-001-ASSET-RETURN",
+                "task_type": "supplier_return",
+                "booking_id": "BOOK-REQ-001",
+                "pair_id": "BOOK-REQ-001-RETURN",
+                "pair_role": "delivery",
+                "location_id": "DEPOT",
+                "service_start_min": 630.0,
+                "service_min": 10.0,
+                "load_units": 2.0,
+                "load_delta": -2.0,
+                "load_after_units": 0.0
+              }
+            ],
+            "total_distance_km": 12.1655,
+            "total_travel_min": 29.1973,
+            "elapsed_route_min_including_service_and_wait": 160.0,
+            "max_load_units": 2.0,
+            "capacity_units": 7.0,
+            "estimated_route_cost_toman": 414744.86,
+            "cost_components": {
+              "activation_toman": 120000.0,
+              "distance_toman": 54744.86,
+              "paid_shift_toman": 240000.0,
+              "paid_shift_basis": "shift_start_to_return_to_depot"
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "BOOK-REQ-001-CUSTOMER-PICKUP",
+            "task_type": "customer_pickup",
+            "x_km": 6.0,
+            "y_km": 1.0,
+            "service_min": 15.0,
+            "earliest_min": 540.0,
+            "latest_min": 840.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "pair_id": "BOOK-REQ-001-RETURN",
+            "pair_role": "pickup",
+            "location_id": "LOC-C01",
+            "booking_id": "BOOK-REQ-001"
+          },
+          {
+            "task_id": "BOOK-REQ-001-ASSET-RETURN",
+            "task_type": "supplier_return",
+            "x_km": 0.0,
+            "y_km": 0.0,
+            "service_min": 10.0,
+            "earliest_min": 630.0,
+            "latest_min": 960.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "pair_id": "BOOK-REQ-001-RETURN",
+            "pair_role": "delivery",
+            "location_id": "DEPOT",
+            "booking_id": "BOOK-REQ-001"
+          }
+        ]
+      },
+      "2027-01-13": {
+        "status": "optimal",
+        "objective_toman": 444993.8142210491,
+        "solver_gap": 0.0,
+        "diagnostics": {
+          "dp_state_count": 2,
+          "dp_label_count": 2,
+          "route_columns_generated": 1,
+          "selected_routes": 1,
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "dominance_assumptions_documented": true,
+          "mid_route_depot_reload_supported": false,
+          "task_count": 2,
+          "vehicle_count": 3,
+          "input_hash": "afb350111342fdc246988f4a1ced52d1a21d2edbcd49763afc731631afbd45f8",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "time_limit_seconds": 30.0
+        },
+        "run_metadata": {
+          "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+          "model_version": "0.2.0",
+          "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+          "assumptions": [
+            "static deterministic Euclidean travel times",
+            "free waiting and linear shift-based driver cost",
+            "fixed service durations and fixed additive task load deltas",
+            "one common depot, homogeneous vehicles, no mid-route reload",
+            "paired pickup and delivery tasks remain on the same planning-day route"
+          ],
+          "limitations": [
+            "optimality is scoped to the DP-generated route columns",
+            "not a universal proof for extended routing assumptions or larger instances",
+            "not a road-network ETA or production dispatch plan"
+          ],
+          "input_contract_version": "0.2.0",
+          "input_hash": "afb350111342fdc246988f4a1ced52d1a21d2edbcd49763afc731631afbd45f8",
+          "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+          "solver_name": "SciPy milp with HiGHS backend",
+          "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+          "termination_status": "optimal",
+          "solver_gap": 0.0,
+          "time_limit_seconds": 30.0,
+          "random_seed": null
+        },
+        "routes": [
+          {
+            "vehicle_id": "VEH-01",
+            "stops": [
+              {
+                "task_id": "BOOK-REQ-003-CUSTOMER-PICKUP",
+                "task_type": "customer_pickup",
+                "booking_id": "BOOK-REQ-003",
+                "pair_id": "BOOK-REQ-003-RETURN",
+                "pair_role": "pickup",
+                "location_id": "LOC-C03",
+                "service_start_min": 540.0,
+                "service_min": 15.0,
+                "load_units": 2.0,
+                "load_delta": 2.0,
+                "load_after_units": 2.0
+              },
+              {
+                "task_id": "BOOK-REQ-003-ASSET-RETURN",
+                "task_type": "supplier_return",
+                "booking_id": "BOOK-REQ-003",
+                "pair_id": "BOOK-REQ-003-RETURN",
+                "pair_role": "delivery",
+                "location_id": "LOC-OWN-B",
+                "service_start_min": 630.0,
+                "service_min": 10.0,
+                "load_units": 2.0,
+                "load_delta": -2.0,
+                "load_after_units": 0.0
+              }
+            ],
+            "total_distance_km": 16.3577,
+            "total_travel_min": 39.2585,
+            "elapsed_route_min_including_service_and_wait": 167.5895,
+            "max_load_units": 2.0,
+            "capacity_units": 7.0,
+            "estimated_route_cost_toman": 444993.81,
+            "cost_components": {
+              "activation_toman": 120000.0,
+              "distance_toman": 73609.61,
+              "paid_shift_toman": 251384.2,
+              "paid_shift_basis": "shift_start_to_return_to_depot"
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "BOOK-REQ-003-CUSTOMER-PICKUP",
+            "task_type": "customer_pickup",
+            "x_km": 2.0,
+            "y_km": -5.0,
+            "service_min": 15.0,
+            "earliest_min": 540.0,
+            "latest_min": 840.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "pair_id": "BOOK-REQ-003-RETURN",
+            "pair_role": "pickup",
+            "location_id": "LOC-C03",
+            "booking_id": "BOOK-REQ-003"
+          },
+          {
+            "task_id": "BOOK-REQ-003-ASSET-RETURN",
+            "task_type": "supplier_return",
+            "x_km": -3.0,
+            "y_km": 1.0,
+            "service_min": 10.0,
+            "earliest_min": 630.0,
+            "latest_min": 960.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "pair_id": "BOOK-REQ-003-RETURN",
+            "pair_role": "delivery",
+            "location_id": "LOC-OWN-B",
+            "booking_id": "BOOK-REQ-003"
+          }
+        ]
+      }
+    }
+  },
+  "owned_quote_example": {
+    "asset_id": "AST-001",
+    "ownership_type": "owned",
+    "price_set_by": "platform",
+    "pricing_method": "marginal_tier",
+    "base_daily_price_toman": 320000.0,
+    "region_multiplier": 1.0,
+    "rental_days": 5,
+    "daily_equivalent_toman": 312320.0,
+    "equipment_rental_amount_toman": 1561600.0,
+    "marginal_tier_breakdown": [
+      {
+        "day": 1,
+        "duration_band": "1-3",
+        "duration_multiplier": 1.0,
+        "marginal_price_toman": 320000.0
+      },
+      {
+        "day": 2,
+        "duration_band": "1-3",
+        "duration_multiplier": 1.0,
+        "marginal_price_toman": 320000.0
+      },
+      {
+        "day": 3,
+        "duration_band": "1-3",
+        "duration_multiplier": 1.0,
+        "marginal_price_toman": 320000.0
+      },
+      {
+        "day": 4,
+        "duration_band": "4-7",
+        "duration_multiplier": 0.94,
+        "marginal_price_toman": 300800.0
+      },
+      {
+        "day": 5,
+        "duration_band": "4-7",
+        "duration_multiplier": 0.94,
+        "marginal_price_toman": 300800.0
+      }
+    ],
+    "market_reference_daily_toman": null,
+    "run_metadata": {
+      "model_name": "owned_asset_marginal_tier_quote",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_rate_card_calculation_not_price_optimization",
+      "assumptions": [
+        "marginal daily rates are non-negative and non-increasing by tier",
+        "rate card is validated through max_days"
+      ],
+      "limitations": [
+        "no demand elasticity or strategic owner response model",
+        "synthetic rate card is not a market recommendation"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "6e97f61a1f7daa480abb0cca0278e7092d8d69bbc7437226e9f5a6097c9095ca",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "third_party_quote_example": {
+    "asset_id": "AST-002",
+    "ownership_type": "third_party",
+    "price_set_by": "independent_owner",
+    "daily_price_toman": 300000.0,
+    "rental_days": 5,
+    "equipment_rental_amount_toman": 1500000.0,
+    "market_reference_daily_toman": null,
+    "run_metadata": {
+      "model_name": "third_party_listing_quote",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_owner_price_times_rental_duration",
+      "assumptions": [
+        "third-party asking price is owner-set and exogenous",
+        "platform does not mutate owner price"
+      ],
+      "limitations": [
+        "does not estimate owner response or customer price elasticity"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "a14f1395090d922626d359099768fcac1dba16eb862e788a76636cf93f44f519",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "owned_finance_example": {
+    "ownership_type": "owned",
+    "gmv_equipment_rental_toman": 1561600.0,
+    "commission_base_toman": 0.0,
+    "commission_rate": 0.0,
+    "commission_revenue_toman": 0.0,
+    "platform_rental_revenue_toman": 1561600.0,
+    "delivery_fee_collected_toman": 100000.0,
+    "delivery_fee_revenue_toman": 100000.0,
+    "delivery_fee_cost_expense_toman": 85000.0,
+    "delivery_fee_net_pass_through_variance_toman": 0.0,
+    "platform_revenue_toman": 1661600.0,
+    "supplier_payout_toman": 0.0,
+    "delivery_cost_toman": 85000.0,
+    "payment_cost_toman": 13292.800000000001,
+    "payment_cost_rate": 0.008,
+    "payment_fee_base_toman": 1661600.0,
+    "support_cost_toman": 8000.0,
+    "owned_asset_cost_toman": 55000.0,
+    "expected_risk_cost_toman": 0.0,
+    "platform_contribution_toman": 1500307.2,
+    "refundable_deposit_excluded_toman": 1000000.0,
+    "commission_base_treatment": "gross_equipment_rental",
+    "commission_base_adjustment_policy": "no_discount_tax_refund_or_chargeback_adjustments_in_synthetic_0_1_f",
+    "delivery_fee_treatment": "gross_principal",
+    "deposit_treatment": "liability_excluded_from_gmv",
+    "refund_treatment": "none",
+    "tax_treatment": "none",
+    "chargeback_treatment": "none",
+    "contribution_measure": "management_contribution_not_ifrs_revenue",
+    "payment_processor_fee_rate": 0.008,
+    "payment_fee_base": "equipment_rental_plus_delivery_fee",
+    "economic_comparison_valid": false,
+    "economic_comparison_status": "illustrative_arithmetic_not_economic_comparison",
+    "lifecycle_inputs_present": {
+      "acquisition_cost_toman": null,
+      "useful_life_years": null,
+      "residual_value_toman": null,
+      "discount_rate": null,
+      "maintenance_annual_toman": null,
+      "idle_fraction": null,
+      "insurance_annual_toman": null,
+      "repair_distribution": null,
+      "downtime_fraction": null,
+      "replacement_cycle_years": null
+    },
+    "lifecycle_inputs_applicability": "required_for_owned_asset_npv_but_missing",
+    "run_metadata": {
+      "model_name": "order_level_management_contribution",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_management_accounting_contribution_not_external_revenue_recognition",
+      "assumptions": [
+        "commission applies to equipment rental amount only",
+        "refundable deposits are excluded",
+        "delivery fee treatment is gross_principal"
+      ],
+      "limitations": [
+        "no tax/refund/chargeback adjustments in 0.1-G",
+        "owned lifecycle cost inputs are incomplete",
+        "not an IFRS/GAAP principal-agent conclusion"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "65751051cc9479b42987c2a2c85a6af622af58a78c05ecd361cbe83da683c35f",
+      "config_hash": "41bb8a60d196f9dccc7390d383130532df0ff0e14d2451572c1d243f5e6aa03a",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "third_party_finance_example": {
+    "ownership_type": "third_party",
+    "gmv_equipment_rental_toman": 1500000.0,
+    "commission_base_toman": 1500000.0,
+    "commission_rate": 0.15,
+    "commission_revenue_toman": 225000.0,
+    "platform_rental_revenue_toman": 225000.0,
+    "delivery_fee_collected_toman": 100000.0,
+    "delivery_fee_revenue_toman": 100000.0,
+    "delivery_fee_cost_expense_toman": 85000.0,
+    "delivery_fee_net_pass_through_variance_toman": 0.0,
+    "platform_revenue_toman": 325000.0,
+    "supplier_payout_toman": 1275000.0,
+    "delivery_cost_toman": 85000.0,
+    "payment_cost_toman": 12800.0,
+    "payment_cost_rate": 0.008,
+    "payment_fee_base_toman": 1600000.0,
+    "support_cost_toman": 8000.0,
+    "owned_asset_cost_toman": 0.0,
+    "expected_risk_cost_toman": 0.0,
+    "platform_contribution_toman": 219200.0,
+    "refundable_deposit_excluded_toman": 1000000.0,
+    "commission_base_treatment": "gross_equipment_rental",
+    "commission_base_adjustment_policy": "no_discount_tax_refund_or_chargeback_adjustments_in_synthetic_0_1_f",
+    "delivery_fee_treatment": "gross_principal",
+    "deposit_treatment": "liability_excluded_from_gmv",
+    "refund_treatment": "none",
+    "tax_treatment": "none",
+    "chargeback_treatment": "none",
+    "contribution_measure": "management_contribution_not_ifrs_revenue",
+    "payment_processor_fee_rate": 0.008,
+    "payment_fee_base": "equipment_rental_plus_delivery_fee",
+    "economic_comparison_valid": false,
+    "economic_comparison_status": "illustrative_arithmetic_not_economic_comparison",
+    "lifecycle_inputs_present": {
+      "acquisition_cost_toman": null,
+      "useful_life_years": null,
+      "residual_value_toman": null,
+      "discount_rate": null,
+      "maintenance_annual_toman": null,
+      "idle_fraction": null,
+      "insurance_annual_toman": null,
+      "repair_distribution": null,
+      "downtime_fraction": null,
+      "replacement_cycle_years": null
+    },
+    "lifecycle_inputs_applicability": "not_applicable_to_platform_owned_asset_cost_model_for_this_3p_transaction",
+    "run_metadata": {
+      "model_name": "order_level_management_contribution",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_management_accounting_contribution_not_external_revenue_recognition",
+      "assumptions": [
+        "commission applies to equipment rental amount only",
+        "refundable deposits are excluded",
+        "delivery fee treatment is gross_principal"
+      ],
+      "limitations": [
+        "no tax/refund/chargeback adjustments in 0.1-G",
+        "owned lifecycle cost inputs are incomplete",
+        "not an IFRS/GAAP principal-agent conclusion"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "a490fa0ab34cf9f032b6738d2c706fe90b846e03c5801d78c50548344cef6043",
+      "config_hash": "41bb8a60d196f9dccc7390d383130532df0ff0e14d2451572c1d243f5e6aa03a",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "model_run_metadata": {
+    "booking_feasibility": {
+      "model_name": "selected_asset_booking_feasibility",
+      "model_version": "0.2.0",
+      "optimality_scope": "asset_level_checks_only_not_fleet_routing_or_booking_confirmation",
+      "assumptions": [
+        "customer-selected asset is immutable",
+        "eligibility conditions are hard gates"
+      ],
+      "limitations": [
+        "no transactional concurrency control",
+        "direct travel estimate is informational only"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "13fb13f8962bb702351fd5163d28158882d2126d61eb99a9433384aff6d3a2b9",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    },
+    "owned_pricing": {
+      "model_name": "owned_asset_marginal_tier_quote",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_rate_card_calculation_not_price_optimization",
+      "assumptions": [
+        "marginal daily rates are non-negative and non-increasing by tier",
+        "rate card is validated through max_days"
+      ],
+      "limitations": [
+        "no demand elasticity or strategic owner response model",
+        "synthetic rate card is not a market recommendation"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "6e97f61a1f7daa480abb0cca0278e7092d8d69bbc7437226e9f5a6097c9095ca",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    },
+    "third_party_pricing": {
+      "model_name": "third_party_listing_quote",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_owner_price_times_rental_duration",
+      "assumptions": [
+        "third-party asking price is owner-set and exogenous",
+        "platform does not mutate owner price"
+      ],
+      "limitations": [
+        "does not estimate owner response or customer price elasticity"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "a14f1395090d922626d359099768fcac1dba16eb862e788a76636cf93f44f519",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    },
+    "owned_finance": {
+      "model_name": "order_level_management_contribution",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_management_accounting_contribution_not_external_revenue_recognition",
+      "assumptions": [
+        "commission applies to equipment rental amount only",
+        "refundable deposits are excluded",
+        "delivery fee treatment is gross_principal"
+      ],
+      "limitations": [
+        "no tax/refund/chargeback adjustments in 0.1-G",
+        "owned lifecycle cost inputs are incomplete",
+        "not an IFRS/GAAP principal-agent conclusion"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "65751051cc9479b42987c2a2c85a6af622af58a78c05ecd361cbe83da683c35f",
+      "config_hash": "41bb8a60d196f9dccc7390d383130532df0ff0e14d2451572c1d243f5e6aa03a",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    },
+    "third_party_finance": {
+      "model_name": "order_level_management_contribution",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_management_accounting_contribution_not_external_revenue_recognition",
+      "assumptions": [
+        "commission applies to equipment rental amount only",
+        "refundable deposits are excluded",
+        "delivery fee treatment is gross_principal"
+      ],
+      "limitations": [
+        "no tax/refund/chargeback adjustments in 0.1-G",
+        "owned lifecycle cost inputs are incomplete",
+        "not an IFRS/GAAP principal-agent conclusion"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "a490fa0ab34cf9f032b6738d2c706fe90b846e03c5801d78c50548344cef6043",
+      "config_hash": "41bb8a60d196f9dccc7390d383130532df0ff0e14d2451572c1d243f5e6aa03a",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    },
+    "routing": {
+      "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+      "model_version": "0.2.0",
+      "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+      "assumptions": [
+        "static deterministic Euclidean travel times",
+        "free waiting and linear shift-based driver cost",
+        "fixed service durations and fixed additive task load deltas",
+        "one common depot, homogeneous vehicles, no mid-route reload",
+        "paired pickup and delivery tasks remain on the same planning-day route"
+      ],
+      "limitations": [
+        "optimality is scoped to the DP-generated route columns",
+        "not a universal proof for extended routing assumptions or larger instances",
+        "not a road-network ETA or production dispatch plan"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "158cccc1f1ee547d0063a28fda38a1027841034f9a354b0b1c57f65b08e80bcc",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": "SciPy milp with HiGHS backend",
+      "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+      "termination_status": "optimal",
+      "solver_gap": 0.0,
+      "time_limit_seconds": 30.0,
+      "random_seed": null
+    },
+    "task_generation": {
+      "model_name": "confirmed_rental_to_daily_logistics_task_transformation",
+      "model_version": "0.2.0",
+      "optimality_scope": "deterministic_record_transformation_not_optimization",
+      "assumptions": [
+        "only explicitly confirmed rentals are transformed",
+        "each task has fixed load_units and signed load_delta"
+      ],
+      "limitations": [
+        "does not coordinate multi-day routes across a rental lifecycle"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "a290fbeabf2aef6d1fb2083618f65c1faef47ddf134a6383bf3b8cce54a459ce",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": null,
+      "solver_version": null,
+      "termination_status": null,
+      "solver_gap": null,
+      "time_limit_seconds": null,
+      "random_seed": null
+    }
+  },
+  "economic_comparison_valid": false,
+  "economic_comparison_warning": "1P lifecycle inputs are incomplete; 1P vs 3P contribution values are illustrative arithmetic only, not an investment comparison.",
+  "routing": {
+    "status": "optimal",
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective_toman": 893882.2996024825,
+    "solver_gap": 0.0,
+    "diagnostics": {
+      "dp_state_count": 731,
+      "dp_label_count": 998,
+      "route_columns_generated": 63,
+      "selected_routes": 1,
+      "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+      "dominance_assumptions_documented": true,
+      "mid_route_depot_reload_supported": false,
+      "task_count": 12,
+      "vehicle_count": 3,
+      "input_hash": "158cccc1f1ee547d0063a28fda38a1027841034f9a354b0b1c57f65b08e80bcc",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": "SciPy milp with HiGHS backend",
+      "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+      "time_limit_seconds": 30.0
+    },
+    "run_metadata": {
+      "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+      "model_version": "0.2.0",
+      "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+      "assumptions": [
+        "static deterministic Euclidean travel times",
+        "free waiting and linear shift-based driver cost",
+        "fixed service durations and fixed additive task load deltas",
+        "one common depot, homogeneous vehicles, no mid-route reload",
+        "paired pickup and delivery tasks remain on the same planning-day route"
+      ],
+      "limitations": [
+        "optimality is scoped to the DP-generated route columns",
+        "not a universal proof for extended routing assumptions or larger instances",
+        "not a road-network ETA or production dispatch plan"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "158cccc1f1ee547d0063a28fda38a1027841034f9a354b0b1c57f65b08e80bcc",
+      "config_hash": "ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873",
+      "solver_name": "SciPy milp with HiGHS backend",
+      "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+      "termination_status": "optimal",
+      "solver_gap": 0.0,
+      "time_limit_seconds": 30.0,
+      "random_seed": null
+    },
+    "routes": [
+      {
+        "vehicle_id": "VEH-01",
+        "stops": [
+          {
+            "task_id": "BOOK-DEL-02-SOURCE-PICKUP",
+            "task_type": "supplier_pickup",
+            "booking_id": "BOOK-DEL-02",
+            "pair_id": "BOOK-DEL-02-DELIVERY",
+            "pair_role": "pickup",
+            "location_id": "LOC-OWN-B",
+            "service_start_min": 487.5895,
+            "service_min": 15.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "load_after_units": 2.0
+          },
+          {
+            "task_id": "BOOK-DEL-01-SOURCE-PICKUP",
+            "task_type": "supplier_pickup",
+            "booking_id": "BOOK-DEL-01",
+            "pair_id": "BOOK-DEL-01-DELIVERY",
+            "pair_role": "pickup",
+            "location_id": "LOC-OWN-A",
+            "service_start_min": 519.56,
+            "service_min": 15.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "load_after_units": 4.0
+          },
+          {
+            "task_id": "BOOK-DEL-01-CUSTOMER-DELIVERY",
+            "task_type": "customer_delivery",
+            "booking_id": "BOOK-DEL-01",
+            "pair_id": "BOOK-DEL-01-DELIVERY",
+            "pair_role": "delivery",
+            "location_id": "LOC-C01",
+            "service_start_min": 540.0,
+            "service_min": 20.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "load_after_units": 2.0
+          },
+          {
+            "task_id": "BOOK-DEL-03-SOURCE-PICKUP",
+            "task_type": "supplier_pickup",
+            "booking_id": "BOOK-DEL-03",
+            "pair_id": "BOOK-DEL-03-DELIVERY",
+            "pair_role": "pickup",
+            "location_id": "LOC-OWN-C",
+            "service_start_min": 575.3675,
+            "service_min": 15.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "load_after_units": 4.0
+          },
+          {
+            "task_id": "BOOK-DEL-03-CUSTOMER-DELIVERY",
+            "task_type": "customer_delivery",
+            "booking_id": "BOOK-DEL-03",
+            "pair_id": "BOOK-DEL-03-DELIVERY",
+            "pair_role": "delivery",
+            "location_id": "LOC-C03",
+            "service_start_min": 592.7675,
+            "service_min": 20.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "load_after_units": 2.0
+          },
+          {
+            "task_id": "BOOK-RET-03-CUSTOMER-PICKUP",
+            "task_type": "customer_pickup",
+            "booking_id": "BOOK-RET-03",
+            "pair_id": "BOOK-RET-03-RETURN",
+            "pair_role": "pickup",
+            "location_id": "LOC-C06",
+            "service_start_min": 633.2731,
+            "service_min": 15.0,
+            "load_units": 2.0,
+            "load_delta": 2.0,
+            "load_after_units": 4.0
+          },
+          {
+            "task_id": "BOOK-DEL-02-CUSTOMER-DELIVERY",
+            "task_type": "customer_delivery",
+            "booking_id": "BOOK-DEL-02",
+            "pair_id": "BOOK-DEL-02-DELIVERY",
+            "pair_role": "delivery",
+            "location_id": "LOC-C02",
+            "service_start_min": 659.0062,
+            "service_min": 20.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "load_after_units": 2.0
+          },
+          {
+            "task_id": "BOOK-RET-01-CUSTOMER-PICKUP",
+            "task_type": "customer_pickup",
+            "booking_id": "BOOK-RET-01",
+            "pair_id": "BOOK-RET-01-RETURN",
+            "pair_role": "pickup",
+            "location_id": "LOC-C04",
+            "service_start_min": 687.6596,
+            "service_min": 15.0,
+            "load_units": 5.0,
+            "load_delta": 5.0,
+            "load_after_units": 7.0
+          },
+          {
+            "task_id": "BOOK-RET-01-ASSET-RETURN",
+            "task_type": "supplier_return",
+            "booking_id": "BOOK-RET-01",
+            "pair_id": "BOOK-RET-01-RETURN",
+            "pair_role": "delivery",
+            "location_id": "LOC-OWN-B",
+            "service_start_min": 712.555,
+            "service_min": 10.0,
+            "load_units": 5.0,
+            "load_delta": -5.0,
+            "load_after_units": 2.0
+          },
+          {
+            "task_id": "BOOK-RET-02-CUSTOMER-PICKUP",
+            "task_type": "customer_pickup",
+            "booking_id": "BOOK-RET-02",
+            "pair_id": "BOOK-RET-02-RETURN",
+            "pair_role": "pickup",
+            "location_id": "LOC-C05",
+            "service_start_min": 743.0606,
+            "service_min": 15.0,
+            "load_units": 5.0,
+            "load_delta": 5.0,
+            "load_after_units": 7.0
+          },
+          {
+            "task_id": "BOOK-RET-03-ASSET-RETURN",
+            "task_type": "supplier_return",
+            "booking_id": "BOOK-RET-03",
+            "pair_id": "BOOK-RET-03-RETURN",
+            "pair_role": "delivery",
+            "location_id": "LOC-OWN-A",
+            "service_start_min": 763.4272,
+            "service_min": 10.0,
+            "load_units": 2.0,
+            "load_delta": -2.0,
+            "load_after_units": 5.0
+          },
+          {
+            "task_id": "BOOK-RET-02-ASSET-RETURN",
+            "task_type": "supplier_return",
+            "booking_id": "BOOK-RET-02",
+            "pair_id": "BOOK-RET-02-RETURN",
+            "pair_role": "delivery",
+            "location_id": "LOC-OWN-C",
+            "service_start_min": 788.6061,
+            "service_min": 10.0,
+            "load_units": 5.0,
+            "load_delta": -5.0,
+            "load_after_units": 0.0
+          }
+        ],
+        "total_distance_km": 62.1941,
+        "total_travel_min": 149.2658,
+        "elapsed_route_min_including_service_and_wait": 329.3392,
+        "max_load_units": 7.0,
+        "capacity_units": 7.0,
+        "estimated_route_cost_toman": 893882.3,
+        "cost_components": {
+          "activation_toman": 120000.0,
+          "distance_toman": 279873.44,
+          "paid_shift_toman": 494008.86,
+          "paid_shift_basis": "shift_start_to_return_to_depot"
+        }
+      }
+    ],
+    "generated_tasks": [
+      {
+        "task_id": "BOOK-DEL-01-SOURCE-PICKUP",
+        "task_type": "supplier_pickup",
+        "x_km": 4.0,
+        "y_km": 2.0,
+        "service_min": 15.0,
+        "earliest_min": 480.0,
+        "latest_min": 600.0,
+        "load_units": 2.0,
+        "load_delta": 2.0,
+        "pair_id": "BOOK-DEL-01-DELIVERY",
+        "pair_role": "pickup",
+        "location_id": "LOC-OWN-A",
+        "booking_id": "BOOK-DEL-01"
+      },
+      {
+        "task_id": "BOOK-DEL-01-CUSTOMER-DELIVERY",
+        "task_type": "customer_delivery",
+        "x_km": 6.0,
+        "y_km": 1.0,
+        "service_min": 20.0,
+        "earliest_min": 540.0,
+        "latest_min": 690.0,
+        "load_units": 2.0,
+        "load_delta": -2.0,
+        "pair_id": "BOOK-DEL-01-DELIVERY",
+        "pair_role": "delivery",
+        "location_id": "LOC-C01",
+        "booking_id": "BOOK-DEL-01"
+      },
+      {
+        "task_id": "BOOK-DEL-02-SOURCE-PICKUP",
+        "task_type": "supplier_pickup",
+        "x_km": -3.0,
+        "y_km": 1.0,
+        "service_min": 15.0,
+        "earliest_min": 480.0,
+        "latest_min": 610.0,
+        "load_units": 2.0,
+        "load_delta": 2.0,
+        "pair_id": "BOOK-DEL-02-DELIVERY",
+        "pair_role": "pickup",
+        "location_id": "LOC-OWN-B",
+        "booking_id": "BOOK-DEL-02"
+      },
+      {
+        "task_id": "BOOK-DEL-02-CUSTOMER-DELIVERY",
+        "task_type": "customer_delivery",
+        "x_km": -4.0,
+        "y_km": 2.0,
+        "service_min": 20.0,
+        "earliest_min": 540.0,
+        "latest_min": 700.0,
+        "load_units": 2.0,
+        "load_delta": -2.0,
+        "pair_id": "BOOK-DEL-02-DELIVERY",
+        "pair_role": "delivery",
+        "location_id": "LOC-C02",
+        "booking_id": "BOOK-DEL-02"
+      },
+      {
+        "task_id": "BOOK-DEL-03-SOURCE-PICKUP",
+        "task_type": "supplier_pickup",
+        "x_km": 2.0,
+        "y_km": -4.0,
+        "service_min": 15.0,
+        "earliest_min": 480.0,
+        "latest_min": 630.0,
+        "load_units": 2.0,
+        "load_delta": 2.0,
+        "pair_id": "BOOK-DEL-03-DELIVERY",
+        "pair_role": "pickup",
+        "location_id": "LOC-OWN-C",
+        "booking_id": "BOOK-DEL-03"
+      },
+      {
+        "task_id": "BOOK-DEL-03-CUSTOMER-DELIVERY",
+        "task_type": "customer_delivery",
+        "x_km": 2.0,
+        "y_km": -5.0,
+        "service_min": 20.0,
+        "earliest_min": 540.0,
+        "latest_min": 720.0,
+        "load_units": 2.0,
+        "load_delta": -2.0,
+        "pair_id": "BOOK-DEL-03-DELIVERY",
+        "pair_role": "delivery",
+        "location_id": "LOC-C03",
+        "booking_id": "BOOK-DEL-03"
+      },
+      {
+        "task_id": "BOOK-RET-01-CUSTOMER-PICKUP",
+        "task_type": "customer_pickup",
+        "x_km": -2.0,
+        "y_km": 5.0,
+        "service_min": 15.0,
+        "earliest_min": 540.0,
+        "latest_min": 780.0,
+        "load_units": 5.0,
+        "load_delta": 5.0,
+        "pair_id": "BOOK-RET-01-RETURN",
+        "pair_role": "pickup",
+        "location_id": "LOC-C04",
+        "booking_id": "BOOK-RET-01"
+      },
+      {
+        "task_id": "BOOK-RET-01-ASSET-RETURN",
+        "task_type": "supplier_return",
+        "x_km": -3.0,
+        "y_km": 1.0,
+        "service_min": 10.0,
+        "earliest_min": 630.0,
+        "latest_min": 850.0,
+        "load_units": 5.0,
+        "load_delta": -5.0,
+        "pair_id": "BOOK-RET-01-RETURN",
+        "pair_role": "delivery",
+        "location_id": "LOC-OWN-B",
+        "booking_id": "BOOK-RET-01"
+      },
+      {
+        "task_id": "BOOK-RET-02-CUSTOMER-PICKUP",
+        "task_type": "customer_pickup",
+        "x_km": 5.0,
+        "y_km": 4.0,
+        "service_min": 15.0,
+        "earliest_min": 660.0,
+        "latest_min": 900.0,
+        "load_units": 5.0,
+        "load_delta": 5.0,
+        "pair_id": "BOOK-RET-02-RETURN",
+        "pair_role": "pickup",
+        "location_id": "LOC-C05",
+        "booking_id": "BOOK-RET-02"
+      },
+      {
+        "task_id": "BOOK-RET-02-ASSET-RETURN",
+        "task_type": "supplier_return",
+        "x_km": 2.0,
+        "y_km": -4.0,
+        "service_min": 10.0,
+        "earliest_min": 720.0,
+        "latest_min": 960.0,
+        "load_units": 5.0,
+        "load_delta": -5.0,
+        "pair_id": "BOOK-RET-02-RETURN",
+        "pair_role": "delivery",
+        "location_id": "LOC-OWN-C",
+        "booking_id": "BOOK-RET-02"
+      },
+      {
+        "task_id": "BOOK-RET-03-CUSTOMER-PICKUP",
+        "task_type": "customer_pickup",
+        "x_km": -6.0,
+        "y_km": -2.0,
+        "service_min": 15.0,
+        "earliest_min": 600.0,
+        "latest_min": 840.0,
+        "load_units": 2.0,
+        "load_delta": 2.0,
+        "pair_id": "BOOK-RET-03-RETURN",
+        "pair_role": "pickup",
+        "location_id": "LOC-C06",
+        "booking_id": "BOOK-RET-03"
+      },
+      {
+        "task_id": "BOOK-RET-03-ASSET-RETURN",
+        "task_type": "supplier_return",
+        "x_km": 4.0,
+        "y_km": 2.0,
+        "service_min": 10.0,
+        "earliest_min": 720.0,
+        "latest_min": 980.0,
+        "load_units": 2.0,
+        "load_delta": -2.0,
+        "pair_id": "BOOK-RET-03-RETURN",
+        "pair_role": "delivery",
+        "location_id": "LOC-OWN-A",
+        "booking_id": "BOOK-RET-03"
+      }
+    ],
+    "planning_date": "2027-01-05"
+  }
+}

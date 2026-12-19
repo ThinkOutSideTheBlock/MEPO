@@ -1,0 +1,326 @@
+[
+  {
+    "dimension": "demand",
+    "input_value": 0.5,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__demand_0.5",
+    "status": "optimal",
+    "objective_npv_toman": 7459840.219075562,
+    "baseline_npv_no_new_purchase_toman": 7459840.219075562,
+    "incremental_npv_from_new_purchases_toman": 0.0,
+    "new_purchase_units": 0,
+    "total_demand_units": 12,
+    "input_hash": "2281c5e53f003833935ef52a50157400252099e3a7415ebe6d020d1a3258da29",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "demand",
+    "input_value": 1.0,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__demand_1",
+    "status": "optimal",
+    "objective_npv_toman": 7924618.7143872585,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "3395e628e593061953c09f08ac3223ff07951bd883f89e081a7ff2aa4ea67a95",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "demand",
+    "input_value": 1.5,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__demand_1.5",
+    "status": "optimal",
+    "objective_npv_toman": 8010201.860117143,
+    "baseline_npv_no_new_purchase_toman": 7617879.126594147,
+    "incremental_npv_from_new_purchases_toman": 392322.7335229963,
+    "new_purchase_units": 1,
+    "total_demand_units": 33,
+    "input_hash": "44b63fcdb913d54996e1b16a869d2ee89a938e05c490945dfb489483a0637245",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "acquisition_cost",
+    "input_value": 0.8,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__acquisition_cost_0.8",
+    "status": "optimal",
+    "objective_npv_toman": 11524618.714387259,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 3992322.733522998,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "be823721448aa1e0c5e72c6e608fd48ae84c710fa1036537924696a788ab151a",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "acquisition_cost",
+    "input_value": 1.0,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__acquisition_cost_1",
+    "status": "optimal",
+    "objective_npv_toman": 7924618.7143872585,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "d0c566c7f2b272aa8cade3f924fdb0909f9dfc48bb9e5054d0b533f3a822fd1e",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "acquisition_cost",
+    "input_value": 1.2,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__acquisition_cost_1.2",
+    "status": "optimal",
+    "objective_npv_toman": 7532295.98086426,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 0.0,
+    "new_purchase_units": 0,
+    "total_demand_units": 21,
+    "input_hash": "3102a7f317b0a3cd071897f76204ec7777bbfada31265c49eca66f1cc9712a32",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "third_party_posted_price",
+    "input_value": 0.8,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__third_party_posted_price_0.8",
+    "status": "optimal",
+    "objective_npv_toman": 7800225.624969201,
+    "baseline_npv_no_new_purchase_toman": 7407902.891446205,
+    "incremental_npv_from_new_purchases_toman": 392322.7335229963,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "9ac3a9dbd32dc1d4f9aac165d0af8776d51da6c9baffa6e3de85ab8d95d02ebf",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "third_party_posted_price",
+    "input_value": 1.0,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__third_party_posted_price_1",
+    "status": "optimal",
+    "objective_npv_toman": 7924618.7143872585,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "b28254a716a1bc43841a8a088f791a470d518fd352f2ee16c0bc7a389005b81d",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "third_party_posted_price",
+    "input_value": 1.2,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__third_party_posted_price_1.2",
+    "status": "optimal",
+    "objective_npv_toman": 8049011.80380532,
+    "baseline_npv_no_new_purchase_toman": 7656689.07028232,
+    "incremental_npv_from_new_purchases_toman": 392322.73352300003,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "887ce958ca964a622f95f31c393cf6d0edf37953dc558c7d33efe96ab99f6368",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "logistics_cost",
+    "input_value": 0.8,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__logistics_cost_0.8",
+    "status": "optimal",
+    "objective_npv_toman": 8498509.696092976,
+    "baseline_npv_no_new_purchase_toman": 7886936.696294198,
+    "incremental_npv_from_new_purchases_toman": 611572.9997987784,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "28b7aefbdfc9979571409bc00a3d8b9407955baa962245fd24911a8da21bd5bf",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "logistics_cost",
+    "input_value": 1.0,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__logistics_cost_1",
+    "status": "optimal",
+    "objective_npv_toman": 7924618.7143872585,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "2b1b67e576ff95f5d2736a412fb84d64f58ca0066df0db8f2bf1c25688c4b161",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "logistics_cost",
+    "input_value": 1.2,
+    "input_value_type": "multiplier",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__logistics_cost_1.2",
+    "status": "optimal",
+    "objective_npv_toman": 7350727.732681548,
+    "baseline_npv_no_new_purchase_toman": 7177655.265434321,
+    "incremental_npv_from_new_purchases_toman": 173072.4672472272,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "90209373a2474770e14464fa64943ae745178259649e05758f12f5db3fc98954",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "commission_rate",
+    "input_value": 0.1,
+    "input_value_type": "absolute_rate",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.1,
+      "hospital_bed_central": 0.1
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__commission_rate_0.1",
+    "status": "optimal",
+    "objective_npv_toman": 7705616.796397721,
+    "baseline_npv_no_new_purchase_toman": 7313294.062874721,
+    "incremental_npv_from_new_purchases_toman": 392322.73352300003,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "44799362fe07edd692cf5a6263b14bf1967b4e5f7ef80ced0728119aa364158e",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "commission_rate",
+    "input_value": 0.15,
+    "input_value_type": "absolute_rate",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__commission_rate_0.15",
+    "status": "optimal",
+    "objective_npv_toman": 7924618.7143872585,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "accc0a97aea4a31b6bb515cf04ca40bb771bbf7c82d0456c60d45ee5507081a7",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "commission_rate",
+    "input_value": 0.2,
+    "input_value_type": "absolute_rate",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.2,
+      "hospital_bed_central": 0.2
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__commission_rate_0.2",
+    "status": "optimal",
+    "objective_npv_toman": 8143620.632376803,
+    "baseline_npv_no_new_purchase_toman": 7751297.898853799,
+    "incremental_npv_from_new_purchases_toman": 392322.73352300376,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "bcd736436017ef79924b37dacc5f8c6f2e71c6cd6a56112e0533405b594f1de7",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "annual_discount_rate",
+    "input_value": 0.15,
+    "input_value_type": "absolute_rate",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__annual_discount_rate_0.15",
+    "status": "optimal",
+    "objective_npv_toman": 8401238.27859086,
+    "baseline_npv_no_new_purchase_toman": 7598416.889708585,
+    "incremental_npv_from_new_purchases_toman": 802821.3888822747,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "3069efb90f70600c8e8b3a649adf44d61e071d13ffadb24334a85ab8049901dd",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "annual_discount_rate",
+    "input_value": 0.3,
+    "input_value_type": "absolute_rate",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__annual_discount_rate_0.3",
+    "status": "optimal",
+    "objective_npv_toman": 7924618.7143872585,
+    "baseline_npv_no_new_purchase_toman": 7532295.98086426,
+    "incremental_npv_from_new_purchases_toman": 392322.73352299817,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "f619971c97056d69956105fa670dcf24961c5b07ff7bae3fc8d2d47a1464d475",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  },
+  {
+    "dimension": "annual_discount_rate",
+    "input_value": 0.45,
+    "input_value_type": "absolute_rate",
+    "commission_rates_by_segment": {
+      "bilirubin_central": 0.15,
+      "hospital_bed_central": 0.15
+    },
+    "scenario_id": "synthetic_90_day_owned_vs_marketplace_portfolio__annual_discount_rate_0.45",
+    "status": "optimal",
+    "objective_npv_toman": 7510351.4135658555,
+    "baseline_npv_no_new_purchase_toman": 7474196.122936195,
+    "incremental_npv_from_new_purchases_toman": 36155.29062966071,
+    "new_purchase_units": 1,
+    "total_demand_units": 21,
+    "input_hash": "285979d7c7d0cd30aaee36c5f3efa595d5fcd3b3b71af957c05c603df009bb16",
+    "assumption_notice": "one-factor scenario shock; not a forecast or platform-controlled supplier price"
+  }
+]

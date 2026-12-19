@@ -1,0 +1,29 @@
+BOOKING FEASIBILITY
+Requests evaluated: 20
+Feasible selected listings: 16
+Needs resolution / rejected: 4
+  REQ-002: asset_calendar_conflict:EX-002
+  REQ-010: asset_not_verified
+  REQ-018: technical_capability_mismatch
+  REQ-019: asset_calendar_conflict:EX-001
+Rate-card validation: {'valid': True, 'max_days_checked': 60, 'categories_checked': 3, 'run_metadata': {'model_name': 'owned_rate_card_validation', 'model_version': '0.1-G', 'optimality_scope': 'exhaustive_integer_duration_validation_over_configured_categories_and_regions', 'assumptions': ['marginal rates are finite, non-negative and non-increasing', 'total price is non-decreasing and average daily price is non-increasing'], 'limitations': ['validation establishes mathematical monotonicity, not market-optimal pricing'], 'input_contract_version': '0.1-G', 'input_hash': 'ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873', 'config_hash': 'ed31af3e61e17914c07674d8b453cfd06bff2b604527754e4c9838e85378f873', 'solver_name': None, 'solver_version': None, 'termination_status': None, 'solver_gap': None, 'time_limit_seconds': None, 'random_seed': None}}
+
+EXAMPLE QUOTES / UNIT ECONOMICS (synthetic Toman values)
+Owned quote: 1561600
+Third-party quote: 1500000
+Third-party illustrative management contribution: 219200
+Owned illustrative management contribution: 1500307
+WARNING: these figures are not economically comparable; owned-asset lifecycle costs are incomplete.
+
+LOGISTICS TASK GENERATION — 2027-01-05
+Confirmed rentals converted to daily tasks: 12 tasks
+
+LOGISTICS VRPTW
+Status: optimal
+Solver message: Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Objective (Toman): 893882.3
+MILP gap: 0.0
+  VEH-01: 12 stops, 62.1941 km, 149.2658 min
+   -> BOOK-DEL-02-SOURCE-PICKUP -> BOOK-DEL-01-SOURCE-PICKUP -> BOOK-DEL-01-CUSTOMER-DELIVERY -> BOOK-DEL-03-SOURCE-PICKUP -> BOOK-DEL-03-CUSTOMER-DELIVERY -> BOOK-RET-03-CUSTOMER-PICKUP -> BOOK-DEL-02-CUSTOMER-DELIVERY -> BOOK-RET-01-CUSTOMER-PICKUP -> BOOK-RET-01-ASSET-RETURN -> BOOK-RET-02-CUSTOMER-PICKUP -> BOOK-RET-03-ASSET-RETURN -> BOOK-RET-02-ASSET-RETURN
+
+Wrote /mnt/data/MEPO_0.1-G/outputs/demo_results.json

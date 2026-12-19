@@ -1,0 +1,7 @@
+﻿booking_id,asset_id,customer_location_id,rental_start,rental_end,status,source_pickup_earliest_min,source_pickup_latest_min,delivery_earliest_min,delivery_latest_min,source_pickup_service_min,delivery_service_min,route_load_units,customer_pickup_earliest_min,customer_pickup_latest_min,asset_return_earliest_min,asset_return_latest_min,customer_pickup_service_min,asset_return_service_min
+BOOK-DEL-01,AST-002,LOC-C01,2027-01-05T09:00:00,2027-01-10T09:00:00,confirmed,480,600,540,690,15,20,2.0,,,,,,
+BOOK-DEL-02,AST-003,LOC-C02,2027-01-05T10:00:00,2027-01-12T10:00:00,confirmed,480,610,540,700,15,20,2.0,,,,,,
+BOOK-DEL-03,AST-004,LOC-C03,2027-01-05T11:00:00,2027-01-17T11:00:00,confirmed,480,630,540,720,15,20,2.0,,,,,,
+BOOK-RET-01,AST-007,LOC-C04,2026-12-31T09:00:00,2027-01-05T10:00:00,confirmed,,,,,,,5.0,540,780,630,850,15,10
+BOOK-RET-02,AST-008,LOC-C05,2026-12-29T12:00:00,2027-01-05T12:00:00,confirmed,,,,,,,5.0,660,900,720,960,15,10
+BOOK-RET-03,AST-005,LOC-C06,2027-01-01T13:00:00,2027-01-05T13:00:00,confirmed,,,,,,,2.0,600,840,720,980,15,10

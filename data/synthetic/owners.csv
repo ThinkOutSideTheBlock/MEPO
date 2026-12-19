@@ -1,0 +1,5 @@
+﻿owner_id,owner_type,verification_status,home_location_id,active
+OWN-PLATFORM,platform,verified,DEPOT,1
+OWN-A,independent,verified,LOC-OWN-A,1
+OWN-B,independent,verified,LOC-OWN-B,1
+OWN-C,independent,verified,LOC-OWN-C,1

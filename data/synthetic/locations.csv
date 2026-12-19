@@ -1,0 +1,21 @@
+﻿location_id,label,x_km,y_km,region
+DEPOT,Platform depot,0.0,0.0,central
+LOC-OWN-A,Owner A location,4.0,2.0,east
+LOC-OWN-B,Owner B location,-3.0,1.0,west
+LOC-OWN-C,Owner C location,2.0,-4.0,south
+LOC-C01,LOC-C01,6.0,1.0,east
+LOC-C02,LOC-C02,-4.0,2.0,west
+LOC-C03,LOC-C03,2.0,-5.0,south
+LOC-C04,LOC-C04,-2.0,5.0,north
+LOC-C05,LOC-C05,5.0,4.0,east
+LOC-C06,LOC-C06,-6.0,-2.0,west
+LOC-C07,LOC-C07,1.0,-3.0,south
+LOC-C08,LOC-C08,3.0,6.0,north
+LOC-C09,LOC-C09,-1.0,-6.0,south
+LOC-C10,LOC-C10,7.0,-2.0,east
+LOC-C11,LOC-C11,-5.0,5.0,west
+LOC-C12,LOC-C12,4.0,-6.0,south
+LOC-C13,LOC-C13,0.0,7.0,north
+LOC-C14,LOC-C14,-7.0,1.0,west
+LOC-C15,LOC-C15,6.0,6.0,north
+LOC-C16,LOC-C16,-2.0,-4.0,south

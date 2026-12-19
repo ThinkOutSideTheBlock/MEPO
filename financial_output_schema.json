@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mepo/financial_output_schema.json",
+  "title": "MEPO 0.1-G Management Contribution Output Contract",
+  "type": "object",
+  "required": [
+    "commission_base_treatment",
+    "delivery_fee_treatment",
+    "deposit_treatment",
+    "refund_treatment",
+    "tax_treatment",
+    "chargeback_treatment",
+    "contribution_measure",
+    "economic_comparison_valid",
+    "economic_comparison_status",
+    "lifecycle_inputs_present",
+    "payment_cost_rate",
+    "payment_fee_base_toman",
+    "payment_fee_base",
+    "lifecycle_inputs_applicability",
+    "commission_base_adjustment_policy",
+    "delivery_fee_revenue_toman",
+    "delivery_fee_cost_expense_toman",
+    "delivery_fee_net_pass_through_variance_toman",
+    "run_metadata",
+    "payment_processor_fee_rate"
+  ],
+  "properties": {
+    "commission_base_treatment": {
+      "const": "gross_equipment_rental"
+    },
+    "delivery_fee_treatment": {
+      "enum": [
+        "gross_principal",
+        "net_pass_through"
+      ]
+    },
+    "deposit_treatment": {
+      "const": "liability_excluded_from_gmv"
+    },
+    "refund_treatment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tax_treatment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chargeback_treatment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contribution_measure": {
+      "const": "management_contribution_not_ifrs_revenue"
+    },
+    "economic_comparison_valid": {
+      "const": false
+    },
+    "economic_comparison_status": {
+      "const": "illustrative_arithmetic_not_economic_comparison"
+    },
+    "payment_cost_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "payment_fee_base_toman": {
+      "type": "number",
+      "minimum": 0
+    },
+    "payment_fee_base": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_inputs_applicability": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_inputs_present": {
+      "type": "object",
+      "required": [
+        "acquisition_cost_toman",
+        "useful_life_years",
+        "residual_value_toman",
+        "discount_rate",
+        "maintenance_annual_toman",
+        "idle_fraction",
+        "insurance_annual_toman",
+        "repair_distribution",
+        "downtime_fraction",
+        "replacement_cycle_years"
+      ],
+      "properties": {
+        "acquisition_cost_toman": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "useful_life_years": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "residual_value_toman": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "discount_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maintenance_annual_toman": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "idle_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "insurance_annual_toman": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "repair_distribution": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "downtime_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "replacement_cycle_years": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "commission_base_adjustment_policy": {
+      "const": "no_discount_tax_refund_or_chargeback_adjustments_in_synthetic_0_1_f"
+    },
+    "payment_processor_fee_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "delivery_fee_revenue_toman": {
+      "type": "number",
+      "minimum": 0
+    },
+    "delivery_fee_cost_expense_toman": {
+      "type": "number",
+      "minimum": 0
+    },
+    "delivery_fee_net_pass_through_variance_toman": {
+      "type": "number"
+    },
+    "run_metadata": {
+      "type": "object",
+      "required": [
+        "model_name",
+        "model_version",
+        "optimality_scope",
+        "assumptions",
+        "limitations",
+        "input_contract_version",
+        "input_hash",
+        "config_hash"
+      ],
+      "properties": {
+        "model_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "optimality_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_contract_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "config_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "solver_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "solver_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "termination_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "solver_gap": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "time_limit_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
