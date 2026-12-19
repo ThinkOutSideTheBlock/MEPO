@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "enum": [
+        "overall",
+        "equipment_category_location"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "equipment_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Category"
+    },
+    "location_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Id"
+    },
+    "choice_sets": {
+      "minimum": 1,
+      "title": "Choice Sets",
+      "type": "integer"
+    },
+    "observed_owned_share": {
+      "ge": 0,
+      "le": 1,
+      "title": "Observed Owned Share",
+      "type": "number"
+    },
+    "observed_third_party_share": {
+      "ge": 0,
+      "le": 1,
+      "title": "Observed Third Party Share",
+      "type": "number"
+    },
+    "observed_no_purchase_share": {
+      "ge": 0,
+      "le": 1,
+      "title": "Observed No Purchase Share",
+      "type": "number"
+    },
+    "predicted_owned_share": {
+      "ge": 0,
+      "le": 1,
+      "title": "Predicted Owned Share",
+      "type": "number"
+    },
+    "predicted_third_party_share": {
+      "ge": 0,
+      "le": 1,
+      "title": "Predicted Third Party Share",
+      "type": "number"
+    },
+    "predicted_no_purchase_share": {
+      "ge": 0,
+      "le": 1,
+      "title": "Predicted No Purchase Share",
+      "type": "number"
+    }
+  },
+  "required": [
+    "scope",
+    "choice_sets",
+    "observed_owned_share",
+    "observed_third_party_share",
+    "observed_no_purchase_share",
+    "predicted_owned_share",
+    "predicted_third_party_share",
+    "predicted_no_purchase_share"
+  ],
+  "title": "ChoiceShareSummary",
+  "type": "object"
+}

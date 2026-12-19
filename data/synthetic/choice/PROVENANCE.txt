@@ -1,0 +1,7 @@
+SYNTHETIC DATA ONLY
+seed=20261220
+choice_sets=1800
+exposure_rows=5402
+no_purchase_choice_sets=310
+true_coefficients={'listing_option_intercept': 1.35, 'quoted_total_100k_toman': -0.06, 'refundable_deposit_100k_toman': -0.025, 'expected_delivery_days': -0.12, 'displayed_rank_position': -0.18, 'is_third_party': -0.22, 'availability_confirmed': 0.42, 'quality_verified': 0.32}
+No generated value is an empirical market estimate.

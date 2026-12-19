@@ -1,0 +1,94 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "choice_set_id": {
+      "title": "Choice Set Id",
+      "type": "string"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "alternative_type": {
+      "enum": [
+        "listing",
+        "no_purchase"
+      ],
+      "title": "Alternative Type",
+      "type": "string"
+    },
+    "listing_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Listing Id"
+    },
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "channel": {
+      "anyOf": [
+        {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel"
+    },
+    "observed_chosen": {
+      "title": "Observed Chosen",
+      "type": "boolean"
+    },
+    "predicted_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Predicted Probability",
+      "type": "number"
+    },
+    "decision_resolution": {
+      "enum": [
+        "selected",
+        "no_purchase"
+      ],
+      "title": "Decision Resolution",
+      "type": "string"
+    }
+  },
+  "required": [
+    "choice_set_id",
+    "alternative_type",
+    "equipment_category",
+    "location_id",
+    "observed_chosen",
+    "predicted_probability",
+    "decision_resolution"
+  ],
+  "title": "ChoiceAlternativeProbability",
+  "type": "object"
+}

@@ -78,11 +78,20 @@ def test_estimation_json_schemas_match_canonical_pydantic_contracts():
     from mepo.estimation.demand import MonthlyDemandEstimate
     from mepo.estimation.duration import KaplanMeierStep, RentalDurationEstimate
     from mepo.estimation.results import EstimationRunReport
+    from mepo.estimation.choice import (
+        ChoiceAlternativeProbability, ChoiceCoefficientEstimate, ChoiceEstimationOutput,
+        ChoiceFitReport, ChoiceShareSummary,
+    )
     models.update({
         "monthly_demand_estimate.schema.json": MonthlyDemandEstimate,
         "kaplan_meier_step.schema.json": KaplanMeierStep,
         "rental_duration_estimate.schema.json": RentalDurationEstimate,
         "estimation_run_report.schema.json": EstimationRunReport,
+        "choice_fit_report.schema.json": ChoiceFitReport,
+        "choice_coefficient_estimate.schema.json": ChoiceCoefficientEstimate,
+        "choice_alternative_probability.schema.json": ChoiceAlternativeProbability,
+        "choice_share_summary.schema.json": ChoiceShareSummary,
+        "choice_estimation_output.schema.json": ChoiceEstimationOutput,
     })
     for filename, model in models.items():
         stored = json.loads((ROOT / "schemas/estimation" / filename).read_text(encoding="utf-8"))

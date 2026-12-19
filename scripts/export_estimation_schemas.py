@@ -15,6 +15,10 @@ from mepo.estimation.contracts import (
 from mepo.estimation.demand import MonthlyDemandEstimate
 from mepo.estimation.duration import KaplanMeierStep, RentalDurationEstimate
 from mepo.estimation.results import EstimationRunReport
+from mepo.estimation.choice import (
+    ChoiceAlternativeProbability, ChoiceCoefficientEstimate, ChoiceEstimationOutput,
+    ChoiceFitReport, ChoiceShareSummary,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "schemas" / "estimation"
@@ -40,6 +44,11 @@ MODELS = {
     "kaplan_meier_step.schema.json": KaplanMeierStep,
     "rental_duration_estimate.schema.json": RentalDurationEstimate,
     "estimation_run_report.schema.json": EstimationRunReport,
+    "choice_fit_report.schema.json": ChoiceFitReport,
+    "choice_coefficient_estimate.schema.json": ChoiceCoefficientEstimate,
+    "choice_alternative_probability.schema.json": ChoiceAlternativeProbability,
+    "choice_share_summary.schema.json": ChoiceShareSummary,
+    "choice_estimation_output.schema.json": ChoiceEstimationOutput,
 }
 
 

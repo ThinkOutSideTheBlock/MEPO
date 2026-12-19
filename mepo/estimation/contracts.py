@@ -141,12 +141,14 @@ class RentalDurationRecord(EstimationRecord):
 class ListingExposureRecord(EstimationRecord):
     """One row per listing alternative shown in a customer decision set.
 
-    Needed for future customer-choice and price-elasticity estimation. A row is
-    an exposure, not a click or a booking.
+    Input for observational customer listing-choice estimation. A row is an
+    exposure, not a click or a booking.
     """
 
     choice_set_id: str = Field(min_length=1)
+    request_id: str | None = None
     customer_anon_id: str | None = None
+    decision_resolution: Literal["selected", "no_purchase", "pending", "unknown"] = "unknown"
     exposed_at: datetime
     equipment_category: str = Field(min_length=1)
     location_id: str = Field(min_length=1)
@@ -177,6 +179,8 @@ class ListingExposureRecord(EstimationRecord):
     def validate_exposure(self):
         if self.chosen and not self.displayed:
             raise ValueError("a listing cannot be chosen unless it was displayed")
+        if self.chosen and self.decision_resolution != "selected":
+            raise ValueError("a chosen listing requires decision_resolution='selected'")
         if abs(self.quoted_total_toman - (self.quoted_rental_amount_toman + self.quoted_delivery_fee_toman + self.platform_service_fee_toman)) > 0.01:
             raise ValueError("quoted_total_toman must reconcile to rental plus delivery fee")
         return self
@@ -306,7 +310,7 @@ def validate_unique_ids(records: list[BaseModel], field_name: str) -> None:
 
 
 def validate_choice_sets(records: list[ListingExposureRecord]) -> None:
-    """Validate decision-set integrity for future discrete-choice models."""
+    """Validate decision-set integrity for listing-choice estimation."""
     grouped: dict[str, list[ListingExposureRecord]] = {}
     for record in records:
         grouped.setdefault(record.choice_set_id, []).append(record)
@@ -321,16 +325,27 @@ def validate_choice_sets(records: list[ListingExposureRecord]) -> None:
                 f"choice set {choice_set_id} contains an unshown alternative; "
                 "only actually displayed listings belong in a choice set"
             )
-        if sum(1 for row in alternatives if row.chosen) > 1:
+        chosen_count = sum(1 for row in alternatives if row.chosen)
+        if chosen_count > 1:
             raise ValueError(f"choice set {choice_set_id} has more than one selected listing")
+        resolutions = {row.decision_resolution for row in alternatives}
+        if len(resolutions) != 1:
+            raise ValueError(f"choice set {choice_set_id} has inconsistent decision_resolution values")
+        resolution = next(iter(resolutions))
+        if resolution == "selected" and chosen_count != 1:
+            raise ValueError(f"choice set {choice_set_id} is marked selected but has no unique chosen listing")
+        if resolution != "selected" and chosen_count != 0:
+            raise ValueError(f"choice set {choice_set_id} has a chosen listing but is not resolved as selected")
         # Alternatives in one decision set must refer to the same customer
         # intent and decision moment; otherwise the choice-set likelihood is invalid.
         first = alternatives[0]
-        common = (first.customer_anon_id, first.exposed_at, first.equipment_category,
-                  first.location_id, first.requested_start_at, first.requested_duration_days)
+        common = (first.request_id, first.customer_anon_id, first.decision_resolution, first.exposed_at,
+                  first.equipment_category, first.location_id, first.requested_start_at,
+                  first.requested_duration_days)
         for row in alternatives[1:]:
-            signature = (row.customer_anon_id, row.exposed_at, row.equipment_category,
-                         row.location_id, row.requested_start_at, row.requested_duration_days)
+            signature = (row.request_id, row.customer_anon_id, row.decision_resolution, row.exposed_at,
+                         row.equipment_category, row.location_id, row.requested_start_at,
+                         row.requested_duration_days)
             if signature != common:
                 raise ValueError(f"choice set {choice_set_id} mixes different customer intents or exposure moments")
         ranks = [row.displayed_rank for row in alternatives if row.displayed]

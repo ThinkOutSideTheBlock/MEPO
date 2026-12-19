@@ -24,3 +24,11 @@
 - Required full segment-month coverage rows, including zero-request months, to prevent missing exports being read as zero demand.
 - Added competing-event handling for lost/written-off rentals, common supported RMST horizons, and provenance consistency checks.
 - Synthetic data remain software-validation fixtures, not market evidence.
+
+## 0.5.0 — Customer Listing Choice Estimation
+
+- Added explicit `decision_resolution` (`selected`, `no_purchase`, `pending`, `unknown`) and optional `request_id` to listing-exposure records. Choice-set validation requires a unique selected alternative for selected sets and no selected alternative for other resolutions.
+- Added a pooled multinomial-logit estimator with an explicit no-purchase alternative; pending/unknown choice sets are excluded rather than misclassified.
+- Added coefficients, odds ratios and model-based confidence intervals, fit statistics, predicted alternative probabilities, and observed/predicted owned, third-party and no-purchase shares overall and by category/location.
+- Added synthetic exposure generation, an estimation demo, a reusable CSV CLI, five JSON Schemas and model acceptance tests.
+- Documented the IIA, common-coefficient, non-causal, rank-endogeneity, selective-exposure and independent-choice-set limitations. Synthetic results remain software-validation fixtures, not market evidence.

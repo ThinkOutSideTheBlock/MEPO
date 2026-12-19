@@ -61,7 +61,8 @@ def test_rental_duration_active_episode_requires_censoring_cutoff():
 
 def exposure(**overrides):
     payload = {
-        "choice_set_id": "CS-1", "exposed_at": datetime(2026, 1, 1, tzinfo=TZ),
+        "choice_set_id": "CS-1", "decision_resolution": "selected",
+        "exposed_at": datetime(2026, 1, 1, tzinfo=TZ),
         "equipment_category": "bilirubin_device", "location_id": "central",
         "listing_id": "L-1", "channel": "owned_listing", "displayed": True, "chosen": True,
         "displayed_rank": 1, "quoted_rental_amount_toman": 300000,

@@ -1,11 +1,23 @@
 {
   "additionalProperties": false,
-  "description": "One row per listing alternative shown in a customer decision set.\n\nNeeded for future customer-choice and price-elasticity estimation. A row is\nan exposure, not a click or a booking.",
+  "description": "One row per listing alternative shown in a customer decision set.\n\nInput for observational customer listing-choice estimation. A row is an\nexposure, not a click or a booking.",
   "properties": {
     "choice_set_id": {
       "minLength": 1,
       "title": "Choice Set Id",
       "type": "string"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
     },
     "customer_anon_id": {
       "anyOf": [
@@ -18,6 +30,17 @@
       ],
       "default": null,
       "title": "Customer Anon Id"
+    },
+    "decision_resolution": {
+      "default": "unknown",
+      "enum": [
+        "selected",
+        "no_purchase",
+        "pending",
+        "unknown"
+      ],
+      "title": "Decision Resolution",
+      "type": "string"
     },
     "exposed_at": {
       "format": "date-time",

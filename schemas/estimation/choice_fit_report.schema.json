@@ -1,0 +1,339 @@
+{
+  "$defs": {
+    "ChoiceCoefficientEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "coefficient": {
+          "title": "Coefficient",
+          "type": "number"
+        },
+        "standard_error": {
+          "ge": 0,
+          "title": "Standard Error",
+          "type": "number"
+        },
+        "z_statistic": {
+          "title": "Z Statistic",
+          "type": "number"
+        },
+        "p_value": {
+          "ge": 0,
+          "le": 1,
+          "title": "P Value",
+          "type": "number"
+        },
+        "odds_ratio": {
+          "gt": 0,
+          "title": "Odds Ratio",
+          "type": "number"
+        },
+        "odds_ratio_ci_95_low": {
+          "gt": 0,
+          "title": "Odds Ratio Ci 95 Low",
+          "type": "number"
+        },
+        "odds_ratio_ci_95_high": {
+          "gt": 0,
+          "title": "Odds Ratio Ci 95 High",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "label",
+        "unit",
+        "coefficient",
+        "standard_error",
+        "z_statistic",
+        "p_value",
+        "odds_ratio",
+        "odds_ratio_ci_95_low",
+        "odds_ratio_ci_95_high"
+      ],
+      "title": "ChoiceCoefficientEstimate",
+      "type": "object"
+    },
+    "ChoiceShareSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "equipment_category_location"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "choice_sets": {
+          "minimum": 1,
+          "title": "Choice Sets",
+          "type": "integer"
+        },
+        "observed_owned_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed Owned Share",
+          "type": "number"
+        },
+        "observed_third_party_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed Third Party Share",
+          "type": "number"
+        },
+        "observed_no_purchase_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed No Purchase Share",
+          "type": "number"
+        },
+        "predicted_owned_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Owned Share",
+          "type": "number"
+        },
+        "predicted_third_party_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Third Party Share",
+          "type": "number"
+        },
+        "predicted_no_purchase_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted No Purchase Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scope",
+        "choice_sets",
+        "observed_owned_share",
+        "observed_third_party_share",
+        "observed_no_purchase_share",
+        "predicted_owned_share",
+        "predicted_third_party_share",
+        "predicted_no_purchase_share"
+      ],
+      "title": "ChoiceShareSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_name": {
+      "default": "pooled_multinomial_logit_listing_choice_with_no_purchase",
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "default": "0.5.0",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "data_provenance": {
+      "default": "unspecified",
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed",
+        "unspecified"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "default": "Provenance must be supplied by the experiment owner.",
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "input_data_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Data Sha256",
+      "type": "string"
+    },
+    "config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "independence_unit": {
+      "default": "choice_set_id",
+      "title": "Independence Unit",
+      "type": "string"
+    },
+    "choice_sets_received": {
+      "minimum": 1,
+      "title": "Choice Sets Received",
+      "type": "integer"
+    },
+    "choice_sets_used": {
+      "minimum": 1,
+      "title": "Choice Sets Used",
+      "type": "integer"
+    },
+    "pending_choice_sets_excluded": {
+      "minimum": 0,
+      "title": "Pending Choice Sets Excluded",
+      "type": "integer"
+    },
+    "unknown_choice_sets_excluded": {
+      "minimum": 0,
+      "title": "Unknown Choice Sets Excluded",
+      "type": "integer"
+    },
+    "listing_alternatives_used": {
+      "minimum": 1,
+      "title": "Listing Alternatives Used",
+      "type": "integer"
+    },
+    "selected_listing_count": {
+      "minimum": 1,
+      "title": "Selected Listing Count",
+      "type": "integer"
+    },
+    "no_purchase_count": {
+      "minimum": 1,
+      "title": "No Purchase Count",
+      "type": "integer"
+    },
+    "mean_displayed_alternatives": {
+      "gt": 0,
+      "title": "Mean Displayed Alternatives",
+      "type": "number"
+    },
+    "features_used": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Features Used",
+      "type": "array"
+    },
+    "features_dropped": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Features Dropped",
+      "type": "array"
+    },
+    "coefficients": {
+      "items": {
+        "$ref": "#/$defs/ChoiceCoefficientEstimate"
+      },
+      "title": "Coefficients",
+      "type": "array"
+    },
+    "log_likelihood": {
+      "title": "Log Likelihood",
+      "type": "number"
+    },
+    "null_log_likelihood": {
+      "title": "Null Log Likelihood",
+      "type": "number"
+    },
+    "mcfadden_pseudo_r_squared": {
+      "title": "Mcfadden Pseudo R Squared",
+      "type": "number"
+    },
+    "aic": {
+      "title": "Aic",
+      "type": "number"
+    },
+    "bic": {
+      "title": "Bic",
+      "type": "number"
+    },
+    "optimizer_converged": {
+      "title": "Optimizer Converged",
+      "type": "boolean"
+    },
+    "optimizer_message": {
+      "title": "Optimizer Message",
+      "type": "string"
+    },
+    "optimizer_iterations": {
+      "minimum": 0,
+      "title": "Optimizer Iterations",
+      "type": "integer"
+    },
+    "overall_shares": {
+      "$ref": "#/$defs/ChoiceShareSummary"
+    },
+    "segment_shares": {
+      "items": {
+        "$ref": "#/$defs/ChoiceShareSummary"
+      },
+      "title": "Segment Shares",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "input_data_sha256",
+    "config_sha256",
+    "choice_sets_received",
+    "choice_sets_used",
+    "pending_choice_sets_excluded",
+    "unknown_choice_sets_excluded",
+    "listing_alternatives_used",
+    "selected_listing_count",
+    "no_purchase_count",
+    "mean_displayed_alternatives",
+    "features_used",
+    "coefficients",
+    "log_likelihood",
+    "null_log_likelihood",
+    "mcfadden_pseudo_r_squared",
+    "aic",
+    "bic",
+    "optimizer_converged",
+    "optimizer_message",
+    "optimizer_iterations",
+    "overall_shares"
+  ],
+  "title": "ChoiceFitReport",
+  "type": "object"
+}

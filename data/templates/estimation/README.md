@@ -8,4 +8,4 @@ Do not put names, phone numbers, exact home addresses, national IDs or clinical 
 
 Financial transaction rows must populate `transaction_role` (`cash_movement`, `settlement_allocation`, `revenue_recognition`, `cost_recognition`, or `adjustment`). Do not represent a commission allocation as an additional cash inflow if it is already retained from a gross customer receipt. The role records source semantics; it does not automatically make an IFRS/GAAP principal-agent judgment.
 
-For a Persian field-by-field handoff to the data collection team, see `docs/MEPO_0.4_TEAM_DATA_HANDOFF_FA.md`.
+For `listing_exposures.csv`, the current MEPO 0.5 contract requires an explicit `decision_resolution` value (`selected`, `no_purchase`, `pending`, or `unknown`) repeated across every row in the choice set. Never infer `no_purchase` from missing follow-up. Link `request_id` where possible. See `docs/MEPO_0.5_CHOICE_ESTIMATION.md` and the Persian field-by-field handoff `docs/MEPO_0.4_TEAM_DATA_HANDOFF_FA.md`.

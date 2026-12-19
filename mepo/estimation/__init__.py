@@ -22,6 +22,14 @@ from .contracts import (
 )
 from .demand import MonthlyDemandEstimate, estimate_monthly_demand, coverage_map_from_records
 from .duration import RentalDurationEstimate, grouped_kaplan_meier, kaplan_meier
+from .choice import (
+    ChoiceAlternativeProbability,
+    ChoiceCoefficientEstimate,
+    ChoiceEstimationOutput,
+    ChoiceFitReport,
+    ChoiceShareSummary,
+    estimate_listing_choice,
+)
 
 __all__ = [
     "AssetRegistryRecord", "CostEventRecord", "DemandRequestRecord",
@@ -33,6 +41,8 @@ __all__ = [
     "RentalDurationRecord", "MonthlyDemandEstimate", "RentalDurationEstimate",
     "estimate_monthly_demand", "coverage_map_from_records", "kaplan_meier", "grouped_kaplan_meier",
     "validate_choice_sets", "validate_unique_ids", "EstimationRunReport",
+    "ChoiceAlternativeProbability", "ChoiceCoefficientEstimate", "ChoiceEstimationOutput",
+    "ChoiceFitReport", "ChoiceShareSummary", "estimate_listing_choice",
     "load_p0_dataset", "run_baseline_estimators",
 ]
 

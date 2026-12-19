@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current baseline:** 0.4.0.
+**Current baseline:** 0.5.0.
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -17,9 +17,11 @@ MEPO helps a medical-equipment rental business decide **what equipment to own, h
 
 ## What the current model solves
 
-Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, it chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
+Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome.
 
-This is conditional on supplied inputs. The portfolio model still does **not** infer channel choice, supplier response, or how buying more owned equipment changes the channel mix. The 0.4 estimation layer adds descriptive demand and rental-duration estimates, but not seasonal forecasts, causal stockout correction, customer choice or supplier response.
+Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, the portfolio model chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
+
+This is conditional on supplied inputs. The portfolio model still does **not** infer supplier response, or how buying more owned equipment changes the channel mix. The 0.5 choice model estimates observational preference associations; it is not causal price elasticity and does not correct for endogenous prices, selective exposure, or ranking policy.
 
 ## What the completed framework is intended to solve
 
@@ -63,6 +65,7 @@ python -m examples.portfolio.run_toy_portfolio
 python -m examples.portfolio.run_toy_sensitivity
 python -m examples.estimation.generate_synthetic_estimation_data
 python -m examples.estimation.run_synthetic_estimators
+python -m examples.estimation.run_synthetic_choice_estimator
 # After the team prepares a de-identified P0 batch:
 python -m examples.estimation.validate_real_data --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json
 python -m examples.estimation.run_real_data_estimators --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json --output-dir /path/to/estimation-results
@@ -71,9 +74,9 @@ python -m pytest -q
 pytest -q
 ```
 
-## MEPO 0.4 estimation baseline
+## MEPO 0.4–0.5 estimation baseline
 
-The current estimation layer reports descriptive demand rates and Kaplan-Meier rental-duration summaries. It does not yet estimate seasonal demand forecasts, causal stockout effects, customer choice, price elasticity, or supplier response. For real data, follow `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md` and the Persian team handoff `docs/MEPO_0.4_TEAM_DATA_HANDOFF_FA.md`; start with the seven P0 templates under `data/templates/estimation/`.
+The estimation layer reports descriptive demand rates, Kaplan-Meier rental-duration summaries, and an observational listing-choice model with a no-purchase alternative. The choice estimator uses actual exposure records; it excludes pending/unknown decision sets and requires explicit resolution status. It does not estimate causal price elasticity, correct endogenous prices or selective exposure, or model supplier response. For real data, follow `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.5_CHOICE_ESTIMATION.md`, and the Persian team handoff `docs/MEPO_0.4_TEAM_DATA_HANDOFF_FA.md`.
 
 ## Evidence and decision-readiness warning
 

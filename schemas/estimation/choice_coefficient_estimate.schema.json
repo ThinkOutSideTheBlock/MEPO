@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "feature": {
+      "title": "Feature",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "coefficient": {
+      "title": "Coefficient",
+      "type": "number"
+    },
+    "standard_error": {
+      "ge": 0,
+      "title": "Standard Error",
+      "type": "number"
+    },
+    "z_statistic": {
+      "title": "Z Statistic",
+      "type": "number"
+    },
+    "p_value": {
+      "ge": 0,
+      "le": 1,
+      "title": "P Value",
+      "type": "number"
+    },
+    "odds_ratio": {
+      "gt": 0,
+      "title": "Odds Ratio",
+      "type": "number"
+    },
+    "odds_ratio_ci_95_low": {
+      "gt": 0,
+      "title": "Odds Ratio Ci 95 Low",
+      "type": "number"
+    },
+    "odds_ratio_ci_95_high": {
+      "gt": 0,
+      "title": "Odds Ratio Ci 95 High",
+      "type": "number"
+    }
+  },
+  "required": [
+    "feature",
+    "label",
+    "unit",
+    "coefficient",
+    "standard_error",
+    "z_statistic",
+    "p_value",
+    "odds_ratio",
+    "odds_ratio_ci_95_low",
+    "odds_ratio_ci_95_high"
+  ],
+  "title": "ChoiceCoefficientEstimate",
+  "type": "object"
+}

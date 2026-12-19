@@ -27,7 +27,7 @@ Then collect the following if records exist:
 | P1 | `asset_service_events_template.csv` | Maintenance/repair downtime and reliability |
 | P1 | `logistics_legs_template.csv` | Actual delivery and collection time, distance and cost |
 | P1 | `purchase_quotes_template.csv` | Real acquisition/setup quotes and procurement lead times |
-| P2 | `listing_exposures_template.csv` | Customer choice sets, price elasticity and listing preference |
+| P2 | `listing_exposures_template.csv` | Customer choice sets and observational price/listing preference associations (not causal elasticity) |
 | P2 | `location_zones_template.csv` | Geographic aggregation without exposing customer addresses |
 | P2 | `travel_time_matrix_template.csv` | Road-network rather than straight-line routing impedance |
 | P2 | `logistics_capacity_template.csv` | Owned/contracted vehicle and driver capacity/costs |
@@ -123,13 +123,15 @@ One row per physical leg. Delivery and collection are separate observations. Use
 
 One row per vendor quote/model/location/date. Capture equipment price, setup, delivery/installation, lead time, warranty, quote validity and expected life/residual only when the vendor or asset team supplied them.
 
-### 2.13 `listing_exposures_template.csv` — for later customer-choice work
+### 2.13 `listing_exposures_template.csv` — for MEPO 0.5 listing-choice estimation
 
 One row per alternative listing actually shown in a single customer decision set. All alternatives in the same `choice_set_id` belong to one comparison opportunity. Mark the selected listing with `chosen=true`; if the customer selected none, all alternatives are `chosen=false`.
 
-`quoted_total_toman` is rental + delivery + platform service fee, excluding the separately recorded refundable deposit. The deposit may still affect customer choice and must not be added to rental revenue. All rows in one `choice_set_id` must describe the same request/customer intent and exposure moment; displayed ranks must be unique.
+**0.5 schema addition:** provide `request_id` when the display event can be linked to the P0 demand request, and repeat one `decision_resolution` value across every row in the set: `selected`, `no_purchase`, `pending`, or `unknown`. A `selected` set must have exactly one `chosen=true` row. A `no_purchase` set has no chosen row and may be used as an observed outside-option outcome only after the decision is genuinely resolved. `pending` and `unknown` sets must have no chosen row and are excluded from estimation; do not code missing follow-up as `no_purchase`.
 
-This table must come from recorded exposure/quote history. Do not reconstruct alternatives from listings that happened to exist but were not shown to the customer. Without exposure data, MEPO cannot defensibly estimate listing choice or price elasticity from completed rentals alone.
+`quoted_total_toman` is rental + delivery + platform service fee, excluding the separately recorded refundable deposit. The deposit may still affect customer choice and must not be added to rental revenue. All rows in one `choice_set_id` must describe the same request/customer intent, decision resolution and exposure moment; displayed ranks must be unique.
+
+This table must come from recorded exposure/quote history. Do not reconstruct alternatives from listings that happened to exist but were not shown to the customer. Without exposure data, MEPO cannot defensibly estimate listing-choice associations, let alone causal price response, from completed rentals alone.
 
 ### 2.14–2.16 Location, road impedance and logistics capacity
 
