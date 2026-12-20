@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "description": "Directed zone-to-zone lane for physical equipment repositioning.",
+  "properties": {
+    "lane_id": {
+      "minLength": 1,
+      "title": "Lane Id",
+      "type": "string"
+    },
+    "origin_zone_id": {
+      "minLength": 1,
+      "title": "Origin Zone Id",
+      "type": "string"
+    },
+    "destination_zone_id": {
+      "minLength": 1,
+      "title": "Destination Zone Id",
+      "type": "string"
+    },
+    "travel_time_hours": {
+      "gt": 0,
+      "title": "Travel Time Hours",
+      "type": "number"
+    },
+    "cost_per_asset_toman": {
+      "ge": 0,
+      "title": "Cost Per Asset Toman",
+      "type": "number"
+    },
+    "max_units_per_day": {
+      "exclusiveMinimum": 0,
+      "title": "Max Units Per Day",
+      "type": "integer"
+    },
+    "cost_bearer": {
+      "default": "platform",
+      "enum": [
+        "platform",
+        "owner"
+      ],
+      "title": "Cost Bearer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lane_id",
+    "origin_zone_id",
+    "destination_zone_id",
+    "travel_time_hours",
+    "cost_per_asset_toman",
+    "max_units_per_day"
+  ],
+  "title": "TransferLane",
+  "type": "object"
+}

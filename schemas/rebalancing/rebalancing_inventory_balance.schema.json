@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "zone_id": {
+      "title": "Zone Id",
+      "type": "string"
+    },
+    "period": {
+      "minimum": 1,
+      "title": "Period",
+      "type": "integer"
+    },
+    "opening_inventory": {
+      "minimum": 0,
+      "title": "Opening Inventory",
+      "type": "integer"
+    },
+    "inbound_units": {
+      "minimum": 0,
+      "title": "Inbound Units",
+      "type": "integer"
+    },
+    "served_demand_units": {
+      "minimum": 0,
+      "title": "Served Demand Units",
+      "type": "integer"
+    },
+    "outbound_units": {
+      "minimum": 0,
+      "title": "Outbound Units",
+      "type": "integer"
+    },
+    "closing_inventory": {
+      "minimum": 0,
+      "title": "Closing Inventory",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "zone_id",
+    "period",
+    "opening_inventory",
+    "inbound_units",
+    "served_demand_units",
+    "outbound_units",
+    "closing_inventory"
+  ],
+  "title": "RebalancingInventoryBalance",
+  "type": "object"
+}

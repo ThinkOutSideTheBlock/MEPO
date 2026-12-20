@@ -2,7 +2,7 @@
 
 The event-driven simulation layer is analytical, not a production booking, inventory, payment or dispatch service.
 
-## Current model: 0.11.0
+## Current model: 0.12.0
 
 The simulator supports:
 
@@ -17,7 +17,8 @@ The simulator supports:
 - rental extensions only on parametric fallback duration (empirical durations already include observed extensions);
 - cleaning and maintenance downtime;
 - common-random-number comparison across policies;
-- per-Listing, per-physical-asset and static service-zone reporting.
+- per-Listing, per-physical-asset and service-zone reporting;
+- pre-scheduled transfers of identified physical assets between directed service-zone lanes, with in-transit unavailability, arrival events, lane daily limits and cost attribution.
 
 ## Empirical calibration
 
@@ -29,7 +30,7 @@ KM curve event mass is sampled by survival drops. Any remaining KM survival at t
 
 ## Geography and calendar boundary
 
-`SimulationSegment` may identify `equipment_category`, `service_zone_id` and `timezone_name`. Category and service zone must be specified together. These fields anchor calibration, but 0.11 does not model movement between zones, travel time, rebalancing or dynamic eligibility. The simulation clock uses fixed 24-hour days; daylight-saving transitions are not simulated even though historical timestamps can be bucketed in IANA zones.
+`SimulationSegment` identifies `equipment_category`, `service_zone_id` and optional `timezone_name`. Version 0.12 adds explicit directed transfer lanes, initial asset locations for multi-zone Listings, and pre-scheduled physical-asset movements. During travel an asset is unavailable in every zone; the destination Listing can use it only after arrival. Transfers are schedule inputs, not optimized dispatch decisions. The simulation clock still uses fixed 24-hour days; daylight-saving transitions are not simulated even though historical timestamps can be bucketed in IANA zones.
 
 ## CLI
 
@@ -48,3 +49,11 @@ python -m examples.simulation.calibrate_from_history \
 Apply to an existing config with `--config-input` and `--config-output`; use `--require-duration-profiles` only when every simulated category/zone/channel must have an observed KM profile. A non-converged temporal estimate is refused by default; `--allow-nonconverged-temporal` explicitly accepts it and is recorded in the config provenance note.
 
 See `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md` and `docs/MEPO_0.11_TEAM_DATA_HANDOFF_FA.md`.
+
+## Geographic transfer inputs (0.12)
+
+The optional CSV inputs are `transfer_lanes_template.csv`, `asset_initial_locations_template.csv`, and `scheduled_asset_transfers_template.csv`. Pass them to `examples.simulation.assemble_simulation_config` using `--transfer-lanes`, `--asset-initial-locations`, and `--scheduled-transfers`. Owner-borne transfer cost is only valid for a third-party-owned physical asset. A scheduled departure is checked again by the event engine; if the asset is rented or not at the lane origin at departure time, the move fails rather than teleporting the device.
+
+The aggregate multi-zone MILP is separate. It plans interchangeable units for one equipment category per solve and does not assign physical IDs or route vehicles. Its scenario JSON lives under `data/templates/rebalancing/` and is run by `examples.operations.run_geographic_rebalancing`.
+
+Historical actual transfers belong in `data/templates/estimation/asset_transfer_events_template.csv`. They are observations, while lanes and scheduled transfers are analyst-prepared scenario assumptions. See `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md` and the Persian handoff.

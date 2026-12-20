@@ -1,0 +1,47 @@
+{
+  "scenario_id": "replace-with-documented-scenario-id",
+  "horizon_periods": 2,
+  "period_hours": 24,
+  "initial_inventory_by_zone": {
+    "ZONE-A": 2,
+    "ZONE-B": 0
+  },
+  "lanes": [
+    {
+      "lane_id": "LANE-A-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "travel_time_hours": 6,
+      "cost_per_unit_toman": 100000,
+      "max_units_per_period": 1
+    }
+  ],
+  "demand": [
+    {
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 500000
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 500000
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 500000
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 500000
+    }
+  ],
+  "holding_cost_per_unit_period_toman": 0,
+  "equipment_category": "oxygen_concentrator"
+}

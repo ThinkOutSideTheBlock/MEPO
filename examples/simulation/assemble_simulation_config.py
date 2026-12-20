@@ -1,4 +1,4 @@
-"""Assemble the five MEPO 0.11 analyst-facing CSV/JSON inputs."""
+"""Assemble the five MEPO 0.11 core plus optional MEPO 0.12 analyst-facing CSV/JSON inputs."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,9 @@ def main() -> None:
     parser.add_argument("--choices", required=True, type=Path)
     parser.add_argument("--listings", required=True, type=Path)
     parser.add_argument("--suppliers", required=True, type=Path)
+    parser.add_argument("--transfer-lanes", type=Path)
+    parser.add_argument("--asset-initial-locations", type=Path)
+    parser.add_argument("--scheduled-transfers", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
@@ -23,11 +26,18 @@ def main() -> None:
         choices_path=args.choices,
         listings_path=args.listings,
         suppliers_path=args.suppliers,
+        transfer_lanes_path=args.transfer_lanes,
+        asset_initial_locations_path=args.asset_initial_locations,
+        scheduled_transfers_path=args.scheduled_transfers,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(config.model_dump_json(indent=2), encoding="utf-8")
     print(f"Validated scenario {config.scenario_id!r} / policy {config.policy_id!r}")
-    print(f"Segments={len(config.segments)}; listings={len(config.listings)}; suppliers={len(config.supplier_policies)}")
+    print(
+        f"Segments={len(config.segments)}; listings={len(config.listings)}; "
+        f"suppliers={len(config.supplier_policies)}; transfer_lanes={len(config.transfer_lanes)}; "
+        f"scheduled_transfers={len(config.scheduled_asset_transfers)}"
+    )
     print(f"Wrote {args.output}")
 
 

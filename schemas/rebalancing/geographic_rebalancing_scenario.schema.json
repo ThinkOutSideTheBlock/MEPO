@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "RebalancingLane": {
+      "additionalProperties": false,
+      "properties": {
+        "lane_id": {
+          "minLength": 1,
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "minLength": 1,
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "minLength": 1,
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "travel_time_hours": {
+          "gt": 0,
+          "title": "Travel Time Hours",
+          "type": "number"
+        },
+        "cost_per_unit_toman": {
+          "ge": 0,
+          "title": "Cost Per Unit Toman",
+          "type": "number"
+        },
+        "max_units_per_period": {
+          "exclusiveMinimum": 0,
+          "title": "Max Units Per Period",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "travel_time_hours",
+        "cost_per_unit_toman",
+        "max_units_per_period"
+      ],
+      "title": "RebalancingLane",
+      "type": "object"
+    },
+    "ZonePeriodDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "minimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "unmet_penalty_per_unit_toman": {
+          "gt": 0,
+          "title": "Unmet Penalty Per Unit Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "demand_units",
+        "unmet_penalty_per_unit_toman"
+      ],
+      "title": "ZonePeriodDemand",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "horizon_periods": {
+      "exclusiveMinimum": 0,
+      "maximum": 3650,
+      "title": "Horizon Periods",
+      "type": "integer"
+    },
+    "period_hours": {
+      "default": 24.0,
+      "gt": 0,
+      "title": "Period Hours",
+      "type": "number"
+    },
+    "initial_inventory_by_zone": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Initial Inventory By Zone",
+      "type": "object"
+    },
+    "lanes": {
+      "items": {
+        "$ref": "#/$defs/RebalancingLane"
+      },
+      "title": "Lanes",
+      "type": "array"
+    },
+    "demand": {
+      "items": {
+        "$ref": "#/$defs/ZonePeriodDemand"
+      },
+      "title": "Demand",
+      "type": "array"
+    },
+    "holding_cost_per_unit_period_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Holding Cost Per Unit Period Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "equipment_category",
+    "horizon_periods",
+    "initial_inventory_by_zone",
+    "lanes",
+    "demand"
+  ],
+  "title": "GeographicRebalancingScenario",
+  "type": "object"
+}

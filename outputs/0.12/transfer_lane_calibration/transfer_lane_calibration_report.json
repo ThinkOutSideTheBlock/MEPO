@@ -1,0 +1,79 @@
+{
+  "model_name": "descriptive_transfer_lane_calibration",
+  "model_version": "0.12.0",
+  "source_record_count": 8,
+  "input_sha256": "7769f4792e830117a05d1ea778390aadcadfc2b3b2087d03a424e82b48f2c67a",
+  "provenance": "synthetic",
+  "provenance_note": "Synthetic software test fixture; not observed travel time or cost",
+  "estimates": [
+    {
+      "equipment_category": "hospital_bed",
+      "origin_location_id": "ZONE-B",
+      "destination_location_id": "ZONE-C",
+      "planned_events": 0,
+      "completed_events": 1,
+      "failed_events": 0,
+      "cancelled_events": 0,
+      "travel_time_sample_size": 1,
+      "mean_travel_time_hours": 4.0,
+      "median_travel_time_hours": 4.0,
+      "p90_travel_time_hours": 4.0,
+      "distance_sample_size": 1,
+      "median_distance_km": 18.0,
+      "p90_distance_km": 18.0,
+      "actual_cost_sample_size": 1,
+      "median_actual_cost_toman": 160000.0,
+      "p90_actual_cost_toman": 160000.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "origin_location_id": "ZONE-A",
+      "destination_location_id": "ZONE-B",
+      "planned_events": 1,
+      "completed_events": 5,
+      "failed_events": 1,
+      "cancelled_events": 0,
+      "travel_time_sample_size": 5,
+      "mean_travel_time_hours": 3.0,
+      "median_travel_time_hours": 3.0,
+      "p90_travel_time_hours": 4.6,
+      "distance_sample_size": 5,
+      "median_distance_km": 13.0,
+      "p90_distance_km": 14.6,
+      "actual_cost_sample_size": 6,
+      "median_actual_cost_toman": 125000.0,
+      "p90_actual_cost_toman": 145000.0
+    }
+  ],
+  "warnings": [
+    "hospital_bed ZONE-B->ZONE-C: fewer than five completed travel-time observations",
+    "hospital_bed ZONE-B->ZONE-C: fewer than five actual-cost observations"
+  ],
+  "run_metadata": {
+    "model_name": "descriptive_transfer_lane_calibration",
+    "model_version": "0.12.0",
+    "optimality_scope": "descriptive_summary_only_no_inferential_or_causal_claim",
+    "assumptions": [
+      "travel-time estimates use completed records with actual timezone-aware departure and arrival timestamps",
+      "distance and actual cost summaries use only non-missing values in the source records",
+      "records are grouped by equipment category and directed origin-destination pair",
+      "missing equipment category is kept in an explicit unknown group and is not pooled with named categories"
+    ],
+    "limitations": [
+      "summaries are empirical descriptive quantiles, not confidence intervals or future predictive distributions",
+      "no congestion, time-of-day, vehicle, provider, seasonality or route-class adjustment is estimated",
+      "actual cost may reflect different payer/contracts and must be reviewed before using as optimizer resource cost",
+      "small samples are warned and must not be interpreted as reliable lane calibration",
+      "this report does not automatically create or approve simulation/optimizer lane inputs"
+    ],
+    "input_contract_version": "0.12.0",
+    "input_hash": "3edaad37fef0ec7fa7415472db32c343d3591300bd4c2b45ea9d02bef72fb7cd",
+    "config_hash": "75cbc27883a8f5b1fe4977f0b40a72854b4e0e2a677438ac85a2e0c114e44a84",
+    "solver_name": "none_descriptive_estimation",
+    "solver_version": "none",
+    "termination_status": "completed",
+    "solver_gap": null,
+    "time_limit_seconds": null,
+    "random_seed": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "A preplanned single-asset move; it is not a live dispatch instruction.",
+  "properties": {
+    "transfer_id": {
+      "minLength": 1,
+      "title": "Transfer Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "lane_id": {
+      "minLength": 1,
+      "title": "Lane Id",
+      "type": "string"
+    },
+    "departure_time_hours": {
+      "ge": 0,
+      "title": "Departure Time Hours",
+      "type": "number"
+    }
+  },
+  "required": [
+    "transfer_id",
+    "asset_id",
+    "lane_id",
+    "departure_time_hours"
+  ],
+  "title": "ScheduledAssetTransfer",
+  "type": "object"
+}

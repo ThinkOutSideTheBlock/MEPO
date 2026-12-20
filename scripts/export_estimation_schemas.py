@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from mepo.estimation.contracts import (
-    AssetRegistryRecord, AssetServiceEventRecord, CostEventRecord, DemandRequestRecord,
+    AssetRegistryRecord, AssetServiceEventRecord, AssetTransferEventRecord, CostEventRecord, DemandRequestRecord,
     FinancialTransactionRecord, ListingAvailabilitySnapshot, ListingExposureRecord,
     LogisticsCapacityRecord, LogisticsObservationRecord, LocationZoneRecord,
     ObservationMetadataRecord, PurchaseQuoteRecord, RentalDurationRecord,
@@ -21,6 +21,7 @@ from mepo.estimation.choice import (
     ChoiceAlternativeProbability, ChoiceCoefficientEstimate, ChoiceEstimationOutput,
     ChoiceFitReport, ChoiceShareSummary,
 )
+from mepo.estimation.transfers import TransferLaneCalibrationReport, TransferLaneEstimate
 from mepo.estimation.supplier import (
     SupplierEstimationOutput, SupplierReliabilityReport, SupplierReliabilitySummary,
 )
@@ -44,6 +45,7 @@ MODELS = {
     "logistics_capacity.schema.json": LogisticsCapacityRecord,
     "rental_extensions.schema.json": RentalExtensionRecord,
     "asset_service_events.schema.json": AssetServiceEventRecord,
+    "asset_transfer_events.schema.json": AssetTransferEventRecord,
     "observation_metadata.schema.json": ObservationMetadataRecord,
     "segment_month_coverage.schema.json": SegmentMonthCoverageRecord,
     "monthly_demand_estimate.schema.json": MonthlyDemandEstimate,
@@ -60,6 +62,8 @@ MODELS = {
     "supplier_reliability_summary.schema.json": SupplierReliabilitySummary,
     "supplier_reliability_report.schema.json": SupplierReliabilityReport,
     "supplier_estimation_output.schema.json": SupplierEstimationOutput,
+    "transfer_lane_estimate.schema.json": TransferLaneEstimate,
+    "transfer_lane_calibration_report.schema.json": TransferLaneCalibrationReport,
 }
 
 

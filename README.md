@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current development baseline:** 0.11.0 (feature branch; not merged).
+**Current development baseline:** 0.12.0 (feature branch; not merged).
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -131,3 +131,15 @@ The arrival process is still a piecewise-constant Poisson process: it does not m
 ## MEPO 0.11 — Empirical simulation calibration
 
 The 0.11 calibration CLI connects the 0.4 de-identified request and rental-episode records to the 0.10 event simulator. Temporal arrivals are estimated from explicit category × zone × local-date × hour exposure, with timezone-aware timestamps, a regularized multiplicative Poisson hour/weekday model and diagnostics for coverage, identifiability and convergence. Rental durations are estimated with category × zone × ownership-channel Kaplan–Meier curves and attached to Listings. Remaining survival mass after the last observed support is not extrapolated; the corresponding physical unit remains occupied through the simulation horizon. Competing terminal events are excluded and reported. The model still uses fixed 24-hour simulation days, static service zones and no cross-zone transfers, DST clock changes, holiday/seasonal effects or hour-by-weekday interactions. A non-converged fit is explicitly flagged and must be treated as provisional. See `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md` and the Persian handoff `docs/MEPO_0.11_TEAM_DATA_HANDOFF_FA.md`.
+
+
+## MEPO 0.12 — Geographic asset rebalancing
+
+Version 0.12 adds a single-equipment-category, time-expanded multi-zone rebalancing MILP and pre-scheduled physical asset transfers in the event simulator. A transfer makes a unique physical asset unavailable while it is in transit; arrival unlocks the asset only in the destination service zone. Multi-zone Listings may reference the same physical asset only with an explicit initial location, and the shared physical-asset / owner-capacity constraints from 0.10 remain active. Historical movements are represented separately by `AssetTransferEventRecord`.
+
+The aggregate optimizer minimizes transfer costs, unmet-demand penalties and inventory holding costs subject to integer inventory conservation and lane-period capacities. It uses explicit zone-period demand coverage and rounds travel time up to whole planning periods. Its global-optimality claim is limited to the declared aggregate flow model; it does not assign physical IDs or optimize vehicle routes. The event simulator consumes a separately prepared physical-asset schedule; no automatic optimizer-to-dispatch adapter exists yet.
+
+Use `data/templates/estimation/asset_transfer_events_template.csv` for actual transfer history, `data/templates/simulation/transfer_lanes_template.csv`, `asset_initial_locations_template.csv` and `scheduled_asset_transfers_template.csv` for analyst-prepared event simulation scenarios, and `data/templates/rebalancing/geographic_rebalancing_scenario_template.json` for an aggregate single-category solve. See `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md` and `docs/MEPO_0.12_TEAM_DATA_HANDOFF_FA.md`. Synthetic examples are software-validation fixtures only.
+
+
+Historical completed transfer records can be summarized by equipment category and directed origin-destination pair using `python -m examples.estimation.calibrate_transfer_lanes`. The descriptive output reports status counts and observed travel-time, distance and actual-cost quantiles, plus source SHA-256 provenance and small-sample warnings. It does not automatically approve or construct optimizer lanes; the analyst must review sample size, payer/contract semantics and whether observed movements are representative.

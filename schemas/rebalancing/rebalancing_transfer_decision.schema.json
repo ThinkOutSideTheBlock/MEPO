@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "lane_id": {
+      "title": "Lane Id",
+      "type": "string"
+    },
+    "origin_zone_id": {
+      "title": "Origin Zone Id",
+      "type": "string"
+    },
+    "destination_zone_id": {
+      "title": "Destination Zone Id",
+      "type": "string"
+    },
+    "departure_period": {
+      "minimum": 1,
+      "title": "Departure Period",
+      "type": "integer"
+    },
+    "arrival_period": {
+      "minimum": 2,
+      "title": "Arrival Period",
+      "type": "integer"
+    },
+    "travel_time_periods": {
+      "minimum": 1,
+      "title": "Travel Time Periods",
+      "type": "integer"
+    },
+    "units": {
+      "exclusiveMinimum": 0,
+      "title": "Units",
+      "type": "integer"
+    },
+    "total_transfer_cost_toman": {
+      "ge": 0,
+      "title": "Total Transfer Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "lane_id",
+    "origin_zone_id",
+    "destination_zone_id",
+    "departure_period",
+    "arrival_period",
+    "travel_time_periods",
+    "units",
+    "total_transfer_cost_toman"
+  ],
+  "title": "RebalancingTransferDecision",
+  "type": "object"
+}

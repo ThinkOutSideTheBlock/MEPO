@@ -1,0 +1,170 @@
+{
+  "additionalProperties": false,
+  "description": "One actual or scheduled movement of a physical asset between anonymized zones.",
+  "properties": {
+    "transfer_event_id": {
+      "minLength": 1,
+      "title": "Transfer Event Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Category"
+    },
+    "origin_location_id": {
+      "minLength": 1,
+      "title": "Origin Location Id",
+      "type": "string"
+    },
+    "destination_location_id": {
+      "minLength": 1,
+      "title": "Destination Location Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "planned_departure_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Planned Departure At"
+    },
+    "actual_departure_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Departure At"
+    },
+    "actual_arrival_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Arrival At"
+    },
+    "distance_km": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Distance Km"
+    },
+    "actual_cost_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Cost Toman"
+    },
+    "cost_record_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Record Reference"
+    },
+    "vehicle_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vehicle Id"
+    },
+    "logistics_provider_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Logistics Provider Id"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "transfer_event_id",
+    "asset_id",
+    "origin_location_id",
+    "destination_location_id",
+    "status"
+  ],
+  "title": "AssetTransferEventRecord",
+  "type": "object"
+}

@@ -101,3 +101,16 @@
 - Added Persian/English hourly coverage notes, team handoff, mathematical specification, acceptance criteria and synthetic integration fixtures.
 - Documented that temporal shape is not identified for zero-request groups, KM assumes non-informative censoring, competing terminal events are excluded, and cross-zone transfers, travel, DST simulation, seasonal and burst effects remain outside scope.
 - Synthetic calibration and simulation outputs are software-validation fixtures, not observed market evidence.
+
+
+## 0.12.0 — Geographic Asset Rebalancing
+
+- Added a time-expanded, multi-zone, multi-period integer MILP for aggregate asset rebalancing in one explicitly declared equipment category per solve. Travel times are rounded up to whole periods; lane-period capacities, inventory conservation, unmet demand and holding costs are represented explicitly.
+- Added explicit historical `AssetTransferEventRecord` contracts and a CSV template for actual planned/completed/failed/cancelled asset movement records, including optional equipment category, timezone-aware actual departure/arrival and auditable cost references.
+- Added descriptive transfer-lane calibration by equipment category and directed origin-destination pair, reporting completion/status counts and observed travel-time, distance and actual-cost quantiles with low-sample warnings and source SHA-256 provenance.
+- Extended the event simulator with directed transfer lanes, explicit initial locations for multi-zone physical assets, pre-scheduled asset transfers, in-transit unavailability, arrival events, lane daily limits, transfer costs and zone-specific capacity failures.
+- Kept physical asset IDs, owner-wide shared capacity, fixed Listing choice and no-substitution rules intact across transfers. Owner-borne transfer costs are rejected for platform-owned assets.
+- Added event-simulation CSV assembly for transfer lanes, initial asset locations and scheduled movements, plus a two-zone single-physical-asset synthetic demonstration.
+- Added a three-zone aggregate rebalancing example, independent brute-force oracle tests, transfer lifecycle tests, historical transfer CSV round-trip tests, 7 rebalancing JSON Schemas and acceptance/team handoff documentation.
+- The aggregate MILP and physical-asset simulator are not automatically coupled: the MILP produces aggregate unit moves; a separate feasibility adapter is still needed to assign those moves to specific asset IDs. No vehicle routing, live dispatch, congestion or stochastic transfer failure is claimed.
+- Synthetic examples are software-validation fixtures, not observed demand, logistics cost, travel time or business recommendations.

@@ -1,0 +1,255 @@
+{
+  "$defs": {
+    "RebalancingDemandOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "minimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "served_units": {
+          "minimum": 0,
+          "title": "Served Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "demand_units",
+        "served_units",
+        "unmet_units",
+        "unmet_penalty_toman"
+      ],
+      "title": "RebalancingDemandOutcome",
+      "type": "object"
+    },
+    "RebalancingInventoryBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "opening_inventory": {
+          "minimum": 0,
+          "title": "Opening Inventory",
+          "type": "integer"
+        },
+        "inbound_units": {
+          "minimum": 0,
+          "title": "Inbound Units",
+          "type": "integer"
+        },
+        "served_demand_units": {
+          "minimum": 0,
+          "title": "Served Demand Units",
+          "type": "integer"
+        },
+        "outbound_units": {
+          "minimum": 0,
+          "title": "Outbound Units",
+          "type": "integer"
+        },
+        "closing_inventory": {
+          "minimum": 0,
+          "title": "Closing Inventory",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "opening_inventory",
+        "inbound_units",
+        "served_demand_units",
+        "outbound_units",
+        "closing_inventory"
+      ],
+      "title": "RebalancingInventoryBalance",
+      "type": "object"
+    },
+    "RebalancingTransferDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "lane_id": {
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "departure_period": {
+          "minimum": 1,
+          "title": "Departure Period",
+          "type": "integer"
+        },
+        "arrival_period": {
+          "minimum": 2,
+          "title": "Arrival Period",
+          "type": "integer"
+        },
+        "travel_time_periods": {
+          "minimum": 1,
+          "title": "Travel Time Periods",
+          "type": "integer"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "title": "Units",
+          "type": "integer"
+        },
+        "total_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Total Transfer Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "departure_period",
+        "arrival_period",
+        "travel_time_periods",
+        "units",
+        "total_transfer_cost_toman"
+      ],
+      "title": "RebalancingTransferDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "objective_cost_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Cost Toman"
+    },
+    "total_transfer_cost_toman": {
+      "ge": 0,
+      "title": "Total Transfer Cost Toman",
+      "type": "number"
+    },
+    "total_unmet_penalty_toman": {
+      "ge": 0,
+      "title": "Total Unmet Penalty Toman",
+      "type": "number"
+    },
+    "total_holding_cost_toman": {
+      "ge": 0,
+      "title": "Total Holding Cost Toman",
+      "type": "number"
+    },
+    "total_unmet_units": {
+      "minimum": 0,
+      "title": "Total Unmet Units",
+      "type": "integer"
+    },
+    "transfer_decisions": {
+      "items": {
+        "$ref": "#/$defs/RebalancingTransferDecision"
+      },
+      "title": "Transfer Decisions",
+      "type": "array"
+    },
+    "demand_outcomes": {
+      "items": {
+        "$ref": "#/$defs/RebalancingDemandOutcome"
+      },
+      "title": "Demand Outcomes",
+      "type": "array"
+    },
+    "inventory_balances": {
+      "items": {
+        "$ref": "#/$defs/RebalancingInventoryBalance"
+      },
+      "title": "Inventory Balances",
+      "type": "array"
+    },
+    "units_in_transit_at_horizon": {
+      "minimum": 0,
+      "title": "Units In Transit At Horizon",
+      "type": "integer"
+    },
+    "solver_gap": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Solver Gap"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "objective_cost_toman",
+    "total_transfer_cost_toman",
+    "total_unmet_penalty_toman",
+    "total_holding_cost_toman",
+    "total_unmet_units",
+    "transfer_decisions",
+    "demand_outcomes",
+    "inventory_balances",
+    "units_in_transit_at_horizon",
+    "solver_gap",
+    "run_metadata"
+  ],
+  "title": "GeographicRebalancingPlan",
+  "type": "object"
+}

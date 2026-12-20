@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "lane_id": {
+      "minLength": 1,
+      "title": "Lane Id",
+      "type": "string"
+    },
+    "origin_zone_id": {
+      "minLength": 1,
+      "title": "Origin Zone Id",
+      "type": "string"
+    },
+    "destination_zone_id": {
+      "minLength": 1,
+      "title": "Destination Zone Id",
+      "type": "string"
+    },
+    "travel_time_hours": {
+      "gt": 0,
+      "title": "Travel Time Hours",
+      "type": "number"
+    },
+    "cost_per_unit_toman": {
+      "ge": 0,
+      "title": "Cost Per Unit Toman",
+      "type": "number"
+    },
+    "max_units_per_period": {
+      "exclusiveMinimum": 0,
+      "title": "Max Units Per Period",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "lane_id",
+    "origin_zone_id",
+    "destination_zone_id",
+    "travel_time_hours",
+    "cost_per_unit_toman",
+    "max_units_per_period"
+  ],
+  "title": "RebalancingLane",
+  "type": "object"
+}

@@ -495,6 +495,46 @@ def validate_choice_sets(records: list[ListingExposureRecord]) -> None:
             raise ValueError(f"choice set {choice_set_id} has duplicate displayed ranks")
 
 
+class AssetTransferEventRecord(EstimationRecord):
+    """One actual or scheduled movement of a physical asset between anonymized zones."""
+
+    transfer_event_id: str = Field(min_length=1)
+    asset_id: str = Field(min_length=1)
+    equipment_category: str | None = None
+    origin_location_id: str = Field(min_length=1)
+    destination_location_id: str = Field(min_length=1)
+    status: Literal["planned", "completed", "failed", "cancelled"]
+    planned_departure_at: datetime | None = None
+    actual_departure_at: datetime | None = None
+    actual_arrival_at: datetime | None = None
+    distance_km: NonNegativeFinite | None = None
+    actual_cost_toman: NonNegativeFinite | None = None
+    cost_record_reference: str | None = None
+    vehicle_id: str | None = None
+    logistics_provider_id: str | None = None
+    note: str | None = None
+
+    @field_validator("planned_departure_at", "actual_departure_at", "actual_arrival_at")
+    @classmethod
+    def timestamps_must_be_timezone_aware(cls, value):
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ValueError("timestamps must include a timezone offset")
+        return value
+
+    @model_validator(mode="after")
+    def validate_transfer(self):
+        if self.origin_location_id == self.destination_location_id:
+            raise ValueError("asset transfer origin and destination must differ")
+        if self.actual_arrival_at and self.actual_departure_at:
+            if self.actual_arrival_at <= self.actual_departure_at:
+                raise ValueError("actual_arrival_at must be later than actual_departure_at")
+        if self.status == "completed" and (self.actual_departure_at is None or self.actual_arrival_at is None):
+            raise ValueError("completed transfer requires actual departure and arrival timestamps")
+        if self.actual_cost_toman is not None and not self.cost_record_reference:
+            raise ValueError("actual_cost_toman requires cost_record_reference")
+        return self
+
+
 class SupplierContractRecord(EstimationRecord):
     """One row per owner/category contract version and effective period."""
 

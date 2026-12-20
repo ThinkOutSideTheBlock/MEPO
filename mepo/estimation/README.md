@@ -24,3 +24,16 @@ The estimation layer converts reconciled historical observations into explicit e
 Do not treat synthetic estimators as market estimates. Read `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.5_CHOICE_ESTIMATION.md` and `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md` before preparing real data. Validate the P0 batch with `examples.estimation.validate_real_data`, run `examples.estimation.run_real_data_estimators` for the baseline estimates, run `examples.estimation.run_listing_choice_estimator` for resolved listing exposures, and run `examples.estimation.run_supplier_reliability_estimator` for actual supplier offer events.
 
 Financial transaction rows must populate `transaction_role` (`cash_movement`, `settlement_allocation`, `revenue_recognition`, `cost_recognition`, or `adjustment`). Do not represent a commission allocation as an additional cash inflow if it is already retained from a gross customer receipt. The role records source semantics; it does not automatically make an IFRS/GAAP principal-agent judgment.
+
+
+## Geographic transfer-lane calibration (0.12)
+
+`estimate_transfer_lanes` summarizes historical `AssetTransferEventRecord` rows by equipment category and directed origin-destination pair. Completed-event travel times, non-missing recorded distances and actual-cost values have separate sample sizes and median/P90 summaries. Planned, failed and cancelled movements remain in status counts; costs recorded for failed movements remain in the cost sample, but their times are not treated as completed travel time. Unknown equipment categories are not pooled with known categories. The CLI writes a descriptive report and source SHA-256; it does not automatically create or approve `TransferLane` inputs.
+
+```bash
+python -m examples.estimation.calibrate_transfer_lanes \
+  --input /path/to/asset_transfer_events.csv \
+  --output-dir /path/to/lane-calibration \
+  --provenance observed \
+  --provenance-note "Source window and extraction rule documented"
+```

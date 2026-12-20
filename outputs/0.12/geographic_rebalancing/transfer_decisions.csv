@@ -1,0 +1,2 @@
+lane_id,origin_zone_id,destination_zone_id,departure_period,arrival_period,travel_time_periods,units,total_transfer_cost_toman
+A-B,ZONE-A,ZONE-B,1,2,1,2,360000.0

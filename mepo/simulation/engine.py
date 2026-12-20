@@ -1,4 +1,4 @@
-"""Reproducible discrete-event simulator for the MEPO 0.11 research kernel."""
+"""Reproducible discrete-event simulator for the MEPO 0.12 research kernel."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -20,7 +20,7 @@ from mepo.simulation.contracts import (
 )
 
 MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
-MODEL_VERSION = "0.11.0"
+MODEL_VERSION = "0.12.0"
 
 LIMITATIONS = [
     "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
@@ -30,7 +30,8 @@ LIMITATIONS = [
     "Delivery delay is sampled exogenously; road routing, vehicle schedules and time-dependent traffic are not simulated.",
     "Listings may use a bounded empirical Kaplan-Meier duration curve. Residual survival mass at the observed support is treated as right-censored through the simulation horizon; no tail extrapolation is made.",
     "Temporal arrival profiles may be calibrated from explicit exposure hours; hour-by-weekday interactions, seasonality and burst arrivals remain outside the current model.",
-    "Service zones are static segment anchors. Cross-zone asset transfers, travel time and rebalancing are not simulated.",
+    "Cross-zone asset moves can be pre-scheduled on fixed zone lanes; vehicle routing, live dispatch, congestion and transfer failure uncertainty are not optimized.",
+    "Geographic rebalancing optimization uses aggregate interchangeable units; it does not assign physical IDs until a separate analyst-approved schedule is created.",
     "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
     "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system.",
 ]
@@ -178,6 +179,12 @@ def _simulate_replication(
     queue = _build_arrivals(model, replication)
     heapq.heapify(queue)
     sequence = max((x.sequence for x in queue), default=-1) + 1
+    for transfer in sorted(model.scheduled_asset_transfers, key=lambda row: (row.departure_time_hours, row.transfer_id)):
+        heapq.heappush(queue, _Event(
+            float(transfer.departure_time_hours), 1, sequence,
+            "asset_transfer_departure", payload={"transfer_id": transfer.transfer_id},
+        ))
+        sequence += 1
     requests: dict[str, _Request] = {}
     listing_asset_ids = {listing.listing_id: _listing_asset_ids(listing) for listing in model.listings}
     listing_asset_id_source = {
@@ -188,13 +195,33 @@ def _simulate_replication(
     asset_owner: dict[str, str | None] = {}
     asset_segment: dict[str, str] = {}
     asset_id_source: dict[str, str] = {}
+    asset_service_zones: dict[str, set[str | None]] = {}
     for listing in model.listings:
         for asset_id in listing_asset_ids[listing.listing_id]:
             asset_listing_ids.setdefault(asset_id, set()).add(listing.listing_id)
             asset_owner[asset_id] = listing.owner_id
             asset_segment[asset_id] = listing.segment_id
             asset_id_source[asset_id] = listing_asset_id_source[listing.listing_id]
+            asset_service_zones.setdefault(asset_id, set()).add(
+                segments[listing.segment_id].service_zone_id
+            )
     asset_free_at = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    explicit_initial_locations = {row.asset_id: row.zone_id for row in model.asset_initial_locations}
+    asset_zone: dict[str, str | None] = {}
+    for asset_id in asset_listing_ids:
+        zones = asset_service_zones[asset_id]
+        if asset_id in explicit_initial_locations:
+            asset_zone[asset_id] = explicit_initial_locations[asset_id]
+        elif len(zones) == 1:
+            asset_zone[asset_id] = next(iter(zones))
+        else:
+            asset_zone[asset_id] = None
+    asset_initial_zone = dict(asset_zone)
+    transfer_lane_map = {lane.lane_id: lane for lane in model.transfer_lanes}
+    scheduled_transfer_map = {row.transfer_id: row for row in model.scheduled_asset_transfers}
+    asset_in_transit: set[str] = set()
+    asset_transfer_counts = {asset_id: 0 for asset_id in asset_listing_ids}
+    asset_transfer_costs = {asset_id: 0.0 for asset_id in asset_listing_ids}
     owner_assets: dict[str, set[str]] = {owner_id: set() for owner_id in owners}
     for asset_id, owner_id in asset_owner.items():
         if owner_id is not None:
@@ -214,7 +241,7 @@ def _simulate_replication(
     event_log: list[dict[str, Any]] = []
 
     counts = {
-        "requests_generated": len(queue), "requests_with_listing_selected": 0,
+        "requests_generated": sum(1 for item in queue if item.event_type == "request_arrival"), "requests_with_listing_selected": 0,
         "customer_no_purchase": 0, "offers_sent": 0, "owner_responses": 0,
         "owner_acceptances": 0, "owner_rejections": 0, "owner_no_responses": 0,
         "offers_withdrawn_before_response": 0,
@@ -227,9 +254,13 @@ def _simulate_replication(
         "rentals_returned": 0, "active_rentals_at_horizon": 0,
         "rental_duration_tail_unresolved": 0,
         "late_deliveries": 0, "extensions": 0,
+        "asset_transfers_started": 0, "asset_transfers_completed": 0,
+        "asset_transfer_failures": 0, "asset_transfers_in_transit_at_horizon": 0,
+        "geographic_capacity_failures": 0,
     }
     response_latencies: list[float] = []
     contribution = 0.0
+    owner_transfer_cost = 0.0
     contribution_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
     deliveries_by_listing = {listing.listing_id: 0 for listing in model.listings}
     rental_hours_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
@@ -377,6 +408,72 @@ def _simulate_replication(
                              {"response_latency_hours": latency})
             continue
 
+        if event.event_type == "asset_transfer_departure":
+            transfer = scheduled_transfer_map[event.payload["transfer_id"]]
+            lane = transfer_lane_map[transfer.lane_id]
+            asset_id = transfer.asset_id
+            if asset_zone.get(asset_id) != lane.origin_zone_id or asset_free_at[asset_id] > event.time_hours + 1e-9 or asset_id in asset_in_transit:
+                counts["asset_transfer_failures"] += 1
+                if capture_event_log:
+                    event_log.append({
+                        "time_hours": round(float(event.time_hours), 6),
+                        "event_type": "asset_transfer_failed",
+                        "request_id": None, "listing_id": None,
+                        "asset_id": asset_id, "transfer_id": transfer.transfer_id,
+                        "status": "failed",
+                        "detail": "asset is not available at the lane origin at scheduled departure",
+                    })
+                continue
+            asset_zone[asset_id] = None
+            asset_in_transit.add(asset_id)
+            counts["asset_transfers_started"] += 1
+            asset_transfer_counts[asset_id] += 1
+            transfer_cost = float(lane.cost_per_asset_toman)
+            asset_transfer_costs[asset_id] += transfer_cost
+            if lane.cost_bearer == "platform":
+                contribution -= transfer_cost
+            else:
+                owner_transfer_cost += transfer_cost
+            counts["asset_transfer_cost_toman"] = counts.get("asset_transfer_cost_toman", 0.0) + transfer_cost
+            if lane.cost_bearer == "platform":
+                counts["platform_borne_transfer_cost_toman"] = counts.get("platform_borne_transfer_cost_toman", 0.0) + transfer_cost
+            if capture_event_log:
+                event_log.append({
+                    "time_hours": round(float(event.time_hours), 6),
+                    "event_type": "asset_transfer_departed",
+                    "request_id": None, "listing_id": None,
+                    "asset_id": asset_id, "transfer_id": transfer.transfer_id,
+                    "from_zone_id": lane.origin_zone_id,
+                    "to_zone_id": lane.destination_zone_id,
+                    "status": "in_transit",
+                    "detail": f"travel_time_hours={float(lane.travel_time_hours):.4f}",
+                })
+            heapq.heappush(queue, _Event(
+                event.time_hours + float(lane.travel_time_hours), 0, sequence,
+                "asset_transfer_arrival",
+                payload={"transfer_id": transfer.transfer_id},
+            ))
+            sequence += 1
+            continue
+        if event.event_type == "asset_transfer_arrival":
+            transfer = scheduled_transfer_map[event.payload["transfer_id"]]
+            lane = transfer_lane_map[transfer.lane_id]
+            asset_id = transfer.asset_id
+            if asset_id in asset_in_transit:
+                asset_zone[asset_id] = lane.destination_zone_id
+                asset_in_transit.remove(asset_id)
+                counts["asset_transfers_completed"] += 1
+                if capture_event_log:
+                    event_log.append({
+                        "time_hours": round(float(event.time_hours), 6),
+                        "event_type": "asset_transfer_arrived",
+                        "request_id": None, "listing_id": None,
+                        "asset_id": asset_id, "transfer_id": transfer.transfer_id,
+                        "from_zone_id": lane.origin_zone_id,
+                        "to_zone_id": lane.destination_zone_id,
+                        "status": "arrived", "detail": "asset available at destination zone",
+                    })
+            continue
         request = requests.get(event.request_id or "")
         if request is None:
             continue
@@ -430,11 +527,28 @@ def _simulate_replication(
         elif event.event_type == "delivery_attempt":
             if request.status not in {"pending", "owner_accepted"}:
                 continue
-            available_assets = [
+            target_zone = segment.service_zone_id
+            zone_assets = [
                 asset_id for asset_id in listing_asset_ids[listing.listing_id]
+                if target_zone is None or asset_zone.get(asset_id) == target_zone
+            ]
+            available_assets = [
+                asset_id for asset_id in zone_assets
                 if asset_free_at[asset_id] <= event.time_hours + 1e-9
+                and asset_id not in asset_in_transit
             ]
             if not available_assets:
+                if target_zone is not None and not zone_assets:
+                    counts["geographic_capacity_failures"] = counts.get("geographic_capacity_failures", 0) + 1
+                    if listing.channel == "owned_listing":
+                        request.status = "owned_geographic_stockout"
+                        counts["owned_stockouts"] += 1
+                    else:
+                        request.status = "third_party_geographic_capacity_failure"
+                        counts["third_party_capacity_failures"] += 1
+                    log(event.time_hours, "geographic_capacity_failure", request,
+                        f"no physical asset for listing is located in zone {target_zone}")
+                    continue
                 if listing.channel == "owned_listing":
                     request.status = "owned_stockout"
                     counts["owned_stockouts"] += 1
@@ -548,6 +662,7 @@ def _simulate_replication(
                 log(event.time_hours, "rental_return", request)
 
     counts["active_rentals_at_horizon"] = sum(1 for x in requests.values() if x.status == "delivered")
+    counts["asset_transfers_in_transit_at_horizon"] = len(asset_in_transit)
     counts["selected_requests_pending_at_horizon"] = sum(
         1 for x in requests.values() if x.status == "pending"
     )
@@ -586,6 +701,9 @@ def _simulate_replication(
         "platform_contribution_toman": float(contribution),
         "rental_asset_utilization": (total_rental_hours / total_capacity_hours if total_capacity_hours else 0.0),
         "unique_physical_assets": float(len(asset_free_at)),
+        "asset_transfer_cost_toman": float(counts.get("asset_transfer_cost_toman", 0.0)),
+        "platform_borne_transfer_cost_toman": float(counts.get("platform_borne_transfer_cost_toman", 0.0)),
+        "owner_borne_transfer_cost_toman": float(owner_transfer_cost),
         "owner_shared_capacity_units": float(sum(owner_slot_capacity.values())),
         "owner_shared_capacity_utilization": (
             owner_capacity_busy_hours / owner_capacity_hours if owner_capacity_hours else 0.0
@@ -626,6 +744,11 @@ def _simulate_replication(
             "owner_id": asset_owner[asset_id],
             "segment_id": asset_segment[asset_id],
             "service_zone_id": segments[asset_segment[asset_id]].service_zone_id,
+            "initial_service_zone_id": asset_initial_zone.get(asset_id),
+            "final_service_zone_id": asset_zone.get(asset_id),
+            "in_transit_at_horizon": asset_id in asset_in_transit,
+            "transfers_started": asset_transfer_counts[asset_id],
+            "transfer_cost_toman": round(asset_transfer_costs[asset_id], 6),
             "listing_ids": sorted(asset_listing_ids[asset_id]),
             "asset_id_source": asset_id_source[asset_id],
             "deliveries": deliveries_by_asset[asset_id],
@@ -757,11 +880,27 @@ def run_simulation(
             "owner_id": first_asset["owner_id"],
             "segment_id": first_asset["segment_id"],
             "service_zone_id": first_asset["service_zone_id"],
+            "initial_service_zone_id": first_asset.get("initial_service_zone_id"),
+            "final_service_zone_distribution": {},
+            "in_transit_at_horizon_probability": 0.0,
             "listing_ids": first_asset["listing_ids"],
             "asset_id_source": first_asset["asset_id_source"],
         }
+        final_zone_counts: dict[str, int] = {}
+        transit_count = 0
+        for rep in results:
+            record = next(row for row in rep.per_asset if row["asset_id"] == asset_id)
+            final_zone = record.get("final_service_zone_id")
+            final_zone_key = str(final_zone) if final_zone is not None else "in_transit_or_unlocated"
+            final_zone_counts[final_zone_key] = final_zone_counts.get(final_zone_key, 0) + 1
+            transit_count += int(bool(record.get("in_transit_at_horizon", False)))
+        summary_row["final_service_zone_distribution"] = {
+            key: value / len(results) for key, value in sorted(final_zone_counts.items())
+        }
+        summary_row["in_transit_at_horizon_probability"] = transit_count / len(results)
         for metric in ("deliveries", "rental_occupancy_hours",
-                       "post_return_downtime_hours", "utilization"):
+                       "post_return_downtime_hours", "utilization",
+                       "transfers_started", "transfer_cost_toman"):
             vals = np.asarray([
                 float(next(row for row in rep.per_asset if row["asset_id"] == asset_id)[metric])
                 for rep in results

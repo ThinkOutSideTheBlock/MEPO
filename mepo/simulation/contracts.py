@@ -159,6 +159,40 @@ class SimulationListing(SimulationContract):
         return self
 
 
+class TransferLane(SimulationContract):
+    """Directed zone-to-zone lane for physical equipment repositioning."""
+
+    lane_id: str = Field(min_length=1)
+    origin_zone_id: str = Field(min_length=1)
+    destination_zone_id: str = Field(min_length=1)
+    travel_time_hours: PositiveFinite
+    cost_per_asset_toman: NonNegativeFinite
+    max_units_per_day: StrictInt = Field(gt=0)
+    cost_bearer: Literal["platform", "owner"] = "platform"
+
+    @model_validator(mode="after")
+    def validate_lane(self):
+        if self.origin_zone_id == self.destination_zone_id:
+            raise ValueError("transfer lane origin and destination must differ")
+        return self
+
+
+class AssetInitialLocation(SimulationContract):
+    """Explicit starting zone for an asset exposed through multiple zones."""
+
+    asset_id: str = Field(min_length=1)
+    zone_id: str = Field(min_length=1)
+
+
+class ScheduledAssetTransfer(SimulationContract):
+    """A preplanned single-asset move; it is not a live dispatch instruction."""
+
+    transfer_id: str = Field(min_length=1)
+    asset_id: str = Field(min_length=1)
+    lane_id: str = Field(min_length=1)
+    departure_time_hours: NonNegativeFinite
+
+
 class SupplierReliabilityPolicy(SimulationContract):
     """Supplier response/acceptance/delivery behavior, calibrated from MEPO 0.6."""
 
@@ -187,7 +221,7 @@ class SupplierReliabilityPolicy(SimulationContract):
 
 
 class EventSimulationConfig(SimulationContract):
-    """Scenario for a single policy in MEPO 0.11."""
+    """Scenario for a single policy in MEPO 0.12."""
 
     scenario_id: str = Field(min_length=1)
     policy_id: str = Field(min_length=1)
@@ -202,6 +236,9 @@ class EventSimulationConfig(SimulationContract):
     segments: list[SimulationSegment]
     listings: list[SimulationListing]
     supplier_policies: list[SupplierReliabilityPolicy] = Field(default_factory=list)
+    transfer_lanes: list[TransferLane] = Field(default_factory=list)
+    asset_initial_locations: list[AssetInitialLocation] = Field(default_factory=list)
+    scheduled_asset_transfers: list[ScheduledAssetTransfer] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_references(self):
@@ -250,25 +287,99 @@ class EventSimulationConfig(SimulationContract):
             orphaned_owners = sorted(owner_set - linked_owners)
             raise ValueError(f"supplier policies without third-party listings are not allowed; orphaned={orphaned_owners}")
 
-        # A physical asset may appear in multiple Listings, but its identity,
-        # channel, owner and service segment must remain consistent.
+        # A physical asset may be exposed through Listings in multiple zones,
+        # but its channel, owner and equipment category remain invariant.
         asset_identity: dict[str, tuple[str, str | None, str]] = {}
+        asset_zones: dict[str, set[str | None]] = {}
         owner_assets: dict[str, set[str]] = {owner_id: set() for owner_id in owner_set}
         for listing in self.listings:
             ids = listing.physical_asset_ids or [
                 f"{SYNTHETIC_ASSET_ID_PREFIX}{listing.listing_id}:{index + 1}"
                 for index in range(listing.capacity_units)
             ]
-            identity = (listing.channel, listing.owner_id, listing.segment_id)
+            segment = segment_map[listing.segment_id]
+            category_key = segment.equipment_category or f"segment:{listing.segment_id}"
+            identity = (listing.channel, listing.owner_id, category_key)
             for asset_id in ids:
                 previous = asset_identity.get(asset_id)
                 if previous is not None and previous != identity:
                     raise ValueError(
-                        f"physical asset {asset_id!r} is mapped across incompatible channel/owner/segment identities"
+                        f"physical asset {asset_id!r} is mapped across incompatible channel/owner/segment-or-equipment-category identities"
                     )
                 asset_identity[asset_id] = identity
+                asset_zones.setdefault(asset_id, set()).add(segment.service_zone_id)
                 if listing.channel == "third_party_listing":
                     owner_assets[str(listing.owner_id)].add(asset_id)
+        initial_location_rows = list(self.asset_initial_locations)
+        initial_location_ids = [row.asset_id for row in initial_location_rows]
+        if len(initial_location_ids) != len(set(initial_location_ids)):
+            raise ValueError("asset_initial_locations must contain at most one row per asset_id")
+        known_zones = {zone for segment in self.segments for zone in [segment.service_zone_id] if zone is not None}
+        for row in initial_location_rows:
+            if row.asset_id not in asset_zones:
+                raise ValueError(f"initial location references unknown physical asset {row.asset_id!r}")
+            if row.zone_id not in asset_zones[row.asset_id]:
+                raise ValueError(
+                    f"initial location zone {row.zone_id!r} is not an eligible Listing zone for asset {row.asset_id!r}"
+                )
+        explicit_locations = {row.asset_id: row.zone_id for row in initial_location_rows}
+        for asset_id, zones in asset_zones.items():
+            if len(zones) > 1 and asset_id not in explicit_locations:
+                raise ValueError(
+                    f"asset {asset_id!r} is listed in multiple service zones and requires asset_initial_locations"
+                )
+        lane_ids = [lane.lane_id for lane in self.transfer_lanes]
+        if len(lane_ids) != len(set(lane_ids)):
+            raise ValueError("transfer lane IDs must be unique")
+        lane_map = {lane.lane_id: lane for lane in self.transfer_lanes}
+        for lane in self.transfer_lanes:
+            if lane.origin_zone_id not in known_zones or lane.destination_zone_id not in known_zones:
+                raise ValueError(f"transfer lane {lane.lane_id!r} references a zone not present in simulation segments")
+        if self.scheduled_asset_transfers and not self.transfer_lanes:
+            raise ValueError("scheduled asset transfers require transfer_lanes")
+        if self.scheduled_asset_transfers:
+            if any(zone is None for zones in asset_zones.values() for zone in zones):
+                raise ValueError("all Listings must have service_zone_id when scheduled transfers are configured")
+            transfer_ids = [row.transfer_id for row in self.scheduled_asset_transfers]
+            if len(transfer_ids) != len(set(transfer_ids)):
+                raise ValueError("scheduled transfer IDs must be unique")
+            current_zone: dict[str, str] = {}
+            available_after: dict[str, float] = {}
+            for asset_id, zones in asset_zones.items():
+                current_zone[asset_id] = explicit_locations.get(asset_id, next(iter(zones)))
+                available_after[asset_id] = 0.0
+            daily_lane_load: dict[tuple[str, int], int] = {}
+            for transfer in sorted(self.scheduled_asset_transfers, key=lambda row: (row.departure_time_hours, row.transfer_id)):
+                if transfer.asset_id not in asset_zones:
+                    raise ValueError(f"scheduled transfer references unknown asset {transfer.asset_id!r}")
+                lane = lane_map.get(transfer.lane_id)
+                if lane is None:
+                    raise ValueError(f"scheduled transfer references unknown lane {transfer.lane_id!r}")
+                if lane.cost_bearer == "owner" and asset_identity[transfer.asset_id][1] is None:
+                    raise ValueError(
+                        f"transfer lane {lane.lane_id!r} assigns cost to an owner but asset "
+                        f"{transfer.asset_id!r} is platform-owned"
+                    )
+                departure = float(transfer.departure_time_hours)
+                if departure >= self.horizon_days * 24:
+                    raise ValueError("scheduled transfer departure must occur before simulation horizon")
+                if departure + 1e-9 < available_after[transfer.asset_id]:
+                    raise ValueError("scheduled transfers for one asset cannot overlap or depart before prior arrival")
+                if current_zone[transfer.asset_id] != lane.origin_zone_id:
+                    raise ValueError(
+                        f"transfer {transfer.transfer_id!r} origin does not match the asset's current zone"
+                    )
+                current_zone[transfer.asset_id] = lane.destination_zone_id
+                available_after[transfer.asset_id] = departure + float(lane.travel_time_hours)
+                day_index = int(departure // 24)
+                key = (lane.lane_id, day_index)
+                daily_lane_load[key] = daily_lane_load.get(key, 0) + 1
+                if daily_lane_load[key] > lane.max_units_per_day:
+                    raise ValueError(
+                        f"transfer lane {lane.lane_id!r} exceeds max_units_per_day on simulation day {day_index}"
+                    )
+        elif self.transfer_lanes and any(segment.service_zone_id is None for segment in self.segments):
+            raise ValueError("transfer lanes require service_zone_id on every simulation segment")
         owner_policy_map = {x.owner_id: x for x in self.supplier_policies}
         for owner_id, asset_ids in owner_assets.items():
             configured_capacity = owner_policy_map[owner_id].shared_capacity_units

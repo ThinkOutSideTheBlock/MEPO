@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "description": "Explicit starting zone for an asset exposed through multiple zones.",
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "zone_id": {
+      "minLength": 1,
+      "title": "Zone Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "zone_id"
+  ],
+  "title": "AssetInitialLocation",
+  "type": "object"
+}

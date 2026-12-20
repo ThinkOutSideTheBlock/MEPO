@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "TransferLaneEstimate": {
+      "additionalProperties": false,
+      "description": "Observed operational summary for one category and directed OD pair.",
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "origin_location_id": {
+          "title": "Origin Location Id",
+          "type": "string"
+        },
+        "destination_location_id": {
+          "title": "Destination Location Id",
+          "type": "string"
+        },
+        "planned_events": {
+          "minimum": 0,
+          "title": "Planned Events",
+          "type": "integer"
+        },
+        "completed_events": {
+          "minimum": 0,
+          "title": "Completed Events",
+          "type": "integer"
+        },
+        "failed_events": {
+          "minimum": 0,
+          "title": "Failed Events",
+          "type": "integer"
+        },
+        "cancelled_events": {
+          "minimum": 0,
+          "title": "Cancelled Events",
+          "type": "integer"
+        },
+        "travel_time_sample_size": {
+          "minimum": 0,
+          "title": "Travel Time Sample Size",
+          "type": "integer"
+        },
+        "mean_travel_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Travel Time Hours"
+        },
+        "median_travel_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median Travel Time Hours"
+        },
+        "p90_travel_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90 Travel Time Hours"
+        },
+        "distance_sample_size": {
+          "minimum": 0,
+          "title": "Distance Sample Size",
+          "type": "integer"
+        },
+        "median_distance_km": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median Distance Km"
+        },
+        "p90_distance_km": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90 Distance Km"
+        },
+        "actual_cost_sample_size": {
+          "minimum": 0,
+          "title": "Actual Cost Sample Size",
+          "type": "integer"
+        },
+        "median_actual_cost_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median Actual Cost Toman"
+        },
+        "p90_actual_cost_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90 Actual Cost Toman"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "origin_location_id",
+        "destination_location_id",
+        "planned_events",
+        "completed_events",
+        "failed_events",
+        "cancelled_events",
+        "travel_time_sample_size",
+        "distance_sample_size",
+        "actual_cost_sample_size"
+      ],
+      "title": "TransferLaneEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_name": {
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "default": "0.12.0",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "source_record_count": {
+      "minimum": 0,
+      "title": "Source Record Count",
+      "type": "integer"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "provenance_note": {
+      "minLength": 1,
+      "title": "Provenance Note",
+      "type": "string"
+    },
+    "estimates": {
+      "items": {
+        "$ref": "#/$defs/TransferLaneEstimate"
+      },
+      "title": "Estimates",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model_name",
+    "source_record_count",
+    "input_sha256",
+    "provenance",
+    "provenance_note",
+    "estimates",
+    "run_metadata"
+  ],
+  "title": "TransferLaneCalibrationReport",
+  "type": "object"
+}

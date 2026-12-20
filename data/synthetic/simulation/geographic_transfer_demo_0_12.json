@@ -1,0 +1,210 @@
+{
+  "scenario_id": "synthetic_two_zone_single_asset_transfer_0_12",
+  "policy_id": "pre_scheduled_transfer",
+  "horizon_days": 5,
+  "seed": 20261220,
+  "simulation_start_date": "2026-01-05",
+  "annual_discount_rate": 0.0,
+  "payment_processor_fee_rate": 0.008,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Fully synthetic engineering demonstration. One indivisible owned asset is exposed through two zone-specific Listings; a pre-scheduled transfer moves it from A to B. Not observed demand, logistics cost, travel time or business performance.",
+  "max_generated_requests": 250000,
+  "segments": [
+    {
+      "segment_id": "category_A",
+      "equipment_category": "oxygen_concentrator",
+      "service_zone_id": "ZONE-A",
+      "timezone_name": "Asia/Tehran",
+      "arrivals_per_day": 1.2,
+      "booking_lead_time_hours": 18.0,
+      "supplier_response_cutoff_hours": 2.0,
+      "no_purchase_probability": 0.0,
+      "listing_choices": [
+        {
+          "listing_id": "LIST-A",
+          "probability": 1.0
+        }
+      ],
+      "customer_cancel_probability": 0.0,
+      "rental_duration_mean_days": 1.0,
+      "rental_duration_cv": 0.0,
+      "extension_probability": 0.0,
+      "extension_days_min": 1,
+      "extension_days_max": 1,
+      "customer_service_tolerance_hours": 2.0,
+      "hourly_arrival_multipliers": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "weekday_arrival_multipliers": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "start_weekday_index": 0
+    },
+    {
+      "segment_id": "category_B",
+      "equipment_category": "oxygen_concentrator",
+      "service_zone_id": "ZONE-B",
+      "timezone_name": "Asia/Tehran",
+      "arrivals_per_day": 1.6,
+      "booking_lead_time_hours": 18.0,
+      "supplier_response_cutoff_hours": 2.0,
+      "no_purchase_probability": 0.0,
+      "listing_choices": [
+        {
+          "listing_id": "LIST-B",
+          "probability": 1.0
+        }
+      ],
+      "customer_cancel_probability": 0.0,
+      "rental_duration_mean_days": 1.0,
+      "rental_duration_cv": 0.0,
+      "extension_probability": 0.0,
+      "extension_days_min": 1,
+      "extension_days_max": 1,
+      "customer_service_tolerance_hours": 2.0,
+      "hourly_arrival_multipliers": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "weekday_arrival_multipliers": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "start_weekday_index": 0
+    }
+  ],
+  "listings": [
+    {
+      "listing_id": "LIST-A",
+      "segment_id": "category_A",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "capacity_units": 1,
+      "physical_asset_ids": [
+        "ASSET-SHARED-001"
+      ],
+      "rental_duration_km_curve": [],
+      "duration_profile_source_note": null,
+      "rental_amount_per_rental_toman": 450000.0,
+      "delivery_fee_collected_toman": 0.0,
+      "logistics_cost_per_rental_toman": 70000.0,
+      "platform_service_cost_per_rental_toman": 30000.0,
+      "expected_risk_cost_per_rental_toman": 10000.0,
+      "commission_rate": 0.0,
+      "delivery_delay_min_hours": 0.0,
+      "delivery_delay_mode_hours": 0.0,
+      "delivery_delay_max_hours": 0.0,
+      "cleaning_hours": 0.0,
+      "maintenance_probability": 0.0,
+      "maintenance_downtime_min_hours": 0.0,
+      "maintenance_downtime_max_hours": 0.0
+    },
+    {
+      "listing_id": "LIST-B",
+      "segment_id": "category_B",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "capacity_units": 1,
+      "physical_asset_ids": [
+        "ASSET-SHARED-001"
+      ],
+      "rental_duration_km_curve": [],
+      "duration_profile_source_note": null,
+      "rental_amount_per_rental_toman": 450000.0,
+      "delivery_fee_collected_toman": 0.0,
+      "logistics_cost_per_rental_toman": 70000.0,
+      "platform_service_cost_per_rental_toman": 30000.0,
+      "expected_risk_cost_per_rental_toman": 10000.0,
+      "commission_rate": 0.0,
+      "delivery_delay_min_hours": 0.0,
+      "delivery_delay_mode_hours": 0.0,
+      "delivery_delay_max_hours": 0.0,
+      "cleaning_hours": 0.0,
+      "maintenance_probability": 0.0,
+      "maintenance_downtime_min_hours": 0.0,
+      "maintenance_downtime_max_hours": 0.0
+    }
+  ],
+  "supplier_policies": [],
+  "transfer_lanes": [
+    {
+      "lane_id": "LANE-A-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "travel_time_hours": 6.0,
+      "cost_per_asset_toman": 120000.0,
+      "max_units_per_day": 1,
+      "cost_bearer": "platform"
+    }
+  ],
+  "asset_initial_locations": [
+    {
+      "asset_id": "ASSET-SHARED-001",
+      "zone_id": "ZONE-A"
+    }
+  ],
+  "scheduled_asset_transfers": [
+    {
+      "transfer_id": "MOVE-001",
+      "asset_id": "ASSET-SHARED-001",
+      "lane_id": "LANE-A-B",
+      "departure_time_hours": 48.0
+    }
+  ]
+}

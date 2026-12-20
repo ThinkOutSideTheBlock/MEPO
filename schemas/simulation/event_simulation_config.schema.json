@@ -1,5 +1,27 @@
 {
   "$defs": {
+    "AssetInitialLocation": {
+      "additionalProperties": false,
+      "description": "Explicit starting zone for an asset exposed through multiple zones.",
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "zone_id"
+      ],
+      "title": "AssetInitialLocation",
+      "type": "object"
+    },
     "DurationSurvivalPoint": {
       "additionalProperties": false,
       "description": "A positive-time point on an empirical Kaplan-Meier survival curve.",
@@ -42,6 +64,40 @@
         "probability"
       ],
       "title": "ListingChoiceWeight",
+      "type": "object"
+    },
+    "ScheduledAssetTransfer": {
+      "additionalProperties": false,
+      "description": "A preplanned single-asset move; it is not a live dispatch instruction.",
+      "properties": {
+        "transfer_id": {
+          "minLength": 1,
+          "title": "Transfer Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "lane_id": {
+          "minLength": 1,
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "departure_time_hours": {
+          "ge": 0,
+          "title": "Departure Time Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "asset_id",
+        "lane_id",
+        "departure_time_hours"
+      ],
+      "title": "ScheduledAssetTransfer",
       "type": "object"
     },
     "SimulationListing": {
@@ -434,6 +490,61 @@
       ],
       "title": "SupplierReliabilityPolicy",
       "type": "object"
+    },
+    "TransferLane": {
+      "additionalProperties": false,
+      "description": "Directed zone-to-zone lane for physical equipment repositioning.",
+      "properties": {
+        "lane_id": {
+          "minLength": 1,
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "minLength": 1,
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "minLength": 1,
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "travel_time_hours": {
+          "gt": 0,
+          "title": "Travel Time Hours",
+          "type": "number"
+        },
+        "cost_per_asset_toman": {
+          "ge": 0,
+          "title": "Cost Per Asset Toman",
+          "type": "number"
+        },
+        "max_units_per_day": {
+          "exclusiveMinimum": 0,
+          "title": "Max Units Per Day",
+          "type": "integer"
+        },
+        "cost_bearer": {
+          "default": "platform",
+          "enum": [
+            "platform",
+            "owner"
+          ],
+          "title": "Cost Bearer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "travel_time_hours",
+        "cost_per_asset_toman",
+        "max_units_per_day"
+      ],
+      "title": "TransferLane",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -527,6 +638,27 @@
         "$ref": "#/$defs/SupplierReliabilityPolicy"
       },
       "title": "Supplier Policies",
+      "type": "array"
+    },
+    "transfer_lanes": {
+      "items": {
+        "$ref": "#/$defs/TransferLane"
+      },
+      "title": "Transfer Lanes",
+      "type": "array"
+    },
+    "asset_initial_locations": {
+      "items": {
+        "$ref": "#/$defs/AssetInitialLocation"
+      },
+      "title": "Asset Initial Locations",
+      "type": "array"
+    },
+    "scheduled_asset_transfers": {
+      "items": {
+        "$ref": "#/$defs/ScheduledAssetTransfer"
+      },
+      "title": "Scheduled Asset Transfers",
       "type": "array"
     }
   },

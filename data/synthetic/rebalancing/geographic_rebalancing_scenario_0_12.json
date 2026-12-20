@@ -1,0 +1,166 @@
+{
+  "scenario_id": "synthetic_three_zone_rebalance_7d",
+  "equipment_category": "bilirubin_device",
+  "horizon_periods": 7,
+  "period_hours": 24.0,
+  "initial_inventory_by_zone": {
+    "ZONE-A": 6,
+    "ZONE-B": 1,
+    "ZONE-C": 0
+  },
+  "lanes": [
+    {
+      "lane_id": "A-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "travel_time_hours": 5.5,
+      "cost_per_unit_toman": 180000.0,
+      "max_units_per_period": 2
+    },
+    {
+      "lane_id": "A-C",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-C",
+      "travel_time_hours": 28.0,
+      "cost_per_unit_toman": 420000.0,
+      "max_units_per_period": 2
+    },
+    {
+      "lane_id": "B-C",
+      "origin_zone_id": "ZONE-B",
+      "destination_zone_id": "ZONE-C",
+      "travel_time_hours": 16.0,
+      "cost_per_unit_toman": 250000.0,
+      "max_units_per_period": 1
+    }
+  ],
+  "demand": [
+    {
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 3,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 4,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 5,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 6,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 7,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 2,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 3,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 4,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 5,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 6,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 7,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 1,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 2,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 3,
+      "demand_units": 2,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 4,
+      "demand_units": 2,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 5,
+      "demand_units": 2,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 6,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 7,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 1100000.0
+    }
+  ],
+  "holding_cost_per_unit_period_toman": 12000.0
+}

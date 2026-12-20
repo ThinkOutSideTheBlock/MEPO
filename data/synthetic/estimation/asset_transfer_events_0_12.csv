@@ -1,0 +1,9 @@
+transfer_event_id,asset_id,equipment_category,origin_location_id,destination_location_id,status,planned_departure_at,actual_departure_at,actual_arrival_at,distance_km,actual_cost_toman,cost_record_reference,vehicle_id,logistics_provider_id,note
+SYN-OK-01,SYN-ASSET-01,oxygen_concentrator,ZONE-A,ZONE-B,completed,,2026-01-01T08:00:00+03:30,2026-01-01T09:00:00+03:30,11,110000,SYN-COST-01,SYN-VEH-01,SYN-PROVIDER-01,Synthetic lane calibration fixture
+SYN-OK-02,SYN-ASSET-02,oxygen_concentrator,ZONE-A,ZONE-B,completed,,2026-01-02T08:00:00+03:30,2026-01-02T10:00:00+03:30,12,120000,SYN-COST-02,SYN-VEH-01,SYN-PROVIDER-01,Synthetic lane calibration fixture
+SYN-OK-03,SYN-ASSET-03,oxygen_concentrator,ZONE-A,ZONE-B,completed,,2026-01-03T08:00:00+03:30,2026-01-03T11:00:00+03:30,13,130000,SYN-COST-03,SYN-VEH-01,SYN-PROVIDER-01,Synthetic lane calibration fixture
+SYN-OK-04,SYN-ASSET-04,oxygen_concentrator,ZONE-A,ZONE-B,completed,,2026-01-04T08:00:00+03:30,2026-01-04T12:00:00+03:30,14,140000,SYN-COST-04,SYN-VEH-01,SYN-PROVIDER-01,Synthetic lane calibration fixture
+SYN-OK-05,SYN-ASSET-05,oxygen_concentrator,ZONE-A,ZONE-B,completed,,2026-01-05T08:00:00+03:30,2026-01-05T13:00:00+03:30,15,150000,SYN-COST-05,SYN-VEH-01,SYN-PROVIDER-01,Synthetic lane calibration fixture
+SYN-FAIL-01,SYN-ASSET-FAIL,oxygen_concentrator,ZONE-A,ZONE-B,failed,,,,,25000,SYN-COST-FAIL,,,Synthetic failed movement
+SYN-PLAN-01,SYN-ASSET-PLAN,oxygen_concentrator,ZONE-A,ZONE-B,planned,2026-01-15T08:00:00+03:30,,,,,,,,Synthetic planned movement
+SYN-OK-BED-01,SYN-BED-01,hospital_bed,ZONE-B,ZONE-C,completed,,2026-01-10T09:00:00+03:30,2026-01-10T13:00:00+03:30,18,160000,SYN-BED-COST-01,,,Synthetic separate equipment category

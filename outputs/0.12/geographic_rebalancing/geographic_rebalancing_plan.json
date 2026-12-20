@@ -1,0 +1,413 @@
+{
+  "status": "optimal",
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective_cost_toman": 14892000.0,
+  "total_transfer_cost_toman": 360000.0,
+  "total_unmet_penalty_toman": 14400000.0,
+  "total_holding_cost_toman": 132000.0,
+  "total_unmet_units": 14,
+  "transfer_decisions": [
+    {
+      "lane_id": "A-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "departure_period": 1,
+      "arrival_period": 2,
+      "travel_time_periods": 1,
+      "units": 2,
+      "total_transfer_cost_toman": 360000.0
+    }
+  ],
+  "demand_outcomes": [
+    {
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 3,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 4,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 5,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 6,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 7,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 2,
+      "served_units": 2,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 3,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 4,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 5,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 6,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 7,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 900000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 2,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 3,
+      "demand_units": 2,
+      "served_units": 0,
+      "unmet_units": 2,
+      "unmet_penalty_toman": 2200000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 4,
+      "demand_units": 2,
+      "served_units": 0,
+      "unmet_units": 2,
+      "unmet_penalty_toman": 2200000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 5,
+      "demand_units": 2,
+      "served_units": 0,
+      "unmet_units": 2,
+      "unmet_penalty_toman": 2200000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 6,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 1100000.0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 7,
+      "demand_units": 1,
+      "served_units": 0,
+      "unmet_units": 1,
+      "unmet_penalty_toman": 1100000.0
+    }
+  ],
+  "inventory_balances": [
+    {
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "opening_inventory": 6,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 2,
+      "closing_inventory": 4
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "opening_inventory": 4,
+      "inbound_units": 0,
+      "served_demand_units": 1,
+      "outbound_units": 0,
+      "closing_inventory": 3
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 3,
+      "opening_inventory": 3,
+      "inbound_units": 0,
+      "served_demand_units": 1,
+      "outbound_units": 0,
+      "closing_inventory": 2
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 4,
+      "opening_inventory": 2,
+      "inbound_units": 0,
+      "served_demand_units": 1,
+      "outbound_units": 0,
+      "closing_inventory": 1
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 5,
+      "opening_inventory": 1,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 1
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 6,
+      "opening_inventory": 1,
+      "inbound_units": 0,
+      "served_demand_units": 1,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-A",
+      "period": 7,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "opening_inventory": 1,
+      "inbound_units": 0,
+      "served_demand_units": 1,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "opening_inventory": 0,
+      "inbound_units": 2,
+      "served_demand_units": 2,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 3,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 4,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 5,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 6,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "period": 7,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 1,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 2,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 3,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 4,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 5,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 6,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    },
+    {
+      "zone_id": "ZONE-C",
+      "period": 7,
+      "opening_inventory": 0,
+      "inbound_units": 0,
+      "served_demand_units": 0,
+      "outbound_units": 0,
+      "closing_inventory": 0
+    }
+  ],
+  "units_in_transit_at_horizon": 0,
+  "solver_gap": 0.0,
+  "run_metadata": {
+    "model_name": "multi_zone_multi_period_integer_asset_rebalancing",
+    "model_version": "0.12.0",
+    "optimality_scope": "global_milp_optimum_for_time_expanded_multi_zone_asset_flow_model",
+    "assumptions": [
+      "all inventory and demand units belong to one equipment category: bilirubin_device",
+      "assets are interchangeable integer units within the declared equipment category",
+      "each transfer lane has a fixed travel time rounded up to whole planning periods",
+      "transfers depart at the end of the departure period and arrive at the beginning of the arrival period",
+      "demand is served at the beginning of each period before new departures",
+      "transfer costs are linear per asset unit and lane-period capacities are hard limits",
+      "unmet demand is penalized with supplied zone-period unit penalties"
+    ],
+    "limitations": [
+      "this model does not assign individual physical asset IDs to aggregate transfer decisions",
+      "this model does not route vehicles, schedule drivers or optimize tours",
+      "no stochastic demand, uncertain travel time, congestion, transfer failure or loading delay is modeled",
+      "demand and penalty inputs must be supplied by an analyst and are not inferred by this optimizer"
+    ],
+    "input_contract_version": "0.12.0",
+    "input_hash": "17a8841c1d17cd58bf7f1d4af8788ddfbbb05f86df8d0bbf67937dbc14466425",
+    "config_hash": "9a4808198811e99cac7bc22d986c04fc11bd80a80823c60902d01b2254456752",
+    "solver_name": "scipy.optimize.milp/HiGHS",
+    "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+    "termination_status": "optimal",
+    "solver_gap": 0.0,
+    "time_limit_seconds": 30.0,
+    "random_seed": null
+  }
+}

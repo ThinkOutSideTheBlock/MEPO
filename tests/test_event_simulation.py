@@ -552,3 +552,208 @@ def test_report_rejects_weekday_occurrence_counts_that_do_not_match_horizon():
     from mepo.simulation.contracts import SimulationRunReport
     with pytest.raises(ValidationError, match="sum to horizon_days"):
         SimulationRunReport.model_validate(payload)
+
+
+def _two_zone_transfer_config(*, transfer: bool = True, departure: float = 0.0):
+    from mepo.simulation.contracts import (
+        AssetInitialLocation, ScheduledAssetTransfer, TransferLane,
+    )
+
+    segments = [
+        SimulationSegment(
+            segment_id="OXYGEN-A", equipment_category="oxygen", service_zone_id="ZONE-A",
+            arrivals_per_day=0, booking_lead_time_hours=1, supplier_response_cutoff_hours=0,
+            no_purchase_probability=0,
+            listing_choices=[ListingChoiceWeight(listing_id="LIST-A", probability=1)],
+            rental_duration_mean_days=0.25, rental_duration_cv=0,
+            extension_probability=0, extension_days_min=1, extension_days_max=1,
+            customer_service_tolerance_hours=3,
+        ),
+        SimulationSegment(
+            segment_id="OXYGEN-B", equipment_category="oxygen", service_zone_id="ZONE-B",
+            arrivals_per_day=18, booking_lead_time_hours=1, supplier_response_cutoff_hours=0,
+            no_purchase_probability=0,
+            listing_choices=[ListingChoiceWeight(listing_id="LIST-B", probability=1)],
+            rental_duration_mean_days=0.25, rental_duration_cv=0,
+            extension_probability=0, extension_days_min=1, extension_days_max=1,
+            customer_service_tolerance_hours=3,
+        ),
+    ]
+    listings = [
+        SimulationListing(
+            listing_id="LIST-A", segment_id="OXYGEN-A", channel="owned_listing",
+            capacity_units=1, physical_asset_ids=["OXYGEN-001"],
+            rental_amount_per_rental_toman=100_000,
+            delivery_delay_min_hours=0, delivery_delay_mode_hours=0, delivery_delay_max_hours=0,
+        ),
+        SimulationListing(
+            listing_id="LIST-B", segment_id="OXYGEN-B", channel="owned_listing",
+            capacity_units=1, physical_asset_ids=["OXYGEN-001"],
+            rental_amount_per_rental_toman=100_000,
+            delivery_delay_min_hours=0, delivery_delay_mode_hours=0, delivery_delay_max_hours=0,
+        ),
+    ]
+    return EventSimulationConfig(
+        scenario_id="geo-transfer-test", policy_id="transfer" if transfer else "no-transfer",
+        horizon_days=3, seed=991, simulation_start_date=None,
+        data_provenance="synthetic", data_provenance_note="synthetic transfer test fixture",
+        segments=segments, listings=listings, supplier_policies=[],
+        asset_initial_locations=[AssetInitialLocation(asset_id="OXYGEN-001", zone_id="ZONE-A")],
+        transfer_lanes=[TransferLane(
+            lane_id="A-TO-B", origin_zone_id="ZONE-A", destination_zone_id="ZONE-B",
+            travel_time_hours=4, cost_per_asset_toman=1_000,
+            max_units_per_day=1, cost_bearer="platform",
+        )],
+        scheduled_asset_transfers=([ScheduledAssetTransfer(
+            transfer_id="MOVE-001", asset_id="OXYGEN-001", lane_id="A-TO-B",
+            departure_time_hours=departure,
+        )] if transfer else []),
+    )
+
+
+def test_simulation_transfer_moves_same_physical_asset_between_zone_listings():
+    report = run_simulation(_two_zone_transfer_config(), replications=1, capture_event_log=True)
+    result = report.replication_results[0]
+    metrics = result.metrics
+    assert metrics["asset_transfers_started"] == 1
+    assert metrics["asset_transfers_completed"] == 1
+    assert metrics["asset_transfer_failures"] == 0
+    assert metrics["platform_borne_transfer_cost_toman"] == 1_000
+    assert metrics["deliveries_completed"] > 0
+    asset = result.per_asset[0]
+    assert asset["initial_service_zone_id"] == "ZONE-A"
+    assert asset["final_service_zone_id"] == "ZONE-B"
+    assert asset["transfers_started"] == 1
+    assert any(event["event_type"] == "asset_transfer_arrived" for event in result.event_log)
+
+
+def test_without_transfer_cross_zone_listing_cannot_use_asset_from_other_zone():
+    report = run_simulation(_two_zone_transfer_config(transfer=False), replications=1)
+    metrics = report.replication_results[0].metrics
+    assert metrics["deliveries_completed"] == 0
+    assert metrics["geographic_capacity_failures"] > 0
+
+
+def test_scheduled_transfer_fails_if_asset_is_still_on_rent():
+    model = _two_zone_transfer_config(departure=24.0)
+    # The asset is not moved at hour 0; create an A-zone rental before the scheduled move.
+    payload = model.model_dump(mode="json")
+    payload["segments"][0]["arrivals_per_day"] = 24
+    payload["segments"][1]["arrivals_per_day"] = 0
+    payload["segments"][0]["rental_duration_mean_days"] = 2
+    payload["scheduled_asset_transfers"][0]["departure_time_hours"] = 24
+    model = EventSimulationConfig.model_validate(payload)
+    metrics = run_simulation(model, replications=1).replication_results[0].metrics
+    assert metrics["asset_transfer_failures"] == 1
+    assert metrics["asset_transfers_completed"] == 0
+
+
+def test_config_requires_explicit_initial_location_for_asset_listed_in_multiple_zones():
+    from mepo.simulation.contracts import AssetInitialLocation
+    payload = _two_zone_transfer_config().model_dump(mode="json")
+    payload["asset_initial_locations"] = []
+    payload["scheduled_asset_transfers"] = []
+    with pytest.raises(ValidationError, match="requires asset_initial_locations"):
+        EventSimulationConfig.model_validate(payload)
+
+
+def test_config_rejects_transfer_lane_daily_capacity_overload():
+    from mepo.simulation.contracts import ScheduledAssetTransfer
+    payload = _two_zone_transfer_config().model_dump(mode="json")
+    payload["scheduled_asset_transfers"] = [
+        {"transfer_id": "M1", "asset_id": "OXYGEN-001", "lane_id": "A-TO-B", "departure_time_hours": 0},
+        {"transfer_id": "M2", "asset_id": "OXYGEN-001", "lane_id": "A-TO-B", "departure_time_hours": 1},
+    ]
+    with pytest.raises(ValidationError, match="cannot overlap"):
+        EventSimulationConfig.model_validate(payload)
+
+
+def test_geographic_simulation_csv_assembler_round_trips_lane_location_and_transfer(tmp_path: Path):
+    import csv
+    from mepo.simulation.ingestion import (
+        ASSET_INITIAL_LOCATION_HEADER, CHOICE_HEADER, LISTING_HEADER, SEGMENT_HEADER,
+        SCHEDULED_ASSET_TRANSFER_HEADER, SUPPLIER_HEADER, TRANSFER_LANE_HEADER,
+        assemble_simulation_config,
+    )
+
+    model = _two_zone_transfer_config()
+    payload = model.model_dump(mode="json")
+    metadata = {k: v for k, v in payload.items() if k not in {
+        "segments", "listings", "supplier_policies", "transfer_lanes",
+        "asset_initial_locations", "scheduled_asset_transfers",
+    }}
+    metadata_path = tmp_path / "metadata.json"
+    metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+
+    segment_path = tmp_path / "segments.csv"
+    with segment_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=SEGMENT_HEADER, lineterminator="\n")
+        writer.writeheader()
+        for segment in payload["segments"]:
+            row = {k: segment[k] for k in SEGMENT_HEADER if k not in {
+                "hourly_arrival_multipliers_json", "weekday_arrival_multipliers_json",
+            }}
+            row["hourly_arrival_multipliers_json"] = json.dumps(segment["hourly_arrival_multipliers"])
+            row["weekday_arrival_multipliers_json"] = json.dumps(segment["weekday_arrival_multipliers"])
+            writer.writerow(row)
+
+    choices_path = tmp_path / "choices.csv"
+    with choices_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=CHOICE_HEADER, lineterminator="\n")
+        writer.writeheader()
+        for segment in payload["segments"]:
+            for choice in segment["listing_choices"]:
+                writer.writerow({"segment_id": segment["segment_id"], "listing_id": choice["listing_id"],
+                                 "choice_probability": choice["probability"]})
+
+    listings_path = tmp_path / "listings.csv"
+    with listings_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=LISTING_HEADER, lineterminator="\n")
+        writer.writeheader()
+        for listing in payload["listings"]:
+            row = dict(listing)
+            row["physical_asset_ids_json"] = json.dumps(row.pop("physical_asset_ids"))
+            row["rental_duration_km_curve_json"] = json.dumps(row.pop("rental_duration_km_curve"))
+            writer.writerow(row)
+
+    suppliers_path = tmp_path / "suppliers.csv"
+    with suppliers_path.open("w", encoding="utf-8", newline="") as stream:
+        csv.DictWriter(stream, fieldnames=SUPPLIER_HEADER, lineterminator="\n").writeheader()
+
+    lanes_path = tmp_path / "lanes.csv"
+    with lanes_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=TRANSFER_LANE_HEADER, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(payload["transfer_lanes"])
+
+    locations_path = tmp_path / "locations.csv"
+    with locations_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=ASSET_INITIAL_LOCATION_HEADER, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(payload["asset_initial_locations"])
+
+    schedules_path = tmp_path / "transfers.csv"
+    with schedules_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=SCHEDULED_ASSET_TRANSFER_HEADER, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(payload["scheduled_asset_transfers"])
+
+    assembled = assemble_simulation_config(
+        metadata_path=metadata_path, segments_path=segment_path, choices_path=choices_path,
+        listings_path=listings_path, suppliers_path=suppliers_path,
+        transfer_lanes_path=lanes_path, asset_initial_locations_path=locations_path,
+        scheduled_transfers_path=schedules_path,
+    )
+    assert len(assembled.transfer_lanes) == 1
+    assert assembled.asset_initial_locations[0].zone_id == "ZONE-A"
+    assert assembled.scheduled_asset_transfers[0].asset_id == "OXYGEN-001"
+
+
+def test_owner_borne_transfer_cost_rejected_for_platform_owned_asset():
+    from pydantic import ValidationError
+    from mepo.simulation.contracts import EventSimulationConfig
+
+    payload = _two_zone_transfer_config().model_dump(mode="json")
+    payload["transfer_lanes"][0]["cost_bearer"] = "owner"
+    with pytest.raises(ValidationError, match="platform-owned"):
+        EventSimulationConfig.model_validate(payload)

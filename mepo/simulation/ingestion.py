@@ -1,4 +1,4 @@
-"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.11 simulation inputs."""
+"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.12 simulation inputs."""
 from __future__ import annotations
 
 import csv
@@ -35,6 +35,12 @@ SUPPLIER_HEADER = [
     "acceptance_probability_given_response", "fulfilment_probability_given_acceptance",
     "delivery_delay_min_hours", "delivery_delay_mode_hours", "delivery_delay_max_hours",
 ]
+TRANSFER_LANE_HEADER = [
+    "lane_id", "origin_zone_id", "destination_zone_id", "travel_time_hours",
+    "cost_per_asset_toman", "max_units_per_day", "cost_bearer",
+]
+ASSET_INITIAL_LOCATION_HEADER = ["asset_id", "zone_id"]
+SCHEDULED_ASSET_TRANSFER_HEADER = ["transfer_id", "asset_id", "lane_id", "departure_time_hours"]
 
 
 def _read_csv(path: Path, expected_header: list[str]) -> list[dict[str, str]]:
@@ -106,13 +112,26 @@ def assemble_simulation_config(
     choices_path: str | Path,
     listings_path: str | Path,
     suppliers_path: str | Path,
+    transfer_lanes_path: str | Path | None = None,
+    asset_initial_locations_path: str | Path | None = None,
+    scheduled_transfers_path: str | Path | None = None,
 ) -> EventSimulationConfig:
-    """Assemble five analyst-facing files into the canonical validated config."""
+    """Assemble analyst-facing CSV/JSON inputs into the canonical validated config.
+
+    Geographic transfer files are optional and must be supplied only when a
+    scenario explicitly studies asset relocation between service zones.
+    """
     metadata_file = Path(metadata_path)
     segment_file = Path(segments_path)
     choice_file = Path(choices_path)
     listing_file = Path(listings_path)
     supplier_file = Path(suppliers_path)
+    transfer_lane_file = Path(transfer_lanes_path) if transfer_lanes_path else None
+    asset_location_file = Path(asset_initial_locations_path) if asset_initial_locations_path else None
+    scheduled_transfer_file = Path(scheduled_transfers_path) if scheduled_transfers_path else None
+
+    if scheduled_transfer_file is not None and transfer_lane_file is None:
+        raise ValueError("scheduled_transfers_path requires transfer_lanes_path")
 
     metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
     if not isinstance(metadata, dict):
@@ -204,10 +223,44 @@ def assemble_simulation_config(
             item[key] = _float(row, key, supplier_file, row_number)
         suppliers.append(item)
 
+    transfer_lanes: list[dict[str, Any]] = []
+    if transfer_lane_file is not None:
+        for row_number, row in enumerate(_read_csv(transfer_lane_file, TRANSFER_LANE_HEADER), start=2):
+            transfer_lanes.append({
+                "lane_id": _required(row, "lane_id", transfer_lane_file, row_number),
+                "origin_zone_id": _required(row, "origin_zone_id", transfer_lane_file, row_number),
+                "destination_zone_id": _required(row, "destination_zone_id", transfer_lane_file, row_number),
+                "travel_time_hours": _float(row, "travel_time_hours", transfer_lane_file, row_number),
+                "cost_per_asset_toman": _float(row, "cost_per_asset_toman", transfer_lane_file, row_number),
+                "max_units_per_day": _int(row, "max_units_per_day", transfer_lane_file, row_number),
+                "cost_bearer": _required(row, "cost_bearer", transfer_lane_file, row_number),
+            })
+
+    asset_initial_locations: list[dict[str, Any]] = []
+    if asset_location_file is not None:
+        for row_number, row in enumerate(_read_csv(asset_location_file, ASSET_INITIAL_LOCATION_HEADER), start=2):
+            asset_initial_locations.append({
+                "asset_id": _required(row, "asset_id", asset_location_file, row_number),
+                "zone_id": _required(row, "zone_id", asset_location_file, row_number),
+            })
+
+    scheduled_transfers: list[dict[str, Any]] = []
+    if scheduled_transfer_file is not None:
+        for row_number, row in enumerate(_read_csv(scheduled_transfer_file, SCHEDULED_ASSET_TRANSFER_HEADER), start=2):
+            scheduled_transfers.append({
+                "transfer_id": _required(row, "transfer_id", scheduled_transfer_file, row_number),
+                "asset_id": _required(row, "asset_id", scheduled_transfer_file, row_number),
+                "lane_id": _required(row, "lane_id", scheduled_transfer_file, row_number),
+                "departure_time_hours": _float(row, "departure_time_hours", scheduled_transfer_file, row_number),
+            })
+
     canonical = {
         **metadata,
         "segments": segments,
         "listings": listings,
         "supplier_policies": suppliers,
+        "transfer_lanes": transfer_lanes,
+        "asset_initial_locations": asset_initial_locations,
+        "scheduled_asset_transfers": scheduled_transfers,
     }
     return EventSimulationConfig.model_validate(canonical)

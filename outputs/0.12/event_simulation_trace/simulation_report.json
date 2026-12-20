@@ -1,0 +1,1410 @@
+{
+  "model_name": "medical_equipment_marketplace_discrete_event_simulation",
+  "model_version": "0.12.0",
+  "scenario_id": "synthetic_two_zone_single_asset_transfer_0_12",
+  "policy_id": "pre_scheduled_transfer",
+  "horizon_days": 5,
+  "calendar_start_weekday_index": 0,
+  "weekday_occurrence_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "replications": 1,
+  "base_seed": 20261220,
+  "data_provenance": "synthetic",
+  "input_sha256": "5e2fb802147df131a76d885b64937e726457e80b375d5df4530c91b0b6658d04",
+  "aggregate_metrics": {
+    "accepted_suppliers_pending_delivery_at_horizon": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "active_rentals_at_horizon": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_00": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_01": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_02": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_03": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_04": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_05": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_06": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_07": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_08": {
+      "mean": 2.0,
+      "standard_deviation": 0.0,
+      "p05": 2.0,
+      "median": 2.0,
+      "p95": 2.0
+    },
+    "arrivals_hour_09": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_10": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_11": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_12": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_13": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_14": {
+      "mean": 2.0,
+      "standard_deviation": 0.0,
+      "p05": 2.0,
+      "median": 2.0,
+      "p95": 2.0
+    },
+    "arrivals_hour_15": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_16": {
+      "mean": 2.0,
+      "standard_deviation": 0.0,
+      "p05": 2.0,
+      "median": 2.0,
+      "p95": 2.0
+    },
+    "arrivals_hour_17": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_18": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_19": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_20": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_21": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_hour_22": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_hour_23": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_weekday_0": {
+      "mean": 4.0,
+      "standard_deviation": 0.0,
+      "p05": 4.0,
+      "median": 4.0,
+      "p95": 4.0
+    },
+    "arrivals_weekday_1": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_weekday_2": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_weekday_3": {
+      "mean": 5.0,
+      "standard_deviation": 0.0,
+      "p05": 5.0,
+      "median": 5.0,
+      "p95": 5.0
+    },
+    "arrivals_weekday_4": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "arrivals_weekday_5": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "arrivals_weekday_6": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "asset_transfer_cost_toman": {
+      "mean": 120000.0,
+      "standard_deviation": 0.0,
+      "p05": 120000.0,
+      "median": 120000.0,
+      "p95": 120000.0
+    },
+    "asset_transfer_failures": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "asset_transfers_completed": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "asset_transfers_in_transit_at_horizon": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "asset_transfers_started": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "customer_cancellation_rate_selected_requests": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "customer_cancellations_after_acceptance": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "customer_cancellations_before_delivery": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "customer_no_purchase": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "deliveries_completed": {
+      "mean": 2.0,
+      "standard_deviation": 0.0,
+      "p05": 2.0,
+      "median": 2.0,
+      "p95": 2.0
+    },
+    "extensions": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "fulfilment_rate_all_arrivals": {
+      "mean": 0.16666666666666666,
+      "standard_deviation": 0.0,
+      "p05": 0.16666666666666666,
+      "median": 0.16666666666666666,
+      "p95": 0.16666666666666666
+    },
+    "fulfilment_rate_selected_requests": {
+      "mean": 0.16666666666666666,
+      "standard_deviation": 0.0,
+      "p05": 0.16666666666666666,
+      "median": 0.16666666666666666,
+      "p95": 0.16666666666666666
+    },
+    "geographic_capacity_failures": {
+      "mean": 5.0,
+      "standard_deviation": 0.0,
+      "p05": 5.0,
+      "median": 5.0,
+      "p95": 5.0
+    },
+    "late_deliveries": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "mean_observed_rental_duration_days": {
+      "mean": 0.9561298380134293,
+      "standard_deviation": 0.0,
+      "p05": 0.9561298380134293,
+      "median": 0.9561298380134293,
+      "p95": 0.9561298380134293
+    },
+    "mean_owner_response_hours": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "offers_sent": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "offers_withdrawn_before_response": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owned_stockouts": {
+      "mean": 9.0,
+      "standard_deviation": 0.0,
+      "p05": 9.0,
+      "median": 9.0,
+      "p95": 9.0
+    },
+    "owner_acceptance_rate_given_response": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_acceptances": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_borne_transfer_cost_toman": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_fulfilment_failure_rate_given_resolved_acceptance": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_fulfilment_failures": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_no_response_rate": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_no_responses": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_offer_resolution_rate": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_rejection_rate_given_response": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_rejections": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_response_rate": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_responses": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_shared_capacity_units": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "owner_shared_capacity_utilization": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "platform_borne_transfer_cost_toman": {
+      "mean": 120000.0,
+      "standard_deviation": 0.0,
+      "p05": 120000.0,
+      "median": 120000.0,
+      "p95": 120000.0
+    },
+    "platform_contribution_toman": {
+      "mean": 552800.0,
+      "standard_deviation": 0.0,
+      "p05": 552800.0,
+      "median": 552800.0,
+      "p95": 552800.0
+    },
+    "rental_asset_utilization": {
+      "mean": 0.38245193520537174,
+      "standard_deviation": 0.0,
+      "p05": 0.38245193520537174,
+      "median": 0.38245193520537174,
+      "p95": 0.38245193520537174
+    },
+    "rental_duration_tail_unresolved": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "rentals_returned": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "requests_generated": {
+      "mean": 12.0,
+      "standard_deviation": 0.0,
+      "p05": 12.0,
+      "median": 12.0,
+      "p95": 12.0
+    },
+    "requests_with_listing_selected": {
+      "mean": 12.0,
+      "standard_deviation": 0.0,
+      "p05": 12.0,
+      "median": 12.0,
+      "p95": 12.0
+    },
+    "selected_requests_pending_at_horizon": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "third_party_asset_pool_failures": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "third_party_capacity_failures": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "third_party_owner_shared_capacity_failures": {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "unique_physical_assets": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    }
+  },
+  "per_listing_aggregates": [
+    {
+      "listing_id": "LIST-A",
+      "segment_id": "category_A",
+      "service_zone_id": "ZONE-A",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "capacity_units": 1,
+      "physical_asset_ids": [
+        "ASSET-SHARED-001"
+      ],
+      "physical_asset_id_source": "provided",
+      "shared_physical_asset_count": 1,
+      "deliveries_mean": 1.0,
+      "deliveries_standard_deviation": 0.0,
+      "deliveries_p05": 1.0,
+      "deliveries_median": 1.0,
+      "deliveries_p95": 1.0,
+      "rental_occupancy_hours_mean": 24.0,
+      "rental_occupancy_hours_standard_deviation": 0.0,
+      "rental_occupancy_hours_p05": 24.0,
+      "rental_occupancy_hours_median": 24.0,
+      "rental_occupancy_hours_p95": 24.0,
+      "post_return_downtime_hours_mean": 0.0,
+      "post_return_downtime_hours_standard_deviation": 0.0,
+      "post_return_downtime_hours_p05": 0.0,
+      "post_return_downtime_hours_median": 0.0,
+      "post_return_downtime_hours_p95": 0.0,
+      "utilization_mean": 0.2,
+      "utilization_standard_deviation": 0.0,
+      "utilization_p05": 0.2,
+      "utilization_median": 0.2,
+      "utilization_p95": 0.2,
+      "platform_contribution_toman_mean": 336400.0,
+      "platform_contribution_toman_standard_deviation": 0.0,
+      "platform_contribution_toman_p05": 336400.0,
+      "platform_contribution_toman_median": 336400.0,
+      "platform_contribution_toman_p95": 336400.0
+    },
+    {
+      "listing_id": "LIST-B",
+      "segment_id": "category_B",
+      "service_zone_id": "ZONE-B",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "capacity_units": 1,
+      "physical_asset_ids": [
+        "ASSET-SHARED-001"
+      ],
+      "physical_asset_id_source": "provided",
+      "shared_physical_asset_count": 1,
+      "deliveries_mean": 1.0,
+      "deliveries_standard_deviation": 0.0,
+      "deliveries_p05": 1.0,
+      "deliveries_median": 1.0,
+      "deliveries_p95": 1.0,
+      "rental_occupancy_hours_mean": 21.894232,
+      "rental_occupancy_hours_standard_deviation": 0.0,
+      "rental_occupancy_hours_p05": 21.894232,
+      "rental_occupancy_hours_median": 21.894232,
+      "rental_occupancy_hours_p95": 21.894232,
+      "post_return_downtime_hours_mean": 0.0,
+      "post_return_downtime_hours_standard_deviation": 0.0,
+      "post_return_downtime_hours_p05": 0.0,
+      "post_return_downtime_hours_median": 0.0,
+      "post_return_downtime_hours_p95": 0.0,
+      "utilization_mean": 0.18245193520537176,
+      "utilization_standard_deviation": 0.0,
+      "utilization_p05": 0.18245193520537176,
+      "utilization_median": 0.18245193520537176,
+      "utilization_p95": 0.18245193520537176,
+      "platform_contribution_toman_mean": 336400.0,
+      "platform_contribution_toman_standard_deviation": 0.0,
+      "platform_contribution_toman_p05": 336400.0,
+      "platform_contribution_toman_median": 336400.0,
+      "platform_contribution_toman_p95": 336400.0
+    }
+  ],
+  "per_asset_aggregates": [
+    {
+      "asset_id": "ASSET-SHARED-001",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "segment_id": "category_B",
+      "service_zone_id": "ZONE-B",
+      "initial_service_zone_id": "ZONE-A",
+      "final_service_zone_distribution": {
+        "ZONE-B": 1.0
+      },
+      "in_transit_at_horizon_probability": 0.0,
+      "listing_ids": [
+        "LIST-A",
+        "LIST-B"
+      ],
+      "asset_id_source": "provided",
+      "deliveries_mean": 2.0,
+      "deliveries_standard_deviation": 0.0,
+      "deliveries_p05": 2.0,
+      "deliveries_median": 2.0,
+      "deliveries_p95": 2.0,
+      "rental_occupancy_hours_mean": 45.894232,
+      "rental_occupancy_hours_standard_deviation": 0.0,
+      "rental_occupancy_hours_p05": 45.894232,
+      "rental_occupancy_hours_median": 45.894232,
+      "rental_occupancy_hours_p95": 45.894232,
+      "post_return_downtime_hours_mean": 0.0,
+      "post_return_downtime_hours_standard_deviation": 0.0,
+      "post_return_downtime_hours_p05": 0.0,
+      "post_return_downtime_hours_median": 0.0,
+      "post_return_downtime_hours_p95": 0.0,
+      "utilization_mean": 0.38245193520537174,
+      "utilization_standard_deviation": 0.0,
+      "utilization_p05": 0.38245193520537174,
+      "utilization_median": 0.38245193520537174,
+      "utilization_p95": 0.38245193520537174,
+      "transfers_started_mean": 1.0,
+      "transfers_started_standard_deviation": 0.0,
+      "transfers_started_p05": 1.0,
+      "transfers_started_median": 1.0,
+      "transfers_started_p95": 1.0,
+      "transfer_cost_toman_mean": 120000.0,
+      "transfer_cost_toman_standard_deviation": 0.0,
+      "transfer_cost_toman_p05": 120000.0,
+      "transfer_cost_toman_median": 120000.0,
+      "transfer_cost_toman_p95": 120000.0
+    }
+  ],
+  "hourly_arrival_aggregates": [
+    {
+      "mean": 0.2,
+      "standard_deviation": 0.0,
+      "p05": 0.2,
+      "median": 0.2,
+      "p95": 0.2
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.2,
+      "standard_deviation": 0.0,
+      "p05": 0.2,
+      "median": 0.2,
+      "p95": 0.2
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.2,
+      "standard_deviation": 0.0,
+      "p05": 0.2,
+      "median": 0.2,
+      "p95": 0.2
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.4,
+      "standard_deviation": 0.0,
+      "p05": 0.4,
+      "median": 0.4,
+      "p95": 0.4
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.2,
+      "standard_deviation": 0.0,
+      "p05": 0.2,
+      "median": 0.2,
+      "p95": 0.2
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.4,
+      "standard_deviation": 0.0,
+      "p05": 0.4,
+      "median": 0.4,
+      "p95": 0.4
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.4,
+      "standard_deviation": 0.0,
+      "p05": 0.4,
+      "median": 0.4,
+      "p95": 0.4
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.2,
+      "standard_deviation": 0.0,
+      "p05": 0.2,
+      "median": 0.2,
+      "p95": 0.2
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.2,
+      "standard_deviation": 0.0,
+      "p05": 0.2,
+      "median": 0.2,
+      "p95": 0.2
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    }
+  ],
+  "weekday_arrival_aggregates": [
+    {
+      "mean": 4.0,
+      "standard_deviation": 0.0,
+      "p05": 4.0,
+      "median": 4.0,
+      "p95": 4.0
+    },
+    {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    {
+      "mean": 5.0,
+      "standard_deviation": 0.0,
+      "p05": 5.0,
+      "median": 5.0,
+      "p95": 5.0
+    },
+    {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    {
+      "mean": 0.0,
+      "standard_deviation": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    }
+  ],
+  "replication_results": [
+    {
+      "replication_index": 0,
+      "seed": 1170841076,
+      "metrics": {
+        "requests_generated": 12.0,
+        "requests_with_listing_selected": 12.0,
+        "customer_no_purchase": 0.0,
+        "offers_sent": 0.0,
+        "owner_responses": 0.0,
+        "owner_acceptances": 0.0,
+        "owner_rejections": 0.0,
+        "owner_no_responses": 0.0,
+        "offers_withdrawn_before_response": 0.0,
+        "owner_fulfilment_failures": 0.0,
+        "third_party_capacity_failures": 0.0,
+        "owned_stockouts": 9.0,
+        "third_party_asset_pool_failures": 0.0,
+        "third_party_owner_shared_capacity_failures": 0.0,
+        "customer_cancellations_before_delivery": 0.0,
+        "customer_cancellations_after_acceptance": 0.0,
+        "deliveries_completed": 2.0,
+        "selected_requests_pending_at_horizon": 1.0,
+        "accepted_suppliers_pending_delivery_at_horizon": 0.0,
+        "rentals_returned": 1.0,
+        "active_rentals_at_horizon": 1.0,
+        "rental_duration_tail_unresolved": 0.0,
+        "late_deliveries": 0.0,
+        "extensions": 0.0,
+        "asset_transfers_started": 1.0,
+        "asset_transfers_completed": 1.0,
+        "asset_transfer_failures": 0.0,
+        "asset_transfers_in_transit_at_horizon": 0.0,
+        "geographic_capacity_failures": 5.0,
+        "asset_transfer_cost_toman": 120000.0,
+        "platform_borne_transfer_cost_toman": 120000.0,
+        "owner_response_rate": 0.0,
+        "owner_no_response_rate": 0.0,
+        "owner_rejection_rate_given_response": 0.0,
+        "owner_offer_resolution_rate": 0.0,
+        "owner_fulfilment_failure_rate_given_resolved_acceptance": 0.0,
+        "owner_acceptance_rate_given_response": 0.0,
+        "fulfilment_rate_selected_requests": 0.16666666666666666,
+        "fulfilment_rate_all_arrivals": 0.16666666666666666,
+        "customer_cancellation_rate_selected_requests": 0.0,
+        "mean_owner_response_hours": 0.0,
+        "mean_observed_rental_duration_days": 0.9561298380134293,
+        "platform_contribution_toman": 552800.0,
+        "rental_asset_utilization": 0.38245193520537174,
+        "unique_physical_assets": 1.0,
+        "owner_borne_transfer_cost_toman": 0.0,
+        "owner_shared_capacity_units": 0.0,
+        "owner_shared_capacity_utilization": 0.0,
+        "arrivals_hour_00": 1.0,
+        "arrivals_hour_01": 0.0,
+        "arrivals_hour_02": 1.0,
+        "arrivals_hour_03": 0.0,
+        "arrivals_hour_04": 1.0,
+        "arrivals_hour_05": 0.0,
+        "arrivals_hour_06": 0.0,
+        "arrivals_hour_07": 0.0,
+        "arrivals_hour_08": 2.0,
+        "arrivals_hour_09": 0.0,
+        "arrivals_hour_10": 1.0,
+        "arrivals_hour_11": 0.0,
+        "arrivals_hour_12": 0.0,
+        "arrivals_hour_13": 0.0,
+        "arrivals_hour_14": 2.0,
+        "arrivals_hour_15": 0.0,
+        "arrivals_hour_16": 2.0,
+        "arrivals_hour_17": 0.0,
+        "arrivals_hour_18": 0.0,
+        "arrivals_hour_19": 1.0,
+        "arrivals_hour_20": 0.0,
+        "arrivals_hour_21": 1.0,
+        "arrivals_hour_22": 0.0,
+        "arrivals_hour_23": 0.0,
+        "arrivals_weekday_0": 4.0,
+        "arrivals_weekday_1": 1.0,
+        "arrivals_weekday_2": 1.0,
+        "arrivals_weekday_3": 5.0,
+        "arrivals_weekday_4": 1.0,
+        "arrivals_weekday_5": 0.0,
+        "arrivals_weekday_6": 0.0
+      },
+      "per_listing": [
+        {
+          "listing_id": "LIST-A",
+          "segment_id": "category_A",
+          "service_zone_id": "ZONE-A",
+          "channel": "owned_listing",
+          "owner_id": null,
+          "capacity_units": 1,
+          "physical_asset_ids": [
+            "ASSET-SHARED-001"
+          ],
+          "physical_asset_id_source": "provided",
+          "shared_physical_asset_count": 1,
+          "deliveries": 1,
+          "rental_occupancy_hours": 24.0,
+          "post_return_downtime_hours": 0.0,
+          "utilization": 0.2,
+          "platform_contribution_toman": 336400.0
+        },
+        {
+          "listing_id": "LIST-B",
+          "segment_id": "category_B",
+          "service_zone_id": "ZONE-B",
+          "channel": "owned_listing",
+          "owner_id": null,
+          "capacity_units": 1,
+          "physical_asset_ids": [
+            "ASSET-SHARED-001"
+          ],
+          "physical_asset_id_source": "provided",
+          "shared_physical_asset_count": 1,
+          "deliveries": 1,
+          "rental_occupancy_hours": 21.894232,
+          "post_return_downtime_hours": 0.0,
+          "utilization": 0.18245193520537176,
+          "platform_contribution_toman": 336400.0
+        }
+      ],
+      "per_asset": [
+        {
+          "asset_id": "ASSET-SHARED-001",
+          "channel": "owned_listing",
+          "owner_id": null,
+          "segment_id": "category_B",
+          "service_zone_id": "ZONE-B",
+          "initial_service_zone_id": "ZONE-A",
+          "final_service_zone_id": "ZONE-B",
+          "in_transit_at_horizon": false,
+          "transfers_started": 1,
+          "transfer_cost_toman": 120000.0,
+          "listing_ids": [
+            "LIST-A",
+            "LIST-B"
+          ],
+          "asset_id_source": "provided",
+          "deliveries": 2,
+          "rental_occupancy_hours": 45.894232,
+          "post_return_downtime_hours": 0.0,
+          "utilization": 0.38245193520537174
+        }
+      ],
+      "arrival_counts_by_hour": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "arrival_counts_by_weekday": [
+        4,
+        1,
+        1,
+        5,
+        1,
+        0,
+        0
+      ],
+      "event_log": [
+        {
+          "time_hours": 0.041734,
+          "event_type": "listing_selected",
+          "request_id": "category_A-R00000001",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 10.977786,
+          "event_type": "listing_selected",
+          "request_id": "category_B-R00000001",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 14.116605,
+          "event_type": "listing_selected",
+          "request_id": "category_A-R00000002",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 14.675214,
+          "event_type": "listing_selected",
+          "request_id": "category_A-R00000003",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 18.041734,
+          "event_type": "rental_delivered",
+          "request_id": "category_A-R00000001",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": "ASSET-SHARED-001",
+          "owner_capacity_slot": null,
+          "status": "delivered",
+          "detail": "duration_days=1.0000;extension_days=0;unit_index=0;asset_id=ASSET-SHARED-001;owner_slot=None;duration_tail_unresolved=False"
+        },
+        {
+          "time_hours": 28.372838,
+          "event_type": "listing_selected",
+          "request_id": "category_B-R00000002",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 28.977786,
+          "event_type": "geographic_capacity_failure",
+          "request_id": "category_B-R00000001",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_geographic_stockout",
+          "detail": "no physical asset for listing is located in zone ZONE-B"
+        },
+        {
+          "time_hours": 32.116605,
+          "event_type": "owned_stockout",
+          "request_id": "category_A-R00000002",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_stockout",
+          "detail": ""
+        },
+        {
+          "time_hours": 32.675214,
+          "event_type": "owned_stockout",
+          "request_id": "category_A-R00000003",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_stockout",
+          "detail": ""
+        },
+        {
+          "time_hours": 42.041734,
+          "event_type": "rental_return",
+          "request_id": "category_A-R00000001",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": "ASSET-SHARED-001",
+          "owner_capacity_slot": null,
+          "status": "returned",
+          "detail": ""
+        },
+        {
+          "time_hours": 46.372838,
+          "event_type": "geographic_capacity_failure",
+          "request_id": "category_B-R00000002",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_geographic_stockout",
+          "detail": "no physical asset for listing is located in zone ZONE-B"
+        },
+        {
+          "time_hours": 48.0,
+          "event_type": "asset_transfer_departed",
+          "request_id": null,
+          "listing_id": null,
+          "asset_id": "ASSET-SHARED-001",
+          "transfer_id": "MOVE-001",
+          "from_zone_id": "ZONE-A",
+          "to_zone_id": "ZONE-B",
+          "status": "in_transit",
+          "detail": "travel_time_hours=6.0000"
+        },
+        {
+          "time_hours": 54.0,
+          "event_type": "asset_transfer_arrived",
+          "request_id": null,
+          "listing_id": null,
+          "asset_id": "ASSET-SHARED-001",
+          "transfer_id": "MOVE-001",
+          "from_zone_id": "ZONE-A",
+          "to_zone_id": "ZONE-B",
+          "status": "arrived",
+          "detail": "asset available at destination zone"
+        },
+        {
+          "time_hours": 67.054962,
+          "event_type": "listing_selected",
+          "request_id": "category_A-R00000004",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 74.607055,
+          "event_type": "listing_selected",
+          "request_id": "category_A-R00000005",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 80.105768,
+          "event_type": "listing_selected",
+          "request_id": "category_B-R00000003",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 85.054962,
+          "event_type": "geographic_capacity_failure",
+          "request_id": "category_A-R00000004",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_geographic_stockout",
+          "detail": "no physical asset for listing is located in zone ZONE-A"
+        },
+        {
+          "time_hours": 88.115837,
+          "event_type": "listing_selected",
+          "request_id": "category_A-R00000006",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 88.672461,
+          "event_type": "listing_selected",
+          "request_id": "category_B-R00000004",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 92.607055,
+          "event_type": "geographic_capacity_failure",
+          "request_id": "category_A-R00000005",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_geographic_stockout",
+          "detail": "no physical asset for listing is located in zone ZONE-A"
+        },
+        {
+          "time_hours": 93.746144,
+          "event_type": "listing_selected",
+          "request_id": "category_B-R00000005",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 98.105768,
+          "event_type": "rental_delivered",
+          "request_id": "category_B-R00000003",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": "ASSET-SHARED-001",
+          "owner_capacity_slot": null,
+          "status": "delivered",
+          "detail": "duration_days=1.0000;extension_days=0;unit_index=0;asset_id=ASSET-SHARED-001;owner_slot=None;duration_tail_unresolved=False"
+        },
+        {
+          "time_hours": 104.829238,
+          "event_type": "listing_selected",
+          "request_id": "category_B-R00000006",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "pending",
+          "detail": ""
+        },
+        {
+          "time_hours": 106.115837,
+          "event_type": "geographic_capacity_failure",
+          "request_id": "category_A-R00000006",
+          "listing_id": "LIST-A",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_geographic_stockout",
+          "detail": "no physical asset for listing is located in zone ZONE-A"
+        },
+        {
+          "time_hours": 106.672461,
+          "event_type": "owned_stockout",
+          "request_id": "category_B-R00000004",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_stockout",
+          "detail": ""
+        },
+        {
+          "time_hours": 111.746144,
+          "event_type": "owned_stockout",
+          "request_id": "category_B-R00000005",
+          "listing_id": "LIST-B",
+          "owner_id": null,
+          "asset_id": null,
+          "owner_capacity_slot": null,
+          "status": "owned_stockout",
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
+    "Customer choice is a reduced-form probability over pre-specified listings; the model does not reconstruct unshown alternatives.",
+    "Cross-listing physical-asset identity and owner-wide capacity are enforced, but asset transfers between locations and listing eligibility changes are not modelled.",
+    "Owner capacity is a fixed concurrent-unit ceiling across the owner's third-party listings; owners do not strategically reprice or learn.",
+    "Delivery delay is sampled exogenously; road routing, vehicle schedules and time-dependent traffic are not simulated.",
+    "Listings may use a bounded empirical Kaplan-Meier duration curve. Residual survival mass at the observed support is treated as right-censored through the simulation horizon; no tail extrapolation is made.",
+    "Temporal arrival profiles may be calibrated from explicit exposure hours; hour-by-weekday interactions, seasonality and burst arrivals remain outside the current model.",
+    "Cross-zone asset moves can be pre-scheduled on fixed zone lanes; vehicle routing, live dispatch, congestion and transfer failure uncertainty are not optimized.",
+    "Geographic rebalancing optimization uses aggregate interchangeable units; it does not assign physical IDs until a separate analyst-approved schedule is created.",
+    "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
+    "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system."
+  ]
+}
