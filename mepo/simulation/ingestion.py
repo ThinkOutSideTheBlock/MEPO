@@ -40,7 +40,10 @@ TRANSFER_LANE_HEADER = [
     "cost_per_asset_toman", "max_units_per_day", "cost_bearer",
 ]
 ASSET_INITIAL_LOCATION_HEADER = ["asset_id", "zone_id"]
-SCHEDULED_ASSET_TRANSFER_HEADER = ["transfer_id", "asset_id", "lane_id", "departure_time_hours"]
+SCHEDULED_ASSET_TRANSFER_HEADER = [
+    "transfer_id", "asset_id", "lane_id", "asset_lock_time_hours",
+    "departure_time_hours", "planned_arrival_time_hours",
+]
 
 
 def _read_csv(path: Path, expected_header: list[str]) -> list[dict[str, str]]:
@@ -251,7 +254,15 @@ def assemble_simulation_config(
                 "transfer_id": _required(row, "transfer_id", scheduled_transfer_file, row_number),
                 "asset_id": _required(row, "asset_id", scheduled_transfer_file, row_number),
                 "lane_id": _required(row, "lane_id", scheduled_transfer_file, row_number),
+                "asset_lock_time_hours": (
+                    _float(row, "asset_lock_time_hours", scheduled_transfer_file, row_number)
+                    if row.get("asset_lock_time_hours", "") != "" else None
+                ),
                 "departure_time_hours": _float(row, "departure_time_hours", scheduled_transfer_file, row_number),
+                "planned_arrival_time_hours": (
+                    _float(row, "planned_arrival_time_hours", scheduled_transfer_file, row_number)
+                    if row.get("planned_arrival_time_hours", "") != "" else None
+                ),
             })
 
     canonical = {

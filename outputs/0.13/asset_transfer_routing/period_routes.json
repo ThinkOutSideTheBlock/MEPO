@@ -1,0 +1,120 @@
+[
+  {
+    "departure_period": 1,
+    "status": "optimal",
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "unassigned_decisions": 0,
+    "route_count": 1,
+    "asset_moves_routed": 2,
+    "vehicle_route_cost_toman": 665000.0,
+    "solver_gap": 0.0,
+    "route_travel_source": "provided_directed_distance_and_travel_time_matrix",
+    "routes": [
+      {
+        "vehicle_id": "VAN-01",
+        "stops": [
+          {
+            "task_id": "MOVE-A-TO-B-P1:OXY-OWNED-001:PICKUP",
+            "task_type": "supplier_pickup",
+            "booking_id": null,
+            "pair_id": "MOVE-A-TO-B-P1:OXY-OWNED-001",
+            "pair_role": "pickup",
+            "location_id": "ZONE-A",
+            "asset_id": "OXY-OWNED-001",
+            "transfer_id": "MOVE-A-TO-B-P1",
+            "service_start_min": 488.0,
+            "service_min": 10.0,
+            "load_units": 1.0,
+            "load_delta": 1.0,
+            "load_after_units": 1.0
+          },
+          {
+            "task_id": "MOVE-A-TO-B-P1:OXY-3P-001:PICKUP",
+            "task_type": "supplier_pickup",
+            "booking_id": null,
+            "pair_id": "MOVE-A-TO-B-P1:OXY-3P-001",
+            "pair_role": "pickup",
+            "location_id": "ZONE-A",
+            "asset_id": "OXY-3P-001",
+            "transfer_id": "MOVE-A-TO-B-P1",
+            "service_start_min": 498.0,
+            "service_min": 10.0,
+            "load_units": 1.0,
+            "load_delta": 1.0,
+            "load_after_units": 2.0
+          },
+          {
+            "task_id": "MOVE-A-TO-B-P1:OXY-3P-001:DELIVERY",
+            "task_type": "supplier_return",
+            "booking_id": null,
+            "pair_id": "MOVE-A-TO-B-P1:OXY-3P-001",
+            "pair_role": "delivery",
+            "location_id": "ZONE-B",
+            "asset_id": "OXY-3P-001",
+            "transfer_id": "MOVE-A-TO-B-P1",
+            "service_start_min": 568.0,
+            "service_min": 15.0,
+            "load_units": 1.0,
+            "load_delta": -1.0,
+            "load_after_units": 1.0
+          },
+          {
+            "task_id": "MOVE-A-TO-B-P1:OXY-OWNED-001:DELIVERY",
+            "task_type": "supplier_return",
+            "booking_id": null,
+            "pair_id": "MOVE-A-TO-B-P1:OXY-OWNED-001",
+            "pair_role": "delivery",
+            "location_id": "ZONE-B",
+            "asset_id": "OXY-OWNED-001",
+            "transfer_id": "MOVE-A-TO-B-P1",
+            "service_start_min": 583.0,
+            "service_min": 15.0,
+            "load_units": 1.0,
+            "load_delta": -1.0,
+            "load_after_units": 0.0
+          }
+        ],
+        "total_distance_km": 9.0,
+        "total_travel_min": 90.0,
+        "elapsed_route_min_including_service_and_wait": 140.0,
+        "max_load_units": 2.0,
+        "capacity_units": 2.0,
+        "estimated_route_cost_toman": 665000.0,
+        "cost_components": {
+          "activation_toman": 250000.0,
+          "distance_toman": 135000.0,
+          "paid_shift_toman": 280000.0,
+          "paid_shift_basis": "shift_start_to_return_to_depot"
+        }
+      }
+    ],
+    "route_run_metadata": {
+      "model_name": "deterministic_single_day_homogeneous_fleet_vrptw",
+      "model_version": "0.2.0",
+      "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
+      "assumptions": [
+        "static deterministic directed distance/time matrix",
+        "free waiting and linear shift-based driver cost",
+        "fixed service durations and fixed additive task load deltas",
+        "one common depot, homogeneous vehicles, no mid-route reload",
+        "paired pickup and delivery tasks remain on the same planning-day route",
+        "optional minimum elapsed time from paired pickup completion to delivery start"
+      ],
+      "limitations": [
+        "optimality is scoped to the DP-generated route columns",
+        "not a universal proof for extended routing assumptions or larger instances",
+        "travel matrix is static and deterministic; no time-dependent traffic or stochastic ETA",
+        "not a production dispatch plan"
+      ],
+      "input_contract_version": "0.2.0",
+      "input_hash": "d2708c63db94aa0c1459ec923c434a3141b9636facbc2fdbd2baf48f5cd3c96e",
+      "config_hash": "4b36742db0929f0874633b142026e00f5324b2893e27a8ad6b451d431cd158e7",
+      "solver_name": "SciPy milp with HiGHS backend",
+      "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+      "termination_status": "optimal",
+      "solver_gap": 0.0,
+      "time_limit_seconds": 30.0,
+      "random_seed": null
+    }
+  }
+]

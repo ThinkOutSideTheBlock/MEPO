@@ -1,1 +1,1 @@
-transfer_id,asset_id,lane_id,departure_time_hours
+transfer_id,asset_id,lane_id,asset_lock_time_hours,departure_time_hours,planned_arrival_time_hours

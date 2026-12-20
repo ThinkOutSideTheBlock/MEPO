@@ -1,6 +1,6 @@
 {
   "additionalProperties": false,
-  "description": "A preplanned single-asset move; it is not a live dispatch instruction.",
+  "description": "A preplanned single-asset move; it is not a live dispatch instruction.\n\nasset_lock_time_hours optionally reserves the physical asset from the\nstart of pickup/loading service. departure_time_hours is the vehicle's\nactual departure after pickup service. planned_arrival_time_hours carries\nthe routed, service-complete arrival after destination unloading.",
   "properties": {
     "transfer_id": {
       "minLength": 1,
@@ -21,6 +21,32 @@
       "ge": 0,
       "title": "Departure Time Hours",
       "type": "number"
+    },
+    "planned_arrival_time_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Planned Arrival Time Hours"
+    },
+    "asset_lock_time_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Lock Time Hours"
     }
   },
   "required": [

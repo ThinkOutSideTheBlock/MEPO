@@ -1,0 +1,235 @@
+{
+  "scenario_id": "synthetic_asset_level_vehicle_routing_2d",
+  "planning_start_date": "2026-01-05",
+  "equipment_category": "oxygen_concentrator",
+  "planning_period_hours": 24.0,
+  "aggregate_plan": {
+    "status": "optimal",
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective_cost_toman": 360000.0,
+    "total_transfer_cost_toman": 360000.0,
+    "total_unmet_penalty_toman": 0.0,
+    "total_holding_cost_toman": 0.0,
+    "total_unmet_units": 0,
+    "transfer_decisions": [
+      {
+        "lane_id": "A-TO-B",
+        "origin_zone_id": "ZONE-A",
+        "destination_zone_id": "ZONE-B",
+        "departure_period": 1,
+        "arrival_period": 2,
+        "travel_time_periods": 1,
+        "units": 2,
+        "total_transfer_cost_toman": 360000.0
+      }
+    ],
+    "demand_outcomes": [
+      {
+        "zone_id": "ZONE-A",
+        "period": 1,
+        "demand_units": 0,
+        "served_units": 0,
+        "unmet_units": 0,
+        "unmet_penalty_toman": 0.0
+      },
+      {
+        "zone_id": "ZONE-A",
+        "period": 2,
+        "demand_units": 0,
+        "served_units": 0,
+        "unmet_units": 0,
+        "unmet_penalty_toman": 0.0
+      },
+      {
+        "zone_id": "ZONE-B",
+        "period": 1,
+        "demand_units": 0,
+        "served_units": 0,
+        "unmet_units": 0,
+        "unmet_penalty_toman": 0.0
+      },
+      {
+        "zone_id": "ZONE-B",
+        "period": 2,
+        "demand_units": 2,
+        "served_units": 2,
+        "unmet_units": 0,
+        "unmet_penalty_toman": 0.0
+      }
+    ],
+    "inventory_balances": [
+      {
+        "zone_id": "ZONE-A",
+        "period": 1,
+        "opening_inventory": 2,
+        "inbound_units": 0,
+        "served_demand_units": 0,
+        "outbound_units": 2,
+        "closing_inventory": 0
+      },
+      {
+        "zone_id": "ZONE-A",
+        "period": 2,
+        "opening_inventory": 0,
+        "inbound_units": 0,
+        "served_demand_units": 0,
+        "outbound_units": 0,
+        "closing_inventory": 0
+      },
+      {
+        "zone_id": "ZONE-B",
+        "period": 1,
+        "opening_inventory": 0,
+        "inbound_units": 0,
+        "served_demand_units": 0,
+        "outbound_units": 0,
+        "closing_inventory": 0
+      },
+      {
+        "zone_id": "ZONE-B",
+        "period": 2,
+        "opening_inventory": 0,
+        "inbound_units": 2,
+        "served_demand_units": 2,
+        "outbound_units": 0,
+        "closing_inventory": 0
+      }
+    ],
+    "units_in_transit_at_horizon": 0,
+    "solver_gap": 0.0,
+    "run_metadata": {
+      "model_name": "multi_zone_multi_period_integer_asset_rebalancing",
+      "model_version": "0.12.0",
+      "optimality_scope": "global_milp_optimum_for_time_expanded_multi_zone_asset_flow_model",
+      "assumptions": [
+        "all inventory and demand units belong to one equipment category: oxygen_concentrator",
+        "assets are interchangeable integer units within the declared equipment category",
+        "each transfer lane has a fixed travel time rounded up to whole planning periods",
+        "transfers depart at the end of the departure period and arrive at the beginning of the arrival period",
+        "demand is served at the beginning of each period before new departures",
+        "transfer costs are linear per asset unit and lane-period capacities are hard limits",
+        "unmet demand is penalized with supplied zone-period unit penalties"
+      ],
+      "limitations": [
+        "this model does not assign individual physical asset IDs to aggregate transfer decisions",
+        "this model does not route vehicles, schedule drivers or optimize tours",
+        "no stochastic demand, uncertain travel time, congestion, transfer failure or loading delay is modeled",
+        "demand and penalty inputs must be supplied by an analyst and are not inferred by this optimizer"
+      ],
+      "input_contract_version": "0.12.0",
+      "input_hash": "f6d55952abf0ee28b2e82f4d77ef53c52cd73348ff567c1b1708a724376c3576",
+      "config_hash": "9a4808198811e99cac7bc22d986c04fc11bd80a80823c60902d01b2254456752",
+      "solver_name": "scipy.optimize.milp/HiGHS",
+      "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+      "termination_status": "optimal",
+      "solver_gap": 0.0,
+      "time_limit_seconds": 30.0,
+      "random_seed": null
+    }
+  },
+  "initial_inventory_by_zone": {
+    "ZONE-A": 2,
+    "ZONE-B": 0
+  },
+  "zones": [
+    {
+      "zone_id": "ZONE-A",
+      "x_km": 1.0,
+      "y_km": 0.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "x_km": 4.0,
+      "y_km": 0.0
+    }
+  ],
+  "lanes": [
+    {
+      "lane_id": "A-TO-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "travel_time_hours": 1.0,
+      "max_units_per_period": 2,
+      "pickup_service_min": 10.0,
+      "delivery_service_min": 15.0
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "OXY-OWNED-001",
+      "equipment_category": "oxygen_concentrator",
+      "current_zone_id": "ZONE-A",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "transfer_authorized": true,
+      "vehicle_load_units": 1.0,
+      "available_from_min": 0.0,
+      "available_until_min": null
+    },
+    {
+      "asset_id": "OXY-3P-001",
+      "equipment_category": "oxygen_concentrator",
+      "current_zone_id": "ZONE-A",
+      "channel": "third_party_listing",
+      "owner_id": "OWNER-001",
+      "transfer_authorized": true,
+      "vehicle_load_units": 1.0,
+      "available_from_min": 0.0,
+      "available_until_min": null
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VAN-01",
+      "capacity_units": 2.0,
+      "shift_start_min": 480.0,
+      "shift_end_min": 1080.0,
+      "fixed_activation_cost_toman": 250000.0,
+      "cost_per_km_toman": 15000.0,
+      "driver_cost_per_hour_toman": 120000.0
+    }
+  ],
+  "depot": {
+    "location_id": "DEPOT",
+    "x_km": 0.0,
+    "y_km": 0.0
+  },
+  "average_vehicle_speed_kmh": 30.0,
+  "asset_release_buffer_min": 5.0,
+  "time_limit_seconds": 30.0,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Synthetic two-zone demonstration; not an observed route or cost benchmark.",
+  "input_source_hashes": {},
+  "travel_matrix": {
+    "DEPOT": {
+      "ZONE-A": {
+        "distance_km": 1.5,
+        "travel_min": 8.0
+      },
+      "ZONE-B": {
+        "distance_km": 4.5,
+        "travel_min": 22.0
+      }
+    },
+    "ZONE-A": {
+      "DEPOT": {
+        "distance_km": 1.5,
+        "travel_min": 9.0
+      },
+      "ZONE-B": {
+        "distance_km": 3.0,
+        "travel_min": 60.0
+      }
+    },
+    "ZONE-B": {
+      "DEPOT": {
+        "distance_km": 4.5,
+        "travel_min": 24.0
+      },
+      "ZONE-A": {
+        "distance_km": 3.0,
+        "travel_min": 63.0
+      }
+    }
+  }
+}

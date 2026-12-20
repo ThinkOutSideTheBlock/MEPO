@@ -1,0 +1,123 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "partial",
+        "infeasible",
+        "no_transfers"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "planning_start_date": {
+      "format": "date",
+      "title": "Planning Start Date",
+      "type": "string"
+    },
+    "planned_asset_moves": {
+      "minimum": 0,
+      "title": "Planned Asset Moves",
+      "type": "integer"
+    },
+    "routed_asset_moves": {
+      "minimum": 0,
+      "title": "Routed Asset Moves",
+      "type": "integer"
+    },
+    "unassigned_asset_moves": {
+      "minimum": 0,
+      "title": "Unassigned Asset Moves",
+      "type": "integer"
+    },
+    "aggregate_lane_transfer_cost_toman": {
+      "ge": 0,
+      "title": "Aggregate Lane Transfer Cost Toman",
+      "type": "number"
+    },
+    "vehicle_route_cost_toman": {
+      "ge": 0,
+      "title": "Vehicle Route Cost Toman",
+      "type": "number"
+    },
+    "asset_assignments": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Asset Assignments",
+      "type": "array"
+    },
+    "unrouted_decisions": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Unrouted Decisions",
+      "type": "array"
+    },
+    "period_routes": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Period Routes",
+      "type": "array"
+    },
+    "scheduled_transfers": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Scheduled Transfers",
+      "type": "array"
+    },
+    "simulation_schedule": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Simulation Schedule",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "scenario_id",
+    "equipment_category",
+    "planning_start_date",
+    "planned_asset_moves",
+    "routed_asset_moves",
+    "unassigned_asset_moves",
+    "aggregate_lane_transfer_cost_toman",
+    "vehicle_route_cost_toman",
+    "asset_assignments",
+    "unrouted_decisions",
+    "period_routes",
+    "scheduled_transfers",
+    "simulation_schedule",
+    "run_metadata"
+  ],
+  "title": "AssetTransferRoutingPlan",
+  "type": "object"
+}

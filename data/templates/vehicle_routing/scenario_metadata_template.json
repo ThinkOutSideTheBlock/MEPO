@@ -1,0 +1,18 @@
+{
+  "scenario_id": "replace-with-stable-scenario-id",
+  "planning_start_date": "2026-01-01",
+  "equipment_category": "oxygen_concentrator",
+  "initial_inventory_by_zone": {
+    "ZONE-A": 0
+  },
+  "depot": {
+    "location_id": "DEPOT",
+    "x_km": 0.0,
+    "y_km": 0.0
+  },
+  "average_vehicle_speed_kmh": 25.0,
+  "asset_release_buffer_min": 0.0,
+  "time_limit_seconds": 30.0,
+  "data_provenance": "observed",
+  "data_provenance_note": "Document source system, observation period, and transformation rules."
+}

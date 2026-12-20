@@ -49,6 +49,12 @@ class RouteTaskInput(MEPOModel):
     load_delta: FiniteFloat
     pair_id: str | None = None
     pair_role: Literal["pickup", "delivery"] | None = None
+    location_id: str | None = None
+    asset_id: str | None = None
+    transfer_id: str | None = None
+    # Optional minimum time from completion of this pair's pickup service to
+    # start of its delivery service. Used for externally calibrated lane time.
+    min_elapsed_after_pair_pickup_min: NonNegativeFinite | None = None
 
     @model_validator(mode="after")
     def validate_task_semantics(self):
@@ -67,6 +73,9 @@ class RouteTaskInput(MEPOModel):
                 raise ValueError(f"{self.task_type} requires pair_role={expected_role!r}")
         elif self.pair_role is not None:
             raise ValueError("pair_role cannot be set without pair_id")
+        if self.min_elapsed_after_pair_pickup_min is not None:
+            if not self.pair_id or self.pair_role != "delivery":
+                raise ValueError("min_elapsed_after_pair_pickup_min is allowed only on a paired delivery task")
         return self
 
 

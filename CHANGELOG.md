@@ -114,3 +114,15 @@
 - Added a three-zone aggregate rebalancing example, independent brute-force oracle tests, transfer lifecycle tests, historical transfer CSV round-trip tests, 7 rebalancing JSON Schemas and acceptance/team handoff documentation.
 - The aggregate MILP and physical-asset simulator are not automatically coupled: the MILP produces aggregate unit moves; a separate feasibility adapter is still needed to assign those moves to specific asset IDs. No vehicle routing, live dispatch, congestion or stochastic transfer failure is claimed.
 - Synthetic examples are software-validation fixtures, not observed demand, logistics cost, travel time or business recommendations.
+
+
+## 0.13.0 — Asset-Level Transfer Planning and Vehicle Routing
+
+- Added an adapter from fixed 0.12 aggregate zone-period transfer decisions to unique physical asset IDs, requiring exact inventory reconciliation, explicit owner authorization and pickup availability windows.
+- Added paired pickup/delivery route tasks using the existing homogeneous-fleet VRPTW solver, with vehicle capacity, shift, same-vehicle pairing and lane minimum travel time enforced.
+- Added optional complete static directed road-time/distance matrix support to the route solver; Euclidean distance remains an explicitly labelled approximation when the matrix is absent.
+- Added a direct `simulation_schedule` projection with separate pickup lock, vehicle departure and service-complete arrival timestamps. The event simulator reserves the device from pickup-service start, blocks new rentals during loading, marks it in transit after departure, and releases it after destination unloading.
+- Added strict CSV assembly, source hash provenance, 7 new vehicle-routing JSON Schemas plus the updated scheduled-transfer Schema, analyst templates, Persian/English handoff documents and a synthetic two-zone demonstration.
+- Kept aggregate lane transfer costs and vehicle route costs separate to avoid accidental double-counting.
+- Explicitly bounded the adapter to one category, 24-hour planning periods, a homogeneous fleet, one daily route batch per vehicle, and at most nine physical transfers per batch; larger batches remain explicitly unrouted.
+- Added regression tests for physical asset selection, inventory reconciliation, authorization, availability, directed travel matrices, route timing, cross-period asset state, pickup reservation, schedule projection and CSV ingestion. All toy data are synthetic software-validation fixtures, not real travel, cost or business evidence.

@@ -676,8 +676,9 @@ def test_geographic_simulation_csv_assembler_round_trips_lane_location_and_trans
         assemble_simulation_config,
     )
 
-    model = _two_zone_transfer_config()
+    model = _two_zone_transfer_config(departure=8.0)
     payload = model.model_dump(mode="json")
+    payload["scheduled_asset_transfers"][0]["asset_lock_time_hours"] = 7.5
     metadata = {k: v for k, v in payload.items() if k not in {
         "segments", "listings", "supplier_policies", "transfer_lanes",
         "asset_initial_locations", "scheduled_asset_transfers",
@@ -747,6 +748,7 @@ def test_geographic_simulation_csv_assembler_round_trips_lane_location_and_trans
     assert len(assembled.transfer_lanes) == 1
     assert assembled.asset_initial_locations[0].zone_id == "ZONE-A"
     assert assembled.scheduled_asset_transfers[0].asset_id == "OXYGEN-001"
+    assert assembled.scheduled_asset_transfers[0].asset_lock_time_hours == pytest.approx(7.5)
 
 
 def test_owner_borne_transfer_cost_rejected_for_platform_owned_asset():
@@ -757,3 +759,72 @@ def test_owner_borne_transfer_cost_rejected_for_platform_owned_asset():
     payload["transfer_lanes"][0]["cost_bearer"] = "owner"
     with pytest.raises(ValidationError, match="platform-owned"):
         EventSimulationConfig.model_validate(payload)
+
+
+def test_routed_transfer_schedule_uses_service_complete_planned_arrival_time():
+    payload = _two_zone_transfer_config(departure=8.0).model_dump(mode="json")
+    payload["scheduled_asset_transfers"][0]["planned_arrival_time_hours"] = 13.0
+    model = EventSimulationConfig.model_validate(payload)
+    report = run_simulation(model, replications=1, capture_event_log=True)
+    result = report.replication_results[0]
+    arrival = next(event for event in result.event_log if event["event_type"] == "asset_transfer_arrived")
+    assert arrival["time_hours"] == pytest.approx(13.0)
+
+
+def test_routed_transfer_schedule_rejects_arrival_before_lane_minimum():
+    payload = _two_zone_transfer_config(departure=8.0).model_dump(mode="json")
+    payload["scheduled_asset_transfers"][0]["planned_arrival_time_hours"] = 11.0
+    with pytest.raises(ValidationError, match="earlier than lane minimum travel time"):
+        EventSimulationConfig.model_validate(payload)
+
+
+
+def test_transfer_asset_is_reserved_from_pickup_service_start_until_departure():
+    payload = _two_zone_transfer_config(departure=8.0).model_dump(mode="json")
+    payload["segments"][0]["arrivals_per_day"] = 20
+    payload["segments"][0]["hourly_arrival_multipliers"] = [24.0 if hour == 6 else 0.0 for hour in range(24)]
+    payload["segments"][1]["arrivals_per_day"] = 0
+    payload["scheduled_asset_transfers"][0]["asset_lock_time_hours"] = 5.0
+    payload["scheduled_asset_transfers"][0]["planned_arrival_time_hours"] = 13.0
+    model = EventSimulationConfig.model_validate(payload)
+    report = run_simulation(model, replications=1, capture_event_log=True)
+    result = report.replication_results[0]
+    assert result.metrics["asset_transfers_started"] == 1
+    assert result.metrics["deliveries_completed"] == 0
+    pickup = next(event for event in result.event_log if event["event_type"] == "asset_transfer_pickup_started")
+    departure = next(event for event in result.event_log if event["event_type"] == "asset_transfer_departed")
+    assert pickup["time_hours"] == pytest.approx(5.0)
+    assert departure["time_hours"] == pytest.approx(8.0)
+
+
+def test_config_rejects_asset_lock_after_vehicle_departure():
+    payload = _two_zone_transfer_config(departure=8.0).model_dump(mode="json")
+    payload["scheduled_asset_transfers"][0]["asset_lock_time_hours"] = 9.0
+    with pytest.raises(ValidationError, match="must not be later than departure"):
+        EventSimulationConfig.model_validate(payload)
+
+
+def test_asset_vehicle_route_output_runs_directly_in_event_simulator():
+    from examples.operations.build_toy_asset_transfer_routing import build_toy_scenario
+    from mepo.operations.transfer_routing import plan_asset_level_transfers
+
+    routed = plan_asset_level_transfers(build_toy_scenario())
+    assert routed.status == "optimal"
+    schedule = dict(routed.simulation_schedule[0])
+    # Use the first routed physical asset in the existing one-asset two-zone
+    # fixture; the route lane is configured to the same calibrated minimum.
+    schedule["asset_id"] = "OXYGEN-001"
+    schedule["transfer_id"] = "ROUTED-MOVE-001"
+    payload = _two_zone_transfer_config(departure=8.0).model_dump(mode="json")
+    payload["transfer_lanes"][0]["travel_time_hours"] = 1.0
+    payload["scheduled_asset_transfers"] = [schedule]
+    config = EventSimulationConfig.model_validate(payload)
+
+    report = run_simulation(config, replications=1, capture_event_log=True)
+    events = report.replication_results[0].event_log
+    lock_event = next(event for event in events if event["event_type"] == "asset_transfer_pickup_started")
+    departure_event = next(event for event in events if event["event_type"] == "asset_transfer_departed")
+    arrival_event = next(event for event in events if event["event_type"] == "asset_transfer_arrived")
+    assert lock_event["time_hours"] == pytest.approx(schedule["asset_lock_time_hours"])
+    assert departure_event["time_hours"] == pytest.approx(schedule["departure_time_hours"])
+    assert arrival_event["time_hours"] == pytest.approx(schedule["planned_arrival_time_hours"])

@@ -1,4 +1,4 @@
-"""Reproducible discrete-event simulator for the MEPO 0.12 research kernel."""
+"""Reproducible discrete-event simulator for the MEPO 0.13 research kernel."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -20,7 +20,7 @@ from mepo.simulation.contracts import (
 )
 
 MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
-MODEL_VERSION = "0.12.0"
+MODEL_VERSION = "0.13.0"
 
 LIMITATIONS = [
     "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
@@ -30,8 +30,8 @@ LIMITATIONS = [
     "Delivery delay is sampled exogenously; road routing, vehicle schedules and time-dependent traffic are not simulated.",
     "Listings may use a bounded empirical Kaplan-Meier duration curve. Residual survival mass at the observed support is treated as right-censored through the simulation horizon; no tail extrapolation is made.",
     "Temporal arrival profiles may be calibrated from explicit exposure hours; hour-by-weekday interactions, seasonality and burst arrivals remain outside the current model.",
-    "Cross-zone asset moves can be pre-scheduled on fixed zone lanes; vehicle routing, live dispatch, congestion and transfer failure uncertainty are not optimized.",
-    "Geographic rebalancing optimization uses aggregate interchangeable units; it does not assign physical IDs until a separate analyst-approved schedule is created.",
+    "Cross-zone asset moves can be pre-scheduled on fixed zone lanes; asset lock, pickup/departure and service-complete arrival times can be imported from the 0.13 vehicle-routing adapter, but live dispatch, congestion and transfer failure uncertainty are not optimized.",
+    "Geographic rebalancing optimization uses aggregate interchangeable units; physical IDs are assigned by the separate analyst-approved 0.13 asset-level vehicle-routing adapter.",
     "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
     "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system.",
 ]
@@ -180,8 +180,14 @@ def _simulate_replication(
     heapq.heapify(queue)
     sequence = max((x.sequence for x in queue), default=-1) + 1
     for transfer in sorted(model.scheduled_asset_transfers, key=lambda row: (row.departure_time_hours, row.transfer_id)):
+        if transfer.asset_lock_time_hours is not None:
+            heapq.heappush(queue, _Event(
+                float(transfer.asset_lock_time_hours), 1, sequence,
+                "asset_transfer_lock", payload={"transfer_id": transfer.transfer_id},
+            ))
+            sequence += 1
         heapq.heappush(queue, _Event(
-            float(transfer.departure_time_hours), 1, sequence,
+            float(transfer.departure_time_hours), 2, sequence,
             "asset_transfer_departure", payload={"transfer_id": transfer.transfer_id},
         ))
         sequence += 1
@@ -220,6 +226,8 @@ def _simulate_replication(
     transfer_lane_map = {lane.lane_id: lane for lane in model.transfer_lanes}
     scheduled_transfer_map = {row.transfer_id: row for row in model.scheduled_asset_transfers}
     asset_in_transit: set[str] = set()
+    asset_transfer_reserved: set[str] = set()
+    failed_asset_transfer_ids: set[str] = set()
     asset_transfer_counts = {asset_id: 0 for asset_id in asset_listing_ids}
     asset_transfer_costs = {asset_id: 0.0 for asset_id in asset_listing_ids}
     owner_assets: dict[str, set[str]] = {owner_id: set() for owner_id in owners}
@@ -408,12 +416,18 @@ def _simulate_replication(
                              {"response_latency_hours": latency})
             continue
 
-        if event.event_type == "asset_transfer_departure":
+        if event.event_type == "asset_transfer_lock":
             transfer = scheduled_transfer_map[event.payload["transfer_id"]]
             lane = transfer_lane_map[transfer.lane_id]
             asset_id = transfer.asset_id
-            if asset_zone.get(asset_id) != lane.origin_zone_id or asset_free_at[asset_id] > event.time_hours + 1e-9 or asset_id in asset_in_transit:
+            if (
+                asset_zone.get(asset_id) != lane.origin_zone_id
+                or asset_free_at[asset_id] > event.time_hours + 1e-9
+                or asset_id in asset_in_transit
+                or asset_id in asset_transfer_reserved
+            ):
                 counts["asset_transfer_failures"] += 1
+                failed_asset_transfer_ids.add(transfer.transfer_id)
                 if capture_event_log:
                     event_log.append({
                         "time_hours": round(float(event.time_hours), 6),
@@ -421,9 +435,50 @@ def _simulate_replication(
                         "request_id": None, "listing_id": None,
                         "asset_id": asset_id, "transfer_id": transfer.transfer_id,
                         "status": "failed",
-                        "detail": "asset is not available at the lane origin at scheduled departure",
+                        "detail": "asset was not free at its origin when pickup/loading reservation began",
                     })
                 continue
+            asset_transfer_reserved.add(asset_id)
+            if capture_event_log:
+                event_log.append({
+                    "time_hours": round(float(event.time_hours), 6),
+                    "event_type": "asset_transfer_pickup_started",
+                    "request_id": None, "listing_id": None,
+                    "asset_id": asset_id, "transfer_id": transfer.transfer_id,
+                    "from_zone_id": lane.origin_zone_id,
+                    "to_zone_id": lane.destination_zone_id,
+                    "status": "reserved_at_origin",
+                    "detail": "asset is unavailable for new rentals while pickup/loading service is in progress",
+                })
+            continue
+
+        if event.event_type == "asset_transfer_departure":
+            transfer = scheduled_transfer_map[event.payload["transfer_id"]]
+            lane = transfer_lane_map[transfer.lane_id]
+            asset_id = transfer.asset_id
+            if transfer.transfer_id in failed_asset_transfer_ids:
+                continue
+            requires_lock = transfer.asset_lock_time_hours is not None
+            lock_ok = (asset_id in asset_transfer_reserved) if requires_lock else (asset_id not in asset_transfer_reserved)
+            if (
+                not lock_ok
+                or asset_zone.get(asset_id) != lane.origin_zone_id
+                or asset_free_at[asset_id] > event.time_hours + 1e-9
+                or asset_id in asset_in_transit
+            ):
+                counts["asset_transfer_failures"] += 1
+                asset_transfer_reserved.discard(asset_id)
+                if capture_event_log:
+                    event_log.append({
+                        "time_hours": round(float(event.time_hours), 6),
+                        "event_type": "asset_transfer_failed",
+                        "request_id": None, "listing_id": None,
+                        "asset_id": asset_id, "transfer_id": transfer.transfer_id,
+                        "status": "failed",
+                        "detail": "asset is not available at the lane origin at scheduled vehicle departure",
+                    })
+                continue
+            asset_transfer_reserved.discard(asset_id)
             asset_zone[asset_id] = None
             asset_in_transit.add(asset_id)
             counts["asset_transfers_started"] += 1
@@ -448,8 +503,13 @@ def _simulate_replication(
                     "status": "in_transit",
                     "detail": f"travel_time_hours={float(lane.travel_time_hours):.4f}",
                 })
+            arrival_time = (
+                float(transfer.planned_arrival_time_hours)
+                if transfer.planned_arrival_time_hours is not None
+                else event.time_hours + float(lane.travel_time_hours)
+            )
             heapq.heappush(queue, _Event(
-                event.time_hours + float(lane.travel_time_hours), 0, sequence,
+                arrival_time, 0, sequence,
                 "asset_transfer_arrival",
                 payload={"transfer_id": transfer.transfer_id},
             ))
@@ -536,6 +596,7 @@ def _simulate_replication(
                 asset_id for asset_id in zone_assets
                 if asset_free_at[asset_id] <= event.time_hours + 1e-9
                 and asset_id not in asset_in_transit
+                and asset_id not in asset_transfer_reserved
             ]
             if not available_assets:
                 if target_zone is not None and not zone_assets:
@@ -747,6 +808,7 @@ def _simulate_replication(
             "initial_service_zone_id": asset_initial_zone.get(asset_id),
             "final_service_zone_id": asset_zone.get(asset_id),
             "in_transit_at_horizon": asset_id in asset_in_transit,
+            "reserved_for_transfer_pickup_at_horizon": asset_id in asset_transfer_reserved,
             "transfers_started": asset_transfer_counts[asset_id],
             "transfer_cost_toman": round(asset_transfer_costs[asset_id], 6),
             "listing_ids": sorted(asset_listing_ids[asset_id]),

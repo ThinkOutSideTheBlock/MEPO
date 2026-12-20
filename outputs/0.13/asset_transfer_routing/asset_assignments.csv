@@ -1,0 +1,3 @@
+transfer_id,lane_id,asset_id,origin_zone_id,destination_zone_id,departure_period,assignment_status,channel,owner_id,vehicle_id,planned_arrival_time_hours
+MOVE-A-TO-B-P1,A-TO-B,OXY-3P-001,ZONE-A,ZONE-B,1,routed,third_party_listing,OWNER-001,VAN-01,9.716667
+MOVE-A-TO-B-P1,A-TO-B,OXY-OWNED-001,ZONE-A,ZONE-B,1,routed,owned_listing,,VAN-01,9.966667

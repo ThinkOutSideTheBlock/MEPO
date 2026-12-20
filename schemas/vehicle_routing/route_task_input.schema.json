@@ -1,0 +1,142 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "supplier_pickup",
+        "customer_pickup",
+        "customer_delivery",
+        "supplier_return"
+      ],
+      "title": "Task Type",
+      "type": "string"
+    },
+    "x_km": {
+      "title": "X Km",
+      "type": "number"
+    },
+    "y_km": {
+      "title": "Y Km",
+      "type": "number"
+    },
+    "service_min": {
+      "ge": 0,
+      "title": "Service Min",
+      "type": "number"
+    },
+    "earliest_min": {
+      "ge": 0,
+      "title": "Earliest Min",
+      "type": "number"
+    },
+    "latest_min": {
+      "ge": 0,
+      "title": "Latest Min",
+      "type": "number"
+    },
+    "load_units": {
+      "gt": 0,
+      "title": "Load Units",
+      "type": "number"
+    },
+    "load_delta": {
+      "title": "Load Delta",
+      "type": "number"
+    },
+    "pair_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pair Id"
+    },
+    "pair_role": {
+      "anyOf": [
+        {
+          "enum": [
+            "pickup",
+            "delivery"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pair Role"
+    },
+    "location_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Id"
+    },
+    "asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "transfer_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transfer Id"
+    },
+    "min_elapsed_after_pair_pickup_min": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Min Elapsed After Pair Pickup Min"
+    }
+  },
+  "required": [
+    "task_id",
+    "task_type",
+    "x_km",
+    "y_km",
+    "service_min",
+    "earliest_min",
+    "latest_min",
+    "load_units",
+    "load_delta"
+  ],
+  "title": "RouteTaskInput",
+  "type": "object"
+}

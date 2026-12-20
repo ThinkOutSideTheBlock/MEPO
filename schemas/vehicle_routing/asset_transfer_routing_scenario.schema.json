@@ -1,0 +1,648 @@
+{
+  "$defs": {
+    "GeographicRebalancingPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "objective_cost_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Cost Toman"
+        },
+        "total_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Total Transfer Cost Toman",
+          "type": "number"
+        },
+        "total_unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Total Unmet Penalty Toman",
+          "type": "number"
+        },
+        "total_holding_cost_toman": {
+          "ge": 0,
+          "title": "Total Holding Cost Toman",
+          "type": "number"
+        },
+        "total_unmet_units": {
+          "minimum": 0,
+          "title": "Total Unmet Units",
+          "type": "integer"
+        },
+        "transfer_decisions": {
+          "items": {
+            "$ref": "#/$defs/RebalancingTransferDecision"
+          },
+          "title": "Transfer Decisions",
+          "type": "array"
+        },
+        "demand_outcomes": {
+          "items": {
+            "$ref": "#/$defs/RebalancingDemandOutcome"
+          },
+          "title": "Demand Outcomes",
+          "type": "array"
+        },
+        "inventory_balances": {
+          "items": {
+            "$ref": "#/$defs/RebalancingInventoryBalance"
+          },
+          "title": "Inventory Balances",
+          "type": "array"
+        },
+        "units_in_transit_at_horizon": {
+          "minimum": 0,
+          "title": "Units In Transit At Horizon",
+          "type": "integer"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Gap"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "message",
+        "objective_cost_toman",
+        "total_transfer_cost_toman",
+        "total_unmet_penalty_toman",
+        "total_holding_cost_toman",
+        "total_unmet_units",
+        "transfer_decisions",
+        "demand_outcomes",
+        "inventory_balances",
+        "units_in_transit_at_horizon",
+        "solver_gap",
+        "run_metadata"
+      ],
+      "title": "GeographicRebalancingPlan",
+      "type": "object"
+    },
+    "LocationInput": {
+      "additionalProperties": true,
+      "properties": {
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "x_km": {
+          "title": "X Km",
+          "type": "number"
+        },
+        "y_km": {
+          "title": "Y Km",
+          "type": "number"
+        }
+      },
+      "required": [
+        "location_id",
+        "x_km",
+        "y_km"
+      ],
+      "title": "LocationInput",
+      "type": "object"
+    },
+    "RebalancingDemandOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "minimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "served_units": {
+          "minimum": 0,
+          "title": "Served Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "demand_units",
+        "served_units",
+        "unmet_units",
+        "unmet_penalty_toman"
+      ],
+      "title": "RebalancingDemandOutcome",
+      "type": "object"
+    },
+    "RebalancingInventoryBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "opening_inventory": {
+          "minimum": 0,
+          "title": "Opening Inventory",
+          "type": "integer"
+        },
+        "inbound_units": {
+          "minimum": 0,
+          "title": "Inbound Units",
+          "type": "integer"
+        },
+        "served_demand_units": {
+          "minimum": 0,
+          "title": "Served Demand Units",
+          "type": "integer"
+        },
+        "outbound_units": {
+          "minimum": 0,
+          "title": "Outbound Units",
+          "type": "integer"
+        },
+        "closing_inventory": {
+          "minimum": 0,
+          "title": "Closing Inventory",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "opening_inventory",
+        "inbound_units",
+        "served_demand_units",
+        "outbound_units",
+        "closing_inventory"
+      ],
+      "title": "RebalancingInventoryBalance",
+      "type": "object"
+    },
+    "RebalancingTransferDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "lane_id": {
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "departure_period": {
+          "minimum": 1,
+          "title": "Departure Period",
+          "type": "integer"
+        },
+        "arrival_period": {
+          "minimum": 2,
+          "title": "Arrival Period",
+          "type": "integer"
+        },
+        "travel_time_periods": {
+          "minimum": 1,
+          "title": "Travel Time Periods",
+          "type": "integer"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "title": "Units",
+          "type": "integer"
+        },
+        "total_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Total Transfer Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "departure_period",
+        "arrival_period",
+        "travel_time_periods",
+        "units",
+        "total_transfer_cost_toman"
+      ],
+      "title": "RebalancingTransferDecision",
+      "type": "object"
+    },
+    "TransferRoutingAsset": {
+      "additionalProperties": false,
+      "description": "One unique physical unit, not one Listing row.",
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "current_zone_id": {
+          "minLength": 1,
+          "title": "Current Zone Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "transfer_authorized": {
+          "title": "Transfer Authorized",
+          "type": "boolean"
+        },
+        "vehicle_load_units": {
+          "default": 1.0,
+          "gt": 0,
+          "title": "Vehicle Load Units",
+          "type": "number"
+        },
+        "available_from_min": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Available From Min",
+          "type": "number"
+        },
+        "available_until_min": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Available Until Min"
+        }
+      },
+      "required": [
+        "asset_id",
+        "equipment_category",
+        "current_zone_id",
+        "channel",
+        "transfer_authorized"
+      ],
+      "title": "TransferRoutingAsset",
+      "type": "object"
+    },
+    "TransferRoutingLane": {
+      "additionalProperties": false,
+      "properties": {
+        "lane_id": {
+          "minLength": 1,
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "minLength": 1,
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "minLength": 1,
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "travel_time_hours": {
+          "gt": 0,
+          "title": "Travel Time Hours",
+          "type": "number"
+        },
+        "max_units_per_period": {
+          "exclusiveMinimum": 0,
+          "title": "Max Units Per Period",
+          "type": "integer"
+        },
+        "pickup_service_min": {
+          "default": 10.0,
+          "ge": 0,
+          "title": "Pickup Service Min",
+          "type": "number"
+        },
+        "delivery_service_min": {
+          "default": 10.0,
+          "ge": 0,
+          "title": "Delivery Service Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "travel_time_hours",
+        "max_units_per_period"
+      ],
+      "title": "TransferRoutingLane",
+      "type": "object"
+    },
+    "TransferRoutingZone": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "x_km": {
+          "title": "X Km",
+          "type": "number"
+        },
+        "y_km": {
+          "title": "Y Km",
+          "type": "number"
+        }
+      },
+      "required": [
+        "zone_id",
+        "x_km",
+        "y_km"
+      ],
+      "title": "TransferRoutingZone",
+      "type": "object"
+    },
+    "TransferTravelArc": {
+      "additionalProperties": false,
+      "properties": {
+        "distance_km": {
+          "ge": 0,
+          "title": "Distance Km",
+          "type": "number"
+        },
+        "travel_min": {
+          "ge": 0,
+          "title": "Travel Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "distance_km",
+        "travel_min"
+      ],
+      "title": "TransferTravelArc",
+      "type": "object"
+    },
+    "VehicleInput": {
+      "additionalProperties": true,
+      "properties": {
+        "vehicle_id": {
+          "minLength": 1,
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "capacity_units": {
+          "gt": 0,
+          "title": "Capacity Units",
+          "type": "number"
+        },
+        "shift_start_min": {
+          "ge": 0,
+          "title": "Shift Start Min",
+          "type": "number"
+        },
+        "shift_end_min": {
+          "ge": 0,
+          "title": "Shift End Min",
+          "type": "number"
+        },
+        "fixed_activation_cost_toman": {
+          "ge": 0,
+          "title": "Fixed Activation Cost Toman",
+          "type": "number"
+        },
+        "cost_per_km_toman": {
+          "ge": 0,
+          "title": "Cost Per Km Toman",
+          "type": "number"
+        },
+        "driver_cost_per_hour_toman": {
+          "ge": 0,
+          "title": "Driver Cost Per Hour Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "vehicle_id",
+        "capacity_units",
+        "shift_start_min",
+        "shift_end_min",
+        "fixed_activation_cost_toman",
+        "cost_per_km_toman",
+        "driver_cost_per_hour_toman"
+      ],
+      "title": "VehicleInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Inputs needed to convert an aggregate rebalancing plan into routes.",
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "planning_start_date": {
+      "format": "date",
+      "title": "Planning Start Date",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "planning_period_hours": {
+      "default": 24.0,
+      "gt": 0,
+      "title": "Planning Period Hours",
+      "type": "number"
+    },
+    "aggregate_plan": {
+      "$ref": "#/$defs/GeographicRebalancingPlan"
+    },
+    "initial_inventory_by_zone": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Initial Inventory By Zone",
+      "type": "object"
+    },
+    "zones": {
+      "items": {
+        "$ref": "#/$defs/TransferRoutingZone"
+      },
+      "title": "Zones",
+      "type": "array"
+    },
+    "lanes": {
+      "items": {
+        "$ref": "#/$defs/TransferRoutingLane"
+      },
+      "title": "Lanes",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/TransferRoutingAsset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "vehicles": {
+      "items": {
+        "$ref": "#/$defs/VehicleInput"
+      },
+      "title": "Vehicles",
+      "type": "array"
+    },
+    "depot": {
+      "$ref": "#/$defs/LocationInput"
+    },
+    "average_vehicle_speed_kmh": {
+      "default": 25.0,
+      "gt": 0,
+      "title": "Average Vehicle Speed Kmh",
+      "type": "number"
+    },
+    "asset_release_buffer_min": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Asset Release Buffer Min",
+      "type": "number"
+    },
+    "time_limit_seconds": {
+      "default": 30.0,
+      "gt": 0,
+      "title": "Time Limit Seconds",
+      "type": "number"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "input_source_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Input Source Hashes",
+      "type": "object"
+    },
+    "travel_matrix": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "additionalProperties": {
+              "$ref": "#/$defs/TransferTravelArc"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Travel Matrix"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "planning_start_date",
+    "equipment_category",
+    "aggregate_plan",
+    "initial_inventory_by_zone",
+    "zones",
+    "lanes",
+    "assets",
+    "vehicles",
+    "depot",
+    "data_provenance",
+    "data_provenance_note"
+  ],
+  "title": "AssetTransferRoutingScenario",
+  "type": "object"
+}

@@ -172,3 +172,81 @@ def test_infeasible_input_result_still_has_provenance_metadata():
     assert result.status == "infeasible"
     assert len(result.run_metadata["input_hash"]) == 64
     assert result.run_metadata["optimality_scope"] == "input_task_exceeds_vehicle_capacity"
+
+
+def test_paired_transfer_route_enforces_minimum_elapsed_lane_time():
+    tasks = [
+        {
+            "task_id": "MOVE-PU", "task_type": "supplier_pickup", "location_id": "A",
+            "x_km": 1, "y_km": 0, "service_min": 5,
+            "earliest_min": 0, "latest_min": 20,
+            "load_units": 1, "load_delta": 1, "pair_id": "MOVE", "pair_role": "pickup",
+        },
+        {
+            "task_id": "MOVE-DL", "task_type": "supplier_return", "location_id": "B",
+            "x_km": 2, "y_km": 0, "service_min": 5,
+            "earliest_min": 0, "latest_min": 100,
+            "load_units": 1, "load_delta": -1, "pair_id": "MOVE", "pair_role": "delivery",
+            "min_elapsed_after_pair_pickup_min": 60,
+        },
+    ]
+    vehicles = [{
+        "vehicle_id": "V1", "capacity_units": 1, "shift_start_min": 0,
+        "shift_end_min": 120, "fixed_activation_cost_toman": 0,
+        "cost_per_km_toman": 0, "driver_cost_per_hour_toman": 0,
+    }]
+    result = solve_vrptw(
+        tasks, vehicles, {"location_id": "DEPOT", "x_km": 0, "y_km": 0},
+        {"logistics": {"average_vehicle_speed_kmh": 60}},
+    )
+    assert result.status == "optimal"
+    stops = result.routes[0]["stops"]
+    pickup = next(stop for stop in stops if stop["task_id"] == "MOVE-PU")
+    delivery = next(stop for stop in stops if stop["task_id"] == "MOVE-DL")
+    assert delivery["service_start_min"] >= pickup["service_start_min"] + pickup["service_min"] + 60 - 1e-8
+
+
+def test_paired_transfer_route_is_infeasible_when_lane_minimum_exceeds_shift():
+    tasks = [
+        {
+            "task_id": "MOVE-PU", "task_type": "supplier_pickup", "location_id": "A",
+            "x_km": 1, "y_km": 0, "service_min": 5,
+            "earliest_min": 0, "latest_min": 20,
+            "load_units": 1, "load_delta": 1, "pair_id": "MOVE", "pair_role": "pickup",
+        },
+        {
+            "task_id": "MOVE-DL", "task_type": "supplier_return", "location_id": "B",
+            "x_km": 2, "y_km": 0, "service_min": 5,
+            "earliest_min": 0, "latest_min": 55,
+            "load_units": 1, "load_delta": -1, "pair_id": "MOVE", "pair_role": "delivery",
+            "min_elapsed_after_pair_pickup_min": 60,
+        },
+    ]
+    vehicles = [{
+        "vehicle_id": "V1", "capacity_units": 1, "shift_start_min": 0,
+        "shift_end_min": 60, "fixed_activation_cost_toman": 0,
+        "cost_per_km_toman": 0, "driver_cost_per_hour_toman": 0,
+    }]
+    result = solve_vrptw(
+        tasks, vehicles, {"location_id": "DEPOT", "x_km": 0, "y_km": 0},
+        {"logistics": {"average_vehicle_speed_kmh": 60}},
+    )
+    assert result.status == "infeasible"
+
+
+def test_minimum_elapsed_pair_time_is_only_valid_on_paired_delivery():
+    import pytest
+    from pydantic import ValidationError
+
+    task = {
+        "task_id": "MOVE-PU", "task_type": "supplier_pickup", "location_id": "A",
+        "x_km": 1, "y_km": 0, "service_min": 5,
+        "earliest_min": 0, "latest_min": 20,
+        "load_units": 1, "load_delta": 1, "pair_id": "MOVE", "pair_role": "pickup",
+        "min_elapsed_after_pair_pickup_min": 60,
+    }
+    with pytest.raises(ValidationError, match="only on a paired delivery"):
+        solve_vrptw(
+            [task], [], {"location_id": "DEPOT", "x_km": 0, "y_km": 0},
+            {"logistics": {"average_vehicle_speed_kmh": 60}},
+        )

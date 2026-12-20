@@ -2,7 +2,7 @@
 
 The event-driven simulation layer is analytical, not a production booking, inventory, payment or dispatch service.
 
-## Current model: 0.12.0
+## Current model: 0.13.0
 
 The simulator supports:
 
@@ -18,7 +18,7 @@ The simulator supports:
 - cleaning and maintenance downtime;
 - common-random-number comparison across policies;
 - per-Listing, per-physical-asset and service-zone reporting;
-- pre-scheduled transfers of identified physical assets between directed service-zone lanes, with in-transit unavailability, arrival events, lane daily limits and cost attribution.
+- pre-scheduled transfers of identified physical assets between directed service-zone lanes, with asset lock at pickup-service start, actual departure after loading, service-complete arrival, in-transit unavailability, lane daily limits and cost attribution.
 
 ## Empirical calibration
 
@@ -30,7 +30,7 @@ KM curve event mass is sampled by survival drops. Any remaining KM survival at t
 
 ## Geography and calendar boundary
 
-`SimulationSegment` identifies `equipment_category`, `service_zone_id` and optional `timezone_name`. Version 0.12 adds explicit directed transfer lanes, initial asset locations for multi-zone Listings, and pre-scheduled physical-asset movements. During travel an asset is unavailable in every zone; the destination Listing can use it only after arrival. Transfers are schedule inputs, not optimized dispatch decisions. The simulation clock still uses fixed 24-hour days; daylight-saving transitions are not simulated even though historical timestamps can be bucketed in IANA zones.
+`SimulationSegment` identifies `equipment_category`, `service_zone_id` and optional `timezone_name`. Version 0.12 adds explicit directed transfer lanes, initial asset locations for multi-zone Listings, and pre-scheduled physical-asset movements. Version 0.13 adds the asset-level vehicle-routing adapter and a schedule that distinguishes pickup lock, actual vehicle departure and service-complete arrival. During pickup/loading the asset is reserved against new rentals; during travel it is unavailable in every zone; the destination Listing can use it only after unloading is complete. These are analytical schedules, not live dispatch decisions. The simulation clock still uses fixed 24-hour days; daylight-saving transitions are not simulated even though historical timestamps can be bucketed in IANA zones.
 
 ## CLI
 
@@ -57,3 +57,12 @@ The optional CSV inputs are `transfer_lanes_template.csv`, `asset_initial_locati
 The aggregate multi-zone MILP is separate. It plans interchangeable units for one equipment category per solve and does not assign physical IDs or route vehicles. Its scenario JSON lives under `data/templates/rebalancing/` and is run by `examples.operations.run_geographic_rebalancing`.
 
 Historical actual transfers belong in `data/templates/estimation/asset_transfer_events_template.csv`. They are observations, while lanes and scheduled transfers are analyst-prepared scenario assumptions. See `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md` and the Persian handoff.
+
+
+## Asset-level vehicle routing (0.13)
+
+The 0.12 aggregate MILP and the 0.13 asset-level route adapter are separate sequential models. The adapter maps fixed unit moves to unique physical assets, then routes paired pickup/delivery tasks with the homogeneous-fleet VRPTW solver. See `docs/MEPO_0.13_ASSET_LEVEL_VEHICLE_ROUTING.md`.
+
+The exact simulator schedule carries three separate timestamps: `asset_lock_time_hours` (start of pickup/loading and rental reservation), `departure_time_hours` (vehicle departure after pickup service), and `planned_arrival_time_hours` (service-complete unloading at destination). The CSV template `scheduled_asset_transfers_template.csv` includes the optional lock timestamp. For 0.13 route outputs, it is populated.
+
+The adapter supports one equipment category, 24-hour planning periods, a homogeneous fleet, one route per vehicle per daily batch and at most nine physical transfers per batch. It does not support live dispatch, multiple vehicle trips per shift, reloads, breaks, heterogeneous vehicles or time-dependent traffic.

@@ -6,7 +6,7 @@ by a set-partitioning MILP (SciPy/HiGHS).
 Model scope:
 - One planning day and one common depot.
 - Homogeneous vehicles only.
-- Deterministic, static Euclidean travel times; free waiting.
+- Deterministic, static Euclidean or supplied directed-matrix travel times; free waiting.
 - Fixed service durations and linear distance/paid-shift costs.
 - Same-day pickup-delivery pairs are served by one vehicle, pickup first.
 - Physical capacity is enforced by signed, stop-level load flow.
@@ -63,16 +63,20 @@ class RouteSolution:
             model_name="deterministic_single_day_homogeneous_fleet_vrptw",
             optimality_scope=scope,
             assumptions=[
-                "static deterministic Euclidean travel times",
+                ("static deterministic directed distance/time matrix" if diagnostics.get("route_travel_source") == "provided_directed_distance_and_travel_time_matrix"
+                 else "static deterministic Euclidean travel times"),
                 "free waiting and linear shift-based driver cost",
                 "fixed service durations and fixed additive task load deltas",
                 "one common depot, homogeneous vehicles, no mid-route reload",
                 "paired pickup and delivery tasks remain on the same planning-day route",
+                "optional minimum elapsed time from paired pickup completion to delivery start",
             ],
             limitations=[
                 "optimality is scoped to the DP-generated route columns",
                 "not a universal proof for extended routing assumptions or larger instances",
-                "not a road-network ETA or production dispatch plan",
+                ("travel matrix is static and deterministic; no time-dependent traffic or stochastic ETA" if diagnostics.get("route_travel_source") == "provided_directed_distance_and_travel_time_matrix"
+                 else "Euclidean travel is a geometric approximation, not a road-network ETA"),
+                "not a production dispatch plan",
             ],
             input_hash=diagnostics.get("input_hash"),
             config_hash=diagnostics.get("config_hash"),
@@ -107,18 +111,30 @@ def _pareto_insert(labels: list[dict], candidate: dict, eps: float = 1e-9) -> No
     and each pickup-delivery pair has exactly two fixed members.
     """
     nd, nt = candidate["distance"], candidate["depart"]
+    candidate_pair_times = candidate.get("pair_pickup_completion", {})
+
+    def no_worse_pair_times(left: dict, right: dict) -> bool:
+        left_times = left.get("pair_pickup_completion", {})
+        right_times = right.get("pair_pickup_completion", {})
+        return left_times.keys() == right_times.keys() and all(
+            left_times[key] <= right_times[key] + eps for key in left_times
+        )
+
     for old in labels:
-        if old["distance"] <= nd + eps and old["depart"] <= nt + eps:
+        if (old["distance"] <= nd + eps and old["depart"] <= nt + eps
+                and no_worse_pair_times(old, candidate)):
             return
     kept = [old for old in labels
-            if not (nd <= old["distance"] + eps and nt <= old["depart"] + eps)]
+            if not (nd <= old["distance"] + eps and nt <= old["depart"] + eps
+                    and no_worse_pair_times(candidate, old))]
     kept.append(candidate)
     labels[:] = kept
 
 
 def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                  config: dict, time_limit_seconds: float = 30.0,
-                 audit_route_columns: bool = False) -> RouteSolution:
+                 audit_route_columns: bool = False,
+                 travel_matrix: dict[str, dict[str, dict[str, float]]] | None = None) -> RouteSolution:
     """Solve the deterministic single-day homogeneous-fleet VRPTW prototype.
 
     A route is feasible only when its cumulative load remains in [0,Q] after
@@ -142,7 +158,13 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
     tasks = [model.model_dump() for model in task_models]
     vehicles = [model.model_dump() for model in vehicle_models]
     depot = depot_model.model_dump()
-    input_payload_for_hash = {"tasks": tasks, "vehicles": vehicles, "depot": depot}
+    if travel_matrix is not None and not isinstance(travel_matrix, dict):
+        raise ValueError("travel_matrix must be a mapping of origin to destination arcs")
+    matrix_payload = travel_matrix
+    input_payload_for_hash = {
+        "tasks": tasks, "vehicles": vehicles, "depot": depot,
+        "travel_matrix": matrix_payload,
+    }
     input_hash_for_metadata = stable_payload_hash(input_payload_for_hash)
     config_hash_for_metadata = stable_payload_hash(config)
     logistics_cfg = config.get("logistics", {})
@@ -172,6 +194,41 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
     if len(set(task_ids)) != len(task_ids):
         raise ValueError("task_id values must be unique")
     n = len(tasks)
+    route_travel_source = "euclidean_distance_over_average_speed"
+    validated_travel_matrix: dict[tuple[str, str], tuple[float, float]] = {}
+    if travel_matrix is not None:
+        route_travel_source = "provided_directed_distance_and_travel_time_matrix"
+        depot_id = str(depot.get("location_id", "DEPOT"))
+        location_ids = {depot_id}
+        for task in tasks:
+            location_id = task.get("location_id")
+            if not isinstance(location_id, str) or not location_id.strip():
+                raise ValueError("every route task must provide location_id when travel_matrix is used")
+            location_ids.add(location_id)
+        for origin, destinations in travel_matrix.items():
+            if origin not in location_ids or not isinstance(destinations, dict):
+                raise ValueError(f"travel_matrix has unknown origin or invalid destination map: {origin!r}")
+            for destination, values in destinations.items():
+                if destination not in location_ids or origin == destination:
+                    raise ValueError(f"travel_matrix has invalid arc {origin!r}->{destination!r}")
+                if not isinstance(values, dict) or set(values) != {"distance_km", "travel_min"}:
+                    raise ValueError("each travel_matrix arc must contain exactly distance_km and travel_min")
+                if isinstance(values["distance_km"], bool) or isinstance(values["travel_min"], bool):
+                    raise ValueError("travel_matrix distance and time values must be numeric, not boolean")
+                try:
+                    distance_value = float(values["distance_km"])
+                    travel_value = float(values["travel_min"])
+                except (TypeError, ValueError) as exc:
+                    raise ValueError("travel_matrix distance and time values must be numeric") from exc
+                if not isfinite(distance_value) or distance_value < 0:
+                    raise ValueError("travel_matrix distance_km must be finite and non-negative")
+                if not isfinite(travel_value) or travel_value < 0:
+                    raise ValueError("travel_matrix travel_min must be finite and non-negative")
+                validated_travel_matrix[(origin, destination)] = (distance_value, travel_value)
+        for origin in location_ids:
+            for destination in location_ids:
+                if origin != destination and (origin, destination) not in validated_travel_matrix:
+                    raise ValueError(f"travel_matrix missing directed arc {origin!r}->{destination!r}")
     if n > 18:
         raise ValueError("MEPO 0.1-G exact route generator supports at most 18 tasks; use a larger-scale VRP solver for bigger instances")
     if audit_route_columns and n > 10:
@@ -236,6 +293,8 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                 raise ValueError(f"Delivery task {task['task_id']} must have negative load_delta")
     delivery_to_pickup: dict[int, int] = {}
     pair_bits: list[tuple[int, int]] = []
+    pair_min_elapsed: dict[str, float] = {}
+    pair_id_by_delivery: dict[int, str] = {}
     for pair_id, roles in pair_members.items():
         if set(roles) != {"pickup", "delivery"}:
             raise ValueError(f"Pair {pair_id} must have exactly one pickup and one delivery")
@@ -244,19 +303,36 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
             raise ValueError(f"Pair {pair_id} pickup/delivery load deltas must sum to zero")
         delivery_to_pickup[delivery_idx] = pickup_idx
         pair_bits.append((1 << pickup_idx, 1 << delivery_idx))
+        pair_id_by_delivery[delivery_idx] = pair_id
+        min_elapsed = tasks[delivery_idx].get("min_elapsed_after_pair_pickup_min")
+        if min_elapsed not in (None, ""):
+            value = float(min_elapsed)
+            if not isfinite(value) or value < 0:
+                raise ValueError(f"Pair {pair_id} has invalid min_elapsed_after_pair_pickup_min")
+            if value > 0:
+                pair_min_elapsed[pair_id] = value
 
-    # Travel matrix: deterministic Euclidean distance / configured average speed.
+    # Deterministic directed road matrix when supplied; otherwise use Euclidean
+    # distance / average speed. Matrix values are static for this planning run.
+    def arc_metrics(origin: dict[str, Any], destination: dict[str, Any]) -> tuple[float, float]:
+        if validated_travel_matrix:
+            origin_id = str(origin.get("location_id", depot.get("location_id", "DEPOT")))
+            destination_id = str(destination.get("location_id", depot.get("location_id", "DEPOT")))
+            if origin_id == destination_id:
+                return 0.0, 0.0
+            return validated_travel_matrix[(origin_id, destination_id)]
+        distance_value = _dist(origin, destination)
+        return distance_value, distance_value / speed * 60.0
+
     distance = [[0.0] * n for _ in range(n)]
     travel = [[0.0] * n for _ in range(n)]
     depot_distance = [0.0] * n
     depot_travel = [0.0] * n
     for i, task_i in enumerate(tasks):
-        depot_distance[i] = _dist(depot, task_i)
-        depot_travel[i] = depot_distance[i] / speed * 60.0
+        depot_distance[i], depot_travel[i] = arc_metrics(depot, task_i)
         for j, task_j in enumerate(tasks):
             if i != j:
-                distance[i][j] = _dist(task_i, task_j)
-                travel[i][j] = distance[i][j] / speed * 60.0
+                distance[i][j], travel[i][j] = arc_metrics(task_i, task_j)
 
     # DP state: (visited mask, last task) -> Pareto labels. Under the documented
     # assumptions, load and pair state are functions of the visited mask.
@@ -267,10 +343,16 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
             continue
         start = max(shift_start + depot_travel[j], earliest[j])
         if start <= latest[j] + 1e-9:
+            pair_pickup_completion = {}
+            pair_id = str(tasks[j].get("pair_id", "")).strip()
+            if pair_id in pair_min_elapsed and tasks[j].get("pair_role") == "pickup":
+                pair_pickup_completion[pair_id] = start + service[j]
             state_labels[(1 << j, j)] = [{
-                "distance": depot_distance[j], "depart": start + service[j],
+                "distance": depot_distance[j], "travel_min": depot_travel[j],
+                "depart": start + service[j],
                 "path": (j,), "starts": (start,), "load": load,
                 "max_load": max(0.0, load),
+                "pair_pickup_completion": pair_pickup_completion,
             }]
 
     for mask_size in range(1, n + 1):
@@ -289,17 +371,33 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                     if new_load < -1e-9 or new_load > capacity + 1e-9:
                         continue
                     arrival = label["depart"] + travel[last][nxt]
-                    start = max(arrival, earliest[nxt])
+                    delivery_pair_id = pair_id_by_delivery.get(nxt)
+                    required_lag = pair_min_elapsed.get(delivery_pair_id or "", 0.0)
+                    min_pair_arrival = earliest[nxt]
+                    if required_lag > 0:
+                        pickup_completion = label.get("pair_pickup_completion", {}).get(delivery_pair_id)
+                        if pickup_completion is None:
+                            continue
+                        min_pair_arrival = max(min_pair_arrival, pickup_completion + required_lag)
+                    start = max(arrival, min_pair_arrival)
                     if start > latest[nxt] + 1e-9:
                         continue
                     new_mask = mask | bit
+                    pair_pickup_completion = dict(label.get("pair_pickup_completion", {}))
+                    task_pair_id = str(tasks[nxt].get("pair_id", "")).strip()
+                    if task_pair_id in pair_min_elapsed and tasks[nxt].get("pair_role") == "pickup":
+                        pair_pickup_completion[task_pair_id] = start + service[nxt]
+                    elif task_pair_id in pair_pickup_completion and tasks[nxt].get("pair_role") == "delivery":
+                        pair_pickup_completion.pop(task_pair_id, None)
                     new_label = {
                         "distance": label["distance"] + distance[last][nxt],
+                        "travel_min": label["travel_min"] + travel[last][nxt],
                         "depart": start + service[nxt],
                         "path": label["path"] + (nxt,),
                         "starts": label["starts"] + (start,),
                         "load": new_load,
                         "max_load": max(label["max_load"], new_load),
+                        "pair_pickup_completion": pair_pickup_completion,
                     }
                     state_labels.setdefault((new_mask, nxt), [])
                     _pareto_insert(state_labels[(new_mask, nxt)], new_label)
@@ -317,6 +415,7 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
             if end_time > shift_end + 1e-9:
                 continue
             total_distance = label["distance"] + depot_distance[last]
+            total_travel_min = label["travel_min"] + depot_travel[last]
             elapsed_hours = (end_time - shift_start) / 60.0
             route_cost = fixed_cost + total_distance * cost_per_km + elapsed_hours * driver_cost_per_hour
             old = route_by_mask.get(mask)
@@ -333,6 +432,8 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                         "pair_id": task.get("pair_id", ""),
                         "pair_role": task.get("pair_role", ""),
                         "location_id": task.get("location_id"),
+                        "asset_id": task.get("asset_id"),
+                        "transfer_id": task.get("transfer_id"),
                         "service_start_min": round(label["starts"][position], 4),
                         "service_min": service[task_idx],
                         "load_units": abs(deltas[task_idx]),
@@ -343,7 +444,7 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                     "mask": mask,
                     "cost": route_cost,
                     "distance_km": total_distance,
-                    "travel_min": total_distance / speed * 60.0,
+                    "travel_min": total_travel_min,
                     "elapsed_min": end_time - shift_start,
                     "max_load_units": label["max_load"],
                     "stops": stops,
@@ -361,6 +462,7 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
             "config_hash": config_hash_for_metadata,
             "solver_name": "DP route generator / SciPy milp with HiGHS backend",
             "solver_version": _solver_backend_version(),
+            "route_travel_source": route_travel_source,
             "time_limit_seconds": float(time_limit_seconds),
             **({"route_columns": []} if audit_route_columns else {}),
         })
@@ -431,6 +533,8 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                              "optimality_scope": "set_partitioning_over_dp_generated_route_columns",
                              "dominance_assumptions_documented": True,
                              "mid_route_depot_reload_supported": False,
+                             "route_travel_source": route_travel_source,
+                             "travel_matrix_arc_count": len(validated_travel_matrix),
                              "task_count": n,
                              "vehicle_count": len(vehicles),
                              "input_hash": input_hash_for_metadata,

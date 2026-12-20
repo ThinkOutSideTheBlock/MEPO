@@ -185,12 +185,28 @@ class AssetInitialLocation(SimulationContract):
 
 
 class ScheduledAssetTransfer(SimulationContract):
-    """A preplanned single-asset move; it is not a live dispatch instruction."""
+    """A preplanned single-asset move; it is not a live dispatch instruction.
+
+    asset_lock_time_hours optionally reserves the physical asset from the
+    start of pickup/loading service. departure_time_hours is the vehicle's
+    actual departure after pickup service. planned_arrival_time_hours carries
+    the routed, service-complete arrival after destination unloading.
+    """
 
     transfer_id: str = Field(min_length=1)
     asset_id: str = Field(min_length=1)
     lane_id: str = Field(min_length=1)
     departure_time_hours: NonNegativeFinite
+    planned_arrival_time_hours: NonNegativeFinite | None = None
+    asset_lock_time_hours: NonNegativeFinite | None = None
+
+    @model_validator(mode="after")
+    def validate_schedule_times(self):
+        if self.asset_lock_time_hours is not None and self.asset_lock_time_hours > self.departure_time_hours:
+            raise ValueError("asset_lock_time_hours must not be later than departure_time_hours")
+        if self.planned_arrival_time_hours is not None and self.planned_arrival_time_hours <= self.departure_time_hours:
+            raise ValueError("planned_arrival_time_hours must be later than departure_time_hours")
+        return self
 
 
 class SupplierReliabilityPolicy(SimulationContract):
@@ -221,7 +237,7 @@ class SupplierReliabilityPolicy(SimulationContract):
 
 
 class EventSimulationConfig(SimulationContract):
-    """Scenario for a single policy in MEPO 0.12."""
+    """Scenario for a single policy in MEPO 0.13."""
 
     scenario_id: str = Field(min_length=1)
     policy_id: str = Field(min_length=1)
@@ -349,7 +365,10 @@ class EventSimulationConfig(SimulationContract):
                 current_zone[asset_id] = explicit_locations.get(asset_id, next(iter(zones)))
                 available_after[asset_id] = 0.0
             daily_lane_load: dict[tuple[str, int], int] = {}
-            for transfer in sorted(self.scheduled_asset_transfers, key=lambda row: (row.departure_time_hours, row.transfer_id)):
+            for transfer in sorted(
+                self.scheduled_asset_transfers,
+                key=lambda row: (row.asset_lock_time_hours if row.asset_lock_time_hours is not None else row.departure_time_hours, row.transfer_id),
+            ):
                 if transfer.asset_id not in asset_zones:
                     raise ValueError(f"scheduled transfer references unknown asset {transfer.asset_id!r}")
                 lane = lane_map.get(transfer.lane_id)
@@ -361,16 +380,28 @@ class EventSimulationConfig(SimulationContract):
                         f"{transfer.asset_id!r} is platform-owned"
                     )
                 departure = float(transfer.departure_time_hours)
+                lock_time = (
+                    float(transfer.asset_lock_time_hours)
+                    if transfer.asset_lock_time_hours is not None else departure
+                )
                 if departure >= self.horizon_days * 24:
                     raise ValueError("scheduled transfer departure must occur before simulation horizon")
-                if departure + 1e-9 < available_after[transfer.asset_id]:
-                    raise ValueError("scheduled transfers for one asset cannot overlap or depart before prior arrival")
+                if lock_time + 1e-9 < available_after[transfer.asset_id]:
+                    raise ValueError("scheduled transfer asset lock cannot overlap or precede the prior arrival")
                 if current_zone[transfer.asset_id] != lane.origin_zone_id:
                     raise ValueError(
                         f"transfer {transfer.transfer_id!r} origin does not match the asset's current zone"
                     )
                 current_zone[transfer.asset_id] = lane.destination_zone_id
-                available_after[transfer.asset_id] = departure + float(lane.travel_time_hours)
+                planned_arrival = transfer.planned_arrival_time_hours
+                minimum_arrival = departure + float(lane.travel_time_hours)
+                if planned_arrival is not None and float(planned_arrival) + 1e-9 < minimum_arrival:
+                    raise ValueError(
+                        f"scheduled transfer {transfer.transfer_id!r} planned arrival is earlier than lane minimum travel time"
+                    )
+                available_after[transfer.asset_id] = (
+                    float(planned_arrival) if planned_arrival is not None else minimum_arrival
+                )
                 day_index = int(departure // 24)
                 key = (lane.lane_id, day_index)
                 daily_lane_load[key] = daily_lane_load.get(key, 0) + 1

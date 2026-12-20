@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "description": "One unique physical unit, not one Listing row.",
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "current_zone_id": {
+      "minLength": 1,
+      "title": "Current Zone Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "owner_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Id"
+    },
+    "transfer_authorized": {
+      "title": "Transfer Authorized",
+      "type": "boolean"
+    },
+    "vehicle_load_units": {
+      "default": 1.0,
+      "gt": 0,
+      "title": "Vehicle Load Units",
+      "type": "number"
+    },
+    "available_from_min": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Available From Min",
+      "type": "number"
+    },
+    "available_until_min": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Available Until Min"
+    }
+  },
+  "required": [
+    "asset_id",
+    "equipment_category",
+    "current_zone_id",
+    "channel",
+    "transfer_authorized"
+  ],
+  "title": "TransferRoutingAsset",
+  "type": "object"
+}

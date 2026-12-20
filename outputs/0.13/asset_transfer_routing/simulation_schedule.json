@@ -1,0 +1,18 @@
+[
+  {
+    "transfer_id": "MOVE-A-TO-B-P1:OXY-OWNED-001",
+    "asset_id": "OXY-OWNED-001",
+    "lane_id": "A-TO-B",
+    "asset_lock_time_hours": 8.133333,
+    "departure_time_hours": 8.3,
+    "planned_arrival_time_hours": 9.966667
+  },
+  {
+    "transfer_id": "MOVE-A-TO-B-P1:OXY-3P-001",
+    "asset_id": "OXY-3P-001",
+    "lane_id": "A-TO-B",
+    "asset_lock_time_hours": 8.3,
+    "departure_time_hours": 8.466667,
+    "planned_arrival_time_hours": 9.716667
+  }
+]

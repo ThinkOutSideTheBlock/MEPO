@@ -1,0 +1,3 @@
+transfer_id,asset_id,lane_id,departure_time_hours,planned_arrival_time_hours
+MOVE-A-TO-B-P1:OXY-OWNED-001,OXY-OWNED-001,A-TO-B,8.3,9.966667
+MOVE-A-TO-B-P1:OXY-3P-001,OXY-3P-001,A-TO-B,8.466667,9.716667
