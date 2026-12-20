@@ -1,0 +1,624 @@
+{
+  "$defs": {
+    "SupplierReliabilityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "descriptive_supplier_offer_response_and_fulfillment_reliability",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.6.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "data_provenance": {
+          "default": "unspecified",
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed",
+            "unspecified"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "default": "Provenance must be supplied by the experiment owner.",
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "independence_unit": {
+          "default": "offer_id",
+          "title": "Independence Unit",
+          "type": "string"
+        },
+        "confidence_level": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "offer_count_received": {
+          "minimum": 1,
+          "title": "Offer Count Received",
+          "type": "integer"
+        },
+        "overall": {
+          "$ref": "#/$defs/SupplierReliabilitySummary"
+        },
+        "owner_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Owner Summaries",
+          "type": "array"
+        },
+        "category_location_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Category Location Summaries",
+          "type": "array"
+        },
+        "offer_context_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Offer Context Summaries",
+          "type": "array"
+        },
+        "owner_segment_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Owner Segment Summaries",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_data_sha256",
+        "config_sha256",
+        "confidence_level",
+        "offer_count_received",
+        "overall"
+      ],
+      "title": "SupplierReliabilityReport",
+      "type": "object"
+    },
+    "SupplierReliabilitySummary": {
+      "additionalProperties": false,
+      "description": "One descriptive reliability summary for an overall or grouped segment.",
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "owner",
+            "offer_context",
+            "equipment_category_location",
+            "owner_equipment_category_location"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "offer_context": {
+          "anyOf": [
+            {
+              "enum": [
+                "customer_selected_listing",
+                "customer_request_shortlist",
+                "operational_recovery",
+                "capacity_probe"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offer Context"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "offer_count_received": {
+          "minimum": 1,
+          "title": "Offer Count Received",
+          "type": "integer"
+        },
+        "response_eligible_offer_count": {
+          "minimum": 0,
+          "title": "Response Eligible Offer Count",
+          "type": "integer"
+        },
+        "response_observed_offer_count": {
+          "minimum": 0,
+          "title": "Response Observed Offer Count",
+          "type": "integer"
+        },
+        "accepted_offer_count": {
+          "minimum": 0,
+          "title": "Accepted Offer Count",
+          "type": "integer"
+        },
+        "rejected_offer_count": {
+          "minimum": 0,
+          "title": "Rejected Offer Count",
+          "type": "integer"
+        },
+        "no_response_expired_offer_count": {
+          "minimum": 0,
+          "title": "No Response Expired Offer Count",
+          "type": "integer"
+        },
+        "pending_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Pending Offer Count Excluded",
+          "type": "integer"
+        },
+        "unknown_response_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Unknown Response Offer Count Excluded",
+          "type": "integer"
+        },
+        "withdrawn_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Withdrawn Offer Count Excluded",
+          "type": "integer"
+        },
+        "customer_cancelled_before_response_count_excluded": {
+          "minimum": 0,
+          "title": "Customer Cancelled Before Response Count Excluded",
+          "type": "integer"
+        },
+        "response_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate"
+        },
+        "response_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate Ci Low"
+        },
+        "response_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate Ci High"
+        },
+        "acceptance_given_response_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Rate"
+        },
+        "acceptance_given_response_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Ci Low"
+        },
+        "acceptance_given_response_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Ci High"
+        },
+        "accepted_offer_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate"
+        },
+        "accepted_offer_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate Ci Low"
+        },
+        "accepted_offer_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate Ci High"
+        },
+        "requested_units_in_eligible_offers": {
+          "minimum": 0,
+          "title": "Requested Units In Eligible Offers",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "minimum": 0,
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "unit_acceptance_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Acceptance Rate"
+        },
+        "response_latency_mean_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency Mean Hours"
+        },
+        "response_latency_median_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency Median Hours"
+        },
+        "response_latency_p90_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency P90 Hours"
+        },
+        "accepted_fulfillment_resolved_offer_count": {
+          "minimum": 0,
+          "title": "Accepted Fulfillment Resolved Offer Count",
+          "type": "integer"
+        },
+        "fully_fulfilled_offer_count": {
+          "minimum": 0,
+          "title": "Fully Fulfilled Offer Count",
+          "type": "integer"
+        },
+        "partially_fulfilled_offer_count": {
+          "minimum": 0,
+          "title": "Partially Fulfilled Offer Count",
+          "type": "integer"
+        },
+        "owner_cancelled_offer_count": {
+          "minimum": 0,
+          "title": "Owner Cancelled Offer Count",
+          "type": "integer"
+        },
+        "owner_no_show_offer_count": {
+          "minimum": 0,
+          "title": "Owner No Show Offer Count",
+          "type": "integer"
+        },
+        "owner_unable_to_fulfill_offer_count": {
+          "minimum": 0,
+          "title": "Owner Unable To Fulfill Offer Count",
+          "type": "integer"
+        },
+        "customer_cancelled_after_acceptance_count_excluded": {
+          "minimum": 0,
+          "title": "Customer Cancelled After Acceptance Count Excluded",
+          "type": "integer"
+        },
+        "platform_cancelled_after_acceptance_count_excluded": {
+          "minimum": 0,
+          "title": "Platform Cancelled After Acceptance Count Excluded",
+          "type": "integer"
+        },
+        "pending_fulfillment_count_excluded": {
+          "minimum": 0,
+          "title": "Pending Fulfillment Count Excluded",
+          "type": "integer"
+        },
+        "unknown_fulfillment_count_excluded": {
+          "minimum": 0,
+          "title": "Unknown Fulfillment Count Excluded",
+          "type": "integer"
+        },
+        "full_fulfillment_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate"
+        },
+        "full_fulfillment_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate Ci Low"
+        },
+        "full_fulfillment_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate Ci High"
+        },
+        "owner_attributable_failure_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Rate"
+        },
+        "owner_attributable_failure_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Ci Low"
+        },
+        "owner_attributable_failure_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Ci High"
+        },
+        "accepted_units_in_resolved_fulfillment": {
+          "minimum": 0,
+          "title": "Accepted Units In Resolved Fulfillment",
+          "type": "integer"
+        },
+        "fulfilled_units": {
+          "minimum": 0,
+          "title": "Fulfilled Units",
+          "type": "integer"
+        },
+        "unit_fulfillment_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Fulfillment Rate"
+        }
+      },
+      "required": [
+        "scope",
+        "offer_count_received",
+        "response_eligible_offer_count",
+        "response_observed_offer_count",
+        "accepted_offer_count",
+        "rejected_offer_count",
+        "no_response_expired_offer_count",
+        "pending_offer_count_excluded",
+        "unknown_response_offer_count_excluded",
+        "withdrawn_offer_count_excluded",
+        "customer_cancelled_before_response_count_excluded",
+        "requested_units_in_eligible_offers",
+        "accepted_units",
+        "accepted_fulfillment_resolved_offer_count",
+        "fully_fulfilled_offer_count",
+        "partially_fulfilled_offer_count",
+        "owner_cancelled_offer_count",
+        "owner_no_show_offer_count",
+        "owner_unable_to_fulfill_offer_count",
+        "customer_cancelled_after_acceptance_count_excluded",
+        "platform_cancelled_after_acceptance_count_excluded",
+        "pending_fulfillment_count_excluded",
+        "unknown_fulfillment_count_excluded",
+        "accepted_units_in_resolved_fulfillment",
+        "fulfilled_units"
+      ],
+      "title": "SupplierReliabilitySummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report": {
+      "$ref": "#/$defs/SupplierReliabilityReport"
+    },
+    "summaries": {
+      "items": {
+        "$ref": "#/$defs/SupplierReliabilitySummary"
+      },
+      "title": "Summaries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report",
+    "summaries"
+  ],
+  "title": "SupplierEstimationOutput",
+  "type": "object"
+}

@@ -5,6 +5,7 @@ from .contracts import (
     DemandRequestRecord,
     ListingAvailabilitySnapshot,
     ListingExposureRecord,
+    SupplierOfferEventRecord,
     LogisticsObservationRecord,
     RentalDurationRecord,
     SupplierContractRecord,
@@ -30,10 +31,17 @@ from .choice import (
     ChoiceShareSummary,
     estimate_listing_choice,
 )
+from .supplier import (
+    SupplierEstimationOutput,
+    SupplierReliabilityReport,
+    SupplierReliabilitySummary,
+    estimate_supplier_reliability,
+)
 
 __all__ = [
     "AssetRegistryRecord", "CostEventRecord", "DemandRequestRecord",
     "ListingAvailabilitySnapshot", "ListingExposureRecord", "LogisticsObservationRecord",
+    "SupplierOfferEventRecord",
     "SupplierContractRecord", "PurchaseQuoteRecord", "FinancialTransactionRecord",
     "LocationZoneRecord", "TravelTimeMatrixRecord", "LogisticsCapacityRecord",
     "RentalExtensionRecord", "AssetServiceEventRecord", "ObservationMetadataRecord",
@@ -43,6 +51,8 @@ __all__ = [
     "validate_choice_sets", "validate_unique_ids", "EstimationRunReport",
     "ChoiceAlternativeProbability", "ChoiceCoefficientEstimate", "ChoiceEstimationOutput",
     "ChoiceFitReport", "ChoiceShareSummary", "estimate_listing_choice",
+    "SupplierEstimationOutput", "SupplierReliabilityReport", "SupplierReliabilitySummary",
+    "estimate_supplier_reliability",
     "load_p0_dataset", "run_baseline_estimators",
 ]
 

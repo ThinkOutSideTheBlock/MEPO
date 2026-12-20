@@ -1,0 +1,1 @@
+offer_id,request_id,owner_id,listing_id,asset_id,channel,contract_id,equipment_category,location_id,offer_context,offered_at,response_due_at,requested_start_at,requested_units,response_status,responded_at,response_closed_at,accepted_units,response_reason,fulfillment_status,fulfillment_resolved_at,fulfilled_units,rental_id

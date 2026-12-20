@@ -1,0 +1,243 @@
+{
+  "additionalProperties": false,
+  "description": "One actual supply opportunity sent to one independent equipment owner.\n\nThis is an analytical event record, not a workflow command. Repeated\nattempts are separate offers only when the business actually re-issued a\ndistinct offer; offers that were never sent must not be reconstructed.",
+  "properties": {
+    "offer_id": {
+      "minLength": 1,
+      "title": "Offer Id",
+      "type": "string"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "listing_id": {
+      "minLength": 1,
+      "title": "Listing Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "channel": {
+      "const": "third_party_listing",
+      "title": "Channel",
+      "type": "string"
+    },
+    "contract_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contract Id"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "offer_context": {
+      "enum": [
+        "customer_selected_listing",
+        "customer_request_shortlist",
+        "operational_recovery",
+        "capacity_probe"
+      ],
+      "title": "Offer Context",
+      "type": "string"
+    },
+    "offered_at": {
+      "format": "date-time",
+      "title": "Offered At",
+      "type": "string"
+    },
+    "response_due_at": {
+      "format": "date-time",
+      "title": "Response Due At",
+      "type": "string"
+    },
+    "requested_start_at": {
+      "format": "date-time",
+      "title": "Requested Start At",
+      "type": "string"
+    },
+    "requested_units": {
+      "exclusiveMinimum": 0,
+      "title": "Requested Units",
+      "type": "integer"
+    },
+    "response_status": {
+      "enum": [
+        "accepted",
+        "partially_accepted",
+        "rejected",
+        "no_response_expired",
+        "withdrawn_by_platform",
+        "customer_cancelled_before_response",
+        "pending",
+        "unknown"
+      ],
+      "title": "Response Status",
+      "type": "string"
+    },
+    "responded_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Responded At"
+    },
+    "response_closed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Response Closed At"
+    },
+    "accepted_units": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accepted Units"
+    },
+    "response_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "no_capacity",
+            "schedule_conflict",
+            "asset_unavailable",
+            "condition_or_quality",
+            "delivery_unfeasible",
+            "commercial_terms",
+            "other",
+            "not_recorded"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Response Reason"
+    },
+    "fulfillment_status": {
+      "default": "not_applicable",
+      "enum": [
+        "not_applicable",
+        "pending",
+        "fulfilled",
+        "partially_fulfilled",
+        "owner_cancelled",
+        "owner_no_show",
+        "owner_unable",
+        "customer_cancelled_after_acceptance",
+        "platform_cancelled_after_acceptance",
+        "unknown"
+      ],
+      "title": "Fulfillment Status",
+      "type": "string"
+    },
+    "fulfillment_resolved_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fulfillment Resolved At"
+    },
+    "fulfilled_units": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fulfilled Units"
+    },
+    "rental_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rental Id"
+    }
+  },
+  "required": [
+    "offer_id",
+    "owner_id",
+    "listing_id",
+    "asset_id",
+    "channel",
+    "equipment_category",
+    "location_id",
+    "offer_context",
+    "offered_at",
+    "response_due_at",
+    "requested_start_at",
+    "requested_units",
+    "response_status"
+  ],
+  "title": "SupplierOfferEventRecord",
+  "type": "object"
+}

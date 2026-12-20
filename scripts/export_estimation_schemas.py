@@ -10,6 +10,7 @@ from mepo.estimation.contracts import (
     LogisticsCapacityRecord, LogisticsObservationRecord, LocationZoneRecord,
     ObservationMetadataRecord, PurchaseQuoteRecord, RentalDurationRecord,
     RentalExtensionRecord, SegmentMonthCoverageRecord, SupplierContractRecord,
+    SupplierOfferEventRecord,
     TravelTimeMatrixRecord,
 )
 from mepo.estimation.demand import MonthlyDemandEstimate
@@ -19,6 +20,9 @@ from mepo.estimation.choice import (
     ChoiceAlternativeProbability, ChoiceCoefficientEstimate, ChoiceEstimationOutput,
     ChoiceFitReport, ChoiceShareSummary,
 )
+from mepo.estimation.supplier import (
+    SupplierEstimationOutput, SupplierReliabilityReport, SupplierReliabilitySummary,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "schemas" / "estimation"
@@ -26,6 +30,7 @@ MODELS = {
     "demand_requests.schema.json": DemandRequestRecord,
     "rental_episodes.schema.json": RentalDurationRecord,
     "listing_exposures.schema.json": ListingExposureRecord,
+    "supplier_offer_events.schema.json": SupplierOfferEventRecord,
     "listing_availability_daily.schema.json": ListingAvailabilitySnapshot,
     "cost_events.schema.json": CostEventRecord,
     "asset_registry.schema.json": AssetRegistryRecord,
@@ -49,6 +54,9 @@ MODELS = {
     "choice_alternative_probability.schema.json": ChoiceAlternativeProbability,
     "choice_share_summary.schema.json": ChoiceShareSummary,
     "choice_estimation_output.schema.json": ChoiceEstimationOutput,
+    "supplier_reliability_summary.schema.json": SupplierReliabilitySummary,
+    "supplier_reliability_report.schema.json": SupplierReliabilityReport,
+    "supplier_estimation_output.schema.json": SupplierEstimationOutput,
 }
 
 

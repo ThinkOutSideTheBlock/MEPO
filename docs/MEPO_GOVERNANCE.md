@@ -1,7 +1,7 @@
 # MEPO Governance — Authoritative Project Charter
 
 **Project:** Medical Equipment Marketplace Optimization Framework (MEPO)
-**Current release:** 0.5.0
+**Current release:** 0.6.0
 **Project class:** modular analytical research kernel / decision laboratory
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
@@ -44,9 +44,9 @@ Small booking/task examples may exist as analytical adapters or fixtures. They m
 
 Each model is a separately validated module. MEPO does not require one monolithic formulation combining all model classes.
 
-## 4. Current estimation capability (0.5.0)
+## 4. Current estimation capability (0.6.0)
 
-MEPO 0.4.0 adds canonical empirical-data contracts, row-level CSV validation, monthly descriptive demand-arrival rates with Poisson confidence intervals, and Kaplan-Meier duration estimates with right-censored active rentals. MEPO 0.5.0 adds a pooled observational multinomial-logit model of actual listing exposures with an explicit no-purchase alternative. It excludes pending/unknown decisions and reports coefficient uncertainty and predicted channel/no-purchase shares. This is not a causal price-elasticity model and does not correct for price endogeneity, selective exposure, or rank endogeneity. Supplier response and repair survival remain deferred.
+MEPO 0.4.0 adds canonical empirical-data contracts, row-level CSV validation, monthly descriptive demand-arrival rates with Poisson confidence intervals, and Kaplan-Meier duration estimates with right-censored active rentals. MEPO 0.5.0 adds a pooled observational multinomial-logit model of actual listing exposures with an explicit no-purchase alternative. It excludes pending/unknown decisions and reports coefficient uncertainty and predicted channel/no-purchase shares. This is not a causal price-elasticity model and does not correct for price endogeneity, selective exposure, or rank endogeneity. Supplier response/fulfillment reliability is now covered descriptively in 0.6.0; causal commission response and repair survival remain deferred.
 
 ## 5. Model-development protocol
 
@@ -89,7 +89,7 @@ Every result must expose, where applicable:
 - candidate/route-column counts for enumeration-based models;
 - random seed and replication count for stochastic/simulation models.
 
-## 8. Current research kernel — 0.5.0
+## 8. Current research kernel — 0.6.0
 
 ### 8.1 Inherited 0.1-G integrity kernel
 
@@ -131,7 +131,7 @@ The 0.3 synthetic toy result is not a real investment recommendation. Real use r
 - Kaplan-Meier rental-duration survival estimates with active rentals right-censored at the observation cutoff, plus restricted mean duration;
 - a real-data batch validator and synthetic reproducible demonstration.
 
-These are baseline descriptive estimators. They do not yet provide seasonal/weekday forecasts, causal stockout correction, supplier-response models or informative-censoring/competing-risk treatment. The data handoff contract is `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`.
+These are baseline descriptive estimators. They do not yet provide seasonal/weekday forecasts, causal stockout correction or informative-censoring/competing-risk treatment. Supplier response is handled separately by the 0.6 module. The data handoff contract is `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`.
 
 ### 8.5 0.5.0 observed listing-choice baseline
 
@@ -139,22 +139,29 @@ These are baseline descriptive estimators. They do not yet provide seasonal/week
 
 The estimator is observational, assumes IIA and common coefficients across segments, and treats each `choice_set_id` as independent for its standard errors. It does not provide causal price elasticity, correct selective exposure or ranking endogeneity, fit customer-clustered/mixed logit models, or estimate supplier behaviour. Its synthetic demonstration is a software check only. See `docs/MEPO_0.5_CHOICE_ESTIMATION.md` and `docs/MEPO_0.5_ACCEPTANCE_CRITERIA.md`.
 
+### 8.6 0.6.0 supplier offer-response and fulfillment reliability
+
+`mepo.estimation.supplier.estimate_supplier_reliability` summarises actual offer events sent to independent owners. It separates response/acceptance from post-acceptance fulfillment, computes response, acceptance, full-fulfillment, owner-attributable failure and unit-level rates, reports response latency, and produces exact binomial intervals for event-level rates. It excludes still-pending/unknown/pre-response-cancelled/withdrawn opportunities from response denominators; post-acceptance customer/platform cancellations and unresolved fulfillment are excluded from owner reliability.
+
+The sampling frame is offers actually sent, not all owners or all active listings. Offer targeting is endogenous to platform selection. Repeated offers to the same owner are not cluster-adjusted in the exact intervals. The module does not estimate causal commission/incentive response, strategic participation, or dynamic capacity. Synthetic records are a software fixture only. See `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, `docs/MEPO_0.6_ACCEPTANCE_CRITERIA.md`, and the Persian team handoff `docs/MEPO_0.6_TEAM_DATA_HANDOFF_FA.md`.
+
 ## 9. Roadmap
 
 - **0.1-G — Mathematical integrity and data contracts:** complete hardening baseline; no new model.
 - **0.2.0 — Deterministic multi-period inventory bridge:** delivered narrow model; one category/location, known demand/returns, no stochasticity or sourcing choice.
 - **0.3.1 — Deterministic owned-asset portfolio economics:** delivered first purchase-vs-fixed-third-party-capacity planning model with NPV, lifecycle proxy costs, cash-flow ledger, baseline and one-factor sensitivity.
 - **0.4.0 — Empirical data contracts and baseline estimation:** implemented descriptive demand-rate and Kaplan-Meier duration estimators with explicit coverage and censoring semantics.
-- **0.5.0 — Listing-choice baseline:** delivered pooled observational multinomial-logit estimation from resolved actual listing exposures, with explicit no-purchase outcomes. Supplier capacity reliability, participation/commission response, and maintenance/repair behaviour remain future work and require sufficiently complete observed data.
-- **0.6 — Integrated deterministic sourcing/inventory and lifecycle planning:** connect calibrated demand, channel choice, supplier capacity, owned investment, inventory, and routing.
-- **0.7 — Digital twin and simulation optimization:** calibrated event simulation and controlled policy experiments.
-- **0.8 — Marketplace economics, game theory and risk-aware optimization:** supplier response, commission/incentive mechanisms, stochastic and robust policies.
+- **0.5.0 — Listing-choice baseline:** delivered pooled observational multinomial-logit estimation from resolved actual listing exposures, with explicit no-purchase outcomes.
+- **0.6.0 — Supplier response and fulfillment reliability:** delivered descriptive estimator for actual owner offers, acceptance, non-response, owner-attributable fulfillment failures and unit fulfillment. Causal policy response and owner-clustered inference are not yet implemented.
+- **0.7 — Integrated deterministic sourcing/inventory and lifecycle planning:** connect calibrated demand, channel choice, supplier reliability, owned investment, inventory, and routing.
+- **0.8 — Digital twin and simulation optimization:** calibrated event simulation and controlled policy experiments.
+- **0.9 — Marketplace economics, game theory and risk-aware optimization:** commission/incentive response, strategic participation, stochastic and robust policies.
 - **1.0 — Integrated research decision framework:** model registry, experiment runner and comparable reproducible decision reports.
 
 ## 10. Unresolved data and business assumptions
 
 - Observed demand and customer choice between owned and independent listings; the model code exists, but real exposure/decision data are still required for business estimates.
-- Independent-owner capacity reliability, participation and response to commissions/incentives.
+- Causal independent-owner participation and response to commissions/incentives; current 0.6 rates are descriptive for offers actually sent.
 - Whether delivery fee is principal/gross or agent/net for external accounting, and how discount/refund/tax/chargeback adjust commission base.
 - Driver compensation and realistic vehicle/fleet capacity conversion.
 - Pre-start and post-rental buffers by equipment category.

@@ -1,0 +1,4 @@
+DETERMINISTIC SYNTHETIC SOFTWARE TEST DATA — NOT MARKET EVIDENCE.
+seed=20261220
+offer_events=1200
+Generated solely to test response/acceptance/fulfillment estimators.

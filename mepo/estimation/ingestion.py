@@ -4,11 +4,22 @@ from __future__ import annotations
 import csv
 import re
 from pathlib import Path
-from typing import TypeVar, Type
+from typing import Annotated, TypeVar, Type, get_args, get_origin
 
 from pydantic import BaseModel, ValidationError
 
 T = TypeVar("T", bound=BaseModel)
+
+
+def _contains_strict_int(annotation) -> bool:
+    """Return true for StrictInt, including optional/union-wrapped fields."""
+    origin = get_origin(annotation)
+    if origin is Annotated:
+        base, *metadata = get_args(annotation)
+        return (base is int and any(getattr(item, "strict", False) for item in metadata)) or _contains_strict_int(base)
+    if origin is not None:
+        return any(_contains_strict_int(item) for item in get_args(annotation))
+    return False
 
 
 class CSVValidationError(ValueError):
@@ -41,8 +52,10 @@ def read_validated_csv(path: str | Path, model: Type[T]) -> list[T]:
                     continue
                 if value == "":
                     payload[key] = None
-                elif (model.model_fields[key].annotation is int and
-                      any(getattr(meta, "strict", False) for meta in model.model_fields[key].metadata)):
+                elif (
+                    model.model_fields[key].annotation is int
+                    and any(getattr(meta, "strict", False) for meta in model.model_fields[key].metadata)
+                ) or _contains_strict_int(model.model_fields[key].annotation):
                     if not re.fullmatch(r"[+-]?\d+", value.strip()):
                         payload[key] = value  # Pydantic will produce a strict integer error.
                     else:
@@ -64,7 +77,9 @@ def write_records_csv(path: str | Path, records: list[BaseModel], columns: list[
     if columns is None:
         columns = list(type(records[0]).model_fields) if records else []
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer = csv.DictWriter(
+            handle, fieldnames=columns, quoting=csv.QUOTE_NONNUMERIC, lineterminator="\n"
+        )
         writer.writeheader()
         for record in records:
             payload = record.model_dump(mode="json")

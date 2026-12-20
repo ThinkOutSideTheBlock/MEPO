@@ -28,11 +28,11 @@ Given limited capital, demand across equipment categories and geographic areas, 
 
 The long-run ambition is to maximize the platform's risk-adjusted economic value while respecting capital, capacity, service, quality, and safety constraints. Platform profit, supplier economics, customer outcomes, and total marketplace welfare must be reported separately; they must not be collapsed into one metric without an explicit normative choice.
 
-## What is being solved now (MEPO 0.5.0)
+## What is being solved now (MEPO 0.6.0)
 
-The 0.3.1 portfolio model is a deterministic, multi-segment asset portfolio planning problem. It chooses the number of new platform-owned assets to purchase at time zero and the aggregate fulfilment quantities for demand cohorts whose channel (owned or third-party) is already specified. It maximizes pre-tax, unlevered, nominal management cash-flow NPV before working capital over a fixed horizon, conditional on supplied demand, prices, costs, and third-party capacity. The 0.4.0 estimation layer adds descriptive demand and rental-duration estimators. The 0.5.0 layer adds an observational multinomial-logit model of actual listing exposures with an explicit no-purchase alternative.
+The 0.3.1 portfolio model is a deterministic, multi-segment asset portfolio planning problem. It chooses the number of new platform-owned assets to purchase at time zero and the aggregate fulfilment quantities for demand cohorts whose channel (owned or third-party) is already specified. It maximizes pre-tax, unlevered, nominal management cash-flow NPV before working capital over a fixed horizon, conditional on supplied demand, prices, costs, and third-party capacity. The 0.4.0 estimation layer adds descriptive demand and rental-duration estimators. The 0.5.0 layer adds an observational multinomial-logit model of actual listing exposures with an explicit no-purchase alternative. The 0.6.0 layer adds descriptive response/acceptance estimates for actual owner offers and fulfillment reliability conditional on owner acceptance.
 
-The choice estimator is not causal and does not yet model how customer choice or supplier behaviour changes when the platform buys more assets or changes commission, prices, or ranking policy.
+The choice estimator is not causal. The 0.6 supplier estimator is also descriptive: it does not identify how owner behaviour changes when commission, incentives, or platform selection policy changes, and its confidence intervals are not owner-cluster robust.
 
 ## What MEPO should solve when complete
 

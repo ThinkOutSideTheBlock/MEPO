@@ -25,6 +25,7 @@ Then collect the following if records exist:
 | P1 | `listing_availability_daily_template.csv` | Historical listing supply, stockouts, and 3P capacity by date |
 | P1 | `rental_extensions_template.csv` | Extension frequency and changes to expected return dates |
 | P1 | `asset_service_events_template.csv` | Maintenance/repair downtime and reliability |
+| P1 | `supplier_offer_events_template.csv` | Actual owner responses, timeouts, partial acceptance and post-acceptance fulfillment reliability; defined in MEPO 0.6 |
 | P1 | `logistics_legs_template.csv` | Actual delivery and collection time, distance and cost |
 | P1 | `purchase_quotes_template.csv` | Real acquisition/setup quotes and procurement lead times |
 | P2 | `listing_exposures_template.csv` | Customer choice sets and observational price/listing preference associations (not causal elasticity) |
@@ -32,7 +33,7 @@ Then collect the following if records exist:
 | P2 | `travel_time_matrix_template.csv` | Road-network rather than straight-line routing impedance |
 | P2 | `logistics_capacity_template.csv` | Owned/contracted vehicle and driver capacity/costs |
 
-P0 is enough to start descriptive demand and rental-duration estimation and to validate/assemble financial and cost inputs for a later reconciliation model. The current MEPO 0.4 baseline validates and hashes financial/cost rows; it does not calculate a fully reconciled profit statement. P0 is not enough for reliable customer-choice, supplier-response or road-routing estimation.
+P0 is enough to start descriptive demand and rental-duration estimation and to validate/assemble financial and cost inputs for a later reconciliation model. The current MEPO 0.4 baseline validates and hashes financial/cost rows; it does not calculate a fully reconciled profit statement. P0 is not enough for reliable customer-choice, supplier-response or road-routing estimation. MEPO 0.5 requires actual listing exposure/decision rows; MEPO 0.6 requires the separate supplier-offer event table. The owner-response estimator only applies to offers actually sent and does not infer participation by uncontacted owners.
 
 ## 2. Table-by-table instructions
 

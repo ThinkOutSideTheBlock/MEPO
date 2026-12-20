@@ -211,6 +211,148 @@ class ListingAvailabilitySnapshot(EstimationRecord):
         return self
 
 
+class SupplierOfferEventRecord(EstimationRecord):
+    """One actual supply opportunity sent to one independent equipment owner.
+
+    This is an analytical event record, not a workflow command. Repeated
+    attempts are separate offers only when the business actually re-issued a
+    distinct offer; offers that were never sent must not be reconstructed.
+    """
+
+    offer_id: str = Field(min_length=1)
+    request_id: str | None = Field(default=None, min_length=1)
+    owner_id: str = Field(min_length=1)
+    listing_id: str = Field(min_length=1)
+    asset_id: str = Field(min_length=1)
+    channel: Literal["third_party_listing"]
+    contract_id: str | None = None
+    equipment_category: str = Field(min_length=1)
+    location_id: str = Field(min_length=1)
+    offer_context: Literal[
+        "customer_selected_listing", "customer_request_shortlist",
+        "operational_recovery", "capacity_probe",
+    ]
+    offered_at: datetime
+    response_due_at: datetime
+    requested_start_at: datetime
+    requested_units: StrictInt = Field(gt=0)
+    response_status: Literal[
+        "accepted", "partially_accepted", "rejected", "no_response_expired",
+        "withdrawn_by_platform", "customer_cancelled_before_response",
+        "pending", "unknown",
+    ]
+    responded_at: datetime | None = None
+    response_closed_at: datetime | None = None
+    accepted_units: StrictInt | None = Field(default=None, ge=0)
+    response_reason: Literal[
+        "no_capacity", "schedule_conflict", "asset_unavailable",
+        "condition_or_quality", "delivery_unfeasible", "commercial_terms",
+        "other", "not_recorded",
+    ] | None = None
+    fulfillment_status: Literal[
+        "not_applicable", "pending", "fulfilled", "partially_fulfilled",
+        "owner_cancelled", "owner_no_show", "owner_unable",
+        "customer_cancelled_after_acceptance", "platform_cancelled_after_acceptance",
+        "unknown",
+    ] = "not_applicable"
+    fulfillment_resolved_at: datetime | None = None
+    fulfilled_units: StrictInt | None = Field(default=None, ge=0)
+    rental_id: str | None = None
+
+    @field_validator(
+        "offered_at", "response_due_at", "requested_start_at", "responded_at",
+        "response_closed_at", "fulfillment_resolved_at",
+    )
+    @classmethod
+    def timestamps_must_be_timezone_aware(cls, value):
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ValueError("timestamps must include a timezone offset")
+        return value
+
+    @model_validator(mode="after")
+    def validate_offer_lifecycle(self):
+        if self.offer_context != "capacity_probe" and not self.request_id:
+            raise ValueError("customer-linked offer contexts require request_id")
+        if self.response_due_at <= self.offered_at:
+            raise ValueError("response_due_at must be later than offered_at")
+        if self.requested_start_at <= self.offered_at:
+            raise ValueError("requested_start_at must be later than offered_at")
+        if self.responded_at is not None and self.responded_at < self.offered_at:
+            raise ValueError("responded_at cannot precede offered_at")
+        if self.response_closed_at is not None and self.response_closed_at < self.offered_at:
+            raise ValueError("response_closed_at cannot precede offered_at")
+
+        if self.response_status in {"accepted", "partially_accepted", "rejected"}:
+            if self.responded_at is None:
+                raise ValueError("a recorded owner response requires responded_at")
+            if self.response_closed_at is not None:
+                raise ValueError("response_closed_at is only for timeout/withdrawal closure")
+        elif self.response_status == "no_response_expired":
+            if self.responded_at is not None or self.response_closed_at is None:
+                raise ValueError("no_response_expired requires response_closed_at and no responded_at")
+            if self.response_closed_at < self.response_due_at:
+                raise ValueError("no_response_expired cannot close before response_due_at")
+        elif self.response_status in {"withdrawn_by_platform", "customer_cancelled_before_response"}:
+            if self.responded_at is not None or self.response_closed_at is None:
+                raise ValueError("pre-response withdrawal/cancellation requires response_closed_at only")
+        elif self.response_status == "pending":
+            if self.responded_at is not None or self.response_closed_at is not None:
+                raise ValueError("pending offers cannot have response timestamps")
+        elif self.response_status == "unknown":
+            if self.accepted_units is not None:
+                raise ValueError("unknown response outcome cannot specify accepted_units")
+
+        if self.response_status == "accepted":
+            if self.accepted_units != self.requested_units:
+                raise ValueError("accepted offer must accept all requested_units")
+        elif self.response_status == "partially_accepted":
+            if self.accepted_units is None or not 0 < self.accepted_units < self.requested_units:
+                raise ValueError("partially_accepted requires 0 < accepted_units < requested_units")
+        elif self.response_status in {"rejected", "no_response_expired"}:
+            if self.accepted_units != 0:
+                raise ValueError("rejected and no-response offers must have accepted_units=0")
+        elif self.response_status in {
+            "withdrawn_by_platform", "customer_cancelled_before_response", "pending", "unknown"
+        }:
+            if self.accepted_units not in (None, 0):
+                raise ValueError("non-response offers cannot have positive accepted_units")
+
+        accepted = self.response_status in {"accepted", "partially_accepted"}
+        if not accepted:
+            if self.fulfillment_status != "not_applicable":
+                raise ValueError("offers without an owner acceptance must have not_applicable fulfillment")
+            if self.fulfillment_resolved_at is not None or self.fulfilled_units is not None:
+                raise ValueError("offers without acceptance cannot have fulfillment outcomes")
+            return self
+
+        if self.fulfillment_status == "not_applicable":
+            raise ValueError("an accepted offer requires a fulfillment status")
+        if self.fulfillment_status == "pending":
+            if self.fulfillment_resolved_at is not None or self.fulfilled_units is not None:
+                raise ValueError("pending fulfillment cannot have resolution time or fulfilled_units")
+            return self
+        if self.fulfillment_status == "unknown":
+            if self.fulfilled_units is not None:
+                raise ValueError("unknown fulfillment cannot specify fulfilled_units")
+            return self
+
+        if self.fulfillment_resolved_at is None:
+            raise ValueError("resolved fulfillment status requires fulfillment_resolved_at")
+        if self.fulfillment_resolved_at < self.offered_at:
+            raise ValueError("fulfillment_resolved_at cannot precede offered_at")
+        if self.fulfilled_units is None:
+            raise ValueError("resolved fulfillment status requires fulfilled_units")
+        if self.fulfilled_units > (self.accepted_units or 0):
+            raise ValueError("fulfilled_units cannot exceed accepted_units")
+
+        if self.fulfillment_status == "fulfilled" and self.fulfilled_units != self.accepted_units:
+            raise ValueError("fulfilled status requires all accepted units to be fulfilled")
+        if self.fulfillment_status == "partially_fulfilled":
+            if not 0 < self.fulfilled_units < (self.accepted_units or 0):
+                raise ValueError("partially_fulfilled requires 0 < fulfilled_units < accepted_units")
+        return self
+
+
 class CostEventRecord(EstimationRecord):
     """One row per observed or explicitly estimated cost/revenue event."""
 

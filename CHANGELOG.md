@@ -32,3 +32,13 @@
 - Added coefficients, odds ratios and model-based confidence intervals, fit statistics, predicted alternative probabilities, and observed/predicted owned, third-party and no-purchase shares overall and by category/location.
 - Added synthetic exposure generation, an estimation demo, a reusable CSV CLI, five JSON Schemas and model acceptance tests.
 - Documented the IIA, common-coefficient, non-causal, rank-endogeneity, selective-exposure and independent-choice-set limitations. Synthetic results remain software-validation fixtures, not market evidence.
+
+## 0.6.0 — Supplier Offer Response and Fulfillment Reliability
+
+- Added `SupplierOfferEventRecord` with explicit response-stage and fulfillment-stage outcomes, stable pseudonymous links, timezone-aware lifecycle timestamps and unit-count invariants.
+- Added a descriptive estimator for response rate, acceptance conditional on response, accepted-offer rate, unit acceptance, response latency, full fulfillment, owner-attributable failures and unit fulfillment.
+- Added exact Clopper–Pearson intervals, overall/owner/offer-context/category-location/owner-segment summaries, input/config hashes and explicit inference warnings.
+- Excluded uncontacted owners, pending/unknown offers, platform withdrawals and pre-response customer cancellations from response denominators; excluded post-acceptance customer/platform cancellations from owner reliability.
+- Added a supplier-offer CSV template, 4 JSON Schemas, Persian/English handoff documentation, reusable real-data CLI, deterministic 1,200-row synthetic fixture and 9 new tests.
+- Updated estimation package/repository version to 0.6.0.
+- Synthetic supplier rates remain software-validation outputs, not marketplace evidence; causal commission/incentive response and owner-clustered inference remain out of scope.
