@@ -1,4 +1,4 @@
-"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.9 simulation inputs."""
+"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.10 simulation inputs."""
 from __future__ import annotations
 
 import csv
@@ -14,11 +14,13 @@ SEGMENT_HEADER = [
     "customer_cancel_probability", "rental_duration_mean_days",
     "rental_duration_cv", "extension_probability", "extension_days_min",
     "extension_days_max", "customer_service_tolerance_hours",
+    "hourly_arrival_multipliers_json", "weekday_arrival_multipliers_json",
+    "start_weekday_index",
 ]
 CHOICE_HEADER = ["segment_id", "listing_id", "choice_probability"]
 LISTING_HEADER = [
     "listing_id", "segment_id", "channel", "owner_id", "capacity_units",
-    "rental_amount_per_rental_toman", "delivery_fee_collected_toman",
+    "physical_asset_ids_json", "rental_amount_per_rental_toman", "delivery_fee_collected_toman",
     "logistics_cost_per_rental_toman", "platform_service_cost_per_rental_toman",
     "expected_risk_cost_per_rental_toman", "commission_rate",
     "delivery_delay_min_hours", "delivery_delay_mode_hours", "delivery_delay_max_hours",
@@ -26,7 +28,7 @@ LISTING_HEADER = [
     "maintenance_downtime_max_hours",
 ]
 SUPPLIER_HEADER = [
-    "owner_id", "response_probability", "response_latency_min_hours",
+    "owner_id", "shared_capacity_units", "response_probability", "response_latency_min_hours",
     "response_latency_mode_hours", "response_latency_max_hours",
     "acceptance_probability_given_response", "fulfilment_probability_given_acceptance",
     "delivery_delay_min_hours", "delivery_delay_mode_hours", "delivery_delay_max_hours",
@@ -80,6 +82,21 @@ def _int(row: dict[str, str], key: str, path: Path, row_number: int, *, default:
     return parsed
 
 
+def _json_array(
+    row: dict[str, str], key: str, path: Path, row_number: int, *, default: list[Any]
+) -> list[Any]:
+    value = row.get(key, "")
+    if value == "":
+        return list(default)
+    try:
+        parsed = json.loads(value)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path}: row {row_number} field {key!r} must contain a JSON array") from exc
+    if not isinstance(parsed, list):
+        raise ValueError(f"{path}: row {row_number} field {key!r} must contain a JSON array")
+    return parsed
+
+
 def assemble_simulation_config(
     *,
     metadata_path: str | Path,
@@ -129,11 +146,20 @@ def assemble_simulation_config(
             "extension_days_min": _int(row, "extension_days_min", segment_file, row_number),
             "extension_days_max": _int(row, "extension_days_max", segment_file, row_number),
             "customer_service_tolerance_hours": _float(row, "customer_service_tolerance_hours", segment_file, row_number, default=2.0),
+            "hourly_arrival_multipliers": _json_array(
+                row, "hourly_arrival_multipliers_json", segment_file, row_number,
+                default=[1.0] * 24,
+            ),
+            "weekday_arrival_multipliers": _json_array(
+                row, "weekday_arrival_multipliers_json", segment_file, row_number,
+                default=[1.0] * 7,
+            ),
+            "start_weekday_index": _int(row, "start_weekday_index", segment_file, row_number, default=0),
         })
 
     int_listing_fields = {"capacity_units"}
     float_listing_fields = set(LISTING_HEADER) - {
-        "listing_id", "segment_id", "channel", "owner_id", *int_listing_fields
+        "listing_id", "segment_id", "channel", "owner_id", "physical_asset_ids_json", *int_listing_fields
     }
     listings = []
     for row_number, row in enumerate(listing_rows, start=2):
@@ -146,6 +172,10 @@ def assemble_simulation_config(
                 item[key] = _required(row, key, listing_file, row_number)
             elif key in int_listing_fields:
                 item[key] = _int(row, key, listing_file, row_number)
+            elif key == "physical_asset_ids_json":
+                item["physical_asset_ids"] = _json_array(
+                    row, key, listing_file, row_number, default=[]
+                )
             elif key in float_listing_fields:
                 item[key] = _float(row, key, listing_file, row_number)
         listings.append(item)
@@ -153,7 +183,12 @@ def assemble_simulation_config(
     suppliers = []
     for row_number, row in enumerate(supplier_rows, start=2):
         item = {"owner_id": _required(row, "owner_id", supplier_file, row_number)}
-        for key in SUPPLIER_HEADER[1:]:
+        shared_capacity = row.get("shared_capacity_units", "")
+        item["shared_capacity_units"] = (
+            None if shared_capacity == ""
+            else _int(row, "shared_capacity_units", supplier_file, row_number)
+        )
+        for key in SUPPLIER_HEADER[2:]:
             item[key] = _float(row, key, supplier_file, row_number)
         suppliers.append(item)
 

@@ -1,4 +1,4 @@
-"""Run a MEPO 0.9 discrete-event simulation from a JSON config."""
+"""Run a MEPO 0.10 discrete-event simulation from a JSON config."""
 from __future__ import annotations
 
 import argparse
@@ -39,6 +39,24 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=list(report.per_listing_aggregates[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(report.per_listing_aggregates)
+    with (args.output_dir / "per_asset_aggregates.csv").open("w", newline="", encoding="utf-8") as stream:
+        if report.per_asset_aggregates:
+            writer = csv.DictWriter(
+                stream, fieldnames=list(report.per_asset_aggregates[0]), lineterminator="\n"
+            )
+            writer.writeheader()
+            writer.writerows(report.per_asset_aggregates)
+        else:
+            stream.write("asset_id\n")
+    with (args.output_dir / "temporal_arrival_profiles.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["profile_type", "period_index", "occurrences_in_horizon", "mean", "standard_deviation", "p05", "median", "p95"])
+        for index, summary in enumerate(report.hourly_arrival_aggregates):
+            writer.writerow(["mean_arrivals_per_day_by_hour", index, report.horizon_days, summary.mean, summary.standard_deviation,
+                             summary.p05, summary.median, summary.p95])
+        for index, summary in enumerate(report.weekday_arrival_aggregates):
+            writer.writerow(["mean_arrivals_per_weekday_occurrence", index, report.weekday_occurrence_counts[index], summary.mean, summary.standard_deviation,
+                             summary.p05, summary.median, summary.p95])
     with (args.output_dir / "replications.csv").open("w", newline="", encoding="utf-8") as stream:
         metric_names = sorted(report.replication_results[0].metrics)
         writer = csv.DictWriter(stream, fieldnames=["replication_index", "seed", *metric_names], lineterminator="\n")

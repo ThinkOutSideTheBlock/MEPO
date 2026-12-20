@@ -7,6 +7,19 @@
       "title": "Owner Id",
       "type": "string"
     },
+    "shared_capacity_units": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shared Capacity Units"
+    },
     "response_probability": {
       "ge": 0,
       "le": 1,

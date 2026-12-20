@@ -1,4 +1,4 @@
-"""Reproducible discrete-event simulator for the MEPO 0.9 research kernel."""
+"""Reproducible discrete-event simulator for the MEPO 0.10 research kernel."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -12,19 +12,21 @@ import numpy as np
 
 from mepo.simulation.contracts import (
     EventSimulationConfig,
+    MetricSummary,
     PolicyComparisonReport,
     ReplicationResult,
     SimulationRunReport,
+    SYNTHETIC_ASSET_ID_PREFIX,
 )
 
 MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
-MODEL_VERSION = "0.9.0"
+MODEL_VERSION = "0.10.0"
 
 LIMITATIONS = [
-    "Poisson arrivals are stationary within each segment and horizon.",
+    "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
     "Customer choice is a reduced-form probability over pre-specified listings; the model does not reconstruct unshown alternatives.",
-    "Each listing has its own capacity pool; cross-listing physical-asset deduplication is not implemented.",
-    "Owner capacity is represented by listing-level physical units; there is no strategic repricing or owner learning.",
+    "Cross-listing physical-asset identity and owner-wide capacity are enforced, but asset transfers between locations and listing eligibility changes are not modelled.",
+    "Owner capacity is a fixed concurrent-unit ceiling across the owner's third-party listings; owners do not strategically reprice or learn.",
     "Delivery delay is sampled exogenously; road routing, vehicle schedules and time-dependent traffic are not simulated.",
     "Rental duration is sampled from a lognormal distribution; this is a modelling choice, not automatically implied by Kaplan-Meier estimates.",
     "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
@@ -58,6 +60,8 @@ class _Request:
     delivered_time: float | None = None
     return_time: float | None = None
     unit_index: int | None = None
+    asset_id: str | None = None
+    owner_capacity_slot: int | None = None
     planned_duration_days: float | None = None
 
 
@@ -77,30 +81,47 @@ def _input_hash(model: EventSimulationConfig) -> str:
 
 
 def _build_arrivals(model: EventSimulationConfig, replication: int) -> list[_Event]:
+    """Generate arrivals from a piecewise-constant non-homogeneous Poisson process.
+
+    Within each one-hour bin, the intensity is constant and arrival times are
+    uniform conditional on the Poisson count. Multipliers are mean-normalized
+    in the contract, preserving arrivals_per_day as the 24-hour/weekly average.
+    """
     events: list[_Event] = []
     seq = 0
     horizon_hours = model.horizon_days * 24.0
     generated = 0
     for segment in sorted(model.segments, key=lambda x: x.segment_id):
-        rate_per_hour = float(segment.arrivals_per_day) / 24.0
-        if rate_per_hour <= 0:
+        base_rate_per_hour = float(segment.arrivals_per_day) / 24.0
+        if base_rate_per_hour <= 0:
             continue
-        rng = np.random.default_rng(_child_seed(model.seed, replication, f"arrivals:{segment.segment_id}"))
-        current = 0.0
-        index = 0
-        while True:
-            current += float(rng.exponential(1.0 / rate_per_hour))
-            if current >= horizon_hours:
-                break
-            index += 1
-            generated += 1
-            if generated > model.max_generated_requests:
-                raise ValueError(
-                    f"generated requests exceed max_generated_requests={model.max_generated_requests}; "
-                    "reduce arrival rates/horizon or explicitly raise the safety limit"
-                )
+        rng = np.random.default_rng(
+            _child_seed(model.seed, replication, f"arrivals:{segment.segment_id}")
+        )
+        segment_times: list[float] = []
+        for hour_index in range(int(math.ceil(horizon_hours))):
+            day_index = hour_index // 24
+            hour_of_day = hour_index % 24
+            weekday_index = (int(segment.start_weekday_index) + day_index) % 7
+            intensity = (
+                base_rate_per_hour
+                * float(segment.hourly_arrival_multipliers[hour_of_day])
+                * float(segment.weekday_arrival_multipliers[weekday_index])
+            )
+            count = int(rng.poisson(intensity))
+            if count:
+                left = float(hour_index)
+                right = min(left + 1.0, horizon_hours)
+                segment_times.extend((left + rng.random(count) * (right - left)).tolist())
+                generated += count
+                if generated > model.max_generated_requests:
+                    raise ValueError(
+                        f"generated requests exceed max_generated_requests={model.max_generated_requests}; "
+                        "reduce arrival rates/horizon or explicitly raise the safety limit"
+                    )
+        for index, time_hours in enumerate(sorted(segment_times), start=1):
             events.append(_Event(
-                current, 6, seq, "request_arrival",
+                float(time_hours), 6, seq, "request_arrival",
                 request_id=f"{segment.segment_id}-R{index:08d}",
                 segment_id=segment.segment_id,
             ))
@@ -126,6 +147,22 @@ def _unit_contribution(listing, payment_fee_rate: float) -> float:
     )
 
 
+def _listing_asset_ids(listing) -> list[str]:
+    if listing.physical_asset_ids:
+        return list(listing.physical_asset_ids)
+    return [
+        f"{SYNTHETIC_ASSET_ID_PREFIX}{listing.listing_id}:{index + 1}"
+        for index in range(listing.capacity_units)
+    ]
+
+
+def asset_identity_channel(model: EventSimulationConfig, asset_id: str) -> str:
+    for listing in model.listings:
+        if asset_id in _listing_asset_ids(listing):
+            return listing.channel
+    raise KeyError(asset_id)
+
+
 def _simulate_replication(
     model: EventSimulationConfig,
     replication: int,
@@ -140,7 +177,38 @@ def _simulate_replication(
     heapq.heapify(queue)
     sequence = max((x.sequence for x in queue), default=-1) + 1
     requests: dict[str, _Request] = {}
-    free_at = {listing.listing_id: [0.0] * listing.capacity_units for listing in model.listings}
+    listing_asset_ids = {listing.listing_id: _listing_asset_ids(listing) for listing in model.listings}
+    listing_asset_id_source = {
+        listing.listing_id: ("provided" if listing.physical_asset_ids else "synthetic_listing_scoped")
+        for listing in model.listings
+    }
+    asset_listing_ids: dict[str, set[str]] = {}
+    asset_owner: dict[str, str | None] = {}
+    asset_segment: dict[str, str] = {}
+    asset_id_source: dict[str, str] = {}
+    for listing in model.listings:
+        for asset_id in listing_asset_ids[listing.listing_id]:
+            asset_listing_ids.setdefault(asset_id, set()).add(listing.listing_id)
+            asset_owner[asset_id] = listing.owner_id
+            asset_segment[asset_id] = listing.segment_id
+            asset_id_source[asset_id] = listing_asset_id_source[listing.listing_id]
+    asset_free_at = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    owner_assets: dict[str, set[str]] = {owner_id: set() for owner_id in owners}
+    for asset_id, owner_id in asset_owner.items():
+        if owner_id is not None:
+            owner_assets[owner_id].add(asset_id)
+    owner_slot_capacity = {
+        owner_id: (
+            int(owners[owner_id].shared_capacity_units)
+            if owners[owner_id].shared_capacity_units is not None
+            else len(asset_ids)
+        )
+        for owner_id, asset_ids in owner_assets.items()
+    }
+    owner_slot_free_at = {
+        owner_id: [0.0] * capacity
+        for owner_id, capacity in owner_slot_capacity.items()
+    }
     event_log: list[dict[str, Any]] = []
 
     counts = {
@@ -149,7 +217,9 @@ def _simulate_replication(
         "owner_acceptances": 0, "owner_rejections": 0, "owner_no_responses": 0,
         "offers_withdrawn_before_response": 0,
         "owner_fulfilment_failures": 0, "third_party_capacity_failures": 0,
-        "owned_stockouts": 0, "customer_cancellations_before_delivery": 0,
+        "owned_stockouts": 0, "third_party_asset_pool_failures": 0,
+        "third_party_owner_shared_capacity_failures": 0,
+        "customer_cancellations_before_delivery": 0,
         "customer_cancellations_after_acceptance": 0, "deliveries_completed": 0,
         "selected_requests_pending_at_horizon": 0, "accepted_suppliers_pending_delivery_at_horizon": 0,
         "rentals_returned": 0, "active_rentals_at_horizon": 0,
@@ -161,6 +231,12 @@ def _simulate_replication(
     deliveries_by_listing = {listing.listing_id: 0 for listing in model.listings}
     rental_hours_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
     maintenance_hours_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
+    deliveries_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
+    rental_hours_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    maintenance_hours_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    owner_capacity_occupied_hours = {owner_id: 0.0 for owner_id in owner_slot_capacity}
+    arrival_counts_by_hour = [0] * 24
+    arrival_counts_by_weekday = [0] * 7
 
     def push(time_hours: float, priority: int, event_type: str, request: _Request,
              payload: dict[str, Any] | None = None) -> None:
@@ -181,6 +257,8 @@ def _simulate_replication(
                 "request_id": request.request_id,
                 "listing_id": request.listing_id,
                 "owner_id": request.owner_id,
+                "asset_id": request.asset_id,
+                "owner_capacity_slot": request.owner_capacity_slot,
                 "status": request.status,
                 "detail": detail,
             })
@@ -191,6 +269,11 @@ def _simulate_replication(
             break
         if event.event_type == "request_arrival":
             segment = segments[event.segment_id]
+            hour_of_day = int(event.time_hours) % 24
+            day_index = int(event.time_hours // 24)
+            weekday_index = (int(segment.start_weekday_index) + day_index) % 7
+            arrival_counts_by_hour[hour_of_day] += 1
+            arrival_counts_by_weekday[weekday_index] += 1
             listing_ids = [x.listing_id for x in segment.listing_choices]
             weights = [float(x.probability) for x in segment.listing_choices]
             mark_rng = np.random.default_rng(_child_seed(model.seed, replication, f"request:{event.request_id}"))
@@ -343,19 +426,39 @@ def _simulate_replication(
         elif event.event_type == "delivery_attempt":
             if request.status not in {"pending", "owner_accepted"}:
                 continue
-            available = [i for i, t in enumerate(free_at[listing.listing_id]) if t <= event.time_hours + 1e-9]
-            if not available:
+            available_assets = [
+                asset_id for asset_id in listing_asset_ids[listing.listing_id]
+                if asset_free_at[asset_id] <= event.time_hours + 1e-9
+            ]
+            if not available_assets:
                 if listing.channel == "owned_listing":
                     request.status = "owned_stockout"
                     counts["owned_stockouts"] += 1
                     log(event.time_hours, "owned_stockout", request)
                 else:
-                    request.status = "owner_capacity_failure"
+                    request.status = "owner_asset_capacity_failure"
                     counts["third_party_capacity_failures"] += 1
-                    log(event.time_hours, "owner_capacity_failure", request)
+                    counts["third_party_asset_pool_failures"] += 1
+                    log(event.time_hours, "owner_asset_capacity_failure", request)
                 continue
-            unit_index = min(available, key=lambda i: (free_at[listing.listing_id][i], i))
-            request.unit_index = unit_index
+            asset_id = min(available_assets, key=lambda key: (asset_free_at[key], key))
+            owner_slot: int | None = None
+            if listing.channel == "third_party_listing":
+                owner_slots = owner_slot_free_at[str(listing.owner_id)]
+                available_slots = [
+                    idx for idx, available_at in enumerate(owner_slots)
+                    if available_at <= event.time_hours + 1e-9
+                ]
+                if not available_slots:
+                    request.status = "owner_shared_capacity_failure"
+                    counts["third_party_capacity_failures"] += 1
+                    counts["third_party_owner_shared_capacity_failures"] += 1
+                    log(event.time_hours, "owner_shared_capacity_failure", request)
+                    continue
+                owner_slot = min(available_slots, key=lambda idx: (owner_slots[idx], idx))
+            request.asset_id = asset_id
+            request.unit_index = listing_asset_ids[listing.listing_id].index(asset_id)
+            request.owner_capacity_slot = owner_slot
             request.status = "delivered"
             request.delivered_time = event.time_hours
             counts["deliveries_completed"] += 1
@@ -386,18 +489,31 @@ def _simulate_replication(
                 maintenance_hours = lo + float(request.marks["maintenance_u"]) * (hi - lo)
             actual_return = event.time_hours + duration_hours
             resource_release = actual_return + cleaning_hours + maintenance_hours
-            free_at[listing.listing_id][unit_index] = resource_release
+            asset_free_at[asset_id] = resource_release
+            if request.owner_id is not None and owner_slot is not None:
+                owner_slot_free_at[request.owner_id][owner_slot] = resource_release
+                owner_capacity_occupied_hours[request.owner_id] += max(
+                    0.0, min(resource_release, horizon) - event.time_hours
+                )
             request.return_time = actual_return
-            rental_hours_by_listing[listing.listing_id] += min(actual_return, horizon) - event.time_hours
-            maintenance_hours_by_listing[listing.listing_id] += min(cleaning_hours + maintenance_hours,
-                                                                       max(0.0, horizon - actual_return))
+            observed_rental_hours = max(0.0, min(actual_return, horizon) - event.time_hours)
+            observed_downtime_hours = min(
+                cleaning_hours + maintenance_hours,
+                max(0.0, horizon - actual_return),
+            )
+            rental_hours_by_listing[listing.listing_id] += observed_rental_hours
+            maintenance_hours_by_listing[listing.listing_id] += observed_downtime_hours
+            deliveries_by_asset[asset_id] += 1
+            rental_hours_by_asset[asset_id] += observed_rental_hours
+            maintenance_hours_by_asset[asset_id] += observed_downtime_hours
             request.planned_duration_days = duration_days
             margin = _unit_contribution(listing, float(model.payment_processor_fee_rate))
             discount_factor = 1.0 / ((1.0 + float(model.annual_discount_rate)) ** (event.time_hours / 24.0 / 365.0))
             contribution += margin * discount_factor
             contribution_by_listing[listing.listing_id] += margin * discount_factor
             log(event.time_hours, "rental_delivered", request,
-                f"duration_days={duration_days:.4f};extension_days={extension_days};unit_index={unit_index}")
+                f"duration_days={duration_days:.4f};extension_days={extension_days};"
+                f"unit_index={request.unit_index};asset_id={asset_id};owner_slot={owner_slot}")
             push(actual_return, 0, "rental_return", request)
         elif event.event_type == "rental_return":
             if request.status == "delivered":
@@ -423,8 +539,10 @@ def _simulate_replication(
     resolved_acceptances = max(0, counts["owner_acceptances"]
                               - counts["customer_cancellations_after_acceptance"]
                               - counts["accepted_suppliers_pending_delivery_at_horizon"])
-    total_capacity_hours = sum(x.capacity_units for x in model.listings) * horizon
-    total_rental_hours = sum(rental_hours_by_listing.values())
+    total_capacity_hours = len(asset_free_at) * horizon
+    total_rental_hours = sum(rental_hours_by_asset.values())
+    owner_capacity_hours = sum(owner_slot_capacity.values()) * horizon
+    owner_capacity_busy_hours = sum(owner_capacity_occupied_hours.values())
     selected = counts["requests_with_listing_selected"]
     metrics: dict[str, float] = {
         **{key: float(value) for key, value in counts.items()},
@@ -441,6 +559,15 @@ def _simulate_replication(
         "mean_observed_rental_duration_days": (float(np.mean(observed_rental_durations)) if observed_rental_durations else 0.0),
         "platform_contribution_toman": float(contribution),
         "rental_asset_utilization": (total_rental_hours / total_capacity_hours if total_capacity_hours else 0.0),
+        "unique_physical_assets": float(len(asset_free_at)),
+        "owner_shared_capacity_units": float(sum(owner_slot_capacity.values())),
+        "owner_shared_capacity_utilization": (
+            owner_capacity_busy_hours / owner_capacity_hours if owner_capacity_hours else 0.0
+        ),
+        **{f"arrivals_hour_{hour:02d}": float(value)
+           for hour, value in enumerate(arrival_counts_by_hour)},
+        **{f"arrivals_weekday_{day}": float(value)
+           for day, value in enumerate(arrival_counts_by_weekday)},
     }
     per_listing = []
     for item in sorted(model.listings, key=lambda x: x.listing_id):
@@ -451,17 +578,41 @@ def _simulate_replication(
             "channel": item.channel,
             "owner_id": item.owner_id,
             "capacity_units": item.capacity_units,
+            "physical_asset_ids": listing_asset_ids[item.listing_id],
+            "physical_asset_id_source": listing_asset_id_source[item.listing_id],
+            "shared_physical_asset_count": sum(
+                1 for asset_id in listing_asset_ids[item.listing_id]
+                if len(asset_listing_ids[asset_id]) > 1
+            ),
             "deliveries": deliveries_by_listing[item.listing_id],
             "rental_occupancy_hours": round(rental_hours_by_listing[item.listing_id], 6),
             "post_return_downtime_hours": round(maintenance_hours_by_listing[item.listing_id], 6),
             "utilization": (rental_hours_by_listing[item.listing_id] / cap_hours if cap_hours else 0.0),
             "platform_contribution_toman": round(contribution_by_listing[item.listing_id], 6),
         })
+    per_asset = []
+    for asset_id in sorted(asset_listing_ids):
+        capacity = horizon
+        per_asset.append({
+            "asset_id": asset_id,
+            "channel": asset_identity_channel(model, asset_id),
+            "owner_id": asset_owner[asset_id],
+            "segment_id": asset_segment[asset_id],
+            "listing_ids": sorted(asset_listing_ids[asset_id]),
+            "asset_id_source": asset_id_source[asset_id],
+            "deliveries": deliveries_by_asset[asset_id],
+            "rental_occupancy_hours": round(rental_hours_by_asset[asset_id], 6),
+            "post_return_downtime_hours": round(maintenance_hours_by_asset[asset_id], 6),
+            "utilization": rental_hours_by_asset[asset_id] / capacity if capacity else 0.0,
+        })
     return ReplicationResult(
         replication_index=replication,
         seed=_child_seed(model.seed, replication, "replication-report"),
         metrics=metrics,
         per_listing=per_listing,
+        per_asset=per_asset,
+        arrival_counts_by_hour=arrival_counts_by_hour,
+        arrival_counts_by_weekday=arrival_counts_by_weekday,
         event_log=event_log if capture_event_log else None,
     )
 
@@ -473,6 +624,17 @@ def _triangular_from_u(u: float, low: float, mode: float, high: float) -> float:
     if u < split:
         return low + math.sqrt(u * (high - low) * (mode - low))
     return high - math.sqrt((1.0 - u) * (high - low) * (high - mode))
+
+
+def _metric_summary(values: list[float] | np.ndarray) -> MetricSummary:
+    array = np.asarray(values, dtype=float)
+    return MetricSummary(
+        mean=float(np.mean(array)),
+        standard_deviation=float(np.std(array, ddof=1)) if len(array) > 1 else 0.0,
+        p05=float(np.quantile(array, 0.05)),
+        median=float(np.quantile(array, 0.50)),
+        p95=float(np.quantile(array, 0.95)),
+    )
 
 
 def run_simulation(
@@ -514,6 +676,9 @@ def run_simulation(
             "channel": first_listing["channel"],
             "owner_id": first_listing["owner_id"],
             "capacity_units": first_listing["capacity_units"],
+            "physical_asset_ids": first_listing["physical_asset_ids"],
+            "physical_asset_id_source": first_listing["physical_asset_id_source"],
+            "shared_physical_asset_count": first_listing["shared_physical_asset_count"],
         }
         for metric in ("deliveries", "rental_occupancy_hours", "post_return_downtime_hours",
                        "utilization", "platform_contribution_toman"):
@@ -527,18 +692,72 @@ def run_simulation(
             summary_row[f"{metric}_median"] = float(np.quantile(vals, 0.50))
             summary_row[f"{metric}_p95"] = float(np.quantile(vals, 0.95))
         per_listing_aggregates.append(summary_row)
+
+    per_asset_aggregates: list[dict[str, Any]] = []
+    for first_asset in results[0].per_asset:
+        asset_id = first_asset["asset_id"]
+        summary_row = {
+            "asset_id": asset_id,
+            "channel": first_asset["channel"],
+            "owner_id": first_asset["owner_id"],
+            "segment_id": first_asset["segment_id"],
+            "listing_ids": first_asset["listing_ids"],
+            "asset_id_source": first_asset["asset_id_source"],
+        }
+        for metric in ("deliveries", "rental_occupancy_hours",
+                       "post_return_downtime_hours", "utilization"):
+            vals = np.asarray([
+                float(next(row for row in rep.per_asset if row["asset_id"] == asset_id)[metric])
+                for rep in results
+            ], dtype=float)
+            summary_row[f"{metric}_mean"] = float(np.mean(vals))
+            summary_row[f"{metric}_standard_deviation"] = float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0
+            summary_row[f"{metric}_p05"] = float(np.quantile(vals, 0.05))
+            summary_row[f"{metric}_median"] = float(np.quantile(vals, 0.50))
+            summary_row[f"{metric}_p95"] = float(np.quantile(vals, 0.95))
+        per_asset_aggregates.append(summary_row)
+
+    # Normalize temporal histograms by the number of comparable calendar
+    # periods in each replication: per simulated day for hour-of-day, and per
+    # occurrence of each weekday for weekday profiles.
+    start_weekday = int(effective_model.segments[0].start_weekday_index)
+    weekday_occurrences = [
+        sum(1 for day_index in range(effective_model.horizon_days)
+            if (start_weekday + day_index) % 7 == weekday)
+        for weekday in range(7)
+    ]
+    hourly_arrival_aggregates = [
+        _metric_summary([
+            float(rep.arrival_counts_by_hour[hour]) / effective_model.horizon_days
+            for rep in results
+        ])
+        for hour in range(24)
+    ]
+    weekday_arrival_aggregates = [
+        _metric_summary([
+            float(rep.arrival_counts_by_weekday[day]) / weekday_occurrences[day]
+            if weekday_occurrences[day] else 0.0
+            for rep in results
+        ])
+        for day in range(7)
+    ]
     return SimulationRunReport(
         model_name=MODEL_NAME,
         model_version=MODEL_VERSION,
         scenario_id=effective_model.scenario_id,
         policy_id=effective_model.policy_id,
         horizon_days=effective_model.horizon_days,
+        calendar_start_weekday_index=start_weekday,
+        weekday_occurrence_counts=weekday_occurrences,
         replications=replications,
         base_seed=base_seed,
         data_provenance=effective_model.data_provenance,
         input_sha256=_input_hash(effective_model),
         aggregate_metrics=aggregate,
         per_listing_aggregates=per_listing_aggregates,
+        per_asset_aggregates=per_asset_aggregates,
+        hourly_arrival_aggregates=hourly_arrival_aggregates,
+        weekday_arrival_aggregates=weekday_arrival_aggregates,
         replication_results=results,
         limitations=LIMITATIONS,
     )
@@ -556,12 +775,27 @@ def compare_policies(
     if len(policy_ids) != len(set(policy_ids)):
         raise ValueError("policy_id values must be unique in a comparison")
     first = policies[0]
-    first_arrivals = {x.segment_id: float(x.arrivals_per_day) for x in first.segments}
+    first_arrivals = {
+        x.segment_id: (
+            float(x.arrivals_per_day), tuple(float(v) for v in x.hourly_arrival_multipliers),
+            tuple(float(v) for v in x.weekday_arrival_multipliers), int(x.start_weekday_index),
+        )
+        for x in first.segments
+    }
     for policy in policies[1:]:
         if policy.horizon_days != first.horizon_days:
             raise ValueError("all policies must use the same horizon")
-        if {x.segment_id: float(x.arrivals_per_day) for x in policy.segments} != first_arrivals:
-            raise ValueError("all policies must use identical segment arrival rates for common random numbers")
+        arrivals = {
+            x.segment_id: (
+                float(x.arrivals_per_day), tuple(float(v) for v in x.hourly_arrival_multipliers),
+                tuple(float(v) for v in x.weekday_arrival_multipliers), int(x.start_weekday_index),
+            )
+            for x in policy.segments
+        }
+        if arrivals != first_arrivals:
+            raise ValueError(
+                "all policies must use identical segment arrival rates and temporal profiles for common random numbers"
+            )
     base_seed = int(first.seed if seed is None else seed)
     reports = [run_simulation(p, replications=replications, seed=base_seed) for p in policies]
     baseline = reports[0]

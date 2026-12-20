@@ -63,6 +63,28 @@
           "title": "Per Listing",
           "type": "array"
         },
+        "per_asset": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Per Asset",
+          "type": "array"
+        },
+        "arrival_counts_by_hour": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Arrival Counts By Hour",
+          "type": "array"
+        },
+        "arrival_counts_by_weekday": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Arrival Counts By Weekday",
+          "type": "array"
+        },
         "event_log": {
           "anyOf": [
             {
@@ -112,6 +134,21 @@
       "title": "Horizon Days",
       "type": "integer"
     },
+    "calendar_start_weekday_index": {
+      "maximum": 6,
+      "minimum": 0,
+      "title": "Calendar Start Weekday Index",
+      "type": "integer"
+    },
+    "weekday_occurrence_counts": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 7,
+      "minItems": 7,
+      "title": "Weekday Occurrence Counts",
+      "type": "array"
+    },
     "replications": {
       "title": "Replications",
       "type": "integer"
@@ -148,6 +185,28 @@
       "title": "Per Listing Aggregates",
       "type": "array"
     },
+    "per_asset_aggregates": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Per Asset Aggregates",
+      "type": "array"
+    },
+    "hourly_arrival_aggregates": {
+      "items": {
+        "$ref": "#/$defs/MetricSummary"
+      },
+      "title": "Hourly Arrival Aggregates",
+      "type": "array"
+    },
+    "weekday_arrival_aggregates": {
+      "items": {
+        "$ref": "#/$defs/MetricSummary"
+      },
+      "title": "Weekday Arrival Aggregates",
+      "type": "array"
+    },
     "replication_results": {
       "items": {
         "$ref": "#/$defs/ReplicationResult"
@@ -169,6 +228,8 @@
     "scenario_id",
     "policy_id",
     "horizon_days",
+    "calendar_start_weekday_index",
+    "weekday_occurrence_counts",
     "replications",
     "base_seed",
     "data_provenance",

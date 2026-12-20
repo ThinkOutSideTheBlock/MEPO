@@ -1,4 +1,4 @@
-"""Run the synthetic MEPO 0.9 policy comparison."""
+"""Run the synthetic MEPO 0.10 policy comparison."""
 from __future__ import annotations
 
 import csv
@@ -15,6 +15,13 @@ from mepo.simulation.engine import compare_policies
 from examples.simulation.build_synthetic_scenario import build_synthetic_scenario
 
 
+def _resize_assets(listing) -> None:
+    """Keep the 0.10 physical-unit registry coherent when toy capacity changes."""
+    # The demo intentionally leaves physical_asset_ids empty, so the engine
+    # creates deterministic per-Listing identifiers from capacity_units.
+    listing.physical_asset_ids = []
+
+
 def main() -> None:
     base = build_synthetic_scenario("balanced_base")
     owned_heavy = base.model_copy(deep=True, update={"policy_id": "owned_heavy"})
@@ -23,20 +30,25 @@ def main() -> None:
             listing.capacity_units += 2
         else:
             listing.capacity_units = max(0, listing.capacity_units - 1)
+        _resize_assets(listing)
+
     marketplace_heavy = base.model_copy(deep=True, update={"policy_id": "marketplace_heavy"})
     for listing in marketplace_heavy.listings:
         if listing.channel == "owned_listing":
             listing.capacity_units = max(0, listing.capacity_units - 1)
         else:
             listing.capacity_units += 1
+        _resize_assets(listing)
+
     result = compare_policies(
         [base, owned_heavy, marketplace_heavy], replications=100, seed=20261220
     )
-    out_dir = Path("outputs/0.9")
+    out_dir = Path("outputs/0.10")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "policy_comparison.json").write_text(
         result.model_dump_json(indent=2), encoding="utf-8"
     )
+
     rows = []
     for policy in result.policies:
         row = {"policy_id": policy.policy_id}
@@ -49,14 +61,47 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+    per_asset_rows = []
+    temporal_rows = []
+    for policy in result.policies:
+        for item in policy.per_asset_aggregates:
+            per_asset_rows.append({"policy_id": policy.policy_id, **item})
+        for index, summary in enumerate(policy.hourly_arrival_aggregates):
+            temporal_rows.append({
+                "policy_id": policy.policy_id,
+                "profile_type": "mean_arrivals_per_day_by_hour",
+                "period_index": index,
+                "occurrences_in_horizon": policy.horizon_days,
+                **summary.model_dump(),
+            })
+        for index, summary in enumerate(policy.weekday_arrival_aggregates):
+            temporal_rows.append({
+                "policy_id": policy.policy_id,
+                "profile_type": "mean_arrivals_per_weekday_occurrence",
+                "period_index": index,
+                "occurrences_in_horizon": policy.weekday_occurrence_counts[index],
+                **summary.model_dump(),
+            })
+    with (out_dir / "per_asset_aggregates.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(per_asset_rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(per_asset_rows)
+    with (out_dir / "temporal_arrival_profiles.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(temporal_rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(temporal_rows)
+
     lines = [
-        "# MEPO 0.9 — Synthetic Event Simulation",
+        "# MEPO 0.10 — Synthetic Event Simulation",
         "",
         "**Provenance:** fully synthetic software-validation fixture; not observed market evidence.",
-        "**Replications:** 100 per policy; same base seed and request-level random marks for common-random-number comparison.",
+        "**Replications:** 100 per policy; identical temporal profiles and request-level random streams.",
+        "**Arrival process:** mean-normalized hourly and weekday piecewise-constant Poisson multipliers.",
+        "**Capacity:** shared physical asset identities and owner-wide capacity ceiling are enforced.",
         "",
-        "| Policy | Mean delivered | Mean fulfilment rate (selected) | Mean contribution (Toman) | Mean asset utilization |",
-        "|---|---:|---:|---:|---:|",
+        "| Policy | Mean delivered | Fulfilment rate | Contribution (Toman) | Unique-asset utilization | Owner capacity utilization |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
     for policy in result.policies:
         m = policy.aggregate_metrics
@@ -64,40 +109,46 @@ def main() -> None:
             f"| {policy.policy_id} | {m['deliveries_completed'].mean:.2f} "
             f"| {m['fulfilment_rate_selected_requests'].mean:.3f} "
             f"| {m['platform_contribution_toman'].mean:,.0f} "
-            f"| {m['rental_asset_utilization'].mean:.3f} |"
+            f"| {m['rental_asset_utilization'].mean:.3f} "
+            f"| {m['owner_shared_capacity_utilization'].mean:.3f} |"
         )
     lines += [
-        "", "## Per-listing results", "",
-        "| Policy | Listing | Channel | Owner | Capacity | Mean deliveries | Mean utilization | Mean contribution (Toman) |",
-        "|---|---|---|---|---:|---:|---:|---:|",
+        "", "## Per physical asset results", "",
+        "| Policy | Asset | Channel | Owner | Listings | Deliveries | Mean utilization |",
+        "|---|---|---|---|---|---:|---:|",
     ]
     for policy in result.policies:
-        for listing in policy.per_listing_aggregates:
+        for asset in policy.per_asset_aggregates:
             lines.append(
-                f"| {policy.policy_id} | {listing['listing_id']} | {listing['channel']} "
-                f"| {listing['owner_id'] or '—'} | {listing['capacity_units']} "
-                f"| {listing['deliveries_mean']:.2f} | {listing['utilization_mean']:.3f} "
-                f"| {listing['platform_contribution_toman_mean']:,.0f} |"
+                f"| {policy.policy_id} | {asset['asset_id']} | {asset['channel']} "
+                f"| {asset['owner_id'] or '—'} | {', '.join(asset['listing_ids'])} "
+                f"| {asset['deliveries_mean']:.2f} | {asset['utilization_mean']:.3f} |"
             )
     lines += [
         "", "## Accounting and interpretation boundary", "",
         "Per-rental contribution follows the management contribution formula, but excludes purchase capex, owned fixed-cost carry, taxes, financing, refunds, deposits, working capital and full settlement timing. It is not NPV or a complete profit statement.",
+        "Per-Listing utilization denominators overlap when the same physical asset is exposed through multiple Listings. System-wide rental_asset_utilization instead uses unique physical assets only; do not sum per-Listing utilization.",
+        "The hourly and weekday multipliers in this demo are synthetic assumptions. Real profiles must be estimated from time-stamped request data with sufficient coverage and a documented timezone/calendar anchor.",
         "Do not infer that owned-heavy sourcing is economically superior from this demo: added owned capacity has no acquisition capex or fixed ownership carry in this simulator.",
-        "Policy changes only alter the capacities represented here; customer selection probabilities remain fixed and the simulator never switches a request to another Listing.",
+        "Policy changes only alter represented capacities; customer selection probabilities remain fixed and the simulator never switches a request to another Listing.",
         "", "## Interpretation notes", "", *[f"- {item}" for item in result.policies[0].limitations]
     ]
     (out_dir / "policy_comparison_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    scenario_path = Path("data/synthetic/simulation/event_simulation_scenario.json")
+
+    scenario_path = Path("data/synthetic/simulation/event_simulation_scenario_0_10.json")
     scenario_path.parent.mkdir(parents=True, exist_ok=True)
     scenario_path.write_text(base.model_dump_json(indent=2), encoding="utf-8")
-    output_names = ["policy_comparison.json", "policy_comparison.csv", "policy_comparison_report.md"]
+    output_names = [
+        "policy_comparison.json", "policy_comparison.csv", "policy_comparison_report.md",
+        "per_asset_aggregates.csv", "temporal_arrival_profiles.csv",
+    ]
     output_hashes = {
         name: hashlib.sha256((out_dir / name).read_bytes()).hexdigest()
         for name in output_names
     }
     manifest = {
-        "experiment": "mepo_0_9_synthetic_event_simulation_policy_comparison",
-        "model_version": "0.9.0",
+        "experiment": "mepo_0_10_synthetic_event_simulation_policy_comparison",
+        "model_version": "0.10.0",
         "data_provenance": "synthetic",
         "data_provenance_note": "Software validation fixture only; not observed market evidence.",
         "replications_per_policy": 100,
@@ -119,7 +170,7 @@ def main() -> None:
     (out_dir / "experiment_manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print("\n".join(lines[:10]))
+    print("\n".join(lines[:12]))
     print(f"\nWrote outputs to {out_dir}")
 
 

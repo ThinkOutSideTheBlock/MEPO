@@ -1,4 +1,4 @@
-"""Export JSON Schemas for the MEPO 0.9 simulation contracts."""
+"""Export JSON Schemas for the MEPO 0.10 simulation contracts."""
 from __future__ import annotations
 
 import json

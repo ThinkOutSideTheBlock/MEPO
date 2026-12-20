@@ -98,6 +98,29 @@
       "ge": 0,
       "title": "Customer Service Tolerance Hours",
       "type": "number"
+    },
+    "hourly_arrival_multipliers": {
+      "items": {
+        "ge": 0,
+        "type": "number"
+      },
+      "title": "Hourly Arrival Multipliers",
+      "type": "array"
+    },
+    "weekday_arrival_multipliers": {
+      "items": {
+        "ge": 0,
+        "type": "number"
+      },
+      "title": "Weekday Arrival Multipliers",
+      "type": "array"
+    },
+    "start_weekday_index": {
+      "default": 0,
+      "maximum": 6,
+      "minimum": 0,
+      "title": "Start Weekday Index",
+      "type": "integer"
     }
   },
   "required": [

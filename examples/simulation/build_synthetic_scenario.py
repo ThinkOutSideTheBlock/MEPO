@@ -1,4 +1,4 @@
-"""Build a deterministic synthetic MEPO 0.9 event-simulation scenario."""
+"""Build a deterministic synthetic MEPO 0.10 event-simulation scenario."""
 from __future__ import annotations
 
 import json
@@ -45,6 +45,9 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
                 extension_days_min=1,
                 extension_days_max=3,
                 customer_service_tolerance_hours=3.0,
+                hourly_arrival_multipliers=[0.5] * 6 + [1.0] * 6 + [1.5] * 6 + [1.0] * 6,
+                weekday_arrival_multipliers=[0.9, 1.0, 1.0, 1.0, 1.0, 1.1, 1.0],
+                start_weekday_index=0,
             ),
             SimulationSegment(
                 segment_id="hospital_bed_tehran",
@@ -63,6 +66,9 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
                 extension_days_min=1,
                 extension_days_max=4,
                 customer_service_tolerance_hours=4.0,
+                hourly_arrival_multipliers=[0.5] * 6 + [1.0] * 6 + [1.5] * 6 + [1.0] * 6,
+                weekday_arrival_multipliers=[0.9, 1.0, 1.0, 1.0, 1.0, 1.1, 1.0],
+                start_weekday_index=0,
             ),
         ],
         listings=[
@@ -111,7 +117,7 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
         ],
         supplier_policies=[
             SupplierReliabilityPolicy(
-                owner_id="OWNER-A", response_probability=0.86,
+                owner_id="OWNER-A", shared_capacity_units=4, response_probability=0.86,
                 response_latency_min_hours=0.1, response_latency_mode_hours=0.8,
                 response_latency_max_hours=4.0, acceptance_probability_given_response=0.78,
                 fulfilment_probability_given_acceptance=0.94,
@@ -132,7 +138,7 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
 
 def main() -> None:
     config = build_synthetic_scenario()
-    destination = Path("data/synthetic/simulation/event_simulation_scenario.json")
+    destination = Path("data/synthetic/simulation/event_simulation_scenario_0_10.json")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(config.model_dump_json(indent=2), encoding="utf-8")
     print(f"Wrote {destination}")

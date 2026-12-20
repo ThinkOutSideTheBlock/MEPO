@@ -60,6 +60,13 @@
           "title": "Capacity Units",
           "type": "integer"
         },
+        "physical_asset_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Physical Asset Ids",
+          "type": "array"
+        },
         "rental_amount_per_rental_toman": {
           "ge": 0,
           "title": "Rental Amount Per Rental Toman",
@@ -227,6 +234,29 @@
           "ge": 0,
           "title": "Customer Service Tolerance Hours",
           "type": "number"
+        },
+        "hourly_arrival_multipliers": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "title": "Hourly Arrival Multipliers",
+          "type": "array"
+        },
+        "weekday_arrival_multipliers": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "title": "Weekday Arrival Multipliers",
+          "type": "array"
+        },
+        "start_weekday_index": {
+          "default": 0,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Start Weekday Index",
+          "type": "integer"
         }
       },
       "required": [
@@ -249,6 +279,19 @@
           "minLength": 1,
           "title": "Owner Id",
           "type": "string"
+        },
+        "shared_capacity_units": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shared Capacity Units"
         },
         "response_probability": {
           "ge": 0,
@@ -316,7 +359,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Scenario for a single policy in MEPO 0.9.",
+  "description": "Scenario for a single policy in MEPO 0.10.",
   "properties": {
     "scenario_id": {
       "minLength": 1,

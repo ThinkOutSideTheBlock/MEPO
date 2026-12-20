@@ -262,7 +262,11 @@ def test_simulation_csv_assembler_round_trips_valid_config(tmp_path: Path):
         assemble_simulation_config,
     )
 
-    model = _base_config()
+    model = _base_config(channel="third_party_listing")
+    payload = model.model_dump(mode="json")
+    payload["listings"][0]["physical_asset_ids"] = ["ASSET-ROUNDTRIP-001"]
+    payload["supplier_policies"][0]["shared_capacity_units"] = 1
+    model = EventSimulationConfig.model_validate(payload)
     payload = model.model_dump(mode="json")
     metadata = {k: v for k, v in payload.items() if k not in {"segments", "listings", "supplier_policies"}}
     metadata_path = tmp_path / "metadata.json"
@@ -270,7 +274,12 @@ def test_simulation_csv_assembler_round_trips_valid_config(tmp_path: Path):
 
     segment_path = tmp_path / "segments.csv"
     segment = payload["segments"][0]
-    segment_row = {k: segment[k] for k in SEGMENT_HEADER}
+    segment_row = {
+        k: segment[k] for k in SEGMENT_HEADER
+        if k not in {"hourly_arrival_multipliers_json", "weekday_arrival_multipliers_json"}
+    }
+    segment_row["hourly_arrival_multipliers_json"] = json.dumps(segment["hourly_arrival_multipliers"])
+    segment_row["weekday_arrival_multipliers_json"] = json.dumps(segment["weekday_arrival_multipliers"])
     with segment_path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=SEGMENT_HEADER)
         writer.writeheader(); writer.writerow(segment_row)
@@ -286,12 +295,19 @@ def test_simulation_csv_assembler_round_trips_valid_config(tmp_path: Path):
     listings_path = tmp_path / "listings.csv"
     with listings_path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=LISTING_HEADER)
-        writer.writeheader(); writer.writerows(payload["listings"])
+        writer.writeheader()
+        listing_rows = []
+        for listing in payload["listings"]:
+            row = dict(listing)
+            row["physical_asset_ids_json"] = json.dumps(row.pop("physical_asset_ids", []))
+            listing_rows.append(row)
+        writer.writerows(listing_rows)
 
     suppliers_path = tmp_path / "suppliers.csv"
     with suppliers_path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=SUPPLIER_HEADER)
         writer.writeheader()
+        writer.writerows(payload["supplier_policies"])
 
     assembled = assemble_simulation_config(
         metadata_path=metadata_path, segments_path=segment_path,
@@ -308,3 +324,223 @@ def test_simulation_csv_assembler_rejects_wrong_header(tmp_path: Path):
     bad.write_text("wrong_header\nvalue\n", encoding="utf-8")
     with pytest.raises(ValueError, match="CSV header mismatch"):
         _read_csv(bad, SEGMENT_HEADER)
+
+
+# MEPO 0.10 — shared physical assets, owner-wide capacity and time-varying demand.
+
+def _with_second_listing(*, channel: str = "owned_listing", shared_capacity: int | None = None):
+    base = _base_config(channel=channel)
+    payload = base.model_dump(mode="json")
+    second = dict(payload["listings"][0])
+    second["listing_id"] = "L-2"
+    second["capacity_units"] = 1
+    second["physical_asset_ids"] = []
+    payload["listings"].append(second)
+    payload["segments"][0]["listing_choices"] = [
+        {"listing_id": "L-1", "probability": 0.5},
+        {"listing_id": "L-2", "probability": 0.5},
+    ]
+    if channel == "third_party_listing":
+        payload["supplier_policies"][0]["shared_capacity_units"] = shared_capacity
+    return EventSimulationConfig.model_validate(payload)
+
+
+def test_shared_physical_asset_cannot_be_rented_through_two_listings_at_once():
+    model = _with_second_listing()
+    payload = model.model_dump(mode="json")
+    for listing in payload["listings"]:
+        listing["physical_asset_ids"] = ["PHYSICAL-001"]
+    model = EventSimulationConfig.model_validate(payload)
+    report = run_simulation(model, replications=1, capture_event_log=True)
+    replication = report.replication_results[0]
+    assert replication.metrics["unique_physical_assets"] == 1
+    assert replication.metrics["deliveries_completed"] == 1
+    assert replication.metrics["rental_asset_utilization"] <= 1.0
+    assert replication.per_asset[0]["deliveries"] == 1
+    assert len(replication.per_asset) == 1
+    assert replication.per_asset[0]["listing_ids"] == ["L-1", "L-2"]
+    assert report.per_asset_aggregates[0]["asset_id"] == "PHYSICAL-001"
+    assert all(row["shared_physical_asset_count"] == 1 for row in replication.per_listing)
+
+
+def test_same_physical_asset_cannot_be_mapped_to_different_owners_or_segments():
+    model = _with_second_listing().model_dump(mode="json")
+    model["listings"][0]["physical_asset_ids"] = ["SHARED-1"]
+    model["listings"][1]["physical_asset_ids"] = ["SHARED-1"]
+    other_segment = dict(model["segments"][0])
+    other_segment["segment_id"] = "OTHER-SEGMENT"
+    other_segment["listing_choices"] = [{"listing_id": "L-2", "probability": 1.0}]
+    model["segments"][0]["listing_choices"] = [{"listing_id": "L-1", "probability": 1.0}]
+    model["segments"].append(other_segment)
+    model["listings"][1]["segment_id"] = "OTHER-SEGMENT"
+    with pytest.raises(ValidationError, match="incompatible channel/owner/segment"):
+        EventSimulationConfig.model_validate(model)
+
+
+def test_owner_shared_capacity_is_enforced_across_distinct_listings():
+    model = _with_second_listing(channel="third_party_listing", shared_capacity=1)
+    payload = model.model_dump(mode="json")
+    payload["listings"][0]["physical_asset_ids"] = ["OWNER-ASSET-1"]
+    payload["listings"][1]["physical_asset_ids"] = ["OWNER-ASSET-2"]
+    model = EventSimulationConfig.model_validate(payload)
+    report = run_simulation(model, replications=1)
+    metrics = report.replication_results[0].metrics
+    assert metrics["owner_shared_capacity_units"] == 1
+    assert metrics["deliveries_completed"] == 1
+    assert metrics["owner_shared_capacity_utilization"] <= 1.0
+    assert metrics["third_party_owner_shared_capacity_failures"] > 0
+    assert metrics["third_party_capacity_failures"] == (
+        metrics["third_party_asset_pool_failures"]
+        + metrics["third_party_owner_shared_capacity_failures"]
+    )
+
+
+def test_owner_shared_capacity_cannot_exceed_distinct_registered_assets():
+    model = _with_second_listing(channel="third_party_listing").model_dump(mode="json")
+    model["listings"][0]["physical_asset_ids"] = ["OWNER-ASSET-1"]
+    model["listings"][1]["physical_asset_ids"] = ["OWNER-ASSET-2"]
+    model["supplier_policies"][0]["shared_capacity_units"] = 3
+    with pytest.raises(ValidationError, match="cannot exceed distinct physical assets"):
+        EventSimulationConfig.model_validate(model)
+
+
+def test_hourly_arrival_profile_is_respected_and_mean_normalized():
+    model = _base_config().model_dump(mode="json")
+    model["horizon_days"] = 5
+    model["segments"][0]["arrivals_per_day"] = 48
+    model["segments"][0]["hourly_arrival_multipliers"] = [0.0] * 12 + [2.0] * 12
+    parsed = EventSimulationConfig.model_validate(model)
+    report = run_simulation(parsed, replications=2)
+    first = report.replication_results[0]
+    assert all(first.arrival_counts_by_hour[h] == 0 for h in range(12))
+    assert sum(first.arrival_counts_by_hour[12:]) > 0
+    assert len(report.hourly_arrival_aggregates) == 24
+
+
+def test_weekday_arrival_profile_respects_start_weekday_index():
+    model = _base_config().model_dump(mode="json")
+    model["horizon_days"] = 14
+    model["segments"][0]["arrivals_per_day"] = 48
+    model["segments"][0]["weekday_arrival_multipliers"] = [0, 0, 0, 0, 0, 0, 7]
+    model["segments"][0]["start_weekday_index"] = 0  # Monday
+    parsed = EventSimulationConfig.model_validate(model)
+    report = run_simulation(parsed, replications=1)
+    counts = report.replication_results[0].arrival_counts_by_weekday
+    assert counts[:6] == [0] * 6
+    assert counts[6] > 0
+    assert len(report.weekday_arrival_aggregates) == 7
+
+
+def test_arrival_profiles_must_be_normalized_and_have_expected_lengths():
+    model = _base_config().model_dump(mode="json")
+    model["segments"][0]["hourly_arrival_multipliers"] = [1.0] * 23
+    with pytest.raises(ValidationError, match="exactly 24"):
+        EventSimulationConfig.model_validate(model)
+    model = _base_config().model_dump(mode="json")
+    model["segments"][0]["weekday_arrival_multipliers"] = [2.0] * 7
+    with pytest.raises(ValidationError, match="arithmetic mean 1"):
+        EventSimulationConfig.model_validate(model)
+
+
+def test_common_random_number_comparison_requires_matching_temporal_profiles():
+    baseline = _base_config()
+    alternative = baseline.model_copy(deep=True, update={"policy_id": "different_profile"})
+    alternative.segments[0].hourly_arrival_multipliers = [0.5] * 12 + [1.5] * 12
+    with pytest.raises(ValueError, match="temporal profiles"):
+        compare_policies([baseline, alternative], replications=2)
+
+
+def test_per_asset_and_temporal_outputs_validate_against_exported_schema():
+    jsonschema = pytest.importorskip("jsonschema")
+    report_schema = json.loads(Path("schemas/simulation/simulation_run_report.schema.json").read_text())
+    report = run_simulation(_with_second_listing(), replications=2)
+    jsonschema.validate(report.model_dump(mode="json"), report_schema)
+
+
+def test_segments_must_share_one_calendar_start_weekday():
+    model = _base_config().model_dump(mode="json")
+    other = dict(model["segments"][0])
+    other["segment_id"] = "S-2"
+    other["start_weekday_index"] = 1
+    other["listing_choices"] = [{"listing_id": "L-1", "probability": 1.0}]
+    model["segments"][0]["listing_choices"] = [{"listing_id": "L-1", "probability": 1.0}]
+    model["segments"].append(other)
+    with pytest.raises(ValidationError, match="same start_weekday_index"):
+        EventSimulationConfig.model_validate(model)
+
+
+def test_physical_asset_ids_must_match_declared_capacity_and_be_unique():
+    model = _base_config().model_dump(mode="json")
+    model["listings"][0]["physical_asset_ids"] = ["ASSET-1", "ASSET-1"]
+    model["listings"][0]["capacity_units"] = 2
+    with pytest.raises(ValidationError, match="unique within a listing"):
+        EventSimulationConfig.model_validate(model)
+    model["listings"][0]["physical_asset_ids"] = ["ASSET-1"]
+    with pytest.raises(ValidationError, match="length must equal capacity_units"):
+        EventSimulationConfig.model_validate(model)
+
+
+def test_replication_contract_rejects_temporal_histograms_that_do_not_reconcile():
+    report = run_simulation(_base_config(), replications=1)
+    payload = report.replication_results[0].model_dump(mode="json")
+    payload["arrival_counts_by_hour"] = payload["arrival_counts_by_hour"][:-1]
+    from mepo.simulation.contracts import ReplicationResult
+    with pytest.raises(ValidationError, match="exactly 24"):
+        ReplicationResult.model_validate(payload)
+
+
+def test_report_temporal_profile_summaries_are_per_calendar_period():
+    model = _base_config().model_copy(deep=True)
+    model.horizon_days = 14
+    model.segments[0].arrivals_per_day = 24
+    model.segments[0].hourly_arrival_multipliers = [0.0] * 12 + [2.0] * 12
+    model.segments[0].weekday_arrival_multipliers = [0.0] * 6 + [7.0]
+    report = run_simulation(model, replications=3)
+    assert all(report.hourly_arrival_aggregates[h].mean == 0 for h in range(12))
+    assert all(report.hourly_arrival_aggregates[h].mean > 0 for h in range(12, 24))
+    assert all(report.weekday_arrival_aggregates[d].mean == 0 for d in range(6))
+    assert report.weekday_arrival_aggregates[6].mean > 0
+
+
+def test_synthetic_asset_ids_are_explicitly_labelled_and_reserved_prefix_is_rejected():
+    from mepo.simulation.contracts import SYNTHETIC_ASSET_ID_PREFIX
+
+    model = _base_config()
+    report = run_simulation(model, replications=1)
+    replication = report.replication_results[0]
+    assert replication.per_listing[0]["physical_asset_id_source"] == "synthetic_listing_scoped"
+    assert replication.per_asset[0]["asset_id_source"] == "synthetic_listing_scoped"
+    assert replication.per_asset[0]["asset_id"].startswith(SYNTHETIC_ASSET_ID_PREFIX)
+
+    payload = model.model_dump(mode="json")
+    payload["listings"][0]["physical_asset_ids"] = [f"{SYNTHETIC_ASSET_ID_PREFIX}FORGED:1"]
+    with pytest.raises(ValidationError, match="reserved MEPO synthetic asset ID prefix"):
+        EventSimulationConfig.model_validate(payload)
+
+
+def test_provided_physical_asset_ids_are_labelled_as_observed_input():
+    payload = _base_config().model_dump(mode="json")
+    payload["listings"][0]["physical_asset_ids"] = ["ASSET-REAL-001"]
+    report = run_simulation(EventSimulationConfig.model_validate(payload), replications=1)
+    replication = report.replication_results[0]
+    assert replication.per_listing[0]["physical_asset_id_source"] == "provided"
+    assert replication.per_asset[0]["asset_id_source"] == "provided"
+    assert replication.per_asset[0]["asset_id"] == "ASSET-REAL-001"
+
+
+def test_weekday_summary_reports_exposure_counts_for_unobserved_weekdays():
+    payload = _base_config().model_dump(mode="json")
+    payload["horizon_days"] = 3
+    payload["segments"][0]["start_weekday_index"] = 4  # Friday
+    report = run_simulation(EventSimulationConfig.model_validate(payload), replications=2)
+    assert report.calendar_start_weekday_index == 4
+    assert report.weekday_occurrence_counts == [0, 0, 0, 0, 1, 1, 1]
+    assert all(report.weekday_arrival_aggregates[index].mean == 0 for index in range(4))
+
+
+def test_report_rejects_weekday_occurrence_counts_that_do_not_match_horizon():
+    payload = run_simulation(_base_config(), replications=1).model_dump(mode="json")
+    payload["weekday_occurrence_counts"][0] += 1
+    from mepo.simulation.contracts import SimulationRunReport
+    with pytest.raises(ValidationError, match="sum to horizon_days"):
+        SimulationRunReport.model_validate(payload)

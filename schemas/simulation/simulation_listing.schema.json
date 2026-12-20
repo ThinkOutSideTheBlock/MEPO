@@ -37,6 +37,13 @@
       "title": "Capacity Units",
       "type": "integer"
     },
+    "physical_asset_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Physical Asset Ids",
+      "type": "array"
+    },
     "rental_amount_per_rental_toman": {
       "ge": 0,
       "title": "Rental Amount Per Rental Toman",

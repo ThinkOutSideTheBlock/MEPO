@@ -77,3 +77,15 @@
 - Added analyst-facing simulation parameter templates and Persian calibration guidance linking 0.4 demand, 0.5 choice, 0.6 supplier, duration, and asset-service evidence.
 - Documented limitations: stationary Poisson arrivals, listing-level pools, lognormal rental duration assumption, exogenous delivery delays, no live systems, and no purchase-capex/working-capital/tax/refund model.
 - All demo inputs and outputs are synthetic software-validation fixtures, not observed market evidence or operating recommendations.
+
+
+## 0.10.0 — Shared Physical Assets and Time-Varying Demand
+
+- Added explicit physical asset identifiers on Listings; a physical unit may be referenced by multiple Listings only when channel, owner and service segment remain consistent.
+- Replaced duplicated per-Listing resource pools with a shared physical-asset availability calendar, preventing one device from being rented simultaneously through multiple Listings.
+- Added owner-wide concurrent capacity ceilings across all third-party Listings, with separate physical-asset-pool and owner-shared-capacity failure counters.
+- Added non-homogeneous Poisson arrivals with normalized 24-hour and 7-day multiplier profiles and an explicit calendar start weekday.
+- Added per-physical-asset utilization/delivery reports, explicit provided-versus-synthetic ID provenance, unique-asset utilization, owner shared-capacity utilization, and hourly/weekday arrival-profile summaries. Short horizons now include exact weekday occurrence counts so an unobserved weekday is not misread as zero demand.
+- Extended policy comparison validation to require identical temporal arrival profiles and calendar anchors when common random numbers are enabled.
+- Extended CSV assembly to preserve JSON-encoded physical asset IDs, owner shared-capacity inputs, simulation CLI outputs (including temporal observation counts), JSON Schemas, Persian calibration guidance and adversarial tests.
+- All time profiles, asset IDs and owner capacity limits in the synthetic demo are illustrative software fixtures, not observed market calibration.

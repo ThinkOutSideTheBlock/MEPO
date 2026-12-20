@@ -11,6 +11,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 from mepo.schemas import FiniteFloat, NonNegativeFinite, PositiveFinite, UnitInterval
 
 
+SYNTHETIC_ASSET_ID_PREFIX = "__mepo_synthetic_asset__:"
+
+
 class SimulationContract(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
@@ -36,6 +39,16 @@ class SimulationSegment(SimulationContract):
     extension_days_min: StrictInt = 1
     extension_days_max: StrictInt = 1
     customer_service_tolerance_hours: NonNegativeFinite = 2.0
+    # Piecewise-constant non-homogeneous Poisson profile. Multipliers are
+    # normalized to mean 1 so arrivals_per_day remains the 24-hour average.
+    hourly_arrival_multipliers: list[NonNegativeFinite] = Field(
+        default_factory=lambda: [1.0] * 24
+    )
+    weekday_arrival_multipliers: list[NonNegativeFinite] = Field(
+        default_factory=lambda: [1.0] * 7
+    )
+    # Monday=0 ... Sunday=6 for the first day of the simulation horizon.
+    start_weekday_index: StrictInt = Field(default=0, ge=0, le=6)
 
     @model_validator(mode="after")
     def validate_choice_and_timing(self):
@@ -45,6 +58,14 @@ class SimulationSegment(SimulationContract):
             raise ValueError("extension day bounds must satisfy 1 <= min <= max")
         if not self.listing_choices:
             raise ValueError("at least one listing choice is required")
+        if len(self.hourly_arrival_multipliers) != 24:
+            raise ValueError("hourly_arrival_multipliers must contain exactly 24 values")
+        if len(self.weekday_arrival_multipliers) != 7:
+            raise ValueError("weekday_arrival_multipliers must contain exactly 7 values")
+        if abs(sum(float(x) for x in self.hourly_arrival_multipliers) / 24.0 - 1.0) > 1e-8:
+            raise ValueError("hourly_arrival_multipliers must have arithmetic mean 1")
+        if abs(sum(float(x) for x in self.weekday_arrival_multipliers) / 7.0 - 1.0) > 1e-8:
+            raise ValueError("weekday_arrival_multipliers must have arithmetic mean 1")
         ids = [row.listing_id for row in self.listing_choices]
         if len(ids) != len(set(ids)):
             raise ValueError("listing choice IDs must be unique within a segment")
@@ -62,6 +83,9 @@ class SimulationListing(SimulationContract):
     channel: Literal["owned_listing", "third_party_listing"]
     owner_id: str | None = None
     capacity_units: StrictInt = Field(ge=0)
+    # Optional stable physical-unit IDs. Reusing an ID across listings means
+    # both listings refer to the same indivisible physical unit.
+    physical_asset_ids: list[str] = Field(default_factory=list)
     rental_amount_per_rental_toman: NonNegativeFinite
     delivery_fee_collected_toman: NonNegativeFinite = 0.0
     logistics_cost_per_rental_toman: NonNegativeFinite = 0.0
@@ -82,6 +106,15 @@ class SimulationListing(SimulationContract):
             raise ValueError("owned listing must not have owner_id")
         if self.channel == "third_party_listing" and not self.owner_id:
             raise ValueError("third-party listing requires owner_id")
+        if self.physical_asset_ids:
+            if len(self.physical_asset_ids) != self.capacity_units:
+                raise ValueError("physical_asset_ids length must equal capacity_units")
+            if any(not x.strip() or x != x.strip() for x in self.physical_asset_ids):
+                raise ValueError("physical_asset_ids must be non-empty strings without surrounding whitespace")
+            if len(self.physical_asset_ids) != len(set(self.physical_asset_ids)):
+                raise ValueError("physical_asset_ids must be unique within a listing")
+            if any(x.startswith(SYNTHETIC_ASSET_ID_PREFIX) for x in self.physical_asset_ids):
+                raise ValueError("physical_asset_ids cannot use the reserved MEPO synthetic asset ID prefix")
         if self.channel == "owned_listing" and self.commission_rate != 0:
             raise ValueError("owned listing commission_rate must be zero")
         if not self.delivery_delay_min_hours <= self.delivery_delay_mode_hours <= self.delivery_delay_max_hours:
@@ -95,6 +128,10 @@ class SupplierReliabilityPolicy(SimulationContract):
     """Supplier response/acceptance/delivery behavior, calibrated from MEPO 0.6."""
 
     owner_id: str = Field(min_length=1)
+    # Maximum concurrent units the owner can commit across all their listings.
+    # None defaults to the count of distinct physical assets registered under
+    # this owner. A lower value represents shared owner-level capacity limits.
+    shared_capacity_units: StrictInt | None = Field(default=None, ge=0)
     response_probability: UnitInterval
     response_latency_min_hours: NonNegativeFinite
     response_latency_mode_hours: NonNegativeFinite
@@ -115,7 +152,7 @@ class SupplierReliabilityPolicy(SimulationContract):
 
 
 class EventSimulationConfig(SimulationContract):
-    """Scenario for a single policy in MEPO 0.9."""
+    """Scenario for a single policy in MEPO 0.10."""
 
     scenario_id: str = Field(min_length=1)
     policy_id: str = Field(min_length=1)
@@ -134,6 +171,9 @@ class EventSimulationConfig(SimulationContract):
     def validate_references(self):
         if not self.segments or not self.listings:
             raise ValueError("at least one segment and listing are required")
+        start_weekdays = {int(segment.start_weekday_index) for segment in self.segments}
+        if len(start_weekdays) != 1:
+            raise ValueError("all segments must use the same start_weekday_index for calendar-consistent reporting")
         segment_ids = [x.segment_id for x in self.segments]
         listing_ids = [x.listing_id for x in self.listings]
         owner_ids = [x.owner_id for x in self.supplier_policies]
@@ -164,6 +204,33 @@ class EventSimulationConfig(SimulationContract):
         if linked_owners != owner_set:
             orphaned_owners = sorted(owner_set - linked_owners)
             raise ValueError(f"supplier policies without third-party listings are not allowed; orphaned={orphaned_owners}")
+
+        # A physical asset may appear in multiple Listings, but its identity,
+        # channel, owner and service segment must remain consistent.
+        asset_identity: dict[str, tuple[str, str | None, str]] = {}
+        owner_assets: dict[str, set[str]] = {owner_id: set() for owner_id in owner_set}
+        for listing in self.listings:
+            ids = listing.physical_asset_ids or [
+                f"{SYNTHETIC_ASSET_ID_PREFIX}{listing.listing_id}:{index + 1}"
+                for index in range(listing.capacity_units)
+            ]
+            identity = (listing.channel, listing.owner_id, listing.segment_id)
+            for asset_id in ids:
+                previous = asset_identity.get(asset_id)
+                if previous is not None and previous != identity:
+                    raise ValueError(
+                        f"physical asset {asset_id!r} is mapped across incompatible channel/owner/segment identities"
+                    )
+                asset_identity[asset_id] = identity
+                if listing.channel == "third_party_listing":
+                    owner_assets[str(listing.owner_id)].add(asset_id)
+        owner_policy_map = {x.owner_id: x for x in self.supplier_policies}
+        for owner_id, asset_ids in owner_assets.items():
+            configured_capacity = owner_policy_map[owner_id].shared_capacity_units
+            if configured_capacity is not None and configured_capacity > len(asset_ids):
+                raise ValueError(
+                    f"owner {owner_id} shared_capacity_units cannot exceed distinct physical assets"
+                )
         if referenced != set(listing_ids):
             orphaned = sorted(set(listing_ids) - referenced)
             raise ValueError(f"all simulation listings must appear in a choice set; orphaned={orphaned}")
@@ -183,7 +250,24 @@ class ReplicationResult(SimulationContract):
     seed: StrictInt = Field(ge=0)
     metrics: dict[str, FiniteFloat]
     per_listing: list[dict[str, Any]]
+    per_asset: list[dict[str, Any]] = Field(default_factory=list)
+    arrival_counts_by_hour: list[StrictInt] = Field(default_factory=list)
+    arrival_counts_by_weekday: list[StrictInt] = Field(default_factory=list)
     event_log: list[dict[str, Any]] | None = None
+
+    @model_validator(mode="after")
+    def validate_temporal_counts(self):
+        if self.arrival_counts_by_hour or self.arrival_counts_by_weekday:
+            if len(self.arrival_counts_by_hour) != 24:
+                raise ValueError("arrival_counts_by_hour must contain exactly 24 values")
+            if len(self.arrival_counts_by_weekday) != 7:
+                raise ValueError("arrival_counts_by_weekday must contain exactly 7 values")
+            generated = int(self.metrics.get("requests_generated", -1))
+            if sum(self.arrival_counts_by_hour) != generated:
+                raise ValueError("hourly arrival counts must sum to requests_generated")
+            if sum(self.arrival_counts_by_weekday) != generated:
+                raise ValueError("weekday arrival counts must sum to requests_generated")
+        return self
 
 
 class SimulationRunReport(SimulationContract):
@@ -192,14 +276,34 @@ class SimulationRunReport(SimulationContract):
     scenario_id: str
     policy_id: str
     horizon_days: StrictInt
+    calendar_start_weekday_index: StrictInt = Field(ge=0, le=6)
+    weekday_occurrence_counts: list[StrictInt] = Field(min_length=7, max_length=7)
     replications: StrictInt
     base_seed: StrictInt
     data_provenance: Literal["synthetic", "observed", "mixed"]
     input_sha256: str
     aggregate_metrics: dict[str, MetricSummary]
     per_listing_aggregates: list[dict[str, Any]]
+    per_asset_aggregates: list[dict[str, Any]] = Field(default_factory=list)
+    hourly_arrival_aggregates: list[MetricSummary] = Field(default_factory=list)
+    weekday_arrival_aggregates: list[MetricSummary] = Field(default_factory=list)
     replication_results: list[ReplicationResult]
     limitations: list[str]
+
+    @model_validator(mode="after")
+    def validate_temporal_summary_lengths(self):
+        if self.hourly_arrival_aggregates and len(self.hourly_arrival_aggregates) != 24:
+            raise ValueError("hourly_arrival_aggregates must contain exactly 24 summaries")
+        if self.weekday_arrival_aggregates and len(self.weekday_arrival_aggregates) != 7:
+            raise ValueError("weekday_arrival_aggregates must contain exactly 7 summaries")
+        if sum(self.weekday_occurrence_counts) != self.horizon_days:
+            raise ValueError("weekday_occurrence_counts must sum to horizon_days")
+        expected = [0] * 7
+        for day_index in range(self.horizon_days):
+            expected[(self.calendar_start_weekday_index + day_index) % 7] += 1
+        if self.weekday_occurrence_counts != expected:
+            raise ValueError("weekday_occurrence_counts do not match horizon and calendar start weekday")
+        return self
 
 
 class PolicyComparisonReport(SimulationContract):
