@@ -322,6 +322,24 @@
           "title": "Probability",
           "type": "number"
         },
+        "probability_lower_bound": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability Lower Bound",
+          "type": "number"
+        },
+        "probability_upper_bound": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability Upper Bound",
+          "type": "number"
+        },
+        "worst_case_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Worst Case Probability",
+          "type": "number"
+        },
         "scenario_npv_toman": {
           "title": "Scenario Npv Toman",
           "type": "number"
@@ -350,17 +368,39 @@
           "minimum": 0,
           "title": "Fulfilled Third Party Units",
           "type": "integer"
+        },
+        "system_fulfilment_rate": {
+          "ge": 0,
+          "le": 1,
+          "title": "System Fulfilment Rate",
+          "type": "number"
+        },
+        "meets_system_service_target": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meets System Service Target"
         }
       },
       "required": [
         "state_id",
         "probability",
+        "probability_lower_bound",
+        "probability_upper_bound",
+        "worst_case_probability",
         "scenario_npv_toman",
         "demand_units",
         "fulfilled_units",
         "unmet_units",
         "fulfilled_owned_units",
-        "fulfilled_third_party_units"
+        "fulfilled_third_party_units",
+        "system_fulfilment_rate"
       ],
       "title": "SourcingStateOutcome",
       "type": "object"
@@ -384,8 +424,8 @@
       "type": "string"
     },
     "objective_unit": {
-      "const": "risk_adjusted_expected_npv_toman",
-      "default": "risk_adjusted_expected_npv_toman",
+      "const": "worst_case_expected_npv_minus_nominal_cvar_shortfall_toman",
+      "default": "worst_case_expected_npv_minus_nominal_cvar_shortfall_toman",
       "title": "Objective Unit",
       "type": "string"
     },
@@ -410,6 +450,17 @@
         }
       ],
       "title": "Expected Npv Toman"
+    },
+    "robust_expected_npv_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Robust Expected Npv Toman"
     },
     "cvar_shortfall_toman": {
       "anyOf": [
@@ -437,6 +488,58 @@
       "le": 1,
       "title": "Cvar Confidence Level",
       "type": "number"
+    },
+    "minimum_system_fulfilment_rate": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Minimum System Fulfilment Rate"
+    },
+    "chance_constraint_epsilon": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Chance Constraint Epsilon"
+    },
+    "nominal_service_violation_probability": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Nominal Service Violation Probability"
+    },
+    "conservative_service_violation_probability_bound": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Conservative Service Violation Probability Bound"
     },
     "solver_gap": {
       "anyOf": [
@@ -471,6 +574,17 @@
         }
       ],
       "title": "Baseline Expected Npv Toman"
+    },
+    "baseline_robust_expected_npv_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baseline Robust Expected Npv Toman"
     },
     "incremental_expected_npv_from_purchases_toman": {
       "anyOf": [
@@ -533,13 +647,19 @@
     "message",
     "risk_adjusted_objective_toman",
     "expected_npv_toman",
+    "robust_expected_npv_toman",
     "cvar_shortfall_toman",
     "risk_aversion_weight",
     "shortfall_target_npv_toman",
     "cvar_confidence_level",
+    "minimum_system_fulfilment_rate",
+    "chance_constraint_epsilon",
+    "nominal_service_violation_probability",
+    "conservative_service_violation_probability_bound",
     "solver_gap",
     "baseline_status",
     "baseline_expected_npv_toman",
+    "baseline_robust_expected_npv_toman",
     "incremental_expected_npv_from_purchases_toman",
     "segment_decisions",
     "state_outcomes",

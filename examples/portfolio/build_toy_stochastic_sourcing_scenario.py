@@ -1,4 +1,4 @@
-"""Build the deterministic synthetic MEPO 0.7 sourcing example."""
+"""Build the deterministic synthetic MEPO 0.8 distributionally robust sourcing example."""
 from __future__ import annotations
 
 import json
@@ -89,9 +89,12 @@ for state_id, probability, bilirubin_capacity, bed_capacity, demand_factor, pric
                 "expected_risk_cost_per_unit_toman": round(risk * 0.9),
                 "minimum_fulfilment_rate": 0.0,
             })
+    ambiguity_half_width = 0.10 if probability >= 0.5 else 0.10
     states.append({
         "state_id": state_id,
         "probability": probability,
+        "probability_lower_bound": max(0.0, probability - ambiguity_half_width),
+        "probability_upper_bound": min(1.0, probability + ambiguity_half_width),
         "third_party_capacity": capacity,
         "demand_cohorts": cohorts,
     })
@@ -106,8 +109,10 @@ payload = {
     "data_provenance": "synthetic",
     "data_provenance_note": "Deterministic synthetic stress states for software validation; not observed demand, supplier capacity, prices, costs, or an investment recommendation.",
     "risk_aversion_weight": 0.20,
-    "shortfall_target_npv_toman": 0.0,
+    "shortfall_target_npv_toman": 5_000_000.0,
     "cvar_confidence_level": 0.90,
+    "minimum_system_fulfilment_rate": 0.30,
+    "chance_constraint_epsilon": 0.35,
     "segments": segments,
     "uncertainty_states": states,
 }

@@ -191,6 +191,34 @@
           "title": "Probability",
           "type": "number"
         },
+        "probability_lower_bound": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Probability Lower Bound"
+        },
+        "probability_upper_bound": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Probability Upper Bound"
+        },
         "third_party_capacity": {
           "items": {
             "$ref": "#/$defs/ThirdPartyCapacityScenario"
@@ -316,6 +344,34 @@
       "le": 1,
       "title": "Cvar Confidence Level",
       "type": "number"
+    },
+    "minimum_system_fulfilment_rate": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Minimum System Fulfilment Rate"
+    },
+    "chance_constraint_epsilon": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chance Constraint Epsilon"
     },
     "segments": {
       "items": {

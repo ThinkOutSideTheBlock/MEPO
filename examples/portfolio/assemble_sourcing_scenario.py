@@ -184,12 +184,20 @@ def assemble(
                 "minimum_fulfilment_rate": _float(drow, "minimum_fulfilment_rate", where_d, default=0.0),
             })
         state_probability = _float(row, "probability", where)
-        states.append({
+        state_payload = {
             "state_id": state_id,
             "probability": state_probability,
             "third_party_capacity": state_capacity,
             "demand_cohorts": cohorts,
-        })
+        }
+        lower_raw = (row.get("probability_lower_bound") or "").strip()
+        upper_raw = (row.get("probability_upper_bound") or "").strip()
+        if bool(lower_raw) != bool(upper_raw):
+            raise ValueError(f"{where}: probability lower and upper bounds must be supplied together")
+        if lower_raw:
+            state_payload["probability_lower_bound"] = _float(row, "probability_lower_bound", where)
+            state_payload["probability_upper_bound"] = _float(row, "probability_upper_bound", where)
+        states.append(state_payload)
         # Preserve state construction provenance in the run-level provenance note.
         description = (row.get("state_description") or "").strip()
         method = (row.get("scenario_generation_method") or "").strip()
@@ -234,6 +242,14 @@ def assemble(
         "risk_aversion_weight": _meta_float(metadata, "risk_aversion_weight", default=0.0),
         "shortfall_target_npv_toman": _meta_float(metadata, "shortfall_target_npv_toman", default=0.0),
         "cvar_confidence_level": _meta_float(metadata, "cvar_confidence_level", default=0.95),
+        "minimum_system_fulfilment_rate": (
+            None if metadata.get("minimum_system_fulfilment_rate") is None
+            else _meta_float(metadata, "minimum_system_fulfilment_rate")
+        ),
+        "chance_constraint_epsilon": (
+            None if metadata.get("chance_constraint_epsilon") is None
+            else _meta_float(metadata, "chance_constraint_epsilon")
+        ),
         "segments": segments,
         "uncertainty_states": states,
     }

@@ -1,16 +1,16 @@
 # Changelog
 
+## Repository setup
+
+- Consolidated the existing 0.3.1 research kernel as the initial `MEPO` repository baseline.
+- Added project mission, development workflow, repository structure, and ADR-0001.
+
 ## 0.3.1 — Initial repository baseline
 
 - Inherited 0.1-G data-contract and mathematical-integrity kernel.
 - Added deterministic multi-period inventory allocation model (0.2.0).
 - Added deterministic multi-segment owned-asset portfolio economics model (0.3.1).
 - Added audit, validation, sensitivity, and real-data collection documentation.
-
-## Repository setup
-
-- Consolidated the existing 0.3.1 research kernel as the initial `MEPO` repository baseline.
-- Added project mission, development workflow, repository structure, and ADR-0001.
 
 ## 0.4.0 — Empirical Data Contracts & Baseline Estimation
 
@@ -43,7 +43,6 @@
 - Updated estimation package/repository version to 0.6.0.
 - Synthetic supplier rates remain software-validation outputs, not marketplace evidence; causal commission/incentive response and owner-clustered inference remain out of scope.
 
-
 ## 0.7.0 — Integrated Scenario-Based Sourcing and Owned-Fleet Optimization
 
 - Added a two-stage stochastic MILP with common first-stage owned-fleet purchases and scenario-specific integer fulfilment recourse.
@@ -54,3 +53,13 @@
 - Added independent enumeration, deterministic one-state equivalence, CVaR-risk, infeasibility, non-substitution, schema, and adversarial input tests.
 - Scenario probabilities and joint-state dependence remain analyst-supplied; no automatic probabilistic calibration from 0.4–0.6 is claimed.
 - Synthetic demonstration figures are software-validation outputs only, not market estimates or purchase recommendations.
+
+## 0.8.0 — Distributionally Robust Sourcing and Service Chance Constraints
+
+- Extended the integrated sourcing MILP with interval-simplex ambiguity over joint-state probabilities; the robust expected-NPV component is dualized exactly and solved in the same MILP.
+- Added per-state probability lower/upper bounds, with paired-field validation and degenerate-interval compatibility with the 0.7 nominal stochastic model.
+- Added an optional system-level chance constraint for aggregate fulfilment service; the implementation uses the conservative sum of state upper probability bounds over failure states and explicitly reports this conservatism.
+- Kept CVaR under nominal probabilities and documented that the expected-NPV component, not CVaR, is distributionally robust in this release.
+- Added a three-policy comparison: deterministic reference-state purchase policy evaluated across all states, nominal stochastic optimization, and interval-distributionally robust optimization.
+- Added fixed-first-stage purchase evaluation, robust probability reconstruction, extra JSON Schema fields, CSV assembly support, synthetic demonstration, Persian team handoff and acceptance criteria.
+- Added independent enumeration, interval-simplex probability, robust chance-boundary, schema and fixed-policy tests. Synthetic output remains software-validation evidence only.

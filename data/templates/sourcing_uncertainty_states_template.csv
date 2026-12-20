@@ -1,2 +1,2 @@
-state_id,probability,state_description,scenario_generation_method,source_window_start,source_window_end,demand_estimator_version,choice_estimator_version,supplier_estimator_version,notes
-high_supply,0.25,Example only,bootstrap_or_scenario_model,,,,,,
+state_id,probability,probability_lower_bound,probability_upper_bound,state_description,scenario_generation_method,source_window_start,source_window_end,demand_estimator_version,choice_estimator_version,supplier_estimator_version,notes
+high_supply,0.25,0.20,0.30,Example only,bootstrap_or_scenario_model,,,,,,

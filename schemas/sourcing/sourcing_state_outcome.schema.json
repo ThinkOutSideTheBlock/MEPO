@@ -10,6 +10,24 @@
       "title": "Probability",
       "type": "number"
     },
+    "probability_lower_bound": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability Lower Bound",
+      "type": "number"
+    },
+    "probability_upper_bound": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability Upper Bound",
+      "type": "number"
+    },
+    "worst_case_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Worst Case Probability",
+      "type": "number"
+    },
     "scenario_npv_toman": {
       "title": "Scenario Npv Toman",
       "type": "number"
@@ -38,17 +56,39 @@
       "minimum": 0,
       "title": "Fulfilled Third Party Units",
       "type": "integer"
+    },
+    "system_fulfilment_rate": {
+      "ge": 0,
+      "le": 1,
+      "title": "System Fulfilment Rate",
+      "type": "number"
+    },
+    "meets_system_service_target": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Meets System Service Target"
     }
   },
   "required": [
     "state_id",
     "probability",
+    "probability_lower_bound",
+    "probability_upper_bound",
+    "worst_case_probability",
     "scenario_npv_toman",
     "demand_units",
     "fulfilled_units",
     "unmet_units",
     "fulfilled_owned_units",
-    "fulfilled_third_party_units"
+    "fulfilled_third_party_units",
+    "system_fulfilment_rate"
   ],
   "title": "SourcingStateOutcome",
   "type": "object"

@@ -2,7 +2,7 @@
   "scenario_id": "replace_with_unique_run_scenario_id",
   "currency": "TOMAN",
   "horizon_days": 30,
-  "annual_discount_rate": 0.30,
+  "annual_discount_rate": 0.3,
   "capital_budget_toman": 0,
   "payment_processor_fee_rate": 0.008,
   "delivery_fee_treatment": "gross_principal",
@@ -12,5 +12,8 @@
   "shortfall_target_npv_toman": 0.0,
   "cvar_confidence_level": 0.95,
   "scenario_probability_rule": "Document how joint scenario probabilities were estimated and normalized.",
-  "recourse_timing": "Demand and net supplier capacity are observed before fulfillment quantities are selected."
+  "recourse_timing": "Demand and net supplier capacity are observed before fulfillment quantities are selected.",
+  "minimum_system_fulfilment_rate": null,
+  "chance_constraint_epsilon": null,
+  "chance_constraint_note": "Optional: set both values to activate the robust system-level chance constraint. A failure is bounded using the conservative sum of upper state-probability bounds."
 }

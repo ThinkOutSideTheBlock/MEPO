@@ -1,4 +1,4 @@
-"""Scenario-based integrated sourcing and owned-fleet planning for MEPO 0.7.
+"""Scenario-based integrated sourcing and owned-fleet planning for MEPO 0.8.
 
 This strategic two-stage stochastic MILP chooses owned-equipment purchases before
 uncertainty is revealed, then allocates fulfilment by the already-selected
@@ -27,7 +27,7 @@ from mepo.schemas import (
 )
 
 MODEL_NAME = "scenario_based_integrated_sourcing_and_owned_fleet_optimization"
-MODEL_VERSION = "0.7.0"
+MODEL_VERSION = "0.8.0"
 
 
 class SourcingSegment(BaseModel):
@@ -71,8 +71,24 @@ class SourcingUncertaintyState(BaseModel):
 
     state_id: str = Field(min_length=1)
     probability: PositiveFinite
+    probability_lower_bound: UnitInterval | None = None
+    probability_upper_bound: UnitInterval | None = None
     third_party_capacity: list[ThirdPartyCapacityScenario]
     demand_cohorts: list[PortfolioDemandCohort]
+
+    @model_validator(mode="after")
+    def validate_probability_interval(self):
+        if (self.probability_lower_bound is None) != (self.probability_upper_bound is None):
+            raise ValueError("probability lower and upper bounds must be supplied together")
+        if self.probability_lower_bound is not None:
+            lower = float(self.probability_lower_bound)
+            upper = float(self.probability_upper_bound)
+            nominal = float(self.probability)
+            if lower > upper:
+                raise ValueError("probability lower bound cannot exceed upper bound")
+            if not lower - 1e-10 <= nominal <= upper + 1e-10:
+                raise ValueError("nominal state probability must lie inside its probability interval")
+        return self
 
 
 class IntegratedSourcingScenario(BaseModel):
@@ -92,6 +108,8 @@ class IntegratedSourcingScenario(BaseModel):
     risk_aversion_weight: NonNegativeFinite = 0.0
     shortfall_target_npv_toman: FiniteFloat = 0.0
     cvar_confidence_level: UnitInterval = 0.95
+    minimum_system_fulfilment_rate: UnitInterval | None = None
+    chance_constraint_epsilon: UnitInterval | None = None
     segments: list[SourcingSegment]
     uncertainty_states: list[SourcingUncertaintyState]
 
@@ -106,6 +124,13 @@ class IntegratedSourcingScenario(BaseModel):
             raise ValueError("maintenance-unavailable owned units must be non-negative")
         if not 0 < self.cvar_confidence_level < 1:
             raise ValueError("cvar_confidence_level must be strictly between zero and one")
+        if (self.minimum_system_fulfilment_rate is None) != (self.chance_constraint_epsilon is None):
+            raise ValueError("minimum_system_fulfilment_rate and chance_constraint_epsilon must be supplied together")
+        if self.minimum_system_fulfilment_rate is not None:
+            if not 0 < float(self.minimum_system_fulfilment_rate) <= 1:
+                raise ValueError("minimum_system_fulfilment_rate must be in (0, 1]")
+            if not 0 <= float(self.chance_constraint_epsilon) < 1:
+                raise ValueError("chance_constraint_epsilon must be in [0, 1)")
         segment_ids = [segment.segment_id for segment in self.segments]
         if len(segment_ids) != len(set(segment_ids)):
             raise ValueError("segment_id values must be unique")
@@ -115,6 +140,18 @@ class IntegratedSourcingScenario(BaseModel):
         state_ids = [state.state_id for state in self.uncertainty_states]
         if len(state_ids) != len(set(state_ids)):
             raise ValueError("state_id values must be unique")
+        probability_lowers = [
+            float(state.probability_lower_bound if state.probability_lower_bound is not None else state.probability)
+            for state in self.uncertainty_states
+        ]
+        probability_uppers = [
+            float(state.probability_upper_bound if state.probability_upper_bound is not None else state.probability)
+            for state in self.uncertainty_states
+        ]
+        if sum(probability_lowers) > 1.0 + 1e-8:
+            raise ValueError("probability lower bounds must sum to at most one")
+        if sum(probability_uppers) < 1.0 - 1e-8:
+            raise ValueError("probability upper bounds must sum to at least one")
 
         for segment in self.segments:
             if len(segment.maintenance_unavailable_owned_units_by_day) != self.horizon_days:
@@ -192,12 +229,17 @@ class SourcingStateOutcome(BaseModel):
 
     state_id: str
     probability: PositiveFinite
+    probability_lower_bound: UnitInterval
+    probability_upper_bound: UnitInterval
+    worst_case_probability: UnitInterval
     scenario_npv_toman: FiniteFloat
     demand_units: StrictInt = Field(ge=0)
     fulfilled_units: StrictInt = Field(ge=0)
     unmet_units: StrictInt = Field(ge=0)
     fulfilled_owned_units: StrictInt = Field(ge=0)
     fulfilled_third_party_units: StrictInt = Field(ge=0)
+    system_fulfilment_rate: UnitInterval
+    meets_system_service_target: bool | None = None
 
     @model_validator(mode="after")
     def reconcile_units(self):
@@ -205,6 +247,13 @@ class SourcingStateOutcome(BaseModel):
             raise ValueError("fulfilled_units + unmet_units must equal demand_units")
         if self.fulfilled_owned_units + self.fulfilled_third_party_units != self.fulfilled_units:
             raise ValueError("owned plus third-party fulfilled units must equal total fulfilled units")
+        if not float(self.probability_lower_bound) - 1e-10 <= float(self.worst_case_probability) <= float(self.probability_upper_bound) + 1e-10:
+            raise ValueError("worst-case probability must lie inside the supplied bounds")
+        expected_service_rate = self.fulfilled_units / self.demand_units if self.demand_units else 1.0
+        if abs(expected_service_rate - float(self.system_fulfilment_rate)) > 1e-8:
+            raise ValueError("system fulfilment rate does not reconcile to fulfilled/demand units")
+        if float(self.probability_lower_bound) > float(self.probability_upper_bound):
+            raise ValueError("probability lower bound cannot exceed upper bound")
         return self
 
 
@@ -249,16 +298,24 @@ class IntegratedSourcingPlan(BaseModel):
 
     status: Literal["optimal", "feasible_limit", "infeasible", "time_limit_no_incumbent", "solver_error"]
     message: str
-    objective_unit: Literal["risk_adjusted_expected_npv_toman"] = "risk_adjusted_expected_npv_toman"
+    objective_unit: Literal["worst_case_expected_npv_minus_nominal_cvar_shortfall_toman"] = (
+        "worst_case_expected_npv_minus_nominal_cvar_shortfall_toman"
+    )
     risk_adjusted_objective_toman: FiniteFloat | None
     expected_npv_toman: FiniteFloat | None
+    robust_expected_npv_toman: FiniteFloat | None
     cvar_shortfall_toman: NonNegativeFinite | None
     risk_aversion_weight: NonNegativeFinite
     shortfall_target_npv_toman: FiniteFloat
     cvar_confidence_level: UnitInterval
+    minimum_system_fulfilment_rate: UnitInterval | None
+    chance_constraint_epsilon: UnitInterval | None
+    nominal_service_violation_probability: UnitInterval | None
+    conservative_service_violation_probability_bound: UnitInterval | None
     solver_gap: NonNegativeFinite | None
     baseline_status: str | None
     baseline_expected_npv_toman: FiniteFloat | None
+    baseline_robust_expected_npv_toman: FiniteFloat | None
     incremental_expected_npv_from_purchases_toman: FiniteFloat | None
     segment_decisions: list[SourcingSegmentDecision]
     state_outcomes: list[SourcingStateOutcome]
@@ -271,8 +328,9 @@ class IntegratedSourcingPlan(BaseModel):
     @model_validator(mode="after")
     def reconcile_objective(self):
         if self.status in {"optimal", "feasible_limit"}:
-            if self.expected_npv_toman is None or self.cvar_shortfall_toman is None:
-                raise ValueError("feasible result must include expected NPV and CVaR shortfall")
+            if (self.expected_npv_toman is None or self.robust_expected_npv_toman is None
+                    or self.cvar_shortfall_toman is None):
+                raise ValueError("feasible result must include nominal/robust NPV and CVaR shortfall")
             if self.risk_adjusted_objective_toman is None:
                 raise ValueError("feasible result must include risk-adjusted objective")
             if not self.state_outcomes:
@@ -282,12 +340,39 @@ class IntegratedSourcingPlan(BaseModel):
             expected = sum(row.probability * row.scenario_npv_toman for row in self.state_outcomes)
             if abs(expected - self.expected_npv_toman) > 1e-5:
                 raise ValueError("expected NPV does not reconcile to scenario outcomes")
-            target_obj = expected - self.risk_aversion_weight * self.cvar_shortfall_toman
+            worst_case_expected = sum(
+                row.worst_case_probability * row.scenario_npv_toman for row in self.state_outcomes
+            )
+            if abs(worst_case_expected - self.robust_expected_npv_toman) > 1e-5:
+                raise ValueError("robust expected NPV does not reconcile to worst-case state probabilities")
+            if abs(sum(row.worst_case_probability for row in self.state_outcomes) - 1.0) > 1e-8:
+                raise ValueError("worst-case state probabilities must sum to 1")
+            for row in self.state_outcomes:
+                if not float(row.probability_lower_bound) - 1e-10 <= float(row.probability) <= float(row.probability_upper_bound) + 1e-10:
+                    raise ValueError("nominal state probability must lie inside its reported interval")
+            target_obj = worst_case_expected - self.risk_aversion_weight * self.cvar_shortfall_toman
             if abs(target_obj - self.risk_adjusted_objective_toman) > 1e-5:
-                raise ValueError("risk-adjusted objective does not reconcile")
+                raise ValueError("robust risk-adjusted objective does not reconcile")
+            if self.chance_constraint_epsilon is not None:
+                if self.minimum_system_fulfilment_rate is None:
+                    raise ValueError("chance constraint result requires a system service target")
+                failures = [
+                    row for row in self.state_outcomes if row.meets_system_service_target is False
+                ]
+                nominal_failure = sum(row.probability for row in failures)
+                conservative_failure = sum(row.probability_upper_bound for row in failures)
+                if self.nominal_service_violation_probability is None or self.conservative_service_violation_probability_bound is None:
+                    raise ValueError("chance constraint result must include observed failure probability metrics")
+                if abs(nominal_failure - self.nominal_service_violation_probability) > 1e-8:
+                    raise ValueError("nominal service violation probability does not reconcile")
+                if abs(conservative_failure - self.conservative_service_violation_probability_bound) > 1e-8:
+                    raise ValueError("conservative service violation probability bound does not reconcile")
+                if conservative_failure > self.chance_constraint_epsilon + 1e-8:
+                    raise ValueError("reported solution violates the robust chance constraint")
         else:
             if any(value is not None for value in (
-                self.risk_adjusted_objective_toman, self.expected_npv_toman, self.cvar_shortfall_toman
+                self.risk_adjusted_objective_toman, self.expected_npv_toman,
+                self.robust_expected_npv_toman, self.cvar_shortfall_toman
             )):
                 raise ValueError("infeasible/no-incumbent result cannot expose objective values")
             if self.segment_decisions or self.state_outcomes or self.cohort_allocations or self.day_balances:
@@ -324,12 +409,57 @@ def _weighted_cvar_shortfall(
     return max(0.0, var + sum(p * max(0.0, loss - var) for loss, p in ordered) / (1.0 - confidence))
 
 
+def _probability_intervals(model: IntegratedSourcingScenario) -> tuple[list[float], list[float]]:
+    lower = [
+        float(state.probability_lower_bound if state.probability_lower_bound is not None else state.probability)
+        for state in model.uncertainty_states
+    ]
+    upper = [
+        float(state.probability_upper_bound if state.probability_upper_bound is not None else state.probability)
+        for state in model.uncertainty_states
+    ]
+    return lower, upper
+
+
+def _worst_case_probability_distribution(
+    npvs: list[float], lower: list[float], upper: list[float]
+) -> list[float]:
+    """Return the worst-case distribution over a box-simplex probability set.
+
+    Probability mass starts at each lower bound and is assigned, up to each
+    upper bound, to states in ascending NPV order. This greedy solution is
+    exact for the finite interval-simplex ambiguity set.
+    """
+    if not (len(npvs) == len(lower) == len(upper)):
+        raise ValueError("NPV and probability-bound arrays must have equal length")
+    q = list(lower)
+    remaining = 1.0 - sum(q)
+    if remaining < -1e-8 or sum(upper) < 1.0 - 1e-8:
+        raise ValueError("probability interval set is empty")
+    for index in sorted(range(len(npvs)), key=lambda i: (npvs[i], i)):
+        amount = min(max(0.0, remaining), max(0.0, upper[index] - lower[index]))
+        q[index] += amount
+        remaining -= amount
+    if abs(remaining) > 1e-7:
+        raise RuntimeError("could not allocate probability mass within the specified intervals")
+    # Absorb floating-point residue without violating an interval.
+    residue = 1.0 - sum(q)
+    if abs(residue) > 1e-12:
+        for index in range(len(q)):
+            candidate = q[index] + residue
+            if lower[index] - 1e-10 <= candidate <= upper[index] + 1e-10:
+                q[index] = candidate
+                break
+    return q
+
+
 def _solve_once(
     model: IntegratedSourcingScenario,
     *,
     force_no_purchase: bool,
     time_limit_seconds: float,
     mip_rel_gap: float,
+    fixed_purchase_quantities: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     segments = model.segments
     states = model.uncertainty_states
@@ -345,19 +475,37 @@ def _solve_once(
     n_x = len(all_cohorts)
     buy_start = n_x
     eta_idx = buy_start + len(segments)
-    u_start = eta_idx + 1
     risk_enabled = float(model.risk_aversion_weight) > 0
-    nvars = u_start + (len(states) if risk_enabled else 0)
-    if not risk_enabled:
-        nvars = eta_idx
+    u_start = eta_idx + 1
+    after_cvar = u_start + len(states) if risk_enabled else eta_idx
+    probability_lower, probability_upper = _probability_intervals(model)
+    probability_slack = [u - l for l, u in zip(probability_lower, probability_upper)]
+    remaining_probability_mass = 1.0 - sum(probability_lower)
+    robust_lambda_idx = after_cvar
+    robust_w_start = robust_lambda_idx + 1
+    after_robust = robust_w_start + len(states)
+    chance_enabled = model.chance_constraint_epsilon is not None
+    chance_fail_start = after_robust
+    nvars = chance_fail_start + (len(states) if chance_enabled else 0)
     buy_idx = {s: buy_start + s for s in range(len(segments))}
     state_u_idx = {w: u_start + w for w in range(len(states))} if risk_enabled else {}
+    robust_w_idx = {w: robust_w_start + w for w in range(len(states))}
+    chance_fail_idx = {w: chance_fail_start + w for w in range(len(states))} if chance_enabled else {}
 
     c = np.zeros(nvars, dtype=float)
     lb = np.zeros(nvars, dtype=float)
     ub = np.full(nvars, np.inf, dtype=float)
     integrality = np.zeros(nvars, dtype=int)
     integrality[: n_x + len(segments)] = 1
+    lb[robust_lambda_idx] = -np.inf
+    for w in range(len(states)):
+        lb[robust_w_idx[w]] = -np.inf
+        ub[robust_w_idx[w]] = 0.0
+    if chance_enabled:
+        for w in range(len(states)):
+            lb[chance_fail_idx[w]] = 0.0
+            ub[chance_fail_idx[w]] = 1.0
+            integrality[chance_fail_idx[w]] = 1
     if risk_enabled:
         c[eta_idx] = float(model.risk_aversion_weight)
         for w, state in enumerate(states):
@@ -365,6 +513,12 @@ def _solve_once(
                 float(model.risk_aversion_weight) * float(state.probability)
                 / (1.0 - float(model.cvar_confidence_level))
             )
+    # Dual of the inner worst-case probability-distribution LP. The ambiguity
+    # set is {q: sum(q)=1, lower<=q<=upper}; this maximizes the MILP objective
+    # equal to the minimum expected NPV over all admissible q.
+    c[robust_lambda_idx] = -remaining_probability_mass
+    for w in range(len(states)):
+        c[robust_w_idx[w]] = -probability_slack[w]
 
     margins: dict[int, dict[str, float]] = {}
     for index, (w, _k, cohort) in enumerate(all_cohorts):
@@ -372,7 +526,7 @@ def _solve_once(
         segment = segments[seg_index[cohort.segment_id]]
         margin = _unit_contribution(cohort, segment, float(model.payment_processor_fee_rate))
         margins[index] = margin
-        c[index] = -float(state.probability) * margin["contribution"] * _discount_factor(
+        c[index] = -probability_lower[w] * margin["contribution"] * _discount_factor(
             float(model.annual_discount_rate), cohort.start_day - 1
         )
         lb[index] = ceil(float(cohort.minimum_fulfilment_rate) * cohort.demand_units - 1e-12)
@@ -380,6 +534,25 @@ def _solve_once(
 
     fixed_existing_pv = 0.0
     purchase_coefficients: dict[str, float] = {}
+    if fixed_purchase_quantities is not None:
+        expected_ids = {segment.segment_id for segment in segments}
+        if set(fixed_purchase_quantities) != expected_ids:
+            raise ValueError("fixed purchase quantities must cover every segment exactly once")
+        if force_no_purchase:
+            raise ValueError("fixed purchases cannot be combined with the no-purchase baseline")
+        for sid, value in fixed_purchase_quantities.items():
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError(f"fixed purchase quantity for {sid} must be a non-negative integer")
+        fixed_capex = sum(
+            fixed_purchase_quantities[segment.segment_id] * float(segment.acquisition_cost_per_unit_toman)
+            for segment in segments
+        )
+        if fixed_capex > float(model.capital_budget_toman) + 1e-8:
+            raise ValueError("fixed purchase quantities exceed the shared capital budget")
+        for segment in segments:
+            if fixed_purchase_quantities[segment.segment_id] > segment.max_new_purchase_units:
+                raise ValueError(f"fixed purchase quantity exceeds maximum for {segment.segment_id}")
+
     for s, segment in enumerate(segments):
         new_fixed_pv_per_unit = 0.0
         for day in range(1, model.horizon_days + 1):
@@ -393,8 +566,15 @@ def _solve_once(
         )
         coeff = float(segment.acquisition_cost_per_unit_toman) + new_fixed_pv_per_unit - residual_pv
         purchase_coefficients[segment.segment_id] = coeff
-        c[buy_idx[s]] = coeff
-        ub[buy_idx[s]] = 0 if force_no_purchase else segment.max_new_purchase_units
+        c[buy_idx[s]] = sum(probability_lower) * coeff
+        if force_no_purchase:
+            ub[buy_idx[s]] = 0
+        elif fixed_purchase_quantities is not None:
+            fixed_value = fixed_purchase_quantities[segment.segment_id]
+            lb[buy_idx[s]] = fixed_value
+            ub[buy_idx[s]] = fixed_value
+        else:
+            ub[buy_idx[s]] = segment.max_new_purchase_units
 
     rows: list[dict[int, float]] = []
     lower: list[float] = []
@@ -426,11 +606,26 @@ def _solve_once(
     }
     rows.append(budget_row); lower.append(-np.inf); upper.append(float(model.capital_budget_toman))
 
+    # Dual constraints w_ω <= NPV_ω - lambda for the interval-simplex
+    # worst-case expected NPV. NPV_ω includes the existing-fleet cost constant.
+    for w, state in enumerate(states):
+        row: dict[int, float] = {robust_w_idx[w]: 1.0, robust_lambda_idx: 1.0}
+        for index, (ww, _k, cohort) in enumerate(all_cohorts):
+            if ww == w:
+                row[index] = -margins[index]["contribution"] * _discount_factor(
+                    float(model.annual_discount_rate), cohort.start_day - 1
+                )
+        for s, segment in enumerate(segments):
+            row[buy_idx[s]] = purchase_coefficients[segment.segment_id]
+        rows.append(row)
+        lower.append(-np.inf)
+        upper.append(-fixed_existing_pv)
+
     if risk_enabled:
-        # u_w + eta + NPV_w >= target. NPV_w is expressed without its
+        # u_ω + eta + NPV_ω >= target. NPV_ω is expressed without its
         # scenario-invariant existing-fleet fixed-cost constant in the row.
         for w, state in enumerate(states):
-            row: dict[int, float] = {eta_idx: 1.0, state_u_idx[w]: 1.0}
+            row = {eta_idx: 1.0, state_u_idx[w]: 1.0}
             for index, (ww, _k, cohort) in enumerate(all_cohorts):
                 if ww == w:
                     row[index] = margins[index]["contribution"] * _discount_factor(
@@ -441,6 +636,39 @@ def _solve_once(
             rows.append(row)
             lower.append(float(model.shortfall_target_npv_toman) + fixed_existing_pv)
             upper.append(np.inf)
+
+    if chance_enabled:
+        rate = float(model.minimum_system_fulfilment_rate)
+        for w, state in enumerate(states):
+            state_indices = [i for i, (ww, _k, _cohort) in enumerate(all_cohorts) if ww == w]
+            total_demand = sum(cohort.demand_units for ww, _k, cohort in all_cohorts if ww == w)
+            required_units = ceil(rate * total_demand - 1e-12)
+            fail_idx = chance_fail_idx[w]
+            if total_demand == 0 or required_units == 0:
+                ub[fail_idx] = 0.0
+                continue
+            # fail=0 => aggregate service floor is met; fail=1 => it is missed.
+            lower_row = {idx: 1.0 for idx in state_indices}
+            lower_row[fail_idx] = float(total_demand)
+            rows.append(lower_row)
+            lower.append(float(required_units))
+            upper.append(np.inf)
+
+            upper_row = {idx: 1.0 for idx in state_indices}
+            upper_row[fail_idx] = float(total_demand - required_units + 1)
+            rows.append(upper_row)
+            lower.append(-np.inf)
+            upper.append(float(total_demand))
+
+        # Conservative but valid robust chance bound: since q_ω <= upper_ω,
+        # sum(upper_ω * fail_ω) <= epsilon guarantees the failure probability
+        # is at most epsilon for every distribution in the ambiguity set.
+        chance_row = {
+            chance_fail_idx[w]: probability_upper[w] for w in range(len(states))
+        }
+        rows.append(chance_row)
+        lower.append(-np.inf)
+        upper.append(float(model.chance_constraint_epsilon))
 
     A = lil_matrix((len(rows), nvars), dtype=float)
     for r, coefficients in enumerate(rows):
@@ -517,12 +745,21 @@ def _solve_once(
                 "discounted_contribution_toman": discounted,
             })
         npvs.append(state_npv)
+        service_rate = fulfilled_total / demand_total if demand_total else 1.0
+        service_target = model.minimum_system_fulfilment_rate
         state_outcomes.append({
             "state_id": state.state_id, "probability": probability,
+            "probability_lower_bound": probability_lower[w],
+            "probability_upper_bound": probability_upper[w],
+            "worst_case_probability": 0.0,
             "scenario_npv_toman": state_npv, "demand_units": demand_total,
             "fulfilled_units": fulfilled_total, "unmet_units": unmet_total,
             "fulfilled_owned_units": fulfilled_owned,
             "fulfilled_third_party_units": fulfilled_third,
+            "system_fulfilment_rate": service_rate,
+            "meets_system_service_target": (
+                None if service_target is None else service_rate + 1e-12 >= float(service_target)
+            ),
         })
 
         capacity_map = {row.segment_id: row.available_units_by_day for row in state.third_party_capacity}
@@ -554,10 +791,24 @@ def _solve_once(
                 })
 
     expected_npv = sum(p * value for p, value in zip(probabilities, npvs))
+    worst_case_probabilities = _worst_case_probability_distribution(
+        npvs, probability_lower, probability_upper
+    )
+    for row, worst_probability in zip(state_outcomes, worst_case_probabilities):
+        row["worst_case_probability"] = worst_probability
+    robust_expected_npv = sum(p * value for p, value in zip(worst_case_probabilities, npvs))
     cvar = _weighted_cvar_shortfall(
         npvs, probabilities, float(model.shortfall_target_npv_toman), float(model.cvar_confidence_level)
     )
-    risk_adjusted = expected_npv - float(model.risk_aversion_weight) * cvar
+    risk_adjusted = robust_expected_npv - float(model.risk_aversion_weight) * cvar
+    nominal_service_violation_probability = None
+    conservative_service_violation_probability_bound = None
+    if model.chance_constraint_epsilon is not None:
+        failed_indices = [
+            i for i, row in enumerate(state_outcomes) if not row["meets_system_service_target"]
+        ]
+        nominal_service_violation_probability = sum(probabilities[i] for i in failed_indices)
+        conservative_service_violation_probability_bound = sum(probability_upper[i] for i in failed_indices)
     segment_decisions = []
     for s, segment in enumerate(segments):
         capex = buys[s] * float(segment.acquisition_cost_per_unit_toman)
@@ -574,9 +825,116 @@ def _solve_once(
         "status": status, "message": str(result.message),
         "x": x_values, "buys": buys, "gap": getattr(result, "mip_gap", None),
         "fixed_existing_pv": fixed_existing_pv, "purchase_coefficients": purchase_coefficients,
-        "expected_npv": expected_npv, "cvar": cvar, "risk_adjusted": risk_adjusted,
+        "expected_npv": expected_npv, "robust_expected_npv": robust_expected_npv,
+        "worst_case_probabilities": worst_case_probabilities,
+        "cvar": cvar, "risk_adjusted": risk_adjusted,
+        "nominal_service_violation_probability": nominal_service_violation_probability,
+        "conservative_service_violation_probability_bound": conservative_service_violation_probability_bound,
         "state_outcomes": state_outcomes, "allocations": allocations,
         "balances": balances, "segment_decisions": segment_decisions,
+    }
+
+
+def compare_nominal_and_robust_sourcing(
+    scenario: IntegratedSourcingScenario | dict,
+    *,
+    reference_state_id: str | None = None,
+    time_limit_seconds: float = 30.0,
+    mip_rel_gap: float = 0.0,
+) -> dict[str, Any]:
+    """Solve the same joint states under nominal and interval-robust probabilities.
+
+    This is a like-for-like comparison: both runs use identical state-specific
+    demand, capacity, financial inputs, service constraints and recourse timing.
+    Only the probability ambiguity set changes; the nominal run fixes every
+    state probability to its supplied nominal value.
+    """
+    model = scenario if isinstance(scenario, IntegratedSourcingScenario) else IntegratedSourcingScenario.model_validate(scenario)
+    nominal_payload = model.model_dump(mode="json")
+    for state in nominal_payload["uncertainty_states"]:
+        state["probability_lower_bound"] = state["probability"]
+        state["probability_upper_bound"] = state["probability"]
+    nominal_model = IntegratedSourcingScenario.model_validate(nominal_payload)
+    nominal_plan = solve_integrated_sourcing(
+        nominal_model, time_limit_seconds=time_limit_seconds, mip_rel_gap=mip_rel_gap
+    )
+    robust_plan = solve_integrated_sourcing(
+        model, time_limit_seconds=time_limit_seconds, mip_rel_gap=mip_rel_gap
+    )
+
+    # Deterministic reference: optimize purchases against the highest-nominal-
+    # probability state only, then evaluate those fixed purchases over every
+    # original state. This is deliberately labelled a reference-state policy,
+    # not an expected-value approximation.
+    if reference_state_id is not None:
+        matches = [state for state in model.uncertainty_states if state.state_id == reference_state_id]
+        if not matches:
+            raise ValueError(f"unknown deterministic reference state: {reference_state_id}")
+        reference_state = matches[0]
+    else:
+        reference_state = max(
+            model.uncertainty_states,
+            key=lambda state: (float(state.probability), state.state_id),
+        )
+    reference_payload = model.model_dump(mode="json")
+    reference_payload["uncertainty_states"] = [
+        reference_state.model_dump(mode="json")
+    ]
+    reference_payload["uncertainty_states"][0]["probability"] = 1.0
+    reference_payload["uncertainty_states"][0]["probability_lower_bound"] = 1.0
+    reference_payload["uncertainty_states"][0]["probability_upper_bound"] = 1.0
+    reference_payload["minimum_system_fulfilment_rate"] = None
+    reference_payload["chance_constraint_epsilon"] = None
+    reference_model = IntegratedSourcingScenario.model_validate(reference_payload)
+    reference_plan = solve_integrated_sourcing(
+        reference_model, time_limit_seconds=time_limit_seconds, mip_rel_gap=mip_rel_gap
+    )
+    reference_purchase_quantities = {
+        row.segment_id: row.recommended_new_purchase_units for row in reference_plan.segment_decisions
+    }
+    reference_evaluation = None
+    if reference_plan.status in {"optimal", "feasible_limit"}:
+        reference_evaluation = solve_integrated_sourcing(
+            model,
+            time_limit_seconds=time_limit_seconds,
+            mip_rel_gap=mip_rel_gap,
+            fixed_purchase_quantities=reference_purchase_quantities,
+        )
+    deterministic_evaluation_plan = reference_evaluation.to_dict() if reference_evaluation is not None else None
+    return {
+        "comparison_type": "deterministic_reference_state_vs_nominal_stochastic_vs_interval_distributionally_robust",
+        "deterministic_reference_state_id": reference_state.state_id,
+        "deterministic_reference_policy_plan": reference_plan.to_dict(),
+        "deterministic_reference_full_state_evaluation": deterministic_evaluation_plan,
+        "deterministic_reference_full_state_expected_npv_toman": (
+            deterministic_evaluation_plan["expected_npv_toman"] if deterministic_evaluation_plan else None
+        ),
+        "deterministic_reference_full_state_robust_expected_npv_toman": (
+            deterministic_evaluation_plan["robust_expected_npv_toman"] if deterministic_evaluation_plan else None
+        ),
+        "nominal_plan": nominal_plan.to_dict(),
+        "robust_plan": robust_plan.to_dict(),
+        "purchase_decisions": {
+            "nominal": {
+                row.segment_id: row.recommended_new_purchase_units
+                for row in nominal_plan.segment_decisions
+            },
+            "robust": {
+                row.segment_id: row.recommended_new_purchase_units
+                for row in robust_plan.segment_decisions
+            },
+            "deterministic_reference_state": reference_purchase_quantities,
+        },
+        "robust_minus_nominal_expected_npv_toman": (
+            robust_plan.expected_npv_toman - nominal_plan.expected_npv_toman
+            if robust_plan.expected_npv_toman is not None and nominal_plan.expected_npv_toman is not None
+            else None
+        ),
+        "robust_minus_nominal_robust_objective_toman": (
+            robust_plan.risk_adjusted_objective_toman - nominal_plan.risk_adjusted_objective_toman
+            if robust_plan.risk_adjusted_objective_toman is not None and nominal_plan.risk_adjusted_objective_toman is not None
+            else None
+        ),
     }
 
 
@@ -585,12 +943,15 @@ def solve_integrated_sourcing(
     *,
     time_limit_seconds: float = 30.0,
     mip_rel_gap: float = 0.0,
+    fixed_purchase_quantities: dict[str, int] | None = None,
 ) -> IntegratedSourcingPlan:
-    """Maximize expected portfolio NPV minus a CVaR shortfall risk penalty.
+    """Maximize worst-case expected NPV over probability intervals minus nominal CVaR.
 
     The owned purchase quantities are first-stage decisions shared by every
     uncertainty state. Fulfilment quantities are state-contingent recourse
-    decisions made after demand and supplier capacity are revealed.
+    decisions made after demand and supplier capacity are revealed. If no
+    probability intervals are provided, each interval collapses to the nominal
+    state probability and the expected-NPV component matches the 0.7 model.
     """
     if isinstance(time_limit_seconds, bool) or isinstance(mip_rel_gap, bool):
         raise ValueError("solver controls must be numeric, not Boolean")
@@ -605,15 +966,19 @@ def solve_integrated_sourcing(
         raise ValueError("mip_rel_gap must be finite and non-negative")
     model = scenario if isinstance(scenario, IntegratedSourcingScenario) else IntegratedSourcingScenario.model_validate(scenario)
 
-    optimized = _solve_once(model, force_no_purchase=False,
-                             time_limit_seconds=time_limit, mip_rel_gap=gap_target)
+    optimized = _solve_once(
+        model, force_no_purchase=False, time_limit_seconds=time_limit,
+        mip_rel_gap=gap_target, fixed_purchase_quantities=fixed_purchase_quantities,
+    )
     baseline = None
     if optimized["x"] is not None:
         baseline = _solve_once(model, force_no_purchase=True,
                                time_limit_seconds=time_limit, mip_rel_gap=gap_target)
 
     limitations = [
-        "scenario probabilities and joint demand/supply states are externally supplied; this version does not fit their distribution",
+        "joint demand/supply state construction is analyst-supplied; probability intervals represent ambiguity around those states, not an automatically fitted joint distribution",
+        "CVaR shortfall is evaluated under nominal probabilities while the expected-NPV component uses the worst-case distribution over the supplied interval-simplex ambiguity set",
+        "the robust chance constraint uses the conservative sum of state upper probability bounds for states that miss the service target; it is valid but may be stricter than the exact worst-case failure probability",
         "recourse assumes the scenario is observed before fulfilment quantities are committed (perfect-information recourse)",
         "customer demand is already assigned to a specific listing channel; no substitution between listings or channels is allowed",
         "third-party capacity is aggregate and exogenous within each scenario; owner-level allocation and correlated owner failures are not modelled inside the MILP",
@@ -637,14 +1002,22 @@ def solve_integrated_sourcing(
         model_version=MODEL_VERSION,
         input_contract_version=MODEL_VERSION,
         optimality_scope=(
-            "global_optimum_of_finite_two_stage_stochastic_integer_program_with_shared_first_stage_owned_purchases_"
-            "and_scenario_specific_integer_fulfilment_recourses"
-            if optimized["status"] == "optimal" else "no_global_optimality_claim"
+            (
+                "global_optimum_of_finite_scenario_recourse_given_fixed_first_stage_purchase_quantities_"
+                "and_interval_simplex_probability_ambiguity"
+                if fixed_purchase_quantities is not None else
+                "global_optimum_of_finite_two_stage_distributionally_robust_integer_program_with_shared_first_stage_owned_purchases_"
+                "scenario_specific_integer_fulfilment_recourses_and_interval_simplex_probability_ambiguity"
+            ) if optimized["status"] == "optimal" else "no_global_optimality_claim"
         ),
         assumptions=assumptions,
         limitations=limitations,
         input_payload=model.model_dump(mode="json"),
-        config_payload={"time_limit_seconds": time_limit, "mip_rel_gap": gap_target},
+        config_payload={
+            "time_limit_seconds": time_limit,
+            "mip_rel_gap": gap_target,
+            "fixed_purchase_quantities": fixed_purchase_quantities,
+        },
         solver_name="scipy.optimize.milp/HiGHS",
         solver_version=_highs_version(),
         termination_status=optimized["status"],
@@ -655,11 +1028,17 @@ def solve_integrated_sourcing(
     if optimized["x"] is None:
         return IntegratedSourcingPlan(
             status=optimized["status"], message=optimized["message"],
-            risk_adjusted_objective_toman=None, expected_npv_toman=None, cvar_shortfall_toman=None,
+            risk_adjusted_objective_toman=None, expected_npv_toman=None,
+            robust_expected_npv_toman=None, cvar_shortfall_toman=None,
             risk_aversion_weight=model.risk_aversion_weight,
             shortfall_target_npv_toman=model.shortfall_target_npv_toman,
             cvar_confidence_level=model.cvar_confidence_level,
+            minimum_system_fulfilment_rate=model.minimum_system_fulfilment_rate,
+            chance_constraint_epsilon=model.chance_constraint_epsilon,
+            nominal_service_violation_probability=None,
+            conservative_service_violation_probability_bound=None,
             solver_gap=optimized["gap"], baseline_status=None, baseline_expected_npv_toman=None,
+            baseline_robust_expected_npv_toman=None,
             incremental_expected_npv_from_purchases_toman=None,
             segment_decisions=[], state_outcomes=[], cohort_allocations=[], day_balances=[],
             data_provenance=model.data_provenance, data_provenance_note=model.data_provenance_note,
@@ -667,17 +1046,24 @@ def solve_integrated_sourcing(
         )
 
     baseline_expected = baseline["expected_npv"] if baseline and baseline["x"] is not None else None
+    baseline_robust_expected = baseline["robust_expected_npv"] if baseline and baseline["x"] is not None else None
     return IntegratedSourcingPlan(
         status=optimized["status"], message=optimized["message"],
         risk_adjusted_objective_toman=optimized["risk_adjusted"],
         expected_npv_toman=optimized["expected_npv"],
+        robust_expected_npv_toman=optimized["robust_expected_npv"],
         cvar_shortfall_toman=optimized["cvar"],
         risk_aversion_weight=model.risk_aversion_weight,
         shortfall_target_npv_toman=model.shortfall_target_npv_toman,
         cvar_confidence_level=model.cvar_confidence_level,
+        minimum_system_fulfilment_rate=model.minimum_system_fulfilment_rate,
+        chance_constraint_epsilon=model.chance_constraint_epsilon,
+        nominal_service_violation_probability=optimized["nominal_service_violation_probability"],
+        conservative_service_violation_probability_bound=optimized["conservative_service_violation_probability_bound"],
         solver_gap=optimized["gap"],
         baseline_status=baseline["status"] if baseline else None,
         baseline_expected_npv_toman=baseline_expected,
+        baseline_robust_expected_npv_toman=baseline_robust_expected,
         incremental_expected_npv_from_purchases_toman=(
             optimized["expected_npv"] - baseline_expected if baseline_expected is not None else None
         ),

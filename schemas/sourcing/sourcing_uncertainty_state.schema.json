@@ -130,6 +130,34 @@
       "title": "Probability",
       "type": "number"
     },
+    "probability_lower_bound": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probability Lower Bound"
+    },
+    "probability_upper_bound": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probability Upper Bound"
+    },
     "third_party_capacity": {
       "items": {
         "$ref": "#/$defs/ThirdPartyCapacityScenario"

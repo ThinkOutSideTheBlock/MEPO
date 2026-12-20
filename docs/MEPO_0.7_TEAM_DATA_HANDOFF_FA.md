@@ -1,4 +1,4 @@
-# راهنمای تیم برای داده‌های MEPO 0.7 — سناریوهای تأمین و خرید تجهیزات
+# راهنمای تاریخی MEPO 0.7 — سناریوهای تأمین و خرید تجهیزات
 
 ## اول یک تفکیک مهم
 
@@ -91,3 +91,6 @@ python -m examples.portfolio.run_integrated_sourcing \
   --input experiments/real_data/processed/integrated_sourcing_scenario.json \
   --output-dir experiments/results/your_run
 ```
+
+
+برای احتمال‌های بازه‌ای و قید chance constraint، از راهنمای جدید `docs/MEPO_0.8_TEAM_DATA_HANDOFF_FA.md` استفاده کنید.

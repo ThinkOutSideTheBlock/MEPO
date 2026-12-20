@@ -8,8 +8,10 @@
   "data_provenance": "synthetic",
   "data_provenance_note": "Deterministic synthetic stress states for software validation; not observed demand, supplier capacity, prices, costs, or an investment recommendation.",
   "risk_aversion_weight": 0.2,
-  "shortfall_target_npv_toman": 5000000,
+  "shortfall_target_npv_toman": 5000000.0,
   "cvar_confidence_level": 0.9,
+  "minimum_system_fulfilment_rate": 0.3,
+  "chance_constraint_epsilon": 0.35,
   "segments": [
     {
       "segment_id": "bilirubin_central",
@@ -88,6 +90,8 @@
     {
       "state_id": "optimistic_supply",
       "probability": 0.25,
+      "probability_lower_bound": 0.15,
+      "probability_upper_bound": 0.35,
       "third_party_capacity": [
         {
           "segment_id": "bilirubin_central",
@@ -268,6 +272,8 @@
     {
       "state_id": "base_supply",
       "probability": 0.5,
+      "probability_lower_bound": 0.4,
+      "probability_upper_bound": 0.6,
       "third_party_capacity": [
         {
           "segment_id": "bilirubin_central",
@@ -448,6 +454,8 @@
     {
       "state_id": "constrained_supply",
       "probability": 0.25,
+      "probability_lower_bound": 0.15,
+      "probability_upper_bound": 0.35,
       "third_party_capacity": [
         {
           "segment_id": "bilirubin_central",

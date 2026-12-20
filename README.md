@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current baseline:** 0.7.0 (feature branch; not merged).
+**Current baseline:** 0.8.0 (feature branch; not merged).
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -17,7 +17,7 @@ MEPO helps a medical-equipment rental business decide **what equipment to own, h
 
 ## What the current model solves
 
-Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty.
+Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty. Version 0.8.0 adds interval distributional robustness over scenario probabilities, a conservative robust system-service chance constraint, and like-for-like deterministic-reference / nominal-stochastic / robust policy comparison.
 
 Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, the portfolio model chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
 
@@ -54,7 +54,7 @@ The long-run objective is to maximize the platform's risk-adjusted economic valu
 - `reports/` — audit and decision reports.
 - `outputs/` — reproducible example outputs.
 
-Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, and `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`.
+Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`, and `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md`.
 
 ## Reproduce the current baseline
 
@@ -89,8 +89,19 @@ The estimation layer reports descriptive demand rates, Kaplan-Meier rental-durat
 All published toy portfolio numbers are synthetic. Solver optimality only certifies the implemented deterministic model under its supplied data and stated formulation. It does not certify forecast quality, customer response, supplier response, accounting policy, medical suitability, or actual profitability. Before recommending real asset purchases or changing supplier policy, use reconciled real data and the collection specifications in `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md` and `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`.
 
 
-## MEPO 0.7 — Integrated stochastic sourcing
+## MEPO 0.7 — Integrated stochastic sourcing (historical baseline)
 
 `mepo.economics.stochastic_sourcing.solve_integrated_sourcing` chooses one owned-equipment purchase plan before uncertainty is revealed and scenario-specific fulfilment quantities after each joint demand/supplier-capacity state is observed. It maximizes expected NPV less a configurable CVaR penalty on shortfall against a target NPV. Customer-selected listing channels remain fixed; owner asking prices are not changed; 3P capacity is an exogenous net envelope within each state.
 
 The scenario probabilities and joint-state construction are analyst inputs. CSV templates can be assembled into the canonical JSON input with `examples.portfolio.assemble_sourcing_scenario`; prepared inputs can be solved with `examples.portfolio.run_integrated_sourcing`. MEPO does not automatically infer joint dependence from 0.4 demand, 0.5 choice and 0.6 supplier reports. The perfect-information recourse assumption, aggregate supplier capacity, CVaR target/weight and other limitations are documented in `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, and `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`. Prepared-model input templates are under `data/templates/sourcing_*`; they are not raw-event collection forms. The business team should continue collecting the raw P0 tables, actual listing exposures and actual supplier offer events.
+
+
+## MEPO 0.8 — Distributionally robust sourcing and service chance constraints
+
+`mepo.economics.stochastic_sourcing.solve_integrated_sourcing` now maximizes worst-case expected NPV over a user-supplied interval-simplex ambiguity set for joint demand/supplier states, less a CVaR shortfall penalty still evaluated under nominal probabilities. Each state may specify paired `probability_lower_bound` and `probability_upper_bound`; absent bounds collapse to the nominal probability, preserving 0.7 behavior. The robust distribution is solved exactly for the supplied box-simplex set.
+
+An optional system-level service chance constraint requires both `minimum_system_fulfilment_rate` and `chance_constraint_epsilon`. It uses binary state failure indicators and the conservative bound `sum(upper_probability_bound[state] for failed states) <= epsilon`. This is a sufficient robust guarantee, not the exact worst-case failure probability, and can be stricter. The chance constraint applies to aggregate scenario demand, in addition to any cohort-specific hard minimum fulfilment floors.
+
+`compare_nominal_and_robust_sourcing` compares (1) a deterministic reference-state purchase policy selected on the highest-probability joint state (or a user-selected state), then evaluated over the full state set with fixed purchases; (2) a nominal stochastic policy with probabilities fixed at their nominal values; and (3) the interval-distributionally robust policy. The deterministic reference is not an expected-value/mean-state approximation.
+
+Probability bounds are analyst-specified ambiguity bounds, not automatically estimated confidence intervals. Scenario construction, joint dependence, and calibration must be documented. CVaR remains nominal-probability CVaR in 0.8. See `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md` and the Persian handoff in `docs/MEPO_0.8_TEAM_DATA_HANDOFF_FA.md`.

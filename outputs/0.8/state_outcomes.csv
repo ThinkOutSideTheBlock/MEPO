@@ -1,0 +1,4 @@
+state_id,probability,probability_lower_bound,probability_upper_bound,worst_case_probability,scenario_npv_toman,demand_units,fulfilled_units,unmet_units,fulfilled_owned_units,fulfilled_third_party_units,system_fulfilment_rate,meets_system_service_target
+optimistic_supply,0.25,0.15,0.35,0.15,8789901.582223125,20,12,8,4,8,0.6,True
+base_supply,0.5,0.4,0.6,0.5000000000000001,6102970.472302201,16,9,7,4,5,0.5625,True
+constrained_supply,0.25,0.15,0.35,0.35,3644935.486174129,16,4,12,4,0,0.25,False

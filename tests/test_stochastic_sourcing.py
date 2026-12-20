@@ -8,7 +8,9 @@ from mepo.economics.portfolio import solve_asset_portfolio
 from mepo.economics.stochastic_sourcing import (
     IntegratedSourcingScenario,
     solve_integrated_sourcing,
+    compare_nominal_and_robust_sourcing,
     _weighted_cvar_shortfall,
+    _worst_case_probability_distribution,
 )
 
 
@@ -272,6 +274,7 @@ def test_csv_scenario_assembler_combines_joint_states_and_capacity(tmp_path):
         "data_provenance": "synthetic", "data_provenance_note": "CSV assembly test.",
         "risk_aversion_weight": 0.0, "shortfall_target_npv_toman": 0,
         "cvar_confidence_level": 0.95, "scenario_probability_rule": "equal weights",
+        "minimum_system_fulfilment_rate": 1.0, "chance_constraint_epsilon": 0.0,
     }
     metadata_path = tmp_path / "metadata.json"
     metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
@@ -290,8 +293,13 @@ def test_csv_scenario_assembler_combines_joint_states_and_capacity(tmp_path):
         {"segment_id": "seg-a", "day_index": 1, "maintenance_unavailable_owned_units": 0},
         {"segment_id": "seg-a", "day_index": 2, "maintenance_unavailable_owned_units": 0},
     ])
-    states_path = write_csv("states.csv", ["state_id", "probability", "state_description", "scenario_generation_method"], [
-        {"state_id": "state-a", "probability": 1.0, "state_description": "single state", "scenario_generation_method": "fixed"},
+    states_path = write_csv("states.csv", [
+        "state_id", "probability", "probability_lower_bound", "probability_upper_bound",
+        "state_description", "scenario_generation_method",
+    ], [
+        {"state_id": "state-a", "probability": 1.0,
+         "probability_lower_bound": 1.0, "probability_upper_bound": 1.0,
+         "state_description": "single state", "scenario_generation_method": "fixed"},
     ])
     capacity_path = write_csv("capacity.csv", ["state_id", "segment_id", "day_index", "available_units"], [
         {"state_id": "state-a", "segment_id": "seg-a", "day_index": 1, "available_units": 1},
@@ -313,6 +321,10 @@ def test_csv_scenario_assembler_combines_joint_states_and_capacity(tmp_path):
     payload = assemble(metadata_path, segments_path, maintenance_path, states_path, capacity_path, demand_path)
     model = IntegratedSourcingScenario.model_validate(payload)
     assert model.uncertainty_states[0].third_party_capacity[0].available_units_by_day == [1, 1]
+    assert model.uncertainty_states[0].probability_lower_bound == pytest.approx(1.0)
+    assert model.uncertainty_states[0].probability_upper_bound == pytest.approx(1.0)
+    assert model.minimum_system_fulfilment_rate == pytest.approx(1.0)
+    assert model.chance_constraint_epsilon == pytest.approx(0.0)
     assert "single state" in model.data_provenance_note
     assembled_plan = solve_integrated_sourcing(model)
     assert assembled_plan.status == "optimal"
@@ -322,3 +334,163 @@ def test_csv_scenario_assembler_combines_joint_states_and_capacity(tmp_path):
     metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
     with pytest.raises(ValueError, match="not Boolean"):
         assemble(metadata_path, segments_path, maintenance_path, states_path, capacity_path, demand_path)
+
+
+
+def test_interval_simplex_worst_case_distribution_moves_mass_to_lowest_npv():
+    q = _worst_case_probability_distribution(
+        [200.0, 50.0, 100.0],
+        [0.2, 0.2, 0.2],
+        [0.5, 0.5, 0.5],
+    )
+    assert q == pytest.approx([0.2, 0.5, 0.3])
+    assert sum(q) == pytest.approx(1.0)
+
+
+def test_robust_solver_reports_worst_case_expected_npv_and_probability_shift():
+    payload = tiny_stochastic_scenario()
+    for state in payload["uncertainty_states"]:
+        state["probability_lower_bound"] = 0.4
+        state["probability_upper_bound"] = 0.6
+    plan = solve_integrated_sourcing(payload)
+    assert plan.status == "optimal"
+    assert plan.expected_npv_toman == pytest.approx(125.0)
+    assert plan.robust_expected_npv_toman == pytest.approx(110.0)
+    assert plan.risk_adjusted_objective_toman == pytest.approx(110.0)
+    by_state = {row.state_id: row for row in plan.state_outcomes}
+    assert by_state["high-owned-demand"].worst_case_probability == pytest.approx(0.4)
+    assert by_state["third-party-demand"].worst_case_probability == pytest.approx(0.6)
+
+
+def test_probability_interval_validation_requires_feasible_box_simplex():
+    payload = tiny_stochastic_scenario()
+    payload["uncertainty_states"][0]["probability_lower_bound"] = 0.3
+    with pytest.raises(ValidationError, match="supplied together"):
+        IntegratedSourcingScenario.model_validate(payload)
+
+    payload = tiny_stochastic_scenario()
+    payload["uncertainty_states"][0]["probability_lower_bound"] = 0.6
+    payload["uncertainty_states"][0]["probability_upper_bound"] = 0.5
+    with pytest.raises(ValidationError, match="lower bound cannot exceed upper bound"):
+        IntegratedSourcingScenario.model_validate(payload)
+
+
+def test_robust_chance_constraint_accepts_failure_within_probability_bound():
+    payload = tiny_stochastic_scenario()
+    payload["segments"][0]["max_new_purchase_units"] = 0
+    payload["segments"][0]["initial_owned_units"] = 0
+    payload["minimum_system_fulfilment_rate"] = 1.0
+    payload["chance_constraint_epsilon"] = 0.10
+    high, low = payload["uncertainty_states"]
+    high["probability"] = 0.9
+    high["probability_lower_bound"] = 0.9
+    high["probability_upper_bound"] = 0.9
+    # The 90% state is fulfilled; the 10% state is a service failure.
+    high["demand_cohorts"][0]["channel"] = "third_party_listing"
+    high["third_party_capacity"][0]["available_units_by_day"] = [1, 1, 1]
+    low["demand_cohorts"][0]["channel"] = "third_party_listing"
+    low["third_party_capacity"][0]["available_units_by_day"] = [0, 0, 0]
+    high["probability"] = 0.9
+    high["probability_lower_bound"] = 0.9
+    high["probability_upper_bound"] = 0.9
+    low["probability"] = 0.1
+    low["probability_lower_bound"] = 0.1
+    low["probability_upper_bound"] = 0.1
+    plan = solve_integrated_sourcing(payload)
+    assert plan.status == "optimal"
+    assert plan.nominal_service_violation_probability == pytest.approx(0.1)
+    assert plan.conservative_service_violation_probability_bound == pytest.approx(0.1)
+    assert plan.conservative_service_violation_probability_bound <= 0.1 + 1e-9
+
+
+def test_robust_chance_constraint_rejects_probability_bound_above_epsilon():
+    payload = tiny_stochastic_scenario()
+    payload["segments"][0]["max_new_purchase_units"] = 0
+    payload["minimum_system_fulfilment_rate"] = 1.0
+    payload["chance_constraint_epsilon"] = 0.10
+    first, second = payload["uncertainty_states"]
+    first["probability"] = 0.9
+    first["probability_lower_bound"] = 0.8
+    first["probability_upper_bound"] = 0.9
+    first["demand_cohorts"][0]["channel"] = "third_party_listing"
+    first["third_party_capacity"][0]["available_units_by_day"] = [1, 1, 1]
+    second["probability"] = 0.1
+    second["probability_lower_bound"] = 0.1
+    second["probability_upper_bound"] = 0.2
+    second["demand_cohorts"][0]["channel"] = "third_party_listing"
+    second["third_party_capacity"][0]["available_units_by_day"] = [0, 0, 0]
+    plan = solve_integrated_sourcing(payload)
+    assert plan.status == "infeasible"
+    assert plan.expected_npv_toman is None
+
+
+def test_chance_constraint_requires_both_target_and_epsilon():
+    payload = tiny_stochastic_scenario()
+    payload["minimum_system_fulfilment_rate"] = 0.8
+    with pytest.raises(ValidationError, match="must be supplied together"):
+        IntegratedSourcingScenario.model_validate(payload)
+
+
+
+def test_nominal_versus_robust_comparison_fixes_nominal_state_probabilities():
+    payload = tiny_stochastic_scenario()
+    for state in payload["uncertainty_states"]:
+        state["probability_lower_bound"] = 0.4
+        state["probability_upper_bound"] = 0.6
+    result = compare_nominal_and_robust_sourcing(payload)
+    nominal = result["nominal_plan"]
+    robust = result["robust_plan"]
+    assert nominal["robust_expected_npv_toman"] == pytest.approx(nominal["expected_npv_toman"])
+    assert robust["robust_expected_npv_toman"] < robust["expected_npv_toman"]
+    assert robust["state_outcomes"][1]["worst_case_probability"] == pytest.approx(0.6)
+    assert result["comparison_type"] == (
+        "deterministic_reference_state_vs_nominal_stochastic_vs_interval_distributionally_robust"
+    )
+    assert result["deterministic_reference_full_state_evaluation"]["status"] == "optimal"
+
+
+
+def test_robust_integer_solution_matches_independent_purchase_enumeration():
+    payload = tiny_stochastic_scenario()
+    payload["capital_budget_toman"] = 200.0
+    payload["segments"][0]["max_new_purchase_units"] = 2
+    payload["segments"][0]["acquisition_cost_per_unit_toman"] = 70.0
+    payload["uncertainty_states"][0]["demand_cohorts"][0]["demand_units"] = 2
+    payload["uncertainty_states"][1]["demand_cohorts"][0]["demand_units"] = 1
+    for state in payload["uncertainty_states"]:
+        state["probability_lower_bound"] = 0.4
+        state["probability_upper_bound"] = 0.6
+
+    best = None
+    for buy in range(3):
+        if buy * 70 > 200:
+            continue
+        high_npv = 300 * min(2, buy) - 70 * buy
+        low_npv = 150 - 70 * buy
+        # The worst admissible probability places as much mass as allowed on
+        # whichever of these two scenario NPVs is lower.
+        q_high = 0.6 if high_npv < low_npv else 0.4
+        robust_value = q_high * high_npv + (1.0 - q_high) * low_npv
+        if best is None or robust_value > best[0]:
+            best = (robust_value, buy)
+
+    plan = solve_integrated_sourcing(payload)
+    assert plan.status == "optimal"
+    assert plan.robust_expected_npv_toman == pytest.approx(best[0])
+    assert plan.segment_decisions[0].recommended_new_purchase_units == best[1] == 2
+
+
+
+def test_fixed_purchase_evaluation_locks_first_stage_and_checks_bounds():
+    payload = tiny_stochastic_scenario()
+    plan = solve_integrated_sourcing(payload, fixed_purchase_quantities={"seg-a": 0})
+    assert plan.status == "optimal"
+    assert plan.segment_decisions[0].recommended_new_purchase_units == 0
+    assert plan.baseline_expected_npv_toman == pytest.approx(75.0)
+
+    with pytest.raises(ValueError, match="cover every segment"):
+        solve_integrated_sourcing(payload, fixed_purchase_quantities={})
+    with pytest.raises(ValueError, match="shared capital budget"):
+        solve_integrated_sourcing(payload, fixed_purchase_quantities={"seg-a": 2})
+    with pytest.raises(ValueError, match="non-negative integer"):
+        solve_integrated_sourcing(payload, fixed_purchase_quantities={"seg-a": True})
