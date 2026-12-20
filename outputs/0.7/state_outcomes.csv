@@ -1,0 +1,4 @@
+state_id,probability,scenario_npv_toman,demand_units,fulfilled_units,unmet_units,fulfilled_owned_units,fulfilled_third_party_units
+optimistic_supply,0.25,8789901.582223125,20,12,8,4,8
+base_supply,0.5,6102970.472302201,16,9,7,4,5
+constrained_supply,0.25,3644935.486174129,16,4,12,4,0

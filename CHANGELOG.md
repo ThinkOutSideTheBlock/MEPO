@@ -42,3 +42,15 @@
 - Added a supplier-offer CSV template, 4 JSON Schemas, Persian/English handoff documentation, reusable real-data CLI, deterministic 1,200-row synthetic fixture and 9 new tests.
 - Updated estimation package/repository version to 0.6.0.
 - Synthetic supplier rates remain software-validation outputs, not marketplace evidence; causal commission/incentive response and owner-clustered inference remain out of scope.
+
+
+## 0.7.0 — Integrated Scenario-Based Sourcing and Owned-Fleet Optimization
+
+- Added a two-stage stochastic MILP with common first-stage owned-fleet purchases and scenario-specific integer fulfilment recourse.
+- Added joint demand / third-party net-capacity uncertainty states with explicit probabilities, cross-segment/day capacities, and strict coverage validation.
+- Preserved listing-based choice: each demand cohort remains in its selected owned or third-party channel; no substitution is permitted.
+- Added expected NPV, weighted CVaR of NPV shortfall, risk-adjusted objective, no-purchase baseline, state outcomes, cohort allocations, and scenario/day capacity balances.
+- Added deterministic synthetic 21-day, three-state demonstration, 8 JSON Schemas, 5 input templates, Persian team handoff, mathematical specification, acceptance criteria, and schema export script.
+- Added independent enumeration, deterministic one-state equivalence, CVaR-risk, infeasibility, non-substitution, schema, and adversarial input tests.
+- Scenario probabilities and joint-state dependence remain analyst-supplied; no automatic probabilistic calibration from 0.4–0.6 is claimed.
+- Synthetic demonstration figures are software-validation outputs only, not market estimates or purchase recommendations.

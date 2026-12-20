@@ -1,0 +1,24 @@
+{
+  "additionalProperties": false,
+  "description": "Third-party net capacity available by segment and day in one state.",
+  "properties": {
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "available_units_by_day": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Available Units By Day",
+      "type": "array"
+    }
+  },
+  "required": [
+    "segment_id",
+    "available_units_by_day"
+  ],
+  "title": "ThirdPartyCapacityScenario",
+  "type": "object"
+}

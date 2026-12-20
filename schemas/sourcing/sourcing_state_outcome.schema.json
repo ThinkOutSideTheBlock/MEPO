@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "state_id": {
+      "title": "State Id",
+      "type": "string"
+    },
+    "probability": {
+      "gt": 0,
+      "title": "Probability",
+      "type": "number"
+    },
+    "scenario_npv_toman": {
+      "title": "Scenario Npv Toman",
+      "type": "number"
+    },
+    "demand_units": {
+      "minimum": 0,
+      "title": "Demand Units",
+      "type": "integer"
+    },
+    "fulfilled_units": {
+      "minimum": 0,
+      "title": "Fulfilled Units",
+      "type": "integer"
+    },
+    "unmet_units": {
+      "minimum": 0,
+      "title": "Unmet Units",
+      "type": "integer"
+    },
+    "fulfilled_owned_units": {
+      "minimum": 0,
+      "title": "Fulfilled Owned Units",
+      "type": "integer"
+    },
+    "fulfilled_third_party_units": {
+      "minimum": 0,
+      "title": "Fulfilled Third Party Units",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "state_id",
+    "probability",
+    "scenario_npv_toman",
+    "demand_units",
+    "fulfilled_units",
+    "unmet_units",
+    "fulfilled_owned_units",
+    "fulfilled_third_party_units"
+  ],
+  "title": "SourcingStateOutcome",
+  "type": "object"
+}

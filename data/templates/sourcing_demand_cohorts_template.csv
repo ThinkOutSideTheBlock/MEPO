@@ -1,0 +1,2 @@
+state_id,cohort_id,segment_id,channel,demand_units,start_day,return_day_exclusive,asset_release_day_exclusive,rental_amount_per_unit_toman,delivery_fee_collected_per_unit_toman,logistics_cost_per_unit_toman,platform_service_cost_per_unit_toman,expected_risk_cost_per_unit_toman,minimum_fulfilment_rate
+high_supply,BIL-OWN-001,bilirubin_central,owned_listing,1,1,4,5,,,,,,0.0

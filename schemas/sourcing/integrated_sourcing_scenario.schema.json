@@ -1,0 +1,348 @@
+{
+  "$defs": {
+    "PortfolioDemandCohort": {
+      "additionalProperties": false,
+      "description": "A forecast demand cohort for a pre-selected listing channel.\n\nrental_amount_per_unit_toman is the full rental amount for one completed\nrental. For owned listings it is the platform's rate-card quote; for 3P\nlistings it is the supplier's posted asking price. The model never changes\na supplier's asking price.",
+      "properties": {
+        "cohort_id": {
+          "minLength": 1,
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "demand_units": {
+          "exclusiveMinimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "start_day": {
+          "minimum": 1,
+          "title": "Start Day",
+          "type": "integer"
+        },
+        "return_day_exclusive": {
+          "minimum": 2,
+          "title": "Return Day Exclusive",
+          "type": "integer"
+        },
+        "asset_release_day_exclusive": {
+          "minimum": 2,
+          "title": "Asset Release Day Exclusive",
+          "type": "integer"
+        },
+        "rental_amount_per_unit_toman": {
+          "ge": 0,
+          "title": "Rental Amount Per Unit Toman",
+          "type": "number"
+        },
+        "delivery_fee_collected_per_unit_toman": {
+          "ge": 0,
+          "title": "Delivery Fee Collected Per Unit Toman",
+          "type": "number"
+        },
+        "logistics_cost_per_unit_toman": {
+          "ge": 0,
+          "title": "Logistics Cost Per Unit Toman",
+          "type": "number"
+        },
+        "platform_service_cost_per_unit_toman": {
+          "ge": 0,
+          "title": "Platform Service Cost Per Unit Toman",
+          "type": "number"
+        },
+        "expected_risk_cost_per_unit_toman": {
+          "ge": 0,
+          "title": "Expected Risk Cost Per Unit Toman",
+          "type": "number"
+        },
+        "minimum_fulfilment_rate": {
+          "default": 0.0,
+          "ge": 0,
+          "le": 1,
+          "title": "Minimum Fulfilment Rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cohort_id",
+        "segment_id",
+        "channel",
+        "demand_units",
+        "start_day",
+        "return_day_exclusive",
+        "asset_release_day_exclusive",
+        "rental_amount_per_unit_toman",
+        "delivery_fee_collected_per_unit_toman",
+        "logistics_cost_per_unit_toman",
+        "platform_service_cost_per_unit_toman",
+        "expected_risk_cost_per_unit_toman"
+      ],
+      "title": "PortfolioDemandCohort",
+      "type": "object"
+    },
+    "SourcingSegment": {
+      "additionalProperties": false,
+      "description": "One homogeneous equipment-category/location pool.",
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "initial_owned_units": {
+          "minimum": 0,
+          "title": "Initial Owned Units",
+          "type": "integer"
+        },
+        "max_new_purchase_units": {
+          "minimum": 0,
+          "title": "Max New Purchase Units",
+          "type": "integer"
+        },
+        "acquisition_cost_per_unit_toman": {
+          "ge": 0,
+          "title": "Acquisition Cost Per Unit Toman",
+          "type": "number"
+        },
+        "purchase_lead_days": {
+          "minimum": 0,
+          "title": "Purchase Lead Days",
+          "type": "integer"
+        },
+        "useful_life_days": {
+          "exclusiveMinimum": 0,
+          "title": "Useful Life Days",
+          "type": "integer"
+        },
+        "terminal_residual_value_per_new_unit_toman": {
+          "ge": 0,
+          "title": "Terminal Residual Value Per New Unit Toman",
+          "type": "number"
+        },
+        "fixed_owned_cost_per_unit_per_day_toman": {
+          "ge": 0,
+          "title": "Fixed Owned Cost Per Unit Per Day Toman",
+          "type": "number"
+        },
+        "maintenance_unavailable_owned_units_by_day": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Maintenance Unavailable Owned Units By Day",
+          "type": "array"
+        },
+        "commission_rate": {
+          "ge": 0,
+          "le": 1,
+          "title": "Commission Rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "equipment_category",
+        "location_id",
+        "initial_owned_units",
+        "max_new_purchase_units",
+        "acquisition_cost_per_unit_toman",
+        "purchase_lead_days",
+        "useful_life_days",
+        "terminal_residual_value_per_new_unit_toman",
+        "fixed_owned_cost_per_unit_per_day_toman",
+        "maintenance_unavailable_owned_units_by_day",
+        "commission_rate"
+      ],
+      "title": "SourcingSegment",
+      "type": "object"
+    },
+    "SourcingUncertaintyState": {
+      "additionalProperties": false,
+      "description": "One joint demand-and-supplier-capacity scenario.",
+      "properties": {
+        "state_id": {
+          "minLength": 1,
+          "title": "State Id",
+          "type": "string"
+        },
+        "probability": {
+          "gt": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "third_party_capacity": {
+          "items": {
+            "$ref": "#/$defs/ThirdPartyCapacityScenario"
+          },
+          "title": "Third Party Capacity",
+          "type": "array"
+        },
+        "demand_cohorts": {
+          "items": {
+            "$ref": "#/$defs/PortfolioDemandCohort"
+          },
+          "title": "Demand Cohorts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state_id",
+        "probability",
+        "third_party_capacity",
+        "demand_cohorts"
+      ],
+      "title": "SourcingUncertaintyState",
+      "type": "object"
+    },
+    "ThirdPartyCapacityScenario": {
+      "additionalProperties": false,
+      "description": "Third-party net capacity available by segment and day in one state.",
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "available_units_by_day": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Available Units By Day",
+          "type": "array"
+        }
+      },
+      "required": [
+        "segment_id",
+        "available_units_by_day"
+      ],
+      "title": "ThirdPartyCapacityScenario",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Canonical input for two-stage stochastic asset and supplier sourcing.",
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "currency": {
+      "const": "TOMAN",
+      "default": "TOMAN",
+      "title": "Currency",
+      "type": "string"
+    },
+    "horizon_days": {
+      "exclusiveMinimum": 0,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "annual_discount_rate": {
+      "ge": 0,
+      "le": 1,
+      "title": "Annual Discount Rate",
+      "type": "number"
+    },
+    "capital_budget_toman": {
+      "ge": 0,
+      "title": "Capital Budget Toman",
+      "type": "number"
+    },
+    "payment_processor_fee_rate": {
+      "ge": 0,
+      "le": 1,
+      "title": "Payment Processor Fee Rate",
+      "type": "number"
+    },
+    "delivery_fee_treatment": {
+      "default": "gross_principal",
+      "enum": [
+        "gross_principal",
+        "net_pass_through"
+      ],
+      "title": "Delivery Fee Treatment",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "risk_aversion_weight": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Risk Aversion Weight",
+      "type": "number"
+    },
+    "shortfall_target_npv_toman": {
+      "default": 0.0,
+      "title": "Shortfall Target Npv Toman",
+      "type": "number"
+    },
+    "cvar_confidence_level": {
+      "default": 0.95,
+      "ge": 0,
+      "le": 1,
+      "title": "Cvar Confidence Level",
+      "type": "number"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/SourcingSegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "uncertainty_states": {
+      "items": {
+        "$ref": "#/$defs/SourcingUncertaintyState"
+      },
+      "title": "Uncertainty States",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "horizon_days",
+    "annual_discount_rate",
+    "capital_budget_toman",
+    "payment_processor_fee_rate",
+    "data_provenance",
+    "data_provenance_note",
+    "segments",
+    "uncertainty_states"
+  ],
+  "title": "IntegratedSourcingScenario",
+  "type": "object"
+}

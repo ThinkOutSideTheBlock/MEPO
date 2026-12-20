@@ -1,0 +1,16 @@
+{
+  "scenario_id": "replace_with_unique_run_scenario_id",
+  "currency": "TOMAN",
+  "horizon_days": 30,
+  "annual_discount_rate": 0.30,
+  "capital_budget_toman": 0,
+  "payment_processor_fee_rate": 0.008,
+  "delivery_fee_treatment": "gross_principal",
+  "data_provenance": "observed",
+  "data_provenance_note": "Describe raw sources, transformations, and calibration evidence.",
+  "risk_aversion_weight": 0.0,
+  "shortfall_target_npv_toman": 0.0,
+  "cvar_confidence_level": 0.95,
+  "scenario_probability_rule": "Document how joint scenario probabilities were estimated and normalized.",
+  "recourse_timing": "Demand and net supplier capacity are observed before fulfillment quantities are selected."
+}

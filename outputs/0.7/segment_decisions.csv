@@ -1,0 +1,3 @@
+segment_id,initial_owned_units,recommended_new_purchase_units,capex_toman,expected_owned_fulfilled_units,expected_third_party_fulfilled_units,expected_unmet_units
+bilirubin_central,1,1,8000000.0,4.0,3.5,3.25
+hospital_bed_central,0,0,0.0,0.0,1.0,5.25

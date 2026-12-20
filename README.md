@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current baseline:** 0.6.0.
+**Current baseline:** 0.7.0 (feature branch; not merged).
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -17,11 +17,11 @@ MEPO helps a medical-equipment rental business decide **what equipment to own, h
 
 ## What the current model solves
 
-Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners.
+Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty.
 
 Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, the portfolio model chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
 
-This is conditional on supplied inputs. The portfolio model still does **not** infer how buying more owned equipment changes the channel mix or how commission changes alter owner participation. The 0.5 choice model estimates observational preference associations; it is not causal price elasticity and does not correct for endogenous prices, selective exposure, or ranking policy. The 0.6 supplier model reports descriptive rates only for offers actually sent; it is not a causal commission-response model and does not generalize to uncontacted owners.
+This is conditional on supplied inputs. The deterministic portfolio model still does **not** infer how buying more owned equipment changes the channel mix or how commission changes alter owner participation. The 0.7 scenario optimizer requires analyst-prepared joint demand/supply states and does not estimate their probabilities from raw history. The 0.5 choice model estimates observational preference associations; it is not causal price elasticity and does not correct for endogenous prices, selective exposure, or ranking policy. The 0.6 supplier model reports descriptive rates only for offers actually sent; it is not a causal commission-response model and does not generalize to uncontacted owners.
 
 ## What the completed framework is intended to solve
 
@@ -54,7 +54,7 @@ The long-run objective is to maximize the platform's risk-adjusted economic valu
 - `reports/` — audit and decision reports.
 - `outputs/` — reproducible example outputs.
 
-Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, and `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`.
+Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, and `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`.
 
 ## Reproduce the current baseline
 
@@ -67,6 +67,11 @@ python -m examples.estimation.generate_synthetic_estimation_data
 python -m examples.estimation.run_synthetic_estimators
 python -m examples.estimation.run_synthetic_choice_estimator
 python -m examples.estimation.run_synthetic_supplier_estimator
+python -m examples.portfolio.build_toy_stochastic_sourcing_scenario
+python -m examples.portfolio.run_toy_stochastic_sourcing
+python -m examples.portfolio.assemble_sourcing_scenario --help
+python -m examples.portfolio.run_integrated_sourcing --help
+python -m scripts.export_sourcing_schemas
 # After the team prepares a de-identified P0 batch:
 python -m examples.estimation.validate_real_data --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json
 python -m examples.estimation.run_real_data_estimators --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json --output-dir /path/to/estimation-results
@@ -82,3 +87,10 @@ The estimation layer reports descriptive demand rates, Kaplan-Meier rental-durat
 ## Evidence and decision-readiness warning
 
 All published toy portfolio numbers are synthetic. Solver optimality only certifies the implemented deterministic model under its supplied data and stated formulation. It does not certify forecast quality, customer response, supplier response, accounting policy, medical suitability, or actual profitability. Before recommending real asset purchases or changing supplier policy, use reconciled real data and the collection specifications in `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md` and `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`.
+
+
+## MEPO 0.7 — Integrated stochastic sourcing
+
+`mepo.economics.stochastic_sourcing.solve_integrated_sourcing` chooses one owned-equipment purchase plan before uncertainty is revealed and scenario-specific fulfilment quantities after each joint demand/supplier-capacity state is observed. It maximizes expected NPV less a configurable CVaR penalty on shortfall against a target NPV. Customer-selected listing channels remain fixed; owner asking prices are not changed; 3P capacity is an exogenous net envelope within each state.
+
+The scenario probabilities and joint-state construction are analyst inputs. CSV templates can be assembled into the canonical JSON input with `examples.portfolio.assemble_sourcing_scenario`; prepared inputs can be solved with `examples.portfolio.run_integrated_sourcing`. MEPO does not automatically infer joint dependence from 0.4 demand, 0.5 choice and 0.6 supplier reports. The perfect-information recourse assumption, aggregate supplier capacity, CVaR target/weight and other limitations are documented in `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, and `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`. Prepared-model input templates are under `data/templates/sourcing_*`; they are not raw-event collection forms. The business team should continue collecting the raw P0 tables, actual listing exposures and actual supplier offer events.

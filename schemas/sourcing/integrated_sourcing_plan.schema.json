@@ -1,0 +1,554 @@
+{
+  "$defs": {
+    "ModelRunMetadata": {
+      "additionalProperties": true,
+      "properties": {
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.2.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "optimality_scope": {
+          "minLength": 1,
+          "title": "Optimality Scope",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "input_contract_version": {
+          "default": "0.2.0",
+          "title": "Input Contract Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "config_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "solver_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Name"
+        },
+        "solver_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Version"
+        },
+        "termination_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Termination Status"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Gap"
+        },
+        "time_limit_seconds": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Limit Seconds"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Random Seed"
+        }
+      },
+      "required": [
+        "model_name",
+        "optimality_scope",
+        "input_hash",
+        "config_hash"
+      ],
+      "title": "ModelRunMetadata",
+      "type": "object"
+    },
+    "SourcingCohortAllocation": {
+      "additionalProperties": false,
+      "properties": {
+        "state_id": {
+          "title": "State Id",
+          "type": "string"
+        },
+        "probability": {
+          "gt": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "cohort_id": {
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "demand_units": {
+          "exclusiveMinimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "fulfilled_units": {
+          "minimum": 0,
+          "title": "Fulfilled Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "contribution_per_unit_toman": {
+          "title": "Contribution Per Unit Toman",
+          "type": "number"
+        },
+        "discounted_contribution_toman": {
+          "title": "Discounted Contribution Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "state_id",
+        "probability",
+        "cohort_id",
+        "segment_id",
+        "channel",
+        "demand_units",
+        "fulfilled_units",
+        "unmet_units",
+        "contribution_per_unit_toman",
+        "discounted_contribution_toman"
+      ],
+      "title": "SourcingCohortAllocation",
+      "type": "object"
+    },
+    "SourcingDayBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "state_id": {
+          "title": "State Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "day": {
+          "title": "Day",
+          "type": "integer"
+        },
+        "owned_fleet_units": {
+          "minimum": 0,
+          "title": "Owned Fleet Units",
+          "type": "integer"
+        },
+        "maintenance_unavailable_units": {
+          "minimum": 0,
+          "title": "Maintenance Unavailable Units",
+          "type": "integer"
+        },
+        "usable_owned_capacity": {
+          "minimum": 0,
+          "title": "Usable Owned Capacity",
+          "type": "integer"
+        },
+        "active_owned_rentals": {
+          "minimum": 0,
+          "title": "Active Owned Rentals",
+          "type": "integer"
+        },
+        "third_party_capacity": {
+          "minimum": 0,
+          "title": "Third Party Capacity",
+          "type": "integer"
+        },
+        "active_third_party_rentals": {
+          "minimum": 0,
+          "title": "Active Third Party Rentals",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state_id",
+        "segment_id",
+        "day",
+        "owned_fleet_units",
+        "maintenance_unavailable_units",
+        "usable_owned_capacity",
+        "active_owned_rentals",
+        "third_party_capacity",
+        "active_third_party_rentals"
+      ],
+      "title": "SourcingDayBalance",
+      "type": "object"
+    },
+    "SourcingSegmentDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "initial_owned_units": {
+          "minimum": 0,
+          "title": "Initial Owned Units",
+          "type": "integer"
+        },
+        "recommended_new_purchase_units": {
+          "minimum": 0,
+          "title": "Recommended New Purchase Units",
+          "type": "integer"
+        },
+        "capex_toman": {
+          "ge": 0,
+          "title": "Capex Toman",
+          "type": "number"
+        },
+        "expected_owned_fulfilled_units": {
+          "ge": 0,
+          "title": "Expected Owned Fulfilled Units",
+          "type": "number"
+        },
+        "expected_third_party_fulfilled_units": {
+          "ge": 0,
+          "title": "Expected Third Party Fulfilled Units",
+          "type": "number"
+        },
+        "expected_unmet_units": {
+          "ge": 0,
+          "title": "Expected Unmet Units",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "initial_owned_units",
+        "recommended_new_purchase_units",
+        "capex_toman",
+        "expected_owned_fulfilled_units",
+        "expected_third_party_fulfilled_units",
+        "expected_unmet_units"
+      ],
+      "title": "SourcingSegmentDecision",
+      "type": "object"
+    },
+    "SourcingStateOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "state_id": {
+          "title": "State Id",
+          "type": "string"
+        },
+        "probability": {
+          "gt": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "scenario_npv_toman": {
+          "title": "Scenario Npv Toman",
+          "type": "number"
+        },
+        "demand_units": {
+          "minimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "fulfilled_units": {
+          "minimum": 0,
+          "title": "Fulfilled Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "fulfilled_owned_units": {
+          "minimum": 0,
+          "title": "Fulfilled Owned Units",
+          "type": "integer"
+        },
+        "fulfilled_third_party_units": {
+          "minimum": 0,
+          "title": "Fulfilled Third Party Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state_id",
+        "probability",
+        "scenario_npv_toman",
+        "demand_units",
+        "fulfilled_units",
+        "unmet_units",
+        "fulfilled_owned_units",
+        "fulfilled_third_party_units"
+      ],
+      "title": "SourcingStateOutcome",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "infeasible",
+        "time_limit_no_incumbent",
+        "solver_error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "objective_unit": {
+      "const": "risk_adjusted_expected_npv_toman",
+      "default": "risk_adjusted_expected_npv_toman",
+      "title": "Objective Unit",
+      "type": "string"
+    },
+    "risk_adjusted_objective_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Risk Adjusted Objective Toman"
+    },
+    "expected_npv_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Npv Toman"
+    },
+    "cvar_shortfall_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cvar Shortfall Toman"
+    },
+    "risk_aversion_weight": {
+      "ge": 0,
+      "title": "Risk Aversion Weight",
+      "type": "number"
+    },
+    "shortfall_target_npv_toman": {
+      "title": "Shortfall Target Npv Toman",
+      "type": "number"
+    },
+    "cvar_confidence_level": {
+      "ge": 0,
+      "le": 1,
+      "title": "Cvar Confidence Level",
+      "type": "number"
+    },
+    "solver_gap": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Solver Gap"
+    },
+    "baseline_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baseline Status"
+    },
+    "baseline_expected_npv_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baseline Expected Npv Toman"
+    },
+    "incremental_expected_npv_from_purchases_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Incremental Expected Npv From Purchases Toman"
+    },
+    "segment_decisions": {
+      "items": {
+        "$ref": "#/$defs/SourcingSegmentDecision"
+      },
+      "title": "Segment Decisions",
+      "type": "array"
+    },
+    "state_outcomes": {
+      "items": {
+        "$ref": "#/$defs/SourcingStateOutcome"
+      },
+      "title": "State Outcomes",
+      "type": "array"
+    },
+    "cohort_allocations": {
+      "items": {
+        "$ref": "#/$defs/SourcingCohortAllocation"
+      },
+      "title": "Cohort Allocations",
+      "type": "array"
+    },
+    "day_balances": {
+      "items": {
+        "$ref": "#/$defs/SourcingDayBalance"
+      },
+      "title": "Day Balances",
+      "type": "array"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "run_metadata": {
+      "$ref": "#/$defs/ModelRunMetadata"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "risk_adjusted_objective_toman",
+    "expected_npv_toman",
+    "cvar_shortfall_toman",
+    "risk_aversion_weight",
+    "shortfall_target_npv_toman",
+    "cvar_confidence_level",
+    "solver_gap",
+    "baseline_status",
+    "baseline_expected_npv_toman",
+    "incremental_expected_npv_from_purchases_toman",
+    "segment_decisions",
+    "state_outcomes",
+    "cohort_allocations",
+    "day_balances",
+    "data_provenance",
+    "data_provenance_note",
+    "run_metadata"
+  ],
+  "title": "IntegratedSourcingPlan",
+  "type": "object"
+}

@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "state_id": {
+      "title": "State Id",
+      "type": "string"
+    },
+    "probability": {
+      "gt": 0,
+      "title": "Probability",
+      "type": "number"
+    },
+    "cohort_id": {
+      "title": "Cohort Id",
+      "type": "string"
+    },
+    "segment_id": {
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "demand_units": {
+      "exclusiveMinimum": 0,
+      "title": "Demand Units",
+      "type": "integer"
+    },
+    "fulfilled_units": {
+      "minimum": 0,
+      "title": "Fulfilled Units",
+      "type": "integer"
+    },
+    "unmet_units": {
+      "minimum": 0,
+      "title": "Unmet Units",
+      "type": "integer"
+    },
+    "contribution_per_unit_toman": {
+      "title": "Contribution Per Unit Toman",
+      "type": "number"
+    },
+    "discounted_contribution_toman": {
+      "title": "Discounted Contribution Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "state_id",
+    "probability",
+    "cohort_id",
+    "segment_id",
+    "channel",
+    "demand_units",
+    "fulfilled_units",
+    "unmet_units",
+    "contribution_per_unit_toman",
+    "discounted_contribution_toman"
+  ],
+  "title": "SourcingCohortAllocation",
+  "type": "object"
+}

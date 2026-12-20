@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "state_id": {
+      "title": "State Id",
+      "type": "string"
+    },
+    "segment_id": {
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "day": {
+      "title": "Day",
+      "type": "integer"
+    },
+    "owned_fleet_units": {
+      "minimum": 0,
+      "title": "Owned Fleet Units",
+      "type": "integer"
+    },
+    "maintenance_unavailable_units": {
+      "minimum": 0,
+      "title": "Maintenance Unavailable Units",
+      "type": "integer"
+    },
+    "usable_owned_capacity": {
+      "minimum": 0,
+      "title": "Usable Owned Capacity",
+      "type": "integer"
+    },
+    "active_owned_rentals": {
+      "minimum": 0,
+      "title": "Active Owned Rentals",
+      "type": "integer"
+    },
+    "third_party_capacity": {
+      "minimum": 0,
+      "title": "Third Party Capacity",
+      "type": "integer"
+    },
+    "active_third_party_rentals": {
+      "minimum": 0,
+      "title": "Active Third Party Rentals",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "state_id",
+    "segment_id",
+    "day",
+    "owned_fleet_units",
+    "maintenance_unavailable_units",
+    "usable_owned_capacity",
+    "active_owned_rentals",
+    "third_party_capacity",
+    "active_third_party_rentals"
+  ],
+  "title": "SourcingDayBalance",
+  "type": "object"
+}

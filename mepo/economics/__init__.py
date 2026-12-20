@@ -21,3 +21,21 @@ __all__ = [
     "build_asset_portfolio_sensitivity",
     "solve_asset_portfolio",
 ]
+
+from .stochastic_sourcing import (
+    IntegratedSourcingPlan,
+    IntegratedSourcingScenario,
+    SourcingSegment,
+    SourcingUncertaintyState,
+    ThirdPartyCapacityScenario,
+    solve_integrated_sourcing,
+)
+
+__all__ += [
+    "IntegratedSourcingPlan",
+    "IntegratedSourcingScenario",
+    "SourcingSegment",
+    "SourcingUncertaintyState",
+    "ThirdPartyCapacityScenario",
+    "solve_integrated_sourcing",
+]
