@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "DurationSurvivalPoint": {
+      "additionalProperties": false,
+      "description": "A positive-time point on an empirical Kaplan-Meier survival curve.",
+      "properties": {
+        "duration_days": {
+          "gt": 0,
+          "title": "Duration Days",
+          "type": "number"
+        },
+        "survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Survival Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_days",
+        "survival_probability"
+      ],
+      "title": "DurationSurvivalPoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "observations": {
+      "minimum": 1,
+      "title": "Observations",
+      "type": "integer"
+    },
+    "completed_returns": {
+      "minimum": 1,
+      "title": "Completed Returns",
+      "type": "integer"
+    },
+    "right_censored_rentals": {
+      "minimum": 0,
+      "title": "Right Censored Rentals",
+      "type": "integer"
+    },
+    "median_duration_days": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Median Duration Days"
+    },
+    "restricted_mean_duration_days": {
+      "ge": 0,
+      "title": "Restricted Mean Duration Days",
+      "type": "number"
+    },
+    "restriction_horizon_days": {
+      "gt": 0,
+      "title": "Restriction Horizon Days",
+      "type": "number"
+    },
+    "survival_curve": {
+      "items": {
+        "$ref": "#/$defs/DurationSurvivalPoint"
+      },
+      "minItems": 1,
+      "title": "Survival Curve",
+      "type": "array"
+    },
+    "tail_survival_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Tail Survival Probability",
+      "type": "number"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "equipment_category",
+    "location_id",
+    "channel",
+    "observations",
+    "completed_returns",
+    "right_censored_rentals",
+    "median_duration_days",
+    "restricted_mean_duration_days",
+    "restriction_horizon_days",
+    "survival_curve",
+    "tail_survival_probability",
+    "source_note"
+  ],
+  "title": "DurationCalibrationProfile",
+  "type": "object"
+}

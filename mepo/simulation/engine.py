@@ -1,4 +1,4 @@
-"""Reproducible discrete-event simulator for the MEPO 0.10 research kernel."""
+"""Reproducible discrete-event simulator for the MEPO 0.11 research kernel."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -20,7 +20,7 @@ from mepo.simulation.contracts import (
 )
 
 MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
-MODEL_VERSION = "0.10.0"
+MODEL_VERSION = "0.11.0"
 
 LIMITATIONS = [
     "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
@@ -28,7 +28,9 @@ LIMITATIONS = [
     "Cross-listing physical-asset identity and owner-wide capacity are enforced, but asset transfers between locations and listing eligibility changes are not modelled.",
     "Owner capacity is a fixed concurrent-unit ceiling across the owner's third-party listings; owners do not strategically reprice or learn.",
     "Delivery delay is sampled exogenously; road routing, vehicle schedules and time-dependent traffic are not simulated.",
-    "Rental duration is sampled from a lognormal distribution; this is a modelling choice, not automatically implied by Kaplan-Meier estimates.",
+    "Listings may use a bounded empirical Kaplan-Meier duration curve. Residual survival mass at the observed support is treated as right-censored through the simulation horizon; no tail extrapolation is made.",
+    "Temporal arrival profiles may be calibrated from explicit exposure hours; hour-by-weekday interactions, seasonality and burst arrivals remain outside the current model.",
+    "Service zones are static segment anchors. Cross-zone asset transfers, travel time and rebalancing are not simulated.",
     "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
     "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system.",
 ]
@@ -223,6 +225,7 @@ def _simulate_replication(
         "customer_cancellations_after_acceptance": 0, "deliveries_completed": 0,
         "selected_requests_pending_at_horizon": 0, "accepted_suppliers_pending_delivery_at_horizon": 0,
         "rentals_returned": 0, "active_rentals_at_horizon": 0,
+        "rental_duration_tail_unresolved": 0,
         "late_deliveries": 0, "extensions": 0,
     }
     response_latencies: list[float] = []
@@ -288,6 +291,7 @@ def _simulate_replication(
                 "owner_delivery_u": float(mark_rng.random()),
                 "owned_delivery_u": float(mark_rng.random()),
                 "duration_z": float(mark_rng.normal()),
+                "duration_u": float(mark_rng.random()),
                 "extension": float(mark_rng.random()),
                 "extension_days_u": int(mark_rng.integers(
                     segment.extension_days_min, segment.extension_days_max + 1
@@ -466,29 +470,55 @@ def _simulate_replication(
             delay = max(0.0, event.time_hours - request.requested_start)
             if delay > float(segment.customer_service_tolerance_hours):
                 counts["late_deliveries"] += 1
-            mean = float(segment.rental_duration_mean_days)
-            cv = float(segment.rental_duration_cv)
-            if cv <= 1e-12:
-                duration_days = mean
+            duration_tail_unresolved = False
+            if listing.rental_duration_km_curve:
+                duration_days, duration_tail_unresolved = _sample_kaplan_meier_duration(
+                    listing.rental_duration_km_curve, float(request.marks["duration_u"])
+                )
             else:
-                sigma = math.sqrt(math.log1p(cv * cv))
-                mu = math.log(mean) - 0.5 * sigma * sigma
-                duration_days = math.exp(mu + sigma * float(request.marks["duration_z"]))
-            if float(request.marks["extension"]) < float(segment.extension_probability):
-                extension_days = int(request.marks["extension_days_u"])
-                duration_days += extension_days
-                counts["extensions"] += 1
+                mean = float(segment.rental_duration_mean_days)
+                cv = float(segment.rental_duration_cv)
+                if cv <= 1e-12:
+                    duration_days = mean
+                else:
+                    sigma = math.sqrt(math.log1p(cv * cv))
+                    mu = math.log(mean) - 0.5 * sigma * sigma
+                    duration_days = math.exp(mu + sigma * float(request.marks["duration_z"]))
+            if duration_tail_unresolved:
+                # The KM curve does not identify a return time beyond its observed
+                # support. Hold the resource through the remainder of this run.
+                counts["rental_duration_tail_unresolved"] += 1
+                actual_return = None
+                resource_release = float("inf")
+                cleaning_hours = 0.0
+                maintenance_hours = 0.0
+                observed_rental_hours = max(0.0, horizon - event.time_hours)
+                observed_downtime_hours = 0.0
+                duration_label = f"duration_tail_censored_at={duration_days:.4f}d"
             else:
-                extension_days = 0
-            duration_hours = duration_days * 24.0
-            cleaning_hours = float(listing.cleaning_hours)
-            maintenance_hours = 0.0
-            if float(request.marks["maintenance"]) < float(listing.maintenance_probability):
-                lo = float(listing.maintenance_downtime_min_hours)
-                hi = float(listing.maintenance_downtime_max_hours)
-                maintenance_hours = lo + float(request.marks["maintenance_u"]) * (hi - lo)
-            actual_return = event.time_hours + duration_hours
-            resource_release = actual_return + cleaning_hours + maintenance_hours
+                # Kaplan-Meier durations already include observed extensions;
+                # extension sampling is allowed only on the parametric fallback.
+                if float(request.marks["extension"]) < float(segment.extension_probability):
+                    extension_days = int(request.marks["extension_days_u"])
+                    duration_days += extension_days
+                    counts["extensions"] += 1
+                else:
+                    extension_days = 0
+                duration_hours = duration_days * 24.0
+                cleaning_hours = float(listing.cleaning_hours)
+                maintenance_hours = 0.0
+                if float(request.marks["maintenance"]) < float(listing.maintenance_probability):
+                    lo = float(listing.maintenance_downtime_min_hours)
+                    hi = float(listing.maintenance_downtime_max_hours)
+                    maintenance_hours = lo + float(request.marks["maintenance_u"]) * (hi - lo)
+                actual_return = event.time_hours + duration_hours
+                resource_release = actual_return + cleaning_hours + maintenance_hours
+                observed_rental_hours = max(0.0, min(actual_return, horizon) - event.time_hours)
+                observed_downtime_hours = min(
+                    cleaning_hours + maintenance_hours,
+                    max(0.0, horizon - actual_return),
+                )
+                duration_label = f"duration_days={duration_days:.4f};extension_days={extension_days}"
             asset_free_at[asset_id] = resource_release
             if request.owner_id is not None and owner_slot is not None:
                 owner_slot_free_at[request.owner_id][owner_slot] = resource_release
@@ -496,25 +526,21 @@ def _simulate_replication(
                     0.0, min(resource_release, horizon) - event.time_hours
                 )
             request.return_time = actual_return
-            observed_rental_hours = max(0.0, min(actual_return, horizon) - event.time_hours)
-            observed_downtime_hours = min(
-                cleaning_hours + maintenance_hours,
-                max(0.0, horizon - actual_return),
-            )
             rental_hours_by_listing[listing.listing_id] += observed_rental_hours
             maintenance_hours_by_listing[listing.listing_id] += observed_downtime_hours
             deliveries_by_asset[asset_id] += 1
             rental_hours_by_asset[asset_id] += observed_rental_hours
             maintenance_hours_by_asset[asset_id] += observed_downtime_hours
-            request.planned_duration_days = duration_days
+            request.planned_duration_days = None if duration_tail_unresolved else duration_days
             margin = _unit_contribution(listing, float(model.payment_processor_fee_rate))
             discount_factor = 1.0 / ((1.0 + float(model.annual_discount_rate)) ** (event.time_hours / 24.0 / 365.0))
             contribution += margin * discount_factor
             contribution_by_listing[listing.listing_id] += margin * discount_factor
             log(event.time_hours, "rental_delivered", request,
-                f"duration_days={duration_days:.4f};extension_days={extension_days};"
-                f"unit_index={request.unit_index};asset_id={asset_id};owner_slot={owner_slot}")
-            push(actual_return, 0, "rental_return", request)
+                f"{duration_label};unit_index={request.unit_index};asset_id={asset_id};"
+                f"owner_slot={owner_slot};duration_tail_unresolved={duration_tail_unresolved}")
+            if actual_return is not None:
+                push(actual_return, 0, "rental_return", request)
         elif event.event_type == "rental_return":
             if request.status == "delivered":
                 request.status = "returned"
@@ -575,6 +601,7 @@ def _simulate_replication(
         per_listing.append({
             "listing_id": item.listing_id,
             "segment_id": item.segment_id,
+            "service_zone_id": segments[item.segment_id].service_zone_id,
             "channel": item.channel,
             "owner_id": item.owner_id,
             "capacity_units": item.capacity_units,
@@ -598,6 +625,7 @@ def _simulate_replication(
             "channel": asset_identity_channel(model, asset_id),
             "owner_id": asset_owner[asset_id],
             "segment_id": asset_segment[asset_id],
+            "service_zone_id": segments[asset_segment[asset_id]].service_zone_id,
             "listing_ids": sorted(asset_listing_ids[asset_id]),
             "asset_id_source": asset_id_source[asset_id],
             "deliveries": deliveries_by_asset[asset_id],
@@ -615,6 +643,32 @@ def _simulate_replication(
         arrival_counts_by_weekday=arrival_counts_by_weekday,
         event_log=event_log if capture_event_log else None,
     )
+
+
+def _sample_kaplan_meier_duration(curve, uniform_draw: float) -> tuple[float, bool]:
+    """Inverse-sample observed return mass; flag residual survival as censored.
+
+    The final KM survival probability is not converted into an invented tail.
+    If the draw lands in that residual mass, the asset remains unavailable for
+    the rest of the finite simulation horizon.
+    """
+    if not 0.0 <= uniform_draw < 1.0:
+        raise ValueError("uniform_draw must be in [0, 1)")
+    previous_survival = 1.0
+    cumulative_event_mass = 0.0
+    last_time = 0.0
+    for point in curve:
+        time = float(point.duration_days)
+        survival = float(point.survival_probability)
+        event_mass = max(0.0, previous_survival - survival)
+        if uniform_draw < cumulative_event_mass + event_mass - 1e-15:
+            return time, False
+        cumulative_event_mass += event_mass
+        previous_survival = survival
+        last_time = time
+    if last_time <= 0:
+        raise ValueError("Kaplan-Meier curve must contain a positive observed support time")
+    return last_time, True
 
 
 def _triangular_from_u(u: float, low: float, mode: float, high: float) -> float:
@@ -673,6 +727,7 @@ def run_simulation(
         summary_row: dict[str, Any] = {
             "listing_id": listing_id,
             "segment_id": first_listing["segment_id"],
+            "service_zone_id": first_listing["service_zone_id"],
             "channel": first_listing["channel"],
             "owner_id": first_listing["owner_id"],
             "capacity_units": first_listing["capacity_units"],
@@ -701,6 +756,7 @@ def run_simulation(
             "channel": first_asset["channel"],
             "owner_id": first_asset["owner_id"],
             "segment_id": first_asset["segment_id"],
+            "service_zone_id": first_asset["service_zone_id"],
             "listing_ids": first_asset["listing_ids"],
             "asset_id_source": first_asset["asset_id_source"],
         }

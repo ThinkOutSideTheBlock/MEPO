@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "description": "A positive-time point on an empirical Kaplan-Meier survival curve.",
+  "properties": {
+    "duration_days": {
+      "gt": 0,
+      "title": "Duration Days",
+      "type": "number"
+    },
+    "survival_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Survival Probability",
+      "type": "number"
+    }
+  },
+  "required": [
+    "duration_days",
+    "survival_probability"
+  ],
+  "title": "DurationSurvivalPoint",
+  "type": "object"
+}

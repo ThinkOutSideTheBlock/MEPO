@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current development baseline:** 0.10.0 (feature branch; not merged).
+**Current development baseline:** 0.11.0 (feature branch; not merged).
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -17,7 +17,7 @@ MEPO helps a medical-equipment rental business decide **what equipment to own, h
 
 ## What the current model solves
 
-Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty. Version 0.8.0 adds interval distributional robustness over scenario probabilities, a conservative robust system-service chance constraint, and like-for-like deterministic-reference / nominal-stochastic / robust policy comparison. Version 0.9.0 adds a reproducible discrete-event simulator for Poisson arrivals, fixed Listing choice, independent-owner response/acceptance/fulfilment, customer cancellation, finite Listing capacity, rental duration/extensions, returns and asset downtime, with common-random-number policy comparison. Version 0.10.0 adds time-varying hourly/weekday Poisson demand, de-duplicated physical asset identity across multiple Listings, owner-wide shared capacity limits, and per-asset/temporal simulation reports.
+Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty. Version 0.8.0 adds interval distributional robustness over scenario probabilities, a conservative robust system-service chance constraint, and like-for-like deterministic-reference / nominal-stochastic / robust policy comparison. Version 0.9.0 adds a reproducible discrete-event simulator for Poisson arrivals, fixed Listing choice, independent-owner response/acceptance/fulfilment, customer cancellation, finite Listing capacity, rental duration/extensions, returns and asset downtime, with common-random-number policy comparison. Version 0.10.0 adds time-varying hourly/weekday Poisson demand, de-duplicated physical asset identity across multiple Listings, owner-wide shared capacity limits, and per-asset/temporal simulation reports. Version 0.11.0 adds explicit-exposure temporal calibration from request timestamps, category/zone/channel-specific Kaplan-Meier duration profiles applied to Listings, right-censored residual-tail handling in the event simulator, and a provenance-aware calibration bundle/CLI with source-file SHA-256 fingerprints and row counts.
 
 Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, the portfolio model chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
 
@@ -54,7 +54,7 @@ The long-run objective is to maximize the platform's risk-adjusted economic valu
 - `reports/` — audit and decision reports.
 - `outputs/` — reproducible example outputs.
 
-Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`, `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md`, `docs/MEPO_0.9_EVENT_SIMULATION.md`, `docs/MEPO_0.10_SHARED_ASSETS_AND_TEMPORAL_DEMAND.md`, `docs/MEPO_0.10_ACCEPTANCE_CRITERIA.md`, and `docs/MEPO_0.10_TEST_RESULTS.md`.
+Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`, `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md`, `docs/MEPO_0.9_EVENT_SIMULATION.md`, `docs/MEPO_0.10_SHARED_ASSETS_AND_TEMPORAL_DEMAND.md`, `docs/MEPO_0.10_ACCEPTANCE_CRITERIA.md`, and `docs/MEPO_0.10_TEST_RESULTS.md`, `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md`, `docs/MEPO_0.11_ACCEPTANCE_CRITERIA.md`, and `docs/MEPO_0.11_TEST_RESULTS.md`.
 
 ## Reproduce the current baseline
 
@@ -74,6 +74,9 @@ python -m examples.portfolio.run_integrated_sourcing --help
 python -m scripts.export_sourcing_schemas
 python -m examples.simulation.build_synthetic_scenario
 python -m examples.simulation.run_synthetic_digital_twin
+python -m examples.simulation.calibrate_from_history --help
+python -m examples.simulation.assemble_simulation_config --help
+python -m examples.simulation.run_simulation --help
 python -m scripts.export_simulation_schemas
 # After the team prepares a de-identified P0 batch:
 python -m examples.estimation.validate_real_data --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json
@@ -123,3 +126,8 @@ Listings may share stable `physical_asset_ids`. The simulator maintains one avai
 Reports include unique-asset utilization, per-physical-asset deliveries/occupancy/downtime, owner shared-capacity utilization, and hourly/weekday arrivals across replications. Policy comparisons require identical segment rates, hourly/weekday profiles and start weekday to preserve common random numbers. Per-Listing utilization remains a Listing-level attribution; when physical assets are shared, its denominator overlaps across Listings and must not be summed. The system-wide asset utilization denominator counts unique physical assets only.
 
 The arrival process is still a piecewise-constant Poisson process: it does not model burst clustering, state-dependent or correlated arrivals. Temporal multipliers must be estimated from time-stamped, de-identified requests; synthetic profiles must never be treated as evidence. Asset identity must be reconciled to physical inventory and a single service segment. Shared owner capacity is fixed and does not model owner allocation/acceptance strategy. See `docs/MEPO_0.10_SHARED_ASSETS_AND_TEMPORAL_DEMAND.md` and `data/templates/simulation/README_FA.md`.
+
+
+## MEPO 0.11 — Empirical simulation calibration
+
+The 0.11 calibration CLI connects the 0.4 de-identified request and rental-episode records to the 0.10 event simulator. Temporal arrivals are estimated from explicit category × zone × local-date × hour exposure, with timezone-aware timestamps, a regularized multiplicative Poisson hour/weekday model and diagnostics for coverage, identifiability and convergence. Rental durations are estimated with category × zone × ownership-channel Kaplan–Meier curves and attached to Listings. Remaining survival mass after the last observed support is not extrapolated; the corresponding physical unit remains occupied through the simulation horizon. Competing terminal events are excluded and reported. The model still uses fixed 24-hour simulation days, static service zones and no cross-zone transfers, DST clock changes, holiday/seasonal effects or hour-by-weekday interactions. A non-converged fit is explicitly flagged and must be treated as provisional. See `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md` and the Persian handoff `docs/MEPO_0.11_TEAM_DATA_HANDOFF_FA.md`.

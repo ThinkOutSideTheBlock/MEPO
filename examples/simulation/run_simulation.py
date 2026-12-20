@@ -1,4 +1,4 @@
-"""Run a MEPO 0.10 discrete-event simulation from a JSON config."""
+"""Run a MEPO 0.11 discrete-event simulation from a JSON config."""
 from __future__ import annotations
 
 import argparse

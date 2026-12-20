@@ -1,4 +1,4 @@
-"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.10 simulation inputs."""
+"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.11 simulation inputs."""
 from __future__ import annotations
 
 import csv
@@ -9,7 +9,8 @@ from typing import Any
 from mepo.simulation.contracts import EventSimulationConfig
 
 SEGMENT_HEADER = [
-    "segment_id", "arrivals_per_day", "booking_lead_time_hours",
+    "segment_id", "equipment_category", "service_zone_id", "timezone_name",
+    "arrivals_per_day", "booking_lead_time_hours",
     "supplier_response_cutoff_hours", "no_purchase_probability",
     "customer_cancel_probability", "rental_duration_mean_days",
     "rental_duration_cv", "extension_probability", "extension_days_min",
@@ -20,7 +21,8 @@ SEGMENT_HEADER = [
 CHOICE_HEADER = ["segment_id", "listing_id", "choice_probability"]
 LISTING_HEADER = [
     "listing_id", "segment_id", "channel", "owner_id", "capacity_units",
-    "physical_asset_ids_json", "rental_amount_per_rental_toman", "delivery_fee_collected_toman",
+    "physical_asset_ids_json", "rental_duration_km_curve_json", "duration_profile_source_note",
+    "rental_amount_per_rental_toman", "delivery_fee_collected_toman",
     "logistics_cost_per_rental_toman", "platform_service_cost_per_rental_toman",
     "expected_risk_cost_per_rental_toman", "commission_rate",
     "delivery_delay_min_hours", "delivery_delay_mode_hours", "delivery_delay_max_hours",
@@ -134,6 +136,9 @@ def assemble_simulation_config(
         segment_id = _required(row, "segment_id", segment_file, row_number)
         segments.append({
             "segment_id": segment_id,
+            "equipment_category": row.get("equipment_category") or None,
+            "service_zone_id": row.get("service_zone_id") or None,
+            "timezone_name": row.get("timezone_name") or None,
             "arrivals_per_day": _float(row, "arrivals_per_day", segment_file, row_number),
             "booking_lead_time_hours": _float(row, "booking_lead_time_hours", segment_file, row_number),
             "supplier_response_cutoff_hours": _float(row, "supplier_response_cutoff_hours", segment_file, row_number),
@@ -159,7 +164,8 @@ def assemble_simulation_config(
 
     int_listing_fields = {"capacity_units"}
     float_listing_fields = set(LISTING_HEADER) - {
-        "listing_id", "segment_id", "channel", "owner_id", "physical_asset_ids_json", *int_listing_fields
+        "listing_id", "segment_id", "channel", "owner_id", "physical_asset_ids_json",
+        "rental_duration_km_curve_json", "duration_profile_source_note", *int_listing_fields
     }
     listings = []
     for row_number, row in enumerate(listing_rows, start=2):
@@ -176,6 +182,12 @@ def assemble_simulation_config(
                 item["physical_asset_ids"] = _json_array(
                     row, key, listing_file, row_number, default=[]
                 )
+            elif key == "rental_duration_km_curve_json":
+                item["rental_duration_km_curve"] = _json_array(
+                    row, key, listing_file, row_number, default=[]
+                )
+            elif key == "duration_profile_source_note":
+                item[key] = value or None
             elif key in float_listing_fields:
                 item[key] = _float(row, key, listing_file, row_number)
         listings.append(item)

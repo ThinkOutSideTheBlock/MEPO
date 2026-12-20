@@ -89,3 +89,15 @@
 - Extended policy comparison validation to require identical temporal arrival profiles and calendar anchors when common random numbers are enabled.
 - Extended CSV assembly to preserve JSON-encoded physical asset IDs, owner shared-capacity inputs, simulation CLI outputs (including temporal observation counts), JSON Schemas, Persian calibration guidance and adversarial tests.
 - All time profiles, asset IDs and owner capacity limits in the synthetic demo are illustrative software fixtures, not observed market calibration.
+
+
+## 0.11.0 — Empirical Simulation Calibration
+
+- Added explicit hourly source-coverage contracts and a timezone-aware multiplicative Poisson calibration for hourly and weekday demand effects, including disconnected-design checks, zero-demand handling, neutral-prior shrinkage and convergence diagnostics.
+- Connected existing right-censored Kaplan–Meier rental-duration estimates to individual Listings by equipment category, static service zone and ownership channel.
+- Added event-mass inverse sampling for empirical KM curves; residual survival mass is held unresolved through the simulation horizon without tail extrapolation. Prevented double-counting observed rental extensions.
+- Added provenance-aware calibration bundles and a CLI that builds profiles from de-identified request, coverage and rental-episode CSVs, records source SHA-256 fingerprints and row counts, and optionally applies them to a simulation config.
+- Extended simulation segments with category, fixed service-zone, IANA timezone and explicit simulation-date anchors; extended templates, ingestion, schemas and CSV round-trip tests.
+- Added Persian/English hourly coverage notes, team handoff, mathematical specification, acceptance criteria and synthetic integration fixtures.
+- Documented that temporal shape is not identified for zero-request groups, KM assumes non-informative censoring, competing terminal events are excluded, and cross-zone transfers, travel, DST simulation, seasonal and burst effects remain outside scope.
+- Synthetic calibration and simulation outputs are software-validation fixtures, not observed market evidence.

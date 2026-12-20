@@ -23,6 +23,7 @@ from .contracts import (
 )
 from .demand import MonthlyDemandEstimate, estimate_monthly_demand, coverage_map_from_records
 from .duration import RentalDurationEstimate, grouped_kaplan_meier, kaplan_meier
+from .temporal import TemporalExposureRecord, TemporalArrivalProfileEstimate, estimate_temporal_arrival_profiles
 from .choice import (
     ChoiceAlternativeProbability,
     ChoiceCoefficientEstimate,
@@ -47,6 +48,7 @@ __all__ = [
     "RentalExtensionRecord", "AssetServiceEventRecord", "ObservationMetadataRecord",
     "SegmentMonthCoverageRecord",
     "RentalDurationRecord", "MonthlyDemandEstimate", "RentalDurationEstimate",
+    "TemporalExposureRecord", "TemporalArrivalProfileEstimate", "estimate_temporal_arrival_profiles",
     "estimate_monthly_demand", "coverage_map_from_records", "kaplan_meier", "grouped_kaplan_meier",
     "validate_choice_sets", "validate_unique_ids", "EstimationRunReport",
     "ChoiceAlternativeProbability", "ChoiceCoefficientEstimate", "ChoiceEstimationOutput",

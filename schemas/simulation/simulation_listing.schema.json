@@ -1,4 +1,29 @@
 {
+  "$defs": {
+    "DurationSurvivalPoint": {
+      "additionalProperties": false,
+      "description": "A positive-time point on an empirical Kaplan-Meier survival curve.",
+      "properties": {
+        "duration_days": {
+          "gt": 0,
+          "title": "Duration Days",
+          "type": "number"
+        },
+        "survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Survival Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_days",
+        "survival_probability"
+      ],
+      "title": "DurationSurvivalPoint",
+      "type": "object"
+    }
+  },
   "additionalProperties": false,
   "description": "One fixed listing and its physical capacity pool in the simulation.",
   "properties": {
@@ -43,6 +68,25 @@
       },
       "title": "Physical Asset Ids",
       "type": "array"
+    },
+    "rental_duration_km_curve": {
+      "items": {
+        "$ref": "#/$defs/DurationSurvivalPoint"
+      },
+      "title": "Rental Duration Km Curve",
+      "type": "array"
+    },
+    "duration_profile_source_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration Profile Source Note"
     },
     "rental_amount_per_rental_toman": {
       "ge": 0,

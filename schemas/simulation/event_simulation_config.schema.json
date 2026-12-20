@@ -1,5 +1,28 @@
 {
   "$defs": {
+    "DurationSurvivalPoint": {
+      "additionalProperties": false,
+      "description": "A positive-time point on an empirical Kaplan-Meier survival curve.",
+      "properties": {
+        "duration_days": {
+          "gt": 0,
+          "title": "Duration Days",
+          "type": "number"
+        },
+        "survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Survival Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_days",
+        "survival_probability"
+      ],
+      "title": "DurationSurvivalPoint",
+      "type": "object"
+    },
     "ListingChoiceWeight": {
       "additionalProperties": false,
       "properties": {
@@ -66,6 +89,25 @@
           },
           "title": "Physical Asset Ids",
           "type": "array"
+        },
+        "rental_duration_km_curve": {
+          "items": {
+            "$ref": "#/$defs/DurationSurvivalPoint"
+          },
+          "title": "Rental Duration Km Curve",
+          "type": "array"
+        },
+        "duration_profile_source_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Profile Source Note"
         },
         "rental_amount_per_rental_toman": {
           "ge": 0,
@@ -165,6 +207,42 @@
           "minLength": 1,
           "title": "Segment Id",
           "type": "string"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "service_zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service Zone Id"
+        },
+        "timezone_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timezone Name"
         },
         "arrivals_per_day": {
           "ge": 0,
@@ -359,7 +437,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Scenario for a single policy in MEPO 0.10.",
+  "description": "Scenario for a single policy in MEPO 0.11.",
   "properties": {
     "scenario_id": {
       "minLength": 1,
@@ -381,6 +459,19 @@
       "minimum": 0,
       "title": "Seed",
       "type": "integer"
+    },
+    "simulation_start_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Simulation Start Date"
     },
     "annual_discount_rate": {
       "default": 0.0,

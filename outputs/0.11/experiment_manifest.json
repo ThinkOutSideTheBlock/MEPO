@@ -1,0 +1,31 @@
+{
+  "base_seed": 20261220,
+  "common_random_numbers": true,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Software validation fixture only; not observed market evidence.",
+  "experiment": "mepo_0_11_synthetic_event_simulation_policy_comparison",
+  "model_version": "0.11.0",
+  "outputs_sha256": {
+    "per_asset_aggregates.csv": "97d9d2d32f2316faf69dd4091ac8757ce4924f8c11f4d0eea8b96f0d3d565df9",
+    "policy_comparison.csv": "127b72e318dc7b4da91f8238dbbba3a75e6886d079385019f0914d21325f9d87",
+    "policy_comparison_report.md": "e075029cd838cc01a82488cb1f2b7b7313ebb77c7c9570f6c2635e9480d850ec",
+    "policy_comparison_summary.json": "479964fa0f439f3115d59d82cb26f8460ce69923ccbb3ebce103ab62da260395",
+    "temporal_arrival_profiles.csv": "38799c483bb8106efec0aff63286803eeba56871ff732a7fc57cd39b81c4f647"
+  },
+  "policy_ids": [
+    "balanced_base",
+    "owned_heavy",
+    "marketplace_heavy"
+  ],
+  "replications_per_policy": 100,
+  "scenario_input": {
+    "path": "data/synthetic/simulation/event_simulation_scenario_0_11.json",
+    "sha256": "5772c4a9e2399a5520edc5de67a0d7a462bb35e1105b6c6c9f6b016409b2c581"
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "pydantic": "2.13.5",
+    "python": "3.13.5",
+    "scipy": "1.17.0"
+  }
+}

@@ -5,6 +5,8 @@ These contracts describe research scenarios, not production marketplace entities
 from __future__ import annotations
 
 from typing import Any, Literal
+from datetime import date
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 
@@ -23,10 +25,20 @@ class ListingChoiceWeight(SimulationContract):
     probability: NonNegativeFinite
 
 
+class DurationSurvivalPoint(SimulationContract):
+    """A positive-time point on an empirical Kaplan-Meier survival curve."""
+
+    duration_days: PositiveFinite
+    survival_probability: UnitInterval
+
+
 class SimulationSegment(SimulationContract):
     """Poisson arrival process and reduced-form customer choice for one segment."""
 
     segment_id: str = Field(min_length=1)
+    equipment_category: str | None = None
+    service_zone_id: str | None = None
+    timezone_name: str | None = None
     arrivals_per_day: NonNegativeFinite
     booking_lead_time_hours: PositiveFinite
     supplier_response_cutoff_hours: NonNegativeFinite
@@ -56,6 +68,13 @@ class SimulationSegment(SimulationContract):
             raise ValueError("supplier response cutoff must be shorter than booking lead time")
         if self.extension_days_min < 1 or self.extension_days_max < self.extension_days_min:
             raise ValueError("extension day bounds must satisfy 1 <= min <= max")
+        if (self.equipment_category is None) != (self.service_zone_id is None):
+            raise ValueError("equipment_category and service_zone_id must be provided together")
+        if self.timezone_name is not None:
+            try:
+                ZoneInfo(self.timezone_name)
+            except ZoneInfoNotFoundError as exc:
+                raise ValueError(f"unknown IANA timezone: {self.timezone_name}") from exc
         if not self.listing_choices:
             raise ValueError("at least one listing choice is required")
         if len(self.hourly_arrival_multipliers) != 24:
@@ -86,6 +105,11 @@ class SimulationListing(SimulationContract):
     # Optional stable physical-unit IDs. Reusing an ID across listings means
     # both listings refer to the same indivisible physical unit.
     physical_asset_ids: list[str] = Field(default_factory=list)
+    # Optional empirical return-duration distribution converted from a
+    # category/location/channel Kaplan-Meier estimate. If absent, the segment
+    # lognormal parameters remain the fallback.
+    rental_duration_km_curve: list[DurationSurvivalPoint] = Field(default_factory=list)
+    duration_profile_source_note: str | None = None
     rental_amount_per_rental_toman: NonNegativeFinite
     delivery_fee_collected_toman: NonNegativeFinite = 0.0
     logistics_cost_per_rental_toman: NonNegativeFinite = 0.0
@@ -115,6 +139,17 @@ class SimulationListing(SimulationContract):
                 raise ValueError("physical_asset_ids must be unique within a listing")
             if any(x.startswith(SYNTHETIC_ASSET_ID_PREFIX) for x in self.physical_asset_ids):
                 raise ValueError("physical_asset_ids cannot use the reserved MEPO synthetic asset ID prefix")
+        if self.rental_duration_km_curve:
+            times = [float(point.duration_days) for point in self.rental_duration_km_curve]
+            survivals = [float(point.survival_probability) for point in self.rental_duration_km_curve]
+            if times != sorted(set(times)):
+                raise ValueError("rental_duration_km_curve times must be strictly increasing")
+            if any(right > left + 1e-10 for left, right in zip(survivals, survivals[1:])):
+                raise ValueError("rental_duration_km_curve survival cannot increase")
+            if self.duration_profile_source_note is None or not self.duration_profile_source_note.strip():
+                raise ValueError("empirical duration curve requires duration_profile_source_note")
+        elif self.duration_profile_source_note is not None:
+            raise ValueError("duration_profile_source_note requires a non-empty empirical duration curve")
         if self.channel == "owned_listing" and self.commission_rate != 0:
             raise ValueError("owned listing commission_rate must be zero")
         if not self.delivery_delay_min_hours <= self.delivery_delay_mode_hours <= self.delivery_delay_max_hours:
@@ -152,12 +187,13 @@ class SupplierReliabilityPolicy(SimulationContract):
 
 
 class EventSimulationConfig(SimulationContract):
-    """Scenario for a single policy in MEPO 0.10."""
+    """Scenario for a single policy in MEPO 0.11."""
 
     scenario_id: str = Field(min_length=1)
     policy_id: str = Field(min_length=1)
     horizon_days: StrictInt = Field(gt=0, le=3650)
     seed: StrictInt = Field(ge=0)
+    simulation_start_date: date | None = None
     annual_discount_rate: UnitInterval = 0.0
     payment_processor_fee_rate: UnitInterval = 0.008
     data_provenance: Literal["synthetic", "observed", "mixed"]
@@ -172,6 +208,8 @@ class EventSimulationConfig(SimulationContract):
         if not self.segments or not self.listings:
             raise ValueError("at least one segment and listing are required")
         start_weekdays = {int(segment.start_weekday_index) for segment in self.segments}
+        if self.simulation_start_date is not None and start_weekdays != {self.simulation_start_date.weekday()}:
+            raise ValueError("segment start_weekday_index must match simulation_start_date")
         if len(start_weekdays) != 1:
             raise ValueError("all segments must use the same start_weekday_index for calendar-consistent reporting")
         segment_ids = [x.segment_id for x in self.segments]
@@ -185,6 +223,13 @@ class EventSimulationConfig(SimulationContract):
             raise ValueError("supplier owner IDs must be unique")
         segment_map = {x.segment_id: x for x in self.segments}
         listing_map = {x.listing_id: x for x in self.listings}
+        for listing in self.listings:
+            segment = segment_map.get(listing.segment_id)
+            if segment is not None and listing.rental_duration_km_curve and float(segment.extension_probability) > 0:
+                raise ValueError(
+                    "segment extension_probability must be zero when any Listing uses an empirical duration curve; "
+                    "observed rental episodes already include actual extensions"
+                )
         owner_set = set(owner_ids)
         referenced: set[str] = set()
         for listing in self.listings:

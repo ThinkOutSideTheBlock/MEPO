@@ -1,14 +1,18 @@
-"""Export JSON Schemas for the MEPO 0.10 simulation contracts."""
+"""Export JSON Schemas for the MEPO 0.11 simulation contracts."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+from mepo.simulation.calibration import (
+    CalibrationSourceArtifact, DurationCalibrationProfile, SimulationCalibrationBundle,
+)
 from mepo.simulation.contracts import (
     EventSimulationConfig,
     MetricSummary,
     PolicyComparisonReport,
     SimulationListing,
+    DurationSurvivalPoint,
     SimulationRunReport,
     SimulationSegment,
     SupplierReliabilityPolicy,
@@ -22,6 +26,10 @@ def main() -> None:
         "event_simulation_config": EventSimulationConfig,
         "simulation_segment": SimulationSegment,
         "simulation_listing": SimulationListing,
+        "duration_survival_point": DurationSurvivalPoint,
+        "duration_calibration_profile": DurationCalibrationProfile,
+        "simulation_calibration_bundle": SimulationCalibrationBundle,
+        "calibration_source_artifact": CalibrationSourceArtifact,
         "supplier_reliability_policy": SupplierReliabilityPolicy,
         "simulation_run_report": SimulationRunReport,
         "policy_comparison_report": PolicyComparisonReport,

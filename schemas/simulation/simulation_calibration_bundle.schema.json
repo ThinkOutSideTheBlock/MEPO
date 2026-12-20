@@ -1,0 +1,369 @@
+{
+  "$defs": {
+    "CalibrationSourceArtifact": {
+      "additionalProperties": false,
+      "description": "Content fingerprint and row count for one de-identified calibration input.",
+      "properties": {
+        "source_role": {
+          "enum": [
+            "demand_requests",
+            "temporal_hourly_coverage",
+            "rental_episodes"
+          ],
+          "title": "Source Role",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "row_count": {
+          "minimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_role",
+        "sha256",
+        "row_count"
+      ],
+      "title": "CalibrationSourceArtifact",
+      "type": "object"
+    },
+    "DurationCalibrationProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "observations": {
+          "minimum": 1,
+          "title": "Observations",
+          "type": "integer"
+        },
+        "completed_returns": {
+          "minimum": 1,
+          "title": "Completed Returns",
+          "type": "integer"
+        },
+        "right_censored_rentals": {
+          "minimum": 0,
+          "title": "Right Censored Rentals",
+          "type": "integer"
+        },
+        "median_duration_days": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Duration Days"
+        },
+        "restricted_mean_duration_days": {
+          "ge": 0,
+          "title": "Restricted Mean Duration Days",
+          "type": "number"
+        },
+        "restriction_horizon_days": {
+          "gt": 0,
+          "title": "Restriction Horizon Days",
+          "type": "number"
+        },
+        "survival_curve": {
+          "items": {
+            "$ref": "#/$defs/DurationSurvivalPoint"
+          },
+          "minItems": 1,
+          "title": "Survival Curve",
+          "type": "array"
+        },
+        "tail_survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Tail Survival Probability",
+          "type": "number"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "location_id",
+        "channel",
+        "observations",
+        "completed_returns",
+        "right_censored_rentals",
+        "median_duration_days",
+        "restricted_mean_duration_days",
+        "restriction_horizon_days",
+        "survival_curve",
+        "tail_survival_probability",
+        "source_note"
+      ],
+      "title": "DurationCalibrationProfile",
+      "type": "object"
+    },
+    "DurationSurvivalPoint": {
+      "additionalProperties": false,
+      "description": "A positive-time point on an empirical Kaplan-Meier survival curve.",
+      "properties": {
+        "duration_days": {
+          "gt": 0,
+          "title": "Duration Days",
+          "type": "number"
+        },
+        "survival_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Survival Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_days",
+        "survival_probability"
+      ],
+      "title": "DurationSurvivalPoint",
+      "type": "object"
+    },
+    "TemporalArrivalProfileEstimate": {
+      "additionalProperties": false,
+      "description": "Estimated daily base rate and normalized hour/weekday multipliers.",
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "timezone_name": {
+          "title": "Timezone Name",
+          "type": "string"
+        },
+        "baseline_arrivals_per_day": {
+          "ge": 0,
+          "title": "Baseline Arrivals Per Day",
+          "type": "number"
+        },
+        "hourly_arrival_multipliers": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "maxItems": 24,
+          "minItems": 24,
+          "title": "Hourly Arrival Multipliers",
+          "type": "array"
+        },
+        "weekday_arrival_multipliers": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "title": "Weekday Arrival Multipliers",
+          "type": "array"
+        },
+        "requests_observed": {
+          "minimum": 0,
+          "title": "Requests Observed",
+          "type": "integer"
+        },
+        "exposure_hours": {
+          "gt": 0,
+          "title": "Exposure Hours",
+          "type": "number"
+        },
+        "exposure_hours_by_hour": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "maxItems": 24,
+          "minItems": 24,
+          "title": "Exposure Hours By Hour",
+          "type": "array"
+        },
+        "exposure_hours_by_weekday": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "title": "Exposure Hours By Weekday",
+          "type": "array"
+        },
+        "request_counts_by_hour": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 24,
+          "minItems": 24,
+          "title": "Request Counts By Hour",
+          "type": "array"
+        },
+        "request_counts_by_weekday": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "title": "Request Counts By Weekday",
+          "type": "array"
+        },
+        "prior_exposure_hours": {
+          "ge": 0,
+          "title": "Prior Exposure Hours",
+          "type": "number"
+        },
+        "iterations": {
+          "minimum": 1,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "converged": {
+          "title": "Converged",
+          "type": "boolean"
+        },
+        "max_parameter_change": {
+          "ge": 0,
+          "title": "Max Parameter Change",
+          "type": "number"
+        },
+        "estimator": {
+          "default": "exposure_weighted_multiplicative_poisson_ipf",
+          "title": "Estimator",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "location_id",
+        "timezone_name",
+        "baseline_arrivals_per_day",
+        "hourly_arrival_multipliers",
+        "weekday_arrival_multipliers",
+        "requests_observed",
+        "exposure_hours",
+        "exposure_hours_by_hour",
+        "exposure_hours_by_weekday",
+        "request_counts_by_hour",
+        "request_counts_by_weekday",
+        "prior_exposure_hours",
+        "iterations",
+        "converged",
+        "max_parameter_change"
+      ],
+      "title": "TemporalArrivalProfileEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bundle_version": {
+      "default": "0.11.0",
+      "title": "Bundle Version",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "provenance_note": {
+      "minLength": 1,
+      "title": "Provenance Note",
+      "type": "string"
+    },
+    "source_artifacts": {
+      "items": {
+        "$ref": "#/$defs/CalibrationSourceArtifact"
+      },
+      "title": "Source Artifacts",
+      "type": "array"
+    },
+    "temporal_profiles": {
+      "items": {
+        "$ref": "#/$defs/TemporalArrivalProfileEstimate"
+      },
+      "title": "Temporal Profiles",
+      "type": "array"
+    },
+    "duration_profiles": {
+      "items": {
+        "$ref": "#/$defs/DurationCalibrationProfile"
+      },
+      "title": "Duration Profiles",
+      "type": "array"
+    },
+    "excluded_competing_duration_events": {
+      "minimum": 0,
+      "title": "Excluded Competing Duration Events",
+      "type": "integer"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "data_provenance",
+    "provenance_note",
+    "temporal_profiles",
+    "duration_profiles",
+    "excluded_competing_duration_events"
+  ],
+  "title": "SimulationCalibrationBundle",
+  "type": "object"
+}

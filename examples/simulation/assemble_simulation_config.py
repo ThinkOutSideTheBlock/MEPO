@@ -1,4 +1,4 @@
-"""Assemble the five MEPO 0.10 analyst-facing CSV/JSON inputs."""
+"""Assemble the five MEPO 0.11 analyst-facing CSV/JSON inputs."""
 from __future__ import annotations
 
 import argparse

@@ -1,7 +1,8 @@
-"""Build a deterministic synthetic MEPO 0.10 event-simulation scenario."""
+"""Build a deterministic synthetic MEPO 0.11 event-simulation scenario."""
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
 from mepo.simulation.contracts import (
@@ -19,6 +20,7 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
         policy_id=policy_id,
         horizon_days=30,
         seed=20261220,
+        simulation_start_date=date(2026, 1, 5),
         annual_discount_rate=0.25,
         payment_processor_fee_rate=0.008,
         data_provenance="synthetic",
@@ -29,6 +31,9 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
         segments=[
             SimulationSegment(
                 segment_id="ventilator_tehran",
+                equipment_category="ventilator",
+                service_zone_id="tehran-central",
+                timezone_name="Asia/Tehran",
                 arrivals_per_day=5.0,
                 booking_lead_time_hours=30.0,
                 supplier_response_cutoff_hours=4.0,
@@ -41,7 +46,7 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
                 customer_cancel_probability=0.08,
                 rental_duration_mean_days=4.5,
                 rental_duration_cv=0.45,
-                extension_probability=0.18,
+                extension_probability=0.0,
                 extension_days_min=1,
                 extension_days_max=3,
                 customer_service_tolerance_hours=3.0,
@@ -51,6 +56,9 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
             ),
             SimulationSegment(
                 segment_id="hospital_bed_tehran",
+                equipment_category="hospital_bed",
+                service_zone_id="tehran-central",
+                timezone_name="Asia/Tehran",
                 arrivals_per_day=3.0,
                 booking_lead_time_hours=24.0,
                 supplier_response_cutoff_hours=3.0,
@@ -78,6 +86,12 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
                 delivery_fee_collected_toman=250_000, logistics_cost_per_rental_toman=180_000,
                 platform_service_cost_per_rental_toman=90_000, expected_risk_cost_per_rental_toman=70_000,
                 delivery_delay_min_hours=0.5, delivery_delay_mode_hours=1.0, delivery_delay_max_hours=3.0,
+                rental_duration_km_curve=[
+                    {"duration_days": 2.0, "survival_probability": 0.68},
+                    {"duration_days": 4.0, "survival_probability": 0.34},
+                    {"duration_days": 7.0, "survival_probability": 0.16},
+                ],
+                duration_profile_source_note="Synthetic KM curve for 0.11 integration testing only; not observed rental history.",
                 cleaning_hours=2.0, maintenance_probability=0.10,
                 maintenance_downtime_min_hours=12.0, maintenance_downtime_max_hours=48.0,
             ),
@@ -138,7 +152,7 @@ def build_synthetic_scenario(policy_id: str = "balanced_base") -> EventSimulatio
 
 def main() -> None:
     config = build_synthetic_scenario()
-    destination = Path("data/synthetic/simulation/event_simulation_scenario_0_10.json")
+    destination = Path("data/synthetic/simulation/event_simulation_scenario_0_11.json")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(config.model_dump_json(indent=2), encoding="utf-8")
     print(f"Wrote {destination}")

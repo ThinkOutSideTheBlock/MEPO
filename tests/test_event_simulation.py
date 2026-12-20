@@ -265,6 +265,11 @@ def test_simulation_csv_assembler_round_trips_valid_config(tmp_path: Path):
     model = _base_config(channel="third_party_listing")
     payload = model.model_dump(mode="json")
     payload["listings"][0]["physical_asset_ids"] = ["ASSET-ROUNDTRIP-001"]
+    payload["listings"][0]["rental_duration_km_curve"] = [
+        {"duration_days": 2.0, "survival_probability": 0.5},
+        {"duration_days": 4.0, "survival_probability": 0.0},
+    ]
+    payload["listings"][0]["duration_profile_source_note"] = "test KM profile"
     payload["supplier_policies"][0]["shared_capacity_units"] = 1
     model = EventSimulationConfig.model_validate(payload)
     payload = model.model_dump(mode="json")
@@ -300,6 +305,9 @@ def test_simulation_csv_assembler_round_trips_valid_config(tmp_path: Path):
         for listing in payload["listings"]:
             row = dict(listing)
             row["physical_asset_ids_json"] = json.dumps(row.pop("physical_asset_ids", []))
+            row["rental_duration_km_curve_json"] = json.dumps(
+                [point for point in row.pop("rental_duration_km_curve", [])]
+            )
             listing_rows.append(row)
         writer.writerows(listing_rows)
 

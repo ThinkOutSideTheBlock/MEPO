@@ -30,6 +30,42 @@
       "title": "Segment Id",
       "type": "string"
     },
+    "equipment_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Category"
+    },
+    "service_zone_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Service Zone Id"
+    },
+    "timezone_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timezone Name"
+    },
     "arrivals_per_day": {
       "ge": 0,
       "title": "Arrivals Per Day",

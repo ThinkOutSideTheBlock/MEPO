@@ -3,6 +3,7 @@
   "policy_id": "REPLACE_WITH_POLICY_ID",
   "horizon_days": 30,
   "seed": 20261220,
+  "simulation_start_date": null,
   "annual_discount_rate": 0.0,
   "payment_processor_fee_rate": 0.008,
   "data_provenance": "observed",

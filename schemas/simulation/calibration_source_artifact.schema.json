@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "description": "Content fingerprint and row count for one de-identified calibration input.",
+  "properties": {
+    "source_role": {
+      "enum": [
+        "demand_requests",
+        "temporal_hourly_coverage",
+        "rental_episodes"
+      ],
+      "title": "Source Role",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "row_count": {
+      "minimum": 0,
+      "title": "Row Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "source_role",
+    "sha256",
+    "row_count"
+  ],
+  "title": "CalibrationSourceArtifact",
+  "type": "object"
+}

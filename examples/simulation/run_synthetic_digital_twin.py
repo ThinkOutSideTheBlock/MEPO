@@ -1,4 +1,4 @@
-"""Run the synthetic MEPO 0.10 policy comparison."""
+"""Run the synthetic MEPO 0.11 policy comparison."""
 from __future__ import annotations
 
 import csv
@@ -16,7 +16,7 @@ from examples.simulation.build_synthetic_scenario import build_synthetic_scenari
 
 
 def _resize_assets(listing) -> None:
-    """Keep the 0.10 physical-unit registry coherent when toy capacity changes."""
+    """Keep the 0.11 physical-asset registry coherent when toy capacity changes."""
     # The demo intentionally leaves physical_asset_ids empty, so the engine
     # creates deterministic per-Listing identifiers from capacity_units.
     listing.physical_asset_ids = []
@@ -43,10 +43,35 @@ def main() -> None:
     result = compare_policies(
         [base, owned_heavy, marketplace_heavy], replications=100, seed=20261220
     )
-    out_dir = Path("outputs/0.10")
+    out_dir = Path("outputs/0.11")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "policy_comparison.json").write_text(
-        result.model_dump_json(indent=2), encoding="utf-8"
+    summary_payload = {
+        "model_name": result.model_name,
+        "model_version": result.model_version,
+        "replications": result.replications,
+        "base_seed": result.base_seed,
+        "common_random_numbers": result.common_random_numbers,
+        "mean_differences_vs_first_policy": result.mean_differences_vs_first_policy,
+        "policies": [
+            {
+                "scenario_id": policy.scenario_id,
+                "policy_id": policy.policy_id,
+                "input_sha256": policy.input_sha256,
+                "aggregate_metrics": {
+                    name: summary.model_dump(mode="json")
+                    for name, summary in policy.aggregate_metrics.items()
+                },
+                "per_asset_aggregates": policy.per_asset_aggregates,
+                "hourly_arrival_aggregates": [x.model_dump(mode="json") for x in policy.hourly_arrival_aggregates],
+                "weekday_arrival_aggregates": [x.model_dump(mode="json") for x in policy.weekday_arrival_aggregates],
+                "weekday_occurrence_counts": policy.weekday_occurrence_counts,
+                "limitations": policy.limitations,
+            }
+            for policy in result.policies
+        ],
+    }
+    (out_dir / "policy_comparison_summary.json").write_text(
+        json.dumps(summary_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
 
     rows = []
@@ -93,7 +118,7 @@ def main() -> None:
         writer.writerows(temporal_rows)
 
     lines = [
-        "# MEPO 0.10 — Synthetic Event Simulation",
+        "# MEPO 0.11 — Synthetic Event Simulation",
         "",
         "**Provenance:** fully synthetic software-validation fixture; not observed market evidence.",
         "**Replications:** 100 per policy; identical temporal profiles and request-level random streams.",
@@ -128,18 +153,18 @@ def main() -> None:
         "", "## Accounting and interpretation boundary", "",
         "Per-rental contribution follows the management contribution formula, but excludes purchase capex, owned fixed-cost carry, taxes, financing, refunds, deposits, working capital and full settlement timing. It is not NPV or a complete profit statement.",
         "Per-Listing utilization denominators overlap when the same physical asset is exposed through multiple Listings. System-wide rental_asset_utilization instead uses unique physical assets only; do not sum per-Listing utilization.",
-        "The hourly and weekday multipliers in this demo are synthetic assumptions. Real profiles must be estimated from time-stamped request data with sufficient coverage and a documented timezone/calendar anchor.",
+        "The hourly and weekday multipliers and the Listing-level KM duration curve in this demo are synthetic assumptions. Real profiles must be estimated from time-stamped request data with sufficient coverage and a documented timezone/calendar anchor.",
         "Do not infer that owned-heavy sourcing is economically superior from this demo: added owned capacity has no acquisition capex or fixed ownership carry in this simulator.",
         "Policy changes only alter represented capacities; customer selection probabilities remain fixed and the simulator never switches a request to another Listing.",
         "", "## Interpretation notes", "", *[f"- {item}" for item in result.policies[0].limitations]
     ]
     (out_dir / "policy_comparison_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    scenario_path = Path("data/synthetic/simulation/event_simulation_scenario_0_10.json")
+    scenario_path = Path("data/synthetic/simulation/event_simulation_scenario_0_11.json")
     scenario_path.parent.mkdir(parents=True, exist_ok=True)
     scenario_path.write_text(base.model_dump_json(indent=2), encoding="utf-8")
     output_names = [
-        "policy_comparison.json", "policy_comparison.csv", "policy_comparison_report.md",
+        "policy_comparison_summary.json", "policy_comparison.csv", "policy_comparison_report.md",
         "per_asset_aggregates.csv", "temporal_arrival_profiles.csv",
     ]
     output_hashes = {
@@ -147,8 +172,8 @@ def main() -> None:
         for name in output_names
     }
     manifest = {
-        "experiment": "mepo_0_10_synthetic_event_simulation_policy_comparison",
-        "model_version": "0.10.0",
+        "experiment": "mepo_0_11_synthetic_event_simulation_policy_comparison",
+        "model_version": "0.11.0",
         "data_provenance": "synthetic",
         "data_provenance_note": "Software validation fixture only; not observed market evidence.",
         "replications_per_policy": 100,

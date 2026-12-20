@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "description": "One segment-local calendar date and hour of known source coverage.\n\n`observed_hours` is between zero and one. Emit rows with zero coverage for\nknown source outages; omit only dates/hours outside the declared window.",
+  "properties": {
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "local_date": {
+      "format": "date",
+      "title": "Local Date",
+      "type": "string"
+    },
+    "hour_of_day": {
+      "maximum": 23,
+      "minimum": 0,
+      "title": "Hour Of Day",
+      "type": "integer"
+    },
+    "observed_hours": {
+      "ge": 0,
+      "maximum": 2.0,
+      "title": "Observed Hours",
+      "type": "number"
+    },
+    "timezone_name": {
+      "minLength": 1,
+      "title": "Timezone Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "equipment_category",
+    "location_id",
+    "local_date",
+    "hour_of_day",
+    "observed_hours",
+    "timezone_name"
+  ],
+  "title": "TemporalExposureRecord",
+  "type": "object"
+}
