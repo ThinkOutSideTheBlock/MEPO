@@ -63,3 +63,17 @@
 - Added a three-policy comparison: deterministic reference-state purchase policy evaluated across all states, nominal stochastic optimization, and interval-distributionally robust optimization.
 - Added fixed-first-stage purchase evaluation, robust probability reconstruction, extra JSON Schema fields, CSV assembly support, synthetic demonstration, Persian team handoff and acceptance criteria.
 - Added independent enumeration, interval-simplex probability, robust chance-boundary, schema and fixed-policy tests. Synthetic output remains software-validation evidence only.
+
+
+## 0.9.0 — Discrete-Event Operational Simulation
+
+- Implemented a deterministic-seed event queue for stationary Poisson request arrivals, reduced-form fixed-Listing choice and an explicit no-purchase option.
+- Added separate events for customer cancellation, supplier response/no-response, acceptance/rejection, post-acceptance fulfilment failure, delivery attempt, rental return and active-rental censoring.
+- Added listing-level finite asset pools with capacity-zero support, rental lognormal duration, optional extension, cleaning and probabilistic maintenance downtime.
+- Preserved the selected Listing ID and ownership channel throughout; unavailable listings are not replaced with another Listing.
+- Added end-of-horizon accounting for unresolved selected requests, accepted suppliers pending delivery and active/censored rentals so they are not misclassified as failures.
+- Added common-random-number policy comparisons using stable segment arrival streams and request-specific random marks.
+- Added per-replication KPIs, empirical quantiles, per-Listing utilization/contribution, input SHA-256, event trace (one replication only), JSON CLI, synthetic three-policy demo and simulation JSON Schemas.
+- Added analyst-facing simulation parameter templates and Persian calibration guidance linking 0.4 demand, 0.5 choice, 0.6 supplier, duration, and asset-service evidence.
+- Documented limitations: stationary Poisson arrivals, listing-level pools, lognormal rental duration assumption, exogenous delivery delays, no live systems, and no purchase-capex/working-capital/tax/refund model.
+- All demo inputs and outputs are synthetic software-validation fixtures, not observed market evidence or operating recommendations.

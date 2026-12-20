@@ -1,0 +1,40 @@
+"""Export JSON Schemas for the MEPO 0.9 simulation contracts."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from mepo.simulation.contracts import (
+    EventSimulationConfig,
+    MetricSummary,
+    PolicyComparisonReport,
+    SimulationListing,
+    SimulationRunReport,
+    SimulationSegment,
+    SupplierReliabilityPolicy,
+)
+
+
+def main() -> None:
+    destination = Path("schemas/simulation")
+    destination.mkdir(parents=True, exist_ok=True)
+    models = {
+        "event_simulation_config": EventSimulationConfig,
+        "simulation_segment": SimulationSegment,
+        "simulation_listing": SimulationListing,
+        "supplier_reliability_policy": SupplierReliabilityPolicy,
+        "simulation_run_report": SimulationRunReport,
+        "policy_comparison_report": PolicyComparisonReport,
+        "metric_summary": MetricSummary,
+    }
+    for name, model in models.items():
+        path = destination / f"{name}.schema.json"
+        path.write_text(
+            json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Wrote {path}")
+
+
+if __name__ == "__main__":
+    main()

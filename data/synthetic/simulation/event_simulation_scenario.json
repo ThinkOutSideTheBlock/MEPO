@@ -1,0 +1,193 @@
+{
+  "scenario_id": "synthetic_two_category_30_day_v1",
+  "policy_id": "balanced_base",
+  "horizon_days": 30,
+  "seed": 20261220,
+  "annual_discount_rate": 0.25,
+  "payment_processor_fee_rate": 0.008,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Fully synthetic scenario for software verification only; not observed demand, supplier behavior, prices, costs or market forecasts.",
+  "max_generated_requests": 250000,
+  "segments": [
+    {
+      "segment_id": "ventilator_tehran",
+      "arrivals_per_day": 5.0,
+      "booking_lead_time_hours": 30.0,
+      "supplier_response_cutoff_hours": 4.0,
+      "no_purchase_probability": 0.12,
+      "listing_choices": [
+        {
+          "listing_id": "OWN-VENT-01",
+          "probability": 0.35
+        },
+        {
+          "listing_id": "3P-VENT-A",
+          "probability": 0.28
+        },
+        {
+          "listing_id": "3P-VENT-B",
+          "probability": 0.25
+        }
+      ],
+      "customer_cancel_probability": 0.08,
+      "rental_duration_mean_days": 4.5,
+      "rental_duration_cv": 0.45,
+      "extension_probability": 0.18,
+      "extension_days_min": 1,
+      "extension_days_max": 3,
+      "customer_service_tolerance_hours": 3.0
+    },
+    {
+      "segment_id": "hospital_bed_tehran",
+      "arrivals_per_day": 3.0,
+      "booking_lead_time_hours": 24.0,
+      "supplier_response_cutoff_hours": 3.0,
+      "no_purchase_probability": 0.2,
+      "listing_choices": [
+        {
+          "listing_id": "OWN-BED-01",
+          "probability": 0.35
+        },
+        {
+          "listing_id": "3P-BED-A",
+          "probability": 0.45
+        }
+      ],
+      "customer_cancel_probability": 0.06,
+      "rental_duration_mean_days": 7.0,
+      "rental_duration_cv": 0.35,
+      "extension_probability": 0.22,
+      "extension_days_min": 1,
+      "extension_days_max": 4,
+      "customer_service_tolerance_hours": 4.0
+    }
+  ],
+  "listings": [
+    {
+      "listing_id": "OWN-VENT-01",
+      "segment_id": "ventilator_tehran",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "capacity_units": 3,
+      "rental_amount_per_rental_toman": 2800000.0,
+      "delivery_fee_collected_toman": 250000.0,
+      "logistics_cost_per_rental_toman": 180000.0,
+      "platform_service_cost_per_rental_toman": 90000.0,
+      "expected_risk_cost_per_rental_toman": 70000.0,
+      "commission_rate": 0.0,
+      "delivery_delay_min_hours": 0.5,
+      "delivery_delay_mode_hours": 1.0,
+      "delivery_delay_max_hours": 3.0,
+      "cleaning_hours": 2.0,
+      "maintenance_probability": 0.1,
+      "maintenance_downtime_min_hours": 12.0,
+      "maintenance_downtime_max_hours": 48.0
+    },
+    {
+      "listing_id": "3P-VENT-A",
+      "segment_id": "ventilator_tehran",
+      "channel": "third_party_listing",
+      "owner_id": "OWNER-A",
+      "capacity_units": 2,
+      "rental_amount_per_rental_toman": 3000000.0,
+      "delivery_fee_collected_toman": 250000.0,
+      "logistics_cost_per_rental_toman": 180000.0,
+      "platform_service_cost_per_rental_toman": 100000.0,
+      "expected_risk_cost_per_rental_toman": 80000.0,
+      "commission_rate": 0.18,
+      "delivery_delay_min_hours": 0.0,
+      "delivery_delay_mode_hours": 0.0,
+      "delivery_delay_max_hours": 0.0,
+      "cleaning_hours": 3.0,
+      "maintenance_probability": 0.08,
+      "maintenance_downtime_min_hours": 12.0,
+      "maintenance_downtime_max_hours": 36.0
+    },
+    {
+      "listing_id": "3P-VENT-B",
+      "segment_id": "ventilator_tehran",
+      "channel": "third_party_listing",
+      "owner_id": "OWNER-B",
+      "capacity_units": 2,
+      "rental_amount_per_rental_toman": 2900000.0,
+      "delivery_fee_collected_toman": 250000.0,
+      "logistics_cost_per_rental_toman": 185000.0,
+      "platform_service_cost_per_rental_toman": 105000.0,
+      "expected_risk_cost_per_rental_toman": 90000.0,
+      "commission_rate": 0.16,
+      "delivery_delay_min_hours": 0.0,
+      "delivery_delay_mode_hours": 0.0,
+      "delivery_delay_max_hours": 0.0,
+      "cleaning_hours": 3.0,
+      "maintenance_probability": 0.1,
+      "maintenance_downtime_min_hours": 18.0,
+      "maintenance_downtime_max_hours": 48.0
+    },
+    {
+      "listing_id": "OWN-BED-01",
+      "segment_id": "hospital_bed_tehran",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "capacity_units": 4,
+      "rental_amount_per_rental_toman": 1600000.0,
+      "delivery_fee_collected_toman": 200000.0,
+      "logistics_cost_per_rental_toman": 150000.0,
+      "platform_service_cost_per_rental_toman": 70000.0,
+      "expected_risk_cost_per_rental_toman": 50000.0,
+      "commission_rate": 0.0,
+      "delivery_delay_min_hours": 0.5,
+      "delivery_delay_mode_hours": 1.5,
+      "delivery_delay_max_hours": 4.0,
+      "cleaning_hours": 2.0,
+      "maintenance_probability": 0.12,
+      "maintenance_downtime_min_hours": 12.0,
+      "maintenance_downtime_max_hours": 36.0
+    },
+    {
+      "listing_id": "3P-BED-A",
+      "segment_id": "hospital_bed_tehran",
+      "channel": "third_party_listing",
+      "owner_id": "OWNER-A",
+      "capacity_units": 4,
+      "rental_amount_per_rental_toman": 1750000.0,
+      "delivery_fee_collected_toman": 200000.0,
+      "logistics_cost_per_rental_toman": 150000.0,
+      "platform_service_cost_per_rental_toman": 75000.0,
+      "expected_risk_cost_per_rental_toman": 55000.0,
+      "commission_rate": 0.18,
+      "delivery_delay_min_hours": 0.0,
+      "delivery_delay_mode_hours": 0.0,
+      "delivery_delay_max_hours": 0.0,
+      "cleaning_hours": 2.5,
+      "maintenance_probability": 0.1,
+      "maintenance_downtime_min_hours": 12.0,
+      "maintenance_downtime_max_hours": 36.0
+    }
+  ],
+  "supplier_policies": [
+    {
+      "owner_id": "OWNER-A",
+      "response_probability": 0.86,
+      "response_latency_min_hours": 0.1,
+      "response_latency_mode_hours": 0.8,
+      "response_latency_max_hours": 4.0,
+      "acceptance_probability_given_response": 0.78,
+      "fulfilment_probability_given_acceptance": 0.94,
+      "delivery_delay_min_hours": 0.5,
+      "delivery_delay_mode_hours": 1.5,
+      "delivery_delay_max_hours": 5.0
+    },
+    {
+      "owner_id": "OWNER-B",
+      "response_probability": 0.74,
+      "response_latency_min_hours": 0.2,
+      "response_latency_mode_hours": 1.5,
+      "response_latency_max_hours": 5.0,
+      "acceptance_probability_given_response": 0.68,
+      "fulfilment_probability_given_acceptance": 0.88,
+      "delivery_delay_min_hours": 1.0,
+      "delivery_delay_mode_hours": 2.5,
+      "delivery_delay_max_hours": 7.0
+    }
+  ]
+}

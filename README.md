@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current baseline:** 0.8.0 (feature branch; not merged).
+**Current development baseline:** 0.9.0 (feature branch; not merged).
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -17,7 +17,7 @@ MEPO helps a medical-equipment rental business decide **what equipment to own, h
 
 ## What the current model solves
 
-Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty. Version 0.8.0 adds interval distributional robustness over scenario probabilities, a conservative robust system-service chance constraint, and like-for-like deterministic-reference / nominal-stochastic / robust policy comparison.
+Version 0.3.1 contains a deterministic, multi-segment asset portfolio model. Version 0.4.0 adds canonical empirical-data contracts, strict CSV ingestion, descriptive monthly demand estimation and Kaplan-Meier rental-duration estimation. Version 0.5.0 adds a pooled multinomial-logit listing-choice estimator with an explicit no-purchase alternative, using only listings actually shown to customers and only decision sets with a resolved selected/no-purchase outcome. Version 0.6.0 adds a descriptive supplier offer-response and fulfillment reliability estimator for actual offers sent to independent owners. Version 0.7.0 adds a two-stage scenario-based sourcing MILP: owned purchases are shared across uncertainty states while fulfilment is optimized within each realized joint demand/supply state, with a CVaR shortfall penalty. Version 0.8.0 adds interval distributional robustness over scenario probabilities, a conservative robust system-service chance constraint, and like-for-like deterministic-reference / nominal-stochastic / robust policy comparison. Version 0.9.0 adds a reproducible discrete-event simulator for Poisson arrivals, fixed Listing choice, independent-owner response/acceptance/fulfilment, customer cancellation, finite Listing capacity, rental duration/extensions, returns and asset downtime, with common-random-number policy comparison.
 
 Given demand cohorts already split between owned and third-party listings, third-party capacity, prices, costs, lead times, turnaround, capital budget, and lifecycle assumptions, the portfolio model chooses how many owned assets to purchase at time zero and how much demand to fulfil in each cohort to maximize pre-tax, unlevered, nominal management cash-flow NPV before working capital.
 
@@ -54,7 +54,7 @@ The long-run objective is to maximize the platform's risk-adjusted economic valu
 - `reports/` — audit and decision reports.
 - `outputs/` — reproducible example outputs.
 
-Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`, and `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md`.
+Read first: `docs/governance/PROJECT_MISSION.md`, `docs/governance/RESEARCH_WORKFLOW.md`, `docs/MEPO_GOVERNANCE.md`, `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`, `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, and `docs/MEPO_0.7_INTEGRATED_SOURCING.md`, `docs/MEPO_0.7_DATA_PACK_INDEX_FA.md`, `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md`, and `docs/MEPO_0.9_EVENT_SIMULATION.md`.
 
 ## Reproduce the current baseline
 
@@ -72,6 +72,9 @@ python -m examples.portfolio.run_toy_stochastic_sourcing
 python -m examples.portfolio.assemble_sourcing_scenario --help
 python -m examples.portfolio.run_integrated_sourcing --help
 python -m scripts.export_sourcing_schemas
+python -m examples.simulation.build_synthetic_scenario
+python -m examples.simulation.run_synthetic_digital_twin
+python -m scripts.export_simulation_schemas
 # After the team prepares a de-identified P0 batch:
 python -m examples.estimation.validate_real_data --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json
 python -m examples.estimation.run_real_data_estimators --data-dir /path/to/estimation-csvs --metadata /path/to/observation_metadata.json --output-dir /path/to/estimation-results
@@ -105,3 +108,12 @@ An optional system-level service chance constraint requires both `minimum_system
 `compare_nominal_and_robust_sourcing` compares (1) a deterministic reference-state purchase policy selected on the highest-probability joint state (or a user-selected state), then evaluated over the full state set with fixed purchases; (2) a nominal stochastic policy with probabilities fixed at their nominal values; and (3) the interval-distributionally robust policy. The deterministic reference is not an expected-value/mean-state approximation.
 
 Probability bounds are analyst-specified ambiguity bounds, not automatically estimated confidence intervals. Scenario construction, joint dependence, and calibration must be documented. CVaR remains nominal-probability CVaR in 0.8. See `docs/MEPO_0.8_DISTRIBUTIONALLY_ROBUST_SOURCING.md` and the Persian handoff in `docs/MEPO_0.8_TEAM_DATA_HANDOFF_FA.md`.
+
+
+## MEPO 0.9 — Discrete-event operational simulation
+
+`mepo.simulation.run_simulation` runs an event queue over segment-level Poisson arrivals, a reduced-form choice among pre-specified exposed Listings and the no-purchase option, owner response/acceptance/fulfilment, customer cancellation, Listing-level physical capacity, delivery delay, lognormal rental duration, optional extensions, returns and post-return downtime. `compare_policies` uses stable segment arrival streams and request-level random marks for common-random-number comparisons across policies.
+
+The model preserves the selected Listing and never substitutes between owned and third-party channels. Offers and accepted suppliers still unresolved at the simulation horizon are counted as pending rather than failures. Reports include per-replication KPIs, empirical quantiles, input hash, seeds, per-Listing utilization/contribution and an optional one-replication event trace. Analyst-facing CSV/JSON templates can be assembled by `examples.simulation.assemble_simulation_config`; use `examples.simulation.run_simulation --help` for the JSON-input CLI.
+
+Version 0.9 is an operational simulation prototype, not a fully calibrated digital twin. Arrivals are stationary Poisson; Listing capacity pools are distinct; demand choice and owner parameters are supplied as calibrated inputs; duration uses an analyst-fitted lognormal mean/CV; delivery delay is exogenous rather than route-derived. The simulator does not include procurement capex, owned fixed-cost carry, working capital, taxes, deposits, refunds, road routing or shared physical assets across Listings. Per-rental contribution follows the management contribution formula and is not full NPV or IFRS revenue. All included demo results are synthetic software-validation outputs. See `docs/MEPO_0.9_EVENT_SIMULATION.md` and `data/templates/simulation/README_FA.md`.

@@ -1,0 +1,166 @@
+"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.9 simulation inputs."""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+from mepo.simulation.contracts import EventSimulationConfig
+
+SEGMENT_HEADER = [
+    "segment_id", "arrivals_per_day", "booking_lead_time_hours",
+    "supplier_response_cutoff_hours", "no_purchase_probability",
+    "customer_cancel_probability", "rental_duration_mean_days",
+    "rental_duration_cv", "extension_probability", "extension_days_min",
+    "extension_days_max", "customer_service_tolerance_hours",
+]
+CHOICE_HEADER = ["segment_id", "listing_id", "choice_probability"]
+LISTING_HEADER = [
+    "listing_id", "segment_id", "channel", "owner_id", "capacity_units",
+    "rental_amount_per_rental_toman", "delivery_fee_collected_toman",
+    "logistics_cost_per_rental_toman", "platform_service_cost_per_rental_toman",
+    "expected_risk_cost_per_rental_toman", "commission_rate",
+    "delivery_delay_min_hours", "delivery_delay_mode_hours", "delivery_delay_max_hours",
+    "cleaning_hours", "maintenance_probability", "maintenance_downtime_min_hours",
+    "maintenance_downtime_max_hours",
+]
+SUPPLIER_HEADER = [
+    "owner_id", "response_probability", "response_latency_min_hours",
+    "response_latency_mode_hours", "response_latency_max_hours",
+    "acceptance_probability_given_response", "fulfilment_probability_given_acceptance",
+    "delivery_delay_min_hours", "delivery_delay_mode_hours", "delivery_delay_max_hours",
+]
+
+
+def _read_csv(path: Path, expected_header: list[str]) -> list[dict[str, str]]:
+    with path.open("r", newline="", encoding="utf-8-sig") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != expected_header:
+            raise ValueError(
+                f"{path}: CSV header mismatch; expected {expected_header}, got {reader.fieldnames}"
+            )
+        rows = []
+        for row_number, row in enumerate(reader, start=2):
+            if None in row:
+                raise ValueError(f"{path}: row {row_number} has extra columns")
+            if any(value is None for value in row.values()):
+                raise ValueError(f"{path}: row {row_number} has missing columns")
+            if all((value or "").strip() == "" for value in row.values()):
+                continue
+            rows.append({key: (value or "").strip() for key, value in row.items()})
+    return rows
+
+
+def _required(row: dict[str, str], key: str, path: Path, row_number: int) -> str:
+    value = row.get(key, "")
+    if value == "":
+        raise ValueError(f"{path}: row {row_number} field {key!r} is required")
+    return value
+
+
+def _float(row: dict[str, str], key: str, path: Path, row_number: int, *, default: float | None = None) -> float:
+    value = row.get(key, "")
+    if value == "" and default is not None:
+        return default
+    try:
+        return float(_required(row, key, path, row_number))
+    except ValueError as exc:
+        raise ValueError(f"{path}: row {row_number} field {key!r} must be a number") from exc
+
+
+def _int(row: dict[str, str], key: str, path: Path, row_number: int, *, default: int | None = None) -> int:
+    value = row.get(key, "")
+    if value == "" and default is not None:
+        return default
+    try:
+        parsed = int(_required(row, key, path, row_number))
+    except ValueError as exc:
+        raise ValueError(f"{path}: row {row_number} field {key!r} must be an integer") from exc
+    return parsed
+
+
+def assemble_simulation_config(
+    *,
+    metadata_path: str | Path,
+    segments_path: str | Path,
+    choices_path: str | Path,
+    listings_path: str | Path,
+    suppliers_path: str | Path,
+) -> EventSimulationConfig:
+    """Assemble five analyst-facing files into the canonical validated config."""
+    metadata_file = Path(metadata_path)
+    segment_file = Path(segments_path)
+    choice_file = Path(choices_path)
+    listing_file = Path(listings_path)
+    supplier_file = Path(suppliers_path)
+
+    metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
+    if not isinstance(metadata, dict):
+        raise ValueError("simulation metadata JSON must be an object")
+
+    segment_rows = _read_csv(segment_file, SEGMENT_HEADER)
+    choice_rows = _read_csv(choice_file, CHOICE_HEADER)
+    listing_rows = _read_csv(listing_file, LISTING_HEADER)
+    supplier_rows = _read_csv(supplier_file, SUPPLIER_HEADER)
+
+    choices_by_segment: dict[str, list[dict[str, Any]]] = {}
+    for row_number, row in enumerate(choice_rows, start=2):
+        segment_id = _required(row, "segment_id", choice_file, row_number)
+        choices_by_segment.setdefault(segment_id, []).append({
+            "listing_id": _required(row, "listing_id", choice_file, row_number),
+            "probability": _float(row, "choice_probability", choice_file, row_number),
+        })
+
+    segments = []
+    for row_number, row in enumerate(segment_rows, start=2):
+        segment_id = _required(row, "segment_id", segment_file, row_number)
+        segments.append({
+            "segment_id": segment_id,
+            "arrivals_per_day": _float(row, "arrivals_per_day", segment_file, row_number),
+            "booking_lead_time_hours": _float(row, "booking_lead_time_hours", segment_file, row_number),
+            "supplier_response_cutoff_hours": _float(row, "supplier_response_cutoff_hours", segment_file, row_number),
+            "no_purchase_probability": _float(row, "no_purchase_probability", segment_file, row_number),
+            "listing_choices": choices_by_segment.get(segment_id, []),
+            "customer_cancel_probability": _float(row, "customer_cancel_probability", segment_file, row_number, default=0.0),
+            "rental_duration_mean_days": _float(row, "rental_duration_mean_days", segment_file, row_number),
+            "rental_duration_cv": _float(row, "rental_duration_cv", segment_file, row_number, default=0.0),
+            "extension_probability": _float(row, "extension_probability", segment_file, row_number, default=0.0),
+            "extension_days_min": _int(row, "extension_days_min", segment_file, row_number),
+            "extension_days_max": _int(row, "extension_days_max", segment_file, row_number),
+            "customer_service_tolerance_hours": _float(row, "customer_service_tolerance_hours", segment_file, row_number, default=2.0),
+        })
+
+    int_listing_fields = {"capacity_units"}
+    float_listing_fields = set(LISTING_HEADER) - {
+        "listing_id", "segment_id", "channel", "owner_id", *int_listing_fields
+    }
+    listings = []
+    for row_number, row in enumerate(listing_rows, start=2):
+        item: dict[str, Any] = {}
+        for key in LISTING_HEADER:
+            value = row.get(key, "")
+            if key == "owner_id":
+                item[key] = value or None
+            elif key in {"listing_id", "segment_id", "channel"}:
+                item[key] = _required(row, key, listing_file, row_number)
+            elif key in int_listing_fields:
+                item[key] = _int(row, key, listing_file, row_number)
+            elif key in float_listing_fields:
+                item[key] = _float(row, key, listing_file, row_number)
+        listings.append(item)
+
+    suppliers = []
+    for row_number, row in enumerate(supplier_rows, start=2):
+        item = {"owner_id": _required(row, "owner_id", supplier_file, row_number)}
+        for key in SUPPLIER_HEADER[1:]:
+            item[key] = _float(row, key, supplier_file, row_number)
+        suppliers.append(item)
+
+    canonical = {
+        **metadata,
+        "segments": segments,
+        "listings": listings,
+        "supplier_policies": suppliers,
+    }
+    return EventSimulationConfig.model_validate(canonical)

@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "mean": {
+      "title": "Mean",
+      "type": "number"
+    },
+    "standard_deviation": {
+      "ge": 0,
+      "title": "Standard Deviation",
+      "type": "number"
+    },
+    "p05": {
+      "title": "P05",
+      "type": "number"
+    },
+    "median": {
+      "title": "Median",
+      "type": "number"
+    },
+    "p95": {
+      "title": "P95",
+      "type": "number"
+    }
+  },
+  "required": [
+    "mean",
+    "standard_deviation",
+    "p05",
+    "median",
+    "p95"
+  ],
+  "title": "MetricSummary",
+  "type": "object"
+}

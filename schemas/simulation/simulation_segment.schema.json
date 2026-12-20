@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "ListingChoiceWeight": {
+      "additionalProperties": false,
+      "properties": {
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "title": "Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "listing_id",
+        "probability"
+      ],
+      "title": "ListingChoiceWeight",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Poisson arrival process and reduced-form customer choice for one segment.",
+  "properties": {
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "arrivals_per_day": {
+      "ge": 0,
+      "title": "Arrivals Per Day",
+      "type": "number"
+    },
+    "booking_lead_time_hours": {
+      "gt": 0,
+      "title": "Booking Lead Time Hours",
+      "type": "number"
+    },
+    "supplier_response_cutoff_hours": {
+      "ge": 0,
+      "title": "Supplier Response Cutoff Hours",
+      "type": "number"
+    },
+    "no_purchase_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "No Purchase Probability",
+      "type": "number"
+    },
+    "listing_choices": {
+      "items": {
+        "$ref": "#/$defs/ListingChoiceWeight"
+      },
+      "title": "Listing Choices",
+      "type": "array"
+    },
+    "customer_cancel_probability": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Customer Cancel Probability",
+      "type": "number"
+    },
+    "rental_duration_mean_days": {
+      "gt": 0,
+      "title": "Rental Duration Mean Days",
+      "type": "number"
+    },
+    "rental_duration_cv": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Rental Duration Cv",
+      "type": "number"
+    },
+    "extension_probability": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Extension Probability",
+      "type": "number"
+    },
+    "extension_days_min": {
+      "default": 1,
+      "title": "Extension Days Min",
+      "type": "integer"
+    },
+    "extension_days_max": {
+      "default": 1,
+      "title": "Extension Days Max",
+      "type": "integer"
+    },
+    "customer_service_tolerance_hours": {
+      "default": 2.0,
+      "ge": 0,
+      "title": "Customer Service Tolerance Hours",
+      "type": "number"
+    }
+  },
+  "required": [
+    "segment_id",
+    "arrivals_per_day",
+    "booking_lead_time_hours",
+    "supplier_response_cutoff_hours",
+    "no_purchase_probability",
+    "listing_choices",
+    "rental_duration_mean_days"
+  ],
+  "title": "SimulationSegment",
+  "type": "object"
+}

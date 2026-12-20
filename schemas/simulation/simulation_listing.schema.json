@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "description": "One fixed listing and its physical capacity pool in the simulation.",
+  "properties": {
+    "listing_id": {
+      "minLength": 1,
+      "title": "Listing Id",
+      "type": "string"
+    },
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "owner_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Id"
+    },
+    "capacity_units": {
+      "minimum": 0,
+      "title": "Capacity Units",
+      "type": "integer"
+    },
+    "rental_amount_per_rental_toman": {
+      "ge": 0,
+      "title": "Rental Amount Per Rental Toman",
+      "type": "number"
+    },
+    "delivery_fee_collected_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Delivery Fee Collected Toman",
+      "type": "number"
+    },
+    "logistics_cost_per_rental_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Logistics Cost Per Rental Toman",
+      "type": "number"
+    },
+    "platform_service_cost_per_rental_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Platform Service Cost Per Rental Toman",
+      "type": "number"
+    },
+    "expected_risk_cost_per_rental_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Expected Risk Cost Per Rental Toman",
+      "type": "number"
+    },
+    "commission_rate": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Commission Rate",
+      "type": "number"
+    },
+    "delivery_delay_min_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Delivery Delay Min Hours",
+      "type": "number"
+    },
+    "delivery_delay_mode_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Delivery Delay Mode Hours",
+      "type": "number"
+    },
+    "delivery_delay_max_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Delivery Delay Max Hours",
+      "type": "number"
+    },
+    "cleaning_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Cleaning Hours",
+      "type": "number"
+    },
+    "maintenance_probability": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Maintenance Probability",
+      "type": "number"
+    },
+    "maintenance_downtime_min_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Maintenance Downtime Min Hours",
+      "type": "number"
+    },
+    "maintenance_downtime_max_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Maintenance Downtime Max Hours",
+      "type": "number"
+    }
+  },
+  "required": [
+    "listing_id",
+    "segment_id",
+    "channel",
+    "capacity_units",
+    "rental_amount_per_rental_toman"
+  ],
+  "title": "SimulationListing",
+  "type": "object"
+}

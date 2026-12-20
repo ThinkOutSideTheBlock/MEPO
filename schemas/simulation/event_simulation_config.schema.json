@@ -1,0 +1,411 @@
+{
+  "$defs": {
+    "ListingChoiceWeight": {
+      "additionalProperties": false,
+      "properties": {
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "title": "Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "listing_id",
+        "probability"
+      ],
+      "title": "ListingChoiceWeight",
+      "type": "object"
+    },
+    "SimulationListing": {
+      "additionalProperties": false,
+      "description": "One fixed listing and its physical capacity pool in the simulation.",
+      "properties": {
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "capacity_units": {
+          "minimum": 0,
+          "title": "Capacity Units",
+          "type": "integer"
+        },
+        "rental_amount_per_rental_toman": {
+          "ge": 0,
+          "title": "Rental Amount Per Rental Toman",
+          "type": "number"
+        },
+        "delivery_fee_collected_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Delivery Fee Collected Toman",
+          "type": "number"
+        },
+        "logistics_cost_per_rental_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Logistics Cost Per Rental Toman",
+          "type": "number"
+        },
+        "platform_service_cost_per_rental_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Platform Service Cost Per Rental Toman",
+          "type": "number"
+        },
+        "expected_risk_cost_per_rental_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Expected Risk Cost Per Rental Toman",
+          "type": "number"
+        },
+        "commission_rate": {
+          "default": 0.0,
+          "ge": 0,
+          "le": 1,
+          "title": "Commission Rate",
+          "type": "number"
+        },
+        "delivery_delay_min_hours": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Delivery Delay Min Hours",
+          "type": "number"
+        },
+        "delivery_delay_mode_hours": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Delivery Delay Mode Hours",
+          "type": "number"
+        },
+        "delivery_delay_max_hours": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Delivery Delay Max Hours",
+          "type": "number"
+        },
+        "cleaning_hours": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Cleaning Hours",
+          "type": "number"
+        },
+        "maintenance_probability": {
+          "default": 0.0,
+          "ge": 0,
+          "le": 1,
+          "title": "Maintenance Probability",
+          "type": "number"
+        },
+        "maintenance_downtime_min_hours": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Maintenance Downtime Min Hours",
+          "type": "number"
+        },
+        "maintenance_downtime_max_hours": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Maintenance Downtime Max Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "listing_id",
+        "segment_id",
+        "channel",
+        "capacity_units",
+        "rental_amount_per_rental_toman"
+      ],
+      "title": "SimulationListing",
+      "type": "object"
+    },
+    "SimulationSegment": {
+      "additionalProperties": false,
+      "description": "Poisson arrival process and reduced-form customer choice for one segment.",
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "arrivals_per_day": {
+          "ge": 0,
+          "title": "Arrivals Per Day",
+          "type": "number"
+        },
+        "booking_lead_time_hours": {
+          "gt": 0,
+          "title": "Booking Lead Time Hours",
+          "type": "number"
+        },
+        "supplier_response_cutoff_hours": {
+          "ge": 0,
+          "title": "Supplier Response Cutoff Hours",
+          "type": "number"
+        },
+        "no_purchase_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "No Purchase Probability",
+          "type": "number"
+        },
+        "listing_choices": {
+          "items": {
+            "$ref": "#/$defs/ListingChoiceWeight"
+          },
+          "title": "Listing Choices",
+          "type": "array"
+        },
+        "customer_cancel_probability": {
+          "default": 0.0,
+          "ge": 0,
+          "le": 1,
+          "title": "Customer Cancel Probability",
+          "type": "number"
+        },
+        "rental_duration_mean_days": {
+          "gt": 0,
+          "title": "Rental Duration Mean Days",
+          "type": "number"
+        },
+        "rental_duration_cv": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Rental Duration Cv",
+          "type": "number"
+        },
+        "extension_probability": {
+          "default": 0.0,
+          "ge": 0,
+          "le": 1,
+          "title": "Extension Probability",
+          "type": "number"
+        },
+        "extension_days_min": {
+          "default": 1,
+          "title": "Extension Days Min",
+          "type": "integer"
+        },
+        "extension_days_max": {
+          "default": 1,
+          "title": "Extension Days Max",
+          "type": "integer"
+        },
+        "customer_service_tolerance_hours": {
+          "default": 2.0,
+          "ge": 0,
+          "title": "Customer Service Tolerance Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "arrivals_per_day",
+        "booking_lead_time_hours",
+        "supplier_response_cutoff_hours",
+        "no_purchase_probability",
+        "listing_choices",
+        "rental_duration_mean_days"
+      ],
+      "title": "SimulationSegment",
+      "type": "object"
+    },
+    "SupplierReliabilityPolicy": {
+      "additionalProperties": false,
+      "description": "Supplier response/acceptance/delivery behavior, calibrated from MEPO 0.6.",
+      "properties": {
+        "owner_id": {
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "response_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Response Probability",
+          "type": "number"
+        },
+        "response_latency_min_hours": {
+          "ge": 0,
+          "title": "Response Latency Min Hours",
+          "type": "number"
+        },
+        "response_latency_mode_hours": {
+          "ge": 0,
+          "title": "Response Latency Mode Hours",
+          "type": "number"
+        },
+        "response_latency_max_hours": {
+          "ge": 0,
+          "title": "Response Latency Max Hours",
+          "type": "number"
+        },
+        "acceptance_probability_given_response": {
+          "ge": 0,
+          "le": 1,
+          "title": "Acceptance Probability Given Response",
+          "type": "number"
+        },
+        "fulfilment_probability_given_acceptance": {
+          "ge": 0,
+          "le": 1,
+          "title": "Fulfilment Probability Given Acceptance",
+          "type": "number"
+        },
+        "delivery_delay_min_hours": {
+          "ge": 0,
+          "title": "Delivery Delay Min Hours",
+          "type": "number"
+        },
+        "delivery_delay_mode_hours": {
+          "ge": 0,
+          "title": "Delivery Delay Mode Hours",
+          "type": "number"
+        },
+        "delivery_delay_max_hours": {
+          "ge": 0,
+          "title": "Delivery Delay Max Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "owner_id",
+        "response_probability",
+        "response_latency_min_hours",
+        "response_latency_mode_hours",
+        "response_latency_max_hours",
+        "acceptance_probability_given_response",
+        "fulfilment_probability_given_acceptance",
+        "delivery_delay_min_hours",
+        "delivery_delay_mode_hours",
+        "delivery_delay_max_hours"
+      ],
+      "title": "SupplierReliabilityPolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Scenario for a single policy in MEPO 0.9.",
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "policy_id": {
+      "minLength": 1,
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "horizon_days": {
+      "exclusiveMinimum": 0,
+      "maximum": 3650,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "annual_discount_rate": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Annual Discount Rate",
+      "type": "number"
+    },
+    "payment_processor_fee_rate": {
+      "default": 0.008,
+      "ge": 0,
+      "le": 1,
+      "title": "Payment Processor Fee Rate",
+      "type": "number"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "max_generated_requests": {
+      "default": 250000,
+      "maximum": 2000000,
+      "minimum": 1,
+      "title": "Max Generated Requests",
+      "type": "integer"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/SimulationSegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "listings": {
+      "items": {
+        "$ref": "#/$defs/SimulationListing"
+      },
+      "title": "Listings",
+      "type": "array"
+    },
+    "supplier_policies": {
+      "items": {
+        "$ref": "#/$defs/SupplierReliabilityPolicy"
+      },
+      "title": "Supplier Policies",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "policy_id",
+    "horizon_days",
+    "seed",
+    "data_provenance",
+    "data_provenance_note",
+    "segments",
+    "listings"
+  ],
+  "title": "EventSimulationConfig",
+  "type": "object"
+}

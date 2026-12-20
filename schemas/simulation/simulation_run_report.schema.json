@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "MetricSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "mean": {
+          "title": "Mean",
+          "type": "number"
+        },
+        "standard_deviation": {
+          "ge": 0,
+          "title": "Standard Deviation",
+          "type": "number"
+        },
+        "p05": {
+          "title": "P05",
+          "type": "number"
+        },
+        "median": {
+          "title": "Median",
+          "type": "number"
+        },
+        "p95": {
+          "title": "P95",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mean",
+        "standard_deviation",
+        "p05",
+        "median",
+        "p95"
+      ],
+      "title": "MetricSummary",
+      "type": "object"
+    },
+    "ReplicationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "replication_index": {
+          "minimum": 0,
+          "title": "Replication Index",
+          "type": "integer"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "per_listing": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Per Listing",
+          "type": "array"
+        },
+        "event_log": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Log"
+        }
+      },
+      "required": [
+        "replication_index",
+        "seed",
+        "metrics",
+        "per_listing"
+      ],
+      "title": "ReplicationResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_name": {
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "policy_id": {
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "horizon_days": {
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "replications": {
+      "title": "Replications",
+      "type": "integer"
+    },
+    "base_seed": {
+      "title": "Base Seed",
+      "type": "integer"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "aggregate_metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MetricSummary"
+      },
+      "title": "Aggregate Metrics",
+      "type": "object"
+    },
+    "per_listing_aggregates": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Per Listing Aggregates",
+      "type": "array"
+    },
+    "replication_results": {
+      "items": {
+        "$ref": "#/$defs/ReplicationResult"
+      },
+      "title": "Replication Results",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "model_name",
+    "model_version",
+    "scenario_id",
+    "policy_id",
+    "horizon_days",
+    "replications",
+    "base_seed",
+    "data_provenance",
+    "input_sha256",
+    "aggregate_metrics",
+    "per_listing_aggregates",
+    "replication_results",
+    "limitations"
+  ],
+  "title": "SimulationRunReport",
+  "type": "object"
+}

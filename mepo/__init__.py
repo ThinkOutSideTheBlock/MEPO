@@ -1,2 +1,2 @@
-"""MEPO optimization research kernel."""
-__version__ = "0.8.0"
+"""MEPO medical equipment marketplace optimization research kernel."""
+__version__ = "0.9.0"

@@ -1,0 +1,582 @@
+"""Reproducible discrete-event simulator for the MEPO 0.9 research kernel."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import hashlib
+import heapq
+import json
+import math
+from typing import Any
+
+import numpy as np
+
+from mepo.simulation.contracts import (
+    EventSimulationConfig,
+    PolicyComparisonReport,
+    ReplicationResult,
+    SimulationRunReport,
+)
+
+MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
+MODEL_VERSION = "0.9.0"
+
+LIMITATIONS = [
+    "Poisson arrivals are stationary within each segment and horizon.",
+    "Customer choice is a reduced-form probability over pre-specified listings; the model does not reconstruct unshown alternatives.",
+    "Each listing has its own capacity pool; cross-listing physical-asset deduplication is not implemented.",
+    "Owner capacity is represented by listing-level physical units; there is no strategic repricing or owner learning.",
+    "Delivery delay is sampled exogenously; road routing, vehicle schedules and time-dependent traffic are not simulated.",
+    "Rental duration is sampled from a lognormal distribution; this is a modelling choice, not automatically implied by Kaplan-Meier estimates.",
+    "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
+    "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system.",
+]
+
+
+@dataclass(order=True)
+class _Event:
+    time_hours: float
+    priority: int
+    sequence: int
+    event_type: str = field(compare=False)
+    request_id: str | None = field(compare=False, default=None)
+    segment_id: str | None = field(compare=False, default=None)
+    listing_id: str | None = field(compare=False, default=None)
+    payload: dict[str, Any] = field(compare=False, default_factory=dict)
+
+
+@dataclass
+class _Request:
+    request_id: str
+    segment_id: str
+    arrival_time: float
+    requested_start: float
+    status: str
+    listing_id: str | None
+    owner_id: str | None
+    marks: dict[str, float | int]
+    accepted_time: float | None = None
+    delivered_time: float | None = None
+    return_time: float | None = None
+    unit_index: int | None = None
+    planned_duration_days: float | None = None
+
+
+def _stable_int(value: str) -> int:
+    return int.from_bytes(hashlib.sha256(value.encode("utf-8")).digest()[:4], "big")
+
+
+def _child_seed(base_seed: int, replication: int, stream_key: str) -> int:
+    state = np.random.SeedSequence([base_seed, replication, _stable_int(stream_key)]).generate_state(1)
+    return int(state[0])
+
+
+
+def _input_hash(model: EventSimulationConfig) -> str:
+    payload = json.dumps(model.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _build_arrivals(model: EventSimulationConfig, replication: int) -> list[_Event]:
+    events: list[_Event] = []
+    seq = 0
+    horizon_hours = model.horizon_days * 24.0
+    generated = 0
+    for segment in sorted(model.segments, key=lambda x: x.segment_id):
+        rate_per_hour = float(segment.arrivals_per_day) / 24.0
+        if rate_per_hour <= 0:
+            continue
+        rng = np.random.default_rng(_child_seed(model.seed, replication, f"arrivals:{segment.segment_id}"))
+        current = 0.0
+        index = 0
+        while True:
+            current += float(rng.exponential(1.0 / rate_per_hour))
+            if current >= horizon_hours:
+                break
+            index += 1
+            generated += 1
+            if generated > model.max_generated_requests:
+                raise ValueError(
+                    f"generated requests exceed max_generated_requests={model.max_generated_requests}; "
+                    "reduce arrival rates/horizon or explicitly raise the safety limit"
+                )
+            events.append(_Event(
+                current, 6, seq, "request_arrival",
+                request_id=f"{segment.segment_id}-R{index:08d}",
+                segment_id=segment.segment_id,
+            ))
+            seq += 1
+    return events
+
+
+def _unit_contribution(listing, payment_fee_rate: float) -> float:
+    rent = float(listing.rental_amount_per_rental_toman)
+    delivery = float(listing.delivery_fee_collected_toman)
+    payment = payment_fee_rate * (rent + delivery)
+    if listing.channel == "owned_listing":
+        rental_revenue = rent
+        commission_revenue = 0.0
+    else:
+        rental_revenue = 0.0
+        commission_revenue = float(listing.commission_rate) * rent
+    return (
+        rental_revenue + commission_revenue + delivery - payment
+        - float(listing.logistics_cost_per_rental_toman)
+        - float(listing.platform_service_cost_per_rental_toman)
+        - float(listing.expected_risk_cost_per_rental_toman)
+    )
+
+
+def _simulate_replication(
+    model: EventSimulationConfig,
+    replication: int,
+    *,
+    capture_event_log: bool,
+) -> ReplicationResult:
+    horizon = model.horizon_days * 24.0
+    segments = {x.segment_id: x for x in model.segments}
+    listings = {x.listing_id: x for x in model.listings}
+    owners = {x.owner_id: x for x in model.supplier_policies}
+    queue = _build_arrivals(model, replication)
+    heapq.heapify(queue)
+    sequence = max((x.sequence for x in queue), default=-1) + 1
+    requests: dict[str, _Request] = {}
+    free_at = {listing.listing_id: [0.0] * listing.capacity_units for listing in model.listings}
+    event_log: list[dict[str, Any]] = []
+
+    counts = {
+        "requests_generated": len(queue), "requests_with_listing_selected": 0,
+        "customer_no_purchase": 0, "offers_sent": 0, "owner_responses": 0,
+        "owner_acceptances": 0, "owner_rejections": 0, "owner_no_responses": 0,
+        "offers_withdrawn_before_response": 0,
+        "owner_fulfilment_failures": 0, "third_party_capacity_failures": 0,
+        "owned_stockouts": 0, "customer_cancellations_before_delivery": 0,
+        "customer_cancellations_after_acceptance": 0, "deliveries_completed": 0,
+        "selected_requests_pending_at_horizon": 0, "accepted_suppliers_pending_delivery_at_horizon": 0,
+        "rentals_returned": 0, "active_rentals_at_horizon": 0,
+        "late_deliveries": 0, "extensions": 0,
+    }
+    response_latencies: list[float] = []
+    contribution = 0.0
+    contribution_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
+    deliveries_by_listing = {listing.listing_id: 0 for listing in model.listings}
+    rental_hours_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
+    maintenance_hours_by_listing = {listing.listing_id: 0.0 for listing in model.listings}
+
+    def push(time_hours: float, priority: int, event_type: str, request: _Request,
+             payload: dict[str, Any] | None = None) -> None:
+        nonlocal sequence
+        if time_hours < -1e-9:
+            raise ValueError("event time cannot be negative")
+        heapq.heappush(queue, _Event(
+            max(0.0, time_hours), priority, sequence, event_type,
+            request.request_id, request.segment_id, request.listing_id, payload or {},
+        ))
+        sequence += 1
+
+    def log(time_hours: float, event_type: str, request: _Request, detail: str = "") -> None:
+        if capture_event_log:
+            event_log.append({
+                "time_hours": round(float(time_hours), 6),
+                "event_type": event_type,
+                "request_id": request.request_id,
+                "listing_id": request.listing_id,
+                "owner_id": request.owner_id,
+                "status": request.status,
+                "detail": detail,
+            })
+
+    while queue:
+        event = heapq.heappop(queue)
+        if event.time_hours > horizon + 1e-9:
+            break
+        if event.event_type == "request_arrival":
+            segment = segments[event.segment_id]
+            listing_ids = [x.listing_id for x in segment.listing_choices]
+            weights = [float(x.probability) for x in segment.listing_choices]
+            mark_rng = np.random.default_rng(_child_seed(model.seed, replication, f"request:{event.request_id}"))
+            marks: dict[str, float | int] = {
+                "choice": float(mark_rng.random()),
+                "cancel": float(mark_rng.random()),
+                "cancel_fraction": float(mark_rng.random()),
+                "response": float(mark_rng.random()),
+                "response_latency_u": float(mark_rng.random()),
+                "accept": float(mark_rng.random()),
+                "fulfil": float(mark_rng.random()),
+                "owner_delivery_u": float(mark_rng.random()),
+                "owned_delivery_u": float(mark_rng.random()),
+                "duration_z": float(mark_rng.normal()),
+                "extension": float(mark_rng.random()),
+                "extension_days_u": int(mark_rng.integers(
+                    segment.extension_days_min, segment.extension_days_max + 1
+                )),
+                "maintenance": float(mark_rng.random()),
+                "maintenance_u": float(mark_rng.random()),
+            }
+            choice_draw = float(marks["choice"])
+            if choice_draw < float(segment.no_purchase_probability):
+                counts["customer_no_purchase"] += 1
+                if capture_event_log:
+                    event_log.append({
+                        "time_hours": round(float(event.time_hours), 6),
+                        "event_type": "no_purchase",
+                        "request_id": event.request_id,
+                        "listing_id": None,
+                        "owner_id": None,
+                        "status": "no_purchase",
+                        "detail": "outside option selected",
+                    })
+                continue
+            remaining = choice_draw - float(segment.no_purchase_probability)
+            chosen: str | None = None
+            cumulative = 0.0
+            total_weight = sum(weights)
+            if total_weight <= 0:
+                counts["customer_no_purchase"] += 1
+                continue
+            for listing_id, weight in zip(listing_ids, weights):
+                cumulative += weight / total_weight
+                if remaining / max(1e-12, 1.0 - float(segment.no_purchase_probability)) <= cumulative + 1e-12:
+                    chosen = listing_id
+                    break
+            if chosen is None:
+                chosen = listing_ids[-1]
+            listing = listings[chosen]
+            request = _Request(
+                request_id=event.request_id,
+                segment_id=segment.segment_id,
+                arrival_time=event.time_hours,
+                requested_start=event.time_hours + float(segment.booking_lead_time_hours),
+                status="pending",
+                listing_id=chosen,
+                owner_id=listing.owner_id,
+                marks=marks,
+            )
+            requests[request.request_id] = request
+            counts["requests_with_listing_selected"] += 1
+            log(event.time_hours, "listing_selected", request)
+
+            if float(marks["cancel"]) < float(segment.customer_cancel_probability):
+                cancel_at = event.time_hours + float(segment.booking_lead_time_hours) * float(marks["cancel_fraction"])
+                push(cancel_at, 1, "customer_cancel", request)
+
+            if listing.channel == "owned_listing":
+                delay = _triangular_from_u(
+                    float(marks["owned_delivery_u"]),
+                    float(listing.delivery_delay_min_hours),
+                    float(listing.delivery_delay_mode_hours),
+                    float(listing.delivery_delay_max_hours),
+                )
+                push(request.requested_start + delay, 5, "delivery_attempt", request)
+            else:
+                counts["offers_sent"] += 1
+                log(event.time_hours, "supplier_offer_sent", request)
+                owner = owners[listing.owner_id]
+                response_window = request.requested_start - float(segment.supplier_response_cutoff_hours) - event.time_hours
+                if float(marks["response"]) >= float(owner.response_probability):
+                    push(request.requested_start - float(segment.supplier_response_cutoff_hours), 2,
+                         "owner_no_response", request)
+                else:
+                    latency = _triangular_from_u(
+                        float(marks["response_latency_u"]),
+                        float(owner.response_latency_min_hours),
+                        float(owner.response_latency_mode_hours),
+                        float(owner.response_latency_max_hours),
+                    )
+                    if latency > response_window:
+                        push(request.requested_start - float(segment.supplier_response_cutoff_hours), 2,
+                             "owner_no_response", request)
+                    else:
+                        push(event.time_hours + latency, 3, "owner_response", request,
+                             {"response_latency_hours": latency})
+            continue
+
+        request = requests.get(event.request_id or "")
+        if request is None:
+            continue
+        listing = listings[request.listing_id]
+        segment = segments[request.segment_id]
+        if event.event_type == "customer_cancel":
+            if request.status in {"pending", "owner_accepted"}:
+                if request.status == "owner_accepted":
+                    counts["customer_cancellations_after_acceptance"] += 1
+                else:
+                    counts["customer_cancellations_before_delivery"] += 1
+                    if listing.channel == "third_party_listing":
+                        counts["offers_withdrawn_before_response"] += 1
+                request.status = "customer_cancelled"
+                log(event.time_hours, "customer_cancel", request)
+        elif event.event_type == "owner_no_response":
+            if request.status == "pending":
+                request.status = "owner_no_response"
+                counts["owner_no_responses"] += 1
+                log(event.time_hours, "owner_no_response", request)
+        elif event.event_type == "owner_response":
+            if request.status == "pending":
+                counts["owner_responses"] += 1
+                response_latencies.append(float(event.payload["response_latency_hours"]))
+                owner = owners[request.owner_id]
+                if float(request.marks["accept"]) < float(owner.acceptance_probability_given_response):
+                    request.status = "owner_accepted"
+                    request.accepted_time = event.time_hours
+                    counts["owner_acceptances"] += 1
+                    log(event.time_hours, "owner_accepted", request)
+                    delay = _triangular_from_u(
+                        float(request.marks["owner_delivery_u"]),
+                        float(owner.delivery_delay_min_hours),
+                        float(owner.delivery_delay_mode_hours),
+                        float(owner.delivery_delay_max_hours),
+                    )
+                    delivery_time = request.requested_start + delay
+                    if float(request.marks["fulfil"]) < float(owner.fulfilment_probability_given_acceptance):
+                        push(delivery_time, 5, "delivery_attempt", request)
+                    else:
+                        push(delivery_time, 4, "owner_fulfilment_failure", request)
+                else:
+                    request.status = "owner_rejected"
+                    counts["owner_rejections"] += 1
+                    log(event.time_hours, "owner_rejected", request)
+        elif event.event_type == "owner_fulfilment_failure":
+            if request.status == "owner_accepted":
+                request.status = "owner_fulfilment_failure"
+                counts["owner_fulfilment_failures"] += 1
+                log(event.time_hours, "owner_fulfilment_failure", request)
+        elif event.event_type == "delivery_attempt":
+            if request.status not in {"pending", "owner_accepted"}:
+                continue
+            available = [i for i, t in enumerate(free_at[listing.listing_id]) if t <= event.time_hours + 1e-9]
+            if not available:
+                if listing.channel == "owned_listing":
+                    request.status = "owned_stockout"
+                    counts["owned_stockouts"] += 1
+                    log(event.time_hours, "owned_stockout", request)
+                else:
+                    request.status = "owner_capacity_failure"
+                    counts["third_party_capacity_failures"] += 1
+                    log(event.time_hours, "owner_capacity_failure", request)
+                continue
+            unit_index = min(available, key=lambda i: (free_at[listing.listing_id][i], i))
+            request.unit_index = unit_index
+            request.status = "delivered"
+            request.delivered_time = event.time_hours
+            counts["deliveries_completed"] += 1
+            deliveries_by_listing[listing.listing_id] += 1
+            delay = max(0.0, event.time_hours - request.requested_start)
+            if delay > float(segment.customer_service_tolerance_hours):
+                counts["late_deliveries"] += 1
+            mean = float(segment.rental_duration_mean_days)
+            cv = float(segment.rental_duration_cv)
+            if cv <= 1e-12:
+                duration_days = mean
+            else:
+                sigma = math.sqrt(math.log1p(cv * cv))
+                mu = math.log(mean) - 0.5 * sigma * sigma
+                duration_days = math.exp(mu + sigma * float(request.marks["duration_z"]))
+            if float(request.marks["extension"]) < float(segment.extension_probability):
+                extension_days = int(request.marks["extension_days_u"])
+                duration_days += extension_days
+                counts["extensions"] += 1
+            else:
+                extension_days = 0
+            duration_hours = duration_days * 24.0
+            cleaning_hours = float(listing.cleaning_hours)
+            maintenance_hours = 0.0
+            if float(request.marks["maintenance"]) < float(listing.maintenance_probability):
+                lo = float(listing.maintenance_downtime_min_hours)
+                hi = float(listing.maintenance_downtime_max_hours)
+                maintenance_hours = lo + float(request.marks["maintenance_u"]) * (hi - lo)
+            actual_return = event.time_hours + duration_hours
+            resource_release = actual_return + cleaning_hours + maintenance_hours
+            free_at[listing.listing_id][unit_index] = resource_release
+            request.return_time = actual_return
+            rental_hours_by_listing[listing.listing_id] += min(actual_return, horizon) - event.time_hours
+            maintenance_hours_by_listing[listing.listing_id] += min(cleaning_hours + maintenance_hours,
+                                                                       max(0.0, horizon - actual_return))
+            request.planned_duration_days = duration_days
+            margin = _unit_contribution(listing, float(model.payment_processor_fee_rate))
+            discount_factor = 1.0 / ((1.0 + float(model.annual_discount_rate)) ** (event.time_hours / 24.0 / 365.0))
+            contribution += margin * discount_factor
+            contribution_by_listing[listing.listing_id] += margin * discount_factor
+            log(event.time_hours, "rental_delivered", request,
+                f"duration_days={duration_days:.4f};extension_days={extension_days};unit_index={unit_index}")
+            push(actual_return, 0, "rental_return", request)
+        elif event.event_type == "rental_return":
+            if request.status == "delivered":
+                request.status = "returned"
+                counts["rentals_returned"] += 1
+                log(event.time_hours, "rental_return", request)
+
+    counts["active_rentals_at_horizon"] = sum(1 for x in requests.values() if x.status == "delivered")
+    counts["selected_requests_pending_at_horizon"] = sum(
+        1 for x in requests.values() if x.status == "pending"
+    )
+    counts["accepted_suppliers_pending_delivery_at_horizon"] = sum(
+        1 for x in requests.values() if x.status == "owner_accepted"
+    )
+    observed_rental_durations = [
+        max(0.0, min(float(x.return_time or horizon), horizon) - float(x.delivered_time)) / 24.0
+        for x in requests.values() if x.delivered_time is not None
+    ]
+    resolved_offers = max(0, counts["offers_sent"] - counts["offers_withdrawn_before_response"]
+                         - sum(1 for x in requests.values()
+                               if x.status == "pending" and x.listing_id is not None
+                               and listings[x.listing_id].channel == "third_party_listing"))
+    resolved_acceptances = max(0, counts["owner_acceptances"]
+                              - counts["customer_cancellations_after_acceptance"]
+                              - counts["accepted_suppliers_pending_delivery_at_horizon"])
+    total_capacity_hours = sum(x.capacity_units for x in model.listings) * horizon
+    total_rental_hours = sum(rental_hours_by_listing.values())
+    selected = counts["requests_with_listing_selected"]
+    metrics: dict[str, float] = {
+        **{key: float(value) for key, value in counts.items()},
+        "owner_response_rate": (counts["owner_responses"] / resolved_offers if resolved_offers else 0.0),
+        "owner_no_response_rate": (counts["owner_no_responses"] / resolved_offers if resolved_offers else 0.0),
+        "owner_rejection_rate_given_response": (counts["owner_rejections"] / counts["owner_responses"] if counts["owner_responses"] else 0.0),
+        "owner_offer_resolution_rate": (resolved_offers / counts["offers_sent"] if counts["offers_sent"] else 0.0),
+        "owner_fulfilment_failure_rate_given_resolved_acceptance": (counts["owner_fulfilment_failures"] / resolved_acceptances if resolved_acceptances else 0.0),
+        "owner_acceptance_rate_given_response": (counts["owner_acceptances"] / counts["owner_responses"] if counts["owner_responses"] else 0.0),
+        "fulfilment_rate_selected_requests": (counts["deliveries_completed"] / selected if selected else 0.0),
+        "fulfilment_rate_all_arrivals": (counts["deliveries_completed"] / counts["requests_generated"] if counts["requests_generated"] else 0.0),
+        "customer_cancellation_rate_selected_requests": ((counts["customer_cancellations_before_delivery"] + counts["customer_cancellations_after_acceptance"]) / selected if selected else 0.0),
+        "mean_owner_response_hours": (float(np.mean(response_latencies)) if response_latencies else 0.0),
+        "mean_observed_rental_duration_days": (float(np.mean(observed_rental_durations)) if observed_rental_durations else 0.0),
+        "platform_contribution_toman": float(contribution),
+        "rental_asset_utilization": (total_rental_hours / total_capacity_hours if total_capacity_hours else 0.0),
+    }
+    per_listing = []
+    for item in sorted(model.listings, key=lambda x: x.listing_id):
+        cap_hours = item.capacity_units * horizon
+        per_listing.append({
+            "listing_id": item.listing_id,
+            "segment_id": item.segment_id,
+            "channel": item.channel,
+            "owner_id": item.owner_id,
+            "capacity_units": item.capacity_units,
+            "deliveries": deliveries_by_listing[item.listing_id],
+            "rental_occupancy_hours": round(rental_hours_by_listing[item.listing_id], 6),
+            "post_return_downtime_hours": round(maintenance_hours_by_listing[item.listing_id], 6),
+            "utilization": (rental_hours_by_listing[item.listing_id] / cap_hours if cap_hours else 0.0),
+            "platform_contribution_toman": round(contribution_by_listing[item.listing_id], 6),
+        })
+    return ReplicationResult(
+        replication_index=replication,
+        seed=_child_seed(model.seed, replication, "replication-report"),
+        metrics=metrics,
+        per_listing=per_listing,
+        event_log=event_log if capture_event_log else None,
+    )
+
+
+def _triangular_from_u(u: float, low: float, mode: float, high: float) -> float:
+    if abs(high - low) <= 1e-12:
+        return low
+    split = (mode - low) / (high - low)
+    if u < split:
+        return low + math.sqrt(u * (high - low) * (mode - low))
+    return high - math.sqrt((1.0 - u) * (high - low) * (high - mode))
+
+
+def run_simulation(
+    model: EventSimulationConfig,
+    *,
+    replications: int = 100,
+    seed: int | None = None,
+    capture_event_log: bool = False,
+) -> SimulationRunReport:
+    if replications < 1 or replications > 10_000:
+        raise ValueError("replications must be between 1 and 10000")
+    if capture_event_log and replications != 1:
+        raise ValueError("event-log capture is restricted to exactly one replication to control output size")
+    base_seed = int(model.seed if seed is None else seed)
+    if base_seed < 0:
+        raise ValueError("seed must be non-negative")
+    effective_model = model.model_copy(update={"seed": base_seed})
+    results = [
+        _simulate_replication(effective_model, i, capture_event_log=capture_event_log)
+        for i in range(replications)
+    ]
+    metric_names = sorted(results[0].metrics)
+    aggregate = {}
+    for name in metric_names:
+        values = np.asarray([float(r.metrics[name]) for r in results], dtype=float)
+        aggregate[name] = {
+            "mean": float(np.mean(values)),
+            "standard_deviation": float(np.std(values, ddof=1)) if len(values) > 1 else 0.0,
+            "p05": float(np.quantile(values, 0.05)),
+            "median": float(np.quantile(values, 0.50)),
+            "p95": float(np.quantile(values, 0.95)),
+        }
+    per_listing_aggregates: list[dict[str, Any]] = []
+    for first_listing in results[0].per_listing:
+        listing_id = first_listing["listing_id"]
+        summary_row: dict[str, Any] = {
+            "listing_id": listing_id,
+            "segment_id": first_listing["segment_id"],
+            "channel": first_listing["channel"],
+            "owner_id": first_listing["owner_id"],
+            "capacity_units": first_listing["capacity_units"],
+        }
+        for metric in ("deliveries", "rental_occupancy_hours", "post_return_downtime_hours",
+                       "utilization", "platform_contribution_toman"):
+            vals = np.asarray([
+                float(next(row for row in rep.per_listing if row["listing_id"] == listing_id)[metric])
+                for rep in results
+            ], dtype=float)
+            summary_row[f"{metric}_mean"] = float(np.mean(vals))
+            summary_row[f"{metric}_standard_deviation"] = float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0
+            summary_row[f"{metric}_p05"] = float(np.quantile(vals, 0.05))
+            summary_row[f"{metric}_median"] = float(np.quantile(vals, 0.50))
+            summary_row[f"{metric}_p95"] = float(np.quantile(vals, 0.95))
+        per_listing_aggregates.append(summary_row)
+    return SimulationRunReport(
+        model_name=MODEL_NAME,
+        model_version=MODEL_VERSION,
+        scenario_id=effective_model.scenario_id,
+        policy_id=effective_model.policy_id,
+        horizon_days=effective_model.horizon_days,
+        replications=replications,
+        base_seed=base_seed,
+        data_provenance=effective_model.data_provenance,
+        input_sha256=_input_hash(effective_model),
+        aggregate_metrics=aggregate,
+        per_listing_aggregates=per_listing_aggregates,
+        replication_results=results,
+        limitations=LIMITATIONS,
+    )
+
+
+def compare_policies(
+    policies: list[EventSimulationConfig],
+    *,
+    replications: int = 100,
+    seed: int | None = None,
+) -> PolicyComparisonReport:
+    if len(policies) < 2:
+        raise ValueError("at least two policies are required for comparison")
+    policy_ids = [x.policy_id for x in policies]
+    if len(policy_ids) != len(set(policy_ids)):
+        raise ValueError("policy_id values must be unique in a comparison")
+    first = policies[0]
+    first_arrivals = {x.segment_id: float(x.arrivals_per_day) for x in first.segments}
+    for policy in policies[1:]:
+        if policy.horizon_days != first.horizon_days:
+            raise ValueError("all policies must use the same horizon")
+        if {x.segment_id: float(x.arrivals_per_day) for x in policy.segments} != first_arrivals:
+            raise ValueError("all policies must use identical segment arrival rates for common random numbers")
+    base_seed = int(first.seed if seed is None else seed)
+    reports = [run_simulation(p, replications=replications, seed=base_seed) for p in policies]
+    baseline = reports[0]
+    differences: dict[str, dict[str, float]] = {}
+    for report in reports[1:]:
+        differences[report.policy_id] = {
+            key: float(report.aggregate_metrics[key].mean - baseline.aggregate_metrics[key].mean)
+            for key in baseline.aggregate_metrics
+        }
+    return PolicyComparisonReport(
+        model_name=MODEL_NAME,
+        model_version=MODEL_VERSION,
+        replications=replications,
+        base_seed=base_seed,
+        policies=reports,
+        mean_differences_vs_first_policy=differences,
+        common_random_numbers=True,
+    )

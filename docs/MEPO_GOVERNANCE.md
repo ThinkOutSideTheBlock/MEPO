@@ -153,10 +153,11 @@ The sampling frame is offers actually sent, not all owners or all active listing
 - **0.4.0 — Empirical data contracts and baseline estimation:** implemented descriptive demand-rate and Kaplan-Meier duration estimators with explicit coverage and censoring semantics.
 - **0.5.0 — Listing-choice baseline:** delivered pooled observational multinomial-logit estimation from resolved actual listing exposures, with explicit no-purchase outcomes.
 - **0.6.0 — Supplier response and fulfillment reliability:** delivered descriptive estimator for actual owner offers, acceptance, non-response, owner-attributable fulfillment failures and unit fulfillment. Causal policy response and owner-clustered inference are not yet implemented.
-- **0.7 — Integrated deterministic sourcing/inventory and lifecycle planning:** connect calibrated demand, channel choice, supplier reliability, owned investment, inventory, and routing.
-- **0.8 — Digital twin and simulation optimization:** calibrated event simulation and controlled policy experiments.
-- **0.9 — Marketplace economics, game theory and risk-aware optimization:** commission/incentive response, strategic participation, stochastic and robust policies.
-- **1.0 — Integrated research decision framework:** model registry, experiment runner and comparable reproducible decision reports.
+- **0.7.0 — Integrated two-stage stochastic sourcing:** shared owned-purchase decisions and state-contingent fulfilment across analyst-supplied joint demand/supply states.
+- **0.8.0 — Distributionally robust sourcing:** interval-simplex uncertainty over state probabilities and a conservative robust system-service chance constraint.
+- **0.9.0 — Discrete-event operational simulation:** stationary Poisson demand, fixed Listing choice, owner response/fulfilment, rental/extension/return, asset downtime and common-random-number policy experiments. This is a simulation prototype, not yet a calibrated digital twin.
+- **0.10 — Simulation calibration and operational integration:** non-stationary/correlated arrivals, physical-asset identity across Listings, shared owner capacity, survival-based rental duration, and route-derived delivery times.
+- **1.0 — Integrated research decision framework:** connect empirical estimates, strategic stochastic/robust sourcing, calibrated simulation, routing and lifecycle economics in comparable reproducible decision reports.
 
 ## 10. Unresolved data and business assumptions
 

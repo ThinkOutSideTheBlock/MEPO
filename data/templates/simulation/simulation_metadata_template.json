@@ -1,0 +1,11 @@
+{
+  "scenario_id": "REPLACE_WITH_SCENARIO_ID",
+  "policy_id": "REPLACE_WITH_POLICY_ID",
+  "horizon_days": 30,
+  "seed": 20261220,
+  "annual_discount_rate": 0.0,
+  "payment_processor_fee_rate": 0.008,
+  "data_provenance": "observed",
+  "data_provenance_note": "Document source periods, calibration methods, estimation uncertainty and every manual assumption.",
+  "max_generated_requests": 250000
+}

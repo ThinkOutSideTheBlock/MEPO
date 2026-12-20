@@ -10,7 +10,7 @@ MEPO/
 │   ├── estimation/            # demand, duration, choice, supplier response (future)
 │   ├── game_theory/           # participation, incentives, market design (future)
 │   ├── stochastic/            # stochastic/robust models (future)
-│   └── simulation/            # discrete-event simulation (future)
+│   └── simulation/            # event-driven operational simulation
 ├── examples/                  # small reproducible examples, no live services
 ├── tests/                     # unit, property, oracle, integration tests
 ├── schemas/                   # JSON Schemas for canonical data/results
@@ -37,4 +37,4 @@ MEPO/
 └── CHANGELOG.md
 ```
 
-The current 0.3.1 codebase is retained as the baseline. Future packages such as `estimation`, `game_theory`, `stochastic`, and `simulation` should be added only when a validated model is ready; empty folders are placeholders, not delivered capabilities.
+The 0.3.1 codebase is retained in Git history as a baseline. The `estimation` and `simulation` packages now contain executable models. `game_theory` and `stochastic` may still contain documentation/placeholders; do not describe them as implemented capabilities until source code, tests, and reproducible outputs exist.

@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "description": "Supplier response/acceptance/delivery behavior, calibrated from MEPO 0.6.",
+  "properties": {
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "response_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Response Probability",
+      "type": "number"
+    },
+    "response_latency_min_hours": {
+      "ge": 0,
+      "title": "Response Latency Min Hours",
+      "type": "number"
+    },
+    "response_latency_mode_hours": {
+      "ge": 0,
+      "title": "Response Latency Mode Hours",
+      "type": "number"
+    },
+    "response_latency_max_hours": {
+      "ge": 0,
+      "title": "Response Latency Max Hours",
+      "type": "number"
+    },
+    "acceptance_probability_given_response": {
+      "ge": 0,
+      "le": 1,
+      "title": "Acceptance Probability Given Response",
+      "type": "number"
+    },
+    "fulfilment_probability_given_acceptance": {
+      "ge": 0,
+      "le": 1,
+      "title": "Fulfilment Probability Given Acceptance",
+      "type": "number"
+    },
+    "delivery_delay_min_hours": {
+      "ge": 0,
+      "title": "Delivery Delay Min Hours",
+      "type": "number"
+    },
+    "delivery_delay_mode_hours": {
+      "ge": 0,
+      "title": "Delivery Delay Mode Hours",
+      "type": "number"
+    },
+    "delivery_delay_max_hours": {
+      "ge": 0,
+      "title": "Delivery Delay Max Hours",
+      "type": "number"
+    }
+  },
+  "required": [
+    "owner_id",
+    "response_probability",
+    "response_latency_min_hours",
+    "response_latency_mode_hours",
+    "response_latency_max_hours",
+    "acceptance_probability_given_response",
+    "fulfilment_probability_given_acceptance",
+    "delivery_delay_min_hours",
+    "delivery_delay_mode_hours",
+    "delivery_delay_max_hours"
+  ],
+  "title": "SupplierReliabilityPolicy",
+  "type": "object"
+}
