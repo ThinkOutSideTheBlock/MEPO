@@ -196,6 +196,11 @@ class ScheduledAssetTransfer(SimulationContract):
     transfer_id: str = Field(min_length=1)
     asset_id: str = Field(min_length=1)
     lane_id: str = Field(min_length=1)
+    # Optional planning provenance supplied by the integrated fleet model.
+    # Generic simulator transfer inputs may omit these values.
+    vehicle_id: str | None = None
+    period: StrictInt | None = Field(default=None, ge=1)
+    trip_number: StrictInt = Field(default=1, ge=1)
     departure_time_hours: NonNegativeFinite
     planned_arrival_time_hours: NonNegativeFinite | None = None
     asset_lock_time_hours: NonNegativeFinite | None = None

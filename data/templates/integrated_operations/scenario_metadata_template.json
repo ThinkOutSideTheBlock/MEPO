@@ -1,9 +1,18 @@
 {
   "scenario_id": "replace-with-scenario-id",
-  "equipment_categories": ["oxygen_concentrator", "wheelchair"],
+  "equipment_categories": [
+    "oxygen_concentrator",
+    "wheelchair"
+  ],
   "initial_inventory_by_category_zone": {
-    "oxygen_concentrator": {"ZONE-A": 2, "ZONE-B": 0},
-    "wheelchair": {"ZONE-A": 3, "ZONE-B": 1}
+    "oxygen_concentrator": {
+      "ZONE-A": 2,
+      "ZONE-B": 0
+    },
+    "wheelchair": {
+      "ZONE-A": 3,
+      "ZONE-B": 1
+    }
   },
   "horizon_periods": 3,
   "period_hours": 24.0,
@@ -19,5 +28,7 @@
     "location_id": "DEPOT",
     "x_km": 0.0,
     "y_km": 0.0
-  }
+  },
+  "max_trips_per_vehicle_period": 1,
+  "max_trip_schedule_columns_per_vehicle_period": 5000
 }

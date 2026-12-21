@@ -1,4 +1,4 @@
-"""Strict CSV/JSON assembler for MEPO 0.16 multi-category integrated operations scenarios."""
+"""Strict CSV/JSON assembler for MEPO 0.17 multi-category multi-trip integrated operations scenarios."""
 from __future__ import annotations
 
 import csv
@@ -31,11 +31,19 @@ HEADERS = {
     "fleet": [
         "vehicle_id", "capacity_units", "shift_start_min", "shift_end_min",
         "fixed_activation_cost_toman", "cost_per_km_toman", "driver_cost_per_hour_toman",
+        "depot_turnaround_min", "driver_rest_between_trips_min",
         "max_payload_weight_kg", "max_payload_volume_m3", "supported_equipment_categories_json",
     ],
     "travel_matrix": ["origin_location_id", "destination_location_id", "distance_km", "travel_min"],
     "owner_capacity": ["owner_id", "transfer_capacity_per_period"],
 }
+
+
+LEGACY_FLEET_HEADERS = [
+    "vehicle_id", "capacity_units", "shift_start_min", "shift_end_min",
+    "fixed_activation_cost_toman", "cost_per_km_toman", "driver_cost_per_hour_toman",
+    "max_payload_weight_kg", "max_payload_volume_m3", "supported_equipment_categories_json",
+]
 
 
 def _read_csv(path: Path, role: str, *, allow_empty: bool = False) -> tuple[list[dict[str, str]], str]:
@@ -45,8 +53,11 @@ def _read_csv(path: Path, role: str, *, allow_empty: bool = False) -> tuple[list
     digest = hashlib.sha256(raw).hexdigest()
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames != HEADERS[role]:
-            raise ValueError(f"{role} CSV header mismatch; expected={HEADERS[role]}, observed={reader.fieldnames}")
+        accepted_headers = [HEADERS[role]]
+        if role == "fleet":
+            accepted_headers.append(LEGACY_FLEET_HEADERS)
+        if reader.fieldnames not in accepted_headers:
+            raise ValueError(f"{role} CSV header mismatch; expected one of={accepted_headers}, observed={reader.fieldnames}")
         rows = list(reader)
     cleaned = []
     for index, row in enumerate(rows, start=2):
@@ -157,6 +168,10 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
         "fixed_activation_cost_toman": _float(row["fixed_activation_cost_toman"], "fixed_activation_cost_toman"),
         "cost_per_km_toman": _float(row["cost_per_km_toman"], "cost_per_km_toman"),
         "driver_cost_per_hour_toman": _float(row["driver_cost_per_hour_toman"], "driver_cost_per_hour_toman"),
+        # Legacy 0.14-0.16 fleet CSVs remain accepted. Multi-trip users should
+        # explicitly populate these two new per-vehicle schedule parameters.
+        "depot_turnaround_min": _float(row.get("depot_turnaround_min") or "30", "depot_turnaround_min"),
+        "driver_rest_between_trips_min": _float(row.get("driver_rest_between_trips_min") or "0", "driver_rest_between_trips_min"),
         "max_payload_weight_kg": _float(row["max_payload_weight_kg"], "max_payload_weight_kg", nullable=True),
         "max_payload_volume_m3": _float(row["max_payload_volume_m3"], "max_payload_volume_m3", nullable=True),
         "supported_equipment_categories": (

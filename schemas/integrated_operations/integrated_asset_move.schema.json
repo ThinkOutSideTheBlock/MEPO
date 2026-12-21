@@ -33,6 +33,12 @@
       "title": "Vehicle Id",
       "type": "string"
     },
+    "trip_number": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Trip Number",
+      "type": "integer"
+    },
     "asset_lock_time_hours": {
       "ge": 0,
       "title": "Asset Lock Time Hours",

@@ -99,6 +99,12 @@ class VehicleInput(MEPOModel):
     fixed_activation_cost_toman: NonNegativeFinite
     cost_per_km_toman: NonNegativeFinite
     driver_cost_per_hour_toman: NonNegativeFinite
+    # Integrated multi-trip scheduling: sequential service at the common depot
+    # after a trip returns. This is separate from a driver rest requirement.
+    depot_turnaround_min: NonNegativeFinite = 30.0
+    # Minimum non-overlapping driver rest after depot turnaround and before
+    # the next departure. Zero means no break rule has been declared.
+    driver_rest_between_trips_min: NonNegativeFinite = 0.0
     # None means no constraint is declared for that dimension. In integrated
     # scenarios, if a vehicle declares a dimension, every transferable asset
     # must provide the corresponding measurement.

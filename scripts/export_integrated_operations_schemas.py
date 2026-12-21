@@ -8,7 +8,7 @@ from mepo.operations.integrated import (
     IntegratedAsset, IntegratedAssetBalance, IntegratedAssetMove,
     IntegratedDemand, IntegratedDemandOutcome, IntegratedLane,
     IntegratedOperationsPlan, IntegratedOperationsScenario,
-    IntegratedPurchaseDecision, IntegratedRouteSelection,
+    IntegratedPurchaseDecision, IntegratedRouteSelection, IntegratedTripSelection,
     IntegratedTravelArc, IntegratedZone,
 )
 
@@ -27,6 +27,7 @@ def main() -> None:
         "integrated_demand_outcome.schema.json": IntegratedDemandOutcome,
         "integrated_asset_balance.schema.json": IntegratedAssetBalance,
         "integrated_route_selection.schema.json": IntegratedRouteSelection,
+        "integrated_trip_selection.schema.json": IntegratedTripSelection,
         "integrated_purchase_decision.schema.json": IntegratedPurchaseDecision,
         "integrated_asset_move.schema.json": IntegratedAssetMove,
     }

@@ -17,6 +17,37 @@
       "title": "Lane Id",
       "type": "string"
     },
+    "vehicle_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vehicle Id"
+    },
+    "period": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Period"
+    },
+    "trip_number": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Trip Number",
+      "type": "integer"
+    },
     "departure_time_hours": {
       "ge": 0,
       "title": "Departure Time Hours",

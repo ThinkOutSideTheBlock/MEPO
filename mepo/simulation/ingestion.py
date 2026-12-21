@@ -41,17 +41,24 @@ TRANSFER_LANE_HEADER = [
 ]
 ASSET_INITIAL_LOCATION_HEADER = ["asset_id", "zone_id"]
 SCHEDULED_ASSET_TRANSFER_HEADER = [
+    "transfer_id", "asset_id", "lane_id", "vehicle_id", "period", "trip_number",
+    "asset_lock_time_hours", "departure_time_hours", "planned_arrival_time_hours",
+]
+LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER = [
     "transfer_id", "asset_id", "lane_id", "asset_lock_time_hours",
     "departure_time_hours", "planned_arrival_time_hours",
 ]
 
 
-def _read_csv(path: Path, expected_header: list[str]) -> list[dict[str, str]]:
+def _read_csv(
+    path: Path, expected_header: list[str], *, legacy_headers: list[list[str]] | None = None,
+) -> list[dict[str, str]]:
     with path.open("r", newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames != expected_header:
+        accepted_headers = [expected_header, *(legacy_headers or [])]
+        if reader.fieldnames not in accepted_headers:
             raise ValueError(
-                f"{path}: CSV header mismatch; expected {expected_header}, got {reader.fieldnames}"
+                f"{path}: CSV header mismatch; expected one of {accepted_headers}, got {reader.fieldnames}"
             )
         rows = []
         for row_number, row in enumerate(reader, start=2):
@@ -249,11 +256,17 @@ def assemble_simulation_config(
 
     scheduled_transfers: list[dict[str, Any]] = []
     if scheduled_transfer_file is not None:
-        for row_number, row in enumerate(_read_csv(scheduled_transfer_file, SCHEDULED_ASSET_TRANSFER_HEADER), start=2):
+        for row_number, row in enumerate(_read_csv(
+            scheduled_transfer_file, SCHEDULED_ASSET_TRANSFER_HEADER,
+            legacy_headers=[LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER],
+        ), start=2):
             scheduled_transfers.append({
                 "transfer_id": _required(row, "transfer_id", scheduled_transfer_file, row_number),
                 "asset_id": _required(row, "asset_id", scheduled_transfer_file, row_number),
                 "lane_id": _required(row, "lane_id", scheduled_transfer_file, row_number),
+                "vehicle_id": row.get("vehicle_id") or None,
+                "period": (_int(row, "period", scheduled_transfer_file, row_number) if row.get("period", "") != "" else None),
+                "trip_number": _int(row, "trip_number", scheduled_transfer_file, row_number, default=1),
                 "asset_lock_time_hours": (
                     _float(row, "asset_lock_time_hours", scheduled_transfer_file, row_number)
                     if row.get("asset_lock_time_hours", "") != "" else None

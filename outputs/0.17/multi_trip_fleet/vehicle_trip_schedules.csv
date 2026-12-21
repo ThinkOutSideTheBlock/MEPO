@@ -1,0 +1,3 @@
+period,vehicle_id,trip_number,departure_min,return_min,elapsed_min,total_distance_km,route_column_id
+1,MIXED-VAN-01,1,480.0,595.0,115.0,8.0,RC-P1-bd13035881ccc42a-T2-39019a6f
+1,MIXED-VAN-01,2,640.0,755.0,115.0,8.0,RC-P1-bd13035881ccc42a-T2-39019a6f

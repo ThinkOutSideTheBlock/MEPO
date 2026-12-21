@@ -68,7 +68,7 @@
     },
     "ScheduledAssetTransfer": {
       "additionalProperties": false,
-      "description": "A preplanned single-asset move; it is not a live dispatch instruction.",
+      "description": "A preplanned single-asset move; it is not a live dispatch instruction.\n\nasset_lock_time_hours optionally reserves the physical asset from the\nstart of pickup/loading service. departure_time_hours is the vehicle's\nactual departure after pickup service. planned_arrival_time_hours carries\nthe routed, service-complete arrival after destination unloading.",
       "properties": {
         "transfer_id": {
           "minLength": 1,
@@ -85,10 +85,67 @@
           "title": "Lane Id",
           "type": "string"
         },
+        "vehicle_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vehicle Id"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        },
+        "trip_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Trip Number",
+          "type": "integer"
+        },
         "departure_time_hours": {
           "ge": 0,
           "title": "Departure Time Hours",
           "type": "number"
+        },
+        "planned_arrival_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planned Arrival Time Hours"
+        },
+        "asset_lock_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Lock Time Hours"
         }
       },
       "required": [
@@ -548,7 +605,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Scenario for a single policy in MEPO 0.11.",
+  "description": "Scenario for a single policy in MEPO 0.13.",
   "properties": {
     "scenario_id": {
       "minLength": 1,

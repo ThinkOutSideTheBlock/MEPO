@@ -161,3 +161,16 @@
 - Added multi-category synthetic fixture, route-load reports, 12 refreshed JSON Schemas, Persian team handoff, mathematical specification, acceptance criteria and regression tests for shared fleet, category compatibility, inventory reconciliation, payload dimensions and legacy compatibility.
 - Scope remains bounded to at most seven 24-hour periods, one depot, static travel, at most one route per vehicle-period, bounded route subsets and deterministic whole-period service. No 3D packing, driver scheduling, live dispatch or market-calibrated claims are made.
 - Synthetic outputs are software-validation fixtures only, not observed demand, fleet capability, market estimates or purchase recommendations.
+
+
+## [0.17.0] — Multi-trip shared-fleet scheduling
+
+- Extended integrated vehicle-period route decisions to ordered daily schedule columns containing up to three sequential depot-to-depot trips.
+- Re-solved every subsequent trip at its actual departure time after the previous return, explicit per-vehicle depot turnaround and a separate driver-rest interval; no route is shifted forward from a stale time-window solution.
+- Added per-vehicle `depot_turnaround_min` and `driver_rest_between_trips_min`, plus bounded controls for maximum trips and complete schedule-column enumeration. A schedule-universe cap breach rejects the scenario rather than returning an optimum over a partial universe.
+- Charged vehicle activation once per vehicle-day, distance cost over all trips, and driver cost over the paid span from first shift departure to final depot return.
+- Added trip-level summaries, trip IDs in route stops and asset-move outputs, simulator-schedule trip provenance and a dedicated vehicle-trip CSV audit.
+- Updated strict fleet CSV ingestion and templates while retaining the 0.16 legacy fleet CSV header with documented default turnaround/rest values.
+- Added a synthetic two-category/two-trip scenario and regression tests for sequential timing, rest/turnaround, shift-end feasibility, one-time activation cost, schedule caps, schema validation and legacy CSV compatibility.
+- Scope remains deterministic: a fixed 24-hour planning period, one common depot, static directed travel, one daily schedule per vehicle, no continuous-driving break calendar, no dynamic congestion, no stochastic travel or live dispatch.
+- Synthetic outputs are software-validation fixtures only, not observed vehicle, road, cost or business evidence.

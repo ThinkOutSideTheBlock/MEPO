@@ -153,3 +153,34 @@ def test_multi_category_csv_roundtrip_preserves_category_inventory_and_fleet_com
     assert assembled.initial_inventory_by_category_zone == scenario["initial_inventory_by_category_zone"]
     assert assembled.vehicles[0].supported_equipment_categories == ["oxygen_concentrator", "wheelchair"]
     assert len(assembled.input_source_hashes) == 8
+
+
+def test_integrated_csv_assembler_accepts_legacy_fleet_header_with_safe_schedule_defaults(tmp_path: Path) -> None:
+    from mepo.operations.integrated_ingestion import LEGACY_FLEET_HEADERS
+
+    input_dir = tmp_path / "legacy_inputs"
+    metadata = _build_input_dir(input_dir)
+    rows = list(csv.DictReader((input_dir / "vehicle_fleet.csv").open(encoding="utf-8")))
+    legacy_rows = [{key: row[key] for key in LEGACY_FLEET_HEADERS} for row in rows]
+    _write_csv(input_dir / "vehicle_fleet.csv", LEGACY_FLEET_HEADERS, legacy_rows)
+    scenario = assemble_integrated_scenario(input_dir, metadata)
+    assert scenario.vehicles[0].depot_turnaround_min == pytest.approx(30.0)
+    assert scenario.vehicles[0].driver_rest_between_trips_min == pytest.approx(0.0)
+
+
+def test_integrated_csv_assembler_roundtrips_multitrip_vehicle_schedule_parameters(tmp_path: Path) -> None:
+    input_dir = tmp_path / "multitrip_inputs"
+    metadata = _build_input_dir(input_dir)
+    rows = list(csv.DictReader((input_dir / "vehicle_fleet.csv").open(encoding="utf-8")))
+    rows[0]["depot_turnaround_min"] = "45"
+    rows[0]["driver_rest_between_trips_min"] = "20"
+    _write_csv(input_dir / "vehicle_fleet.csv", HEADERS["fleet"], rows)
+    metadata_obj = json.loads(metadata.read_text(encoding="utf-8"))
+    metadata_obj["max_trips_per_vehicle_period"] = 2
+    metadata_obj["max_trip_schedule_columns_per_vehicle_period"] = 250
+    metadata.write_text(json.dumps(metadata_obj), encoding="utf-8")
+    scenario = assemble_integrated_scenario(input_dir, metadata)
+    assert scenario.vehicles[0].depot_turnaround_min == pytest.approx(45.0)
+    assert scenario.vehicles[0].driver_rest_between_trips_min == pytest.approx(20.0)
+    assert scenario.max_trips_per_vehicle_period == 2
+    assert scenario.max_trip_schedule_columns_per_vehicle_period == 250

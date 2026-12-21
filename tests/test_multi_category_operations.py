@@ -40,7 +40,7 @@ def test_two_equipment_categories_share_one_vehicle_route_and_inventory_model():
     outcomes = _outcome_map(plan)
     assert outcomes[("oxygen_concentrator", "ZONE-B", 2)].served_units == 1
     assert outcomes[("wheelchair", "ZONE-B", 2)].served_units == 1
-    assert plan.run_metadata["model_version"] == "0.16.0"
+    assert plan.run_metadata["model_version"] == "0.17.0"
 
 
 def test_shared_vehicle_unit_capacity_is_not_duplicated_by_category():

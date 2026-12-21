@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "trip_number": {
+      "minimum": 1,
+      "title": "Trip Number",
+      "type": "integer"
+    },
+    "departure_min": {
+      "ge": 0,
+      "title": "Departure Min",
+      "type": "number"
+    },
+    "return_min": {
+      "ge": 0,
+      "title": "Return Min",
+      "type": "number"
+    },
+    "elapsed_min": {
+      "ge": 0,
+      "title": "Elapsed Min",
+      "type": "number"
+    },
+    "total_distance_km": {
+      "ge": 0,
+      "title": "Total Distance Km",
+      "type": "number"
+    },
+    "stops": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Stops",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trip_number",
+    "departure_min",
+    "return_min",
+    "elapsed_min",
+    "total_distance_km",
+    "stops"
+  ],
+  "title": "IntegratedTripSelection",
+  "type": "object"
+}

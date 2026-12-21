@@ -1,0 +1,24 @@
+[
+  {
+    "transfer_id": "MOVE-012dacd3877d",
+    "asset_id": "OXY-001",
+    "lane_id": "A-TO-B",
+    "vehicle_id": "MIXED-VAN-01",
+    "period": 1,
+    "trip_number": 1,
+    "asset_lock_time_hours": 8.1,
+    "departure_time_hours": 8.266667,
+    "planned_arrival_time_hours": 9.516667
+  },
+  {
+    "transfer_id": "MOVE-c0f2c71b8240",
+    "asset_id": "WCH-001",
+    "lane_id": "A-TO-B",
+    "vehicle_id": "MIXED-VAN-01",
+    "period": 1,
+    "trip_number": 2,
+    "asset_lock_time_hours": 10.766667,
+    "departure_time_hours": 10.933333,
+    "planned_arrival_time_hours": 12.183333
+  }
+]

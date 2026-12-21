@@ -1,25 +1,30 @@
-# MEPO 0.14 — Data, Schema and Analyst Template Pack
+# MEPO 0.17 — Data, Schema and Analyst Template Pack
 
-This pack preserves the prior MEPO data contracts and adds the 0.14 integrated multi-period operations scenario templates.
+This pack preserves the prior MEPO data contracts and adds multi-trip shared-fleet scheduling inputs and outputs.
 
 ## Included content
 
-- `data/templates/` — all current data templates across estimation, portfolio, sourcing, rebalancing, simulation, vehicle routing and integrated operations.
-- `schemas/` — all published JSON Schemas, including the 12 integrated-operations schemas.
+- `data/templates/` — current templates across estimation, portfolio, sourcing, rebalancing, simulation, vehicle routing and integrated operations.
+- `schemas/` — published JSON Schemas, including the updated integrated plan/route/trip schemas and simulator scheduled-transfer schema.
 - `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md` — foundational collection rules and privacy constraints.
-- `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md` — empirical arrivals and rental duration calibration.
+- `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md` — empirical arrivals and rental-duration calibration.
 - `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md` — aggregate geographic rebalancing.
-- `docs/MEPO_0.13_ASSET_LEVEL_VEHICLE_ROUTING.md` — physical asset selection and vehicle routing.
+- `docs/MEPO_0.13_ASSET_LEVEL_VEHICLE_ROUTING.md` — physical-asset selection and vehicle routing.
 - `docs/MEPO_0.14_INTEGRATED_MULTI_PERIOD_OPERATIONS.md` — integrated purchase, service, inventory and route optimization.
-- `docs/MEPO_0.14_TEAM_DATA_HANDOFF_FA.md` — Persian team/analyst handoff.
-- `docs/MEPO_0.14_ACCEPTANCE_CRITERIA.md` — acceptance checks.
-- `docs/MEPO_0.14_TEST_RESULTS.md` — verification results.
-- `data/synthetic/integrated/` — labelled synthetic two-zone example only.
+- `docs/MEPO_0.16_MULTICATEGORY_SHARED_FLEET.md` — shared-fleet competition across equipment categories.
+- `docs/MEPO_0.17_MULTI_TRIP_FLEET_SCHEDULING.md` — sequential vehicle-day trip scheduling, turnaround, rest and cost accounting.
+- `docs/MEPO_0.17_TEAM_DATA_HANDOFF_FA.md` — Persian vehicle-data/analyst handoff.
+- `docs/MEPO_0.17_ACCEPTANCE_CRITERIA.md` — version 0.17 acceptance checks.
+- `data/synthetic/integrated/` — labelled synthetic integrated and multi-trip examples only.
 
 ## Important distinction
 
-Raw operational history (requests, rentals, asset identity, owner offers, transfers, finance and cost events) should be recorded from actual source systems and de-identified before entering MEPO. Files under `integrated_operations/` are analyst-prepared scenario inputs, not operational data-entry forms. Purchase candidates, demand by period, lane costs, road matrices, fleet economics, unmet-demand penalties and `platform_net_contribution_per_rental_toman` must be evidence-backed or explicitly labelled synthetic/assumed. The per-rental contribution is mandatory for every physical asset and purchase candidate; it represents platform-retained rental economics after direct variable costs, excluding purchase capex and separately modelled vehicle/lane transfer costs. Do not equate GMV or owner pass-through remittance with platform revenue, and do not replace an unknown contribution with zero.
+Raw operational history (requests, rentals, asset identity, owner offers, transfers, finance and cost events) should be recorded from actual source systems and de-identified before entering MEPO. Files under `integrated_operations/` are analyst-prepared scenario inputs, not operational data-entry forms. Purchase candidates, demand by period, lane costs, road matrices, fleet economics, unmet-demand penalties and `platform_net_contribution_per_rental_toman` must be evidence-backed or explicitly labelled synthetic/assumed.
+
+Vehicle schedule inputs are per actual vehicle. In 0.17, `depot_turnaround_min` and `driver_rest_between_trips_min` are separate, sequential intervals between trips. Current fleet templates include both fields. The exact legacy 0.16 fleet header is still accepted with the documented compatibility defaults (30-minute turnaround and zero rest); multi-trip observed-data work should use the current template and evidence-backed values.
+
+`max_trips_per_vehicle_period` controls the maximum number of trips in one vehicle-day schedule. `max_trip_schedule_columns_per_vehicle_period` caps the complete generated daily-schedule universe. If the cap is exceeded, the model rejects the scenario rather than solving a truncated candidate universe and claiming optimality.
 
 Do not put names, phone numbers, national IDs, medical records, precise home addresses, bank credentials or other direct identifiers in this research pack.
 
-`MANIFEST.sha256` contains SHA-256 fingerprints for the packed files. It excludes itself.
+`MANIFEST.sha256` contains SHA-256 fingerprints for packed files. It excludes itself.

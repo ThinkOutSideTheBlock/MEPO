@@ -1,0 +1,5 @@
+period,vehicle_id,route_column_id,trip_number,task_id,task_type,equipment_category,asset_id,location_id,pair_id,pair_role,service_start_min,service_min,load_delta,load_after_units,load_delta_kg,load_after_kg,load_delta_m3,load_after_m3
+1,MIXED-VAN-01,RC-P1-bd13035881ccc42a-T2-39019a6f,1,MOVE-012dacd3877dbd9ab329::PICKUP,supplier_pickup,oxygen_concentrator,OXY-001,ZONE-A,MOVE-012dacd3877dbd9ab329,pickup,486.0,10.0,1.0,1.0,8.0,8.0,0.45,0.45
+1,MIXED-VAN-01,RC-P1-bd13035881ccc42a-T2-39019a6f,1,MOVE-012dacd3877dbd9ab329::DELIVERY,supplier_return,oxygen_concentrator,OXY-001,ZONE-B,MOVE-012dacd3877dbd9ab329,delivery,556.0,15.0,-1.0,0.0,-8.0,0.0,-0.45,0.0
+1,MIXED-VAN-01,RC-P1-bd13035881ccc42a-T2-39019a6f,2,MOVE-c0f2c71b824070af2091::PICKUP,supplier_pickup,wheelchair,WCH-001,ZONE-A,MOVE-c0f2c71b824070af2091,pickup,646.0,10.0,1.0,1.0,5.0,5.0,0.35,0.35
+1,MIXED-VAN-01,RC-P1-bd13035881ccc42a-T2-39019a6f,2,MOVE-c0f2c71b824070af2091::DELIVERY,supplier_return,wheelchair,WCH-001,ZONE-B,MOVE-c0f2c71b824070af2091,delivery,716.0,15.0,-1.0,0.0,-5.0,0.0,-0.35,0.0

@@ -828,3 +828,25 @@ def test_asset_vehicle_route_output_runs_directly_in_event_simulator():
     assert lock_event["time_hours"] == pytest.approx(schedule["asset_lock_time_hours"])
     assert departure_event["time_hours"] == pytest.approx(schedule["departure_time_hours"])
     assert arrival_event["time_hours"] == pytest.approx(schedule["planned_arrival_time_hours"])
+
+
+def test_legacy_scheduled_transfer_csv_header_remains_accepted(tmp_path):
+    from mepo.simulation.ingestion import (
+        LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER,
+        SCHEDULED_ASSET_TRANSFER_HEADER,
+        _read_csv,
+    )
+
+    path = tmp_path / "legacy_transfers.csv"
+    path.write_text(
+        ",".join(LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER)
+        + "\nMOVE-1,OXYGEN-001,A-TO-B,7.5,8.0,10.0\n",
+        encoding="utf-8",
+    )
+    rows = _read_csv(
+        path,
+        SCHEDULED_ASSET_TRANSFER_HEADER,
+        legacy_headers=[LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER],
+    )
+    assert rows[0]["transfer_id"] == "MOVE-1"
+    assert "trip_number" not in rows[0]

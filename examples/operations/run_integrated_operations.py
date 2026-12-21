@@ -1,4 +1,4 @@
-"""Solve MEPO 0.16 multi-category integrated multi-period asset operations."""
+"""Solve MEPO 0.17 multi-category, multi-trip integrated fleet operations."""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +39,7 @@ def main() -> None:
     write_csv(args.output_dir / "asset_moves.csv",
               [row.model_dump(mode="json") for row in result.asset_moves],
               ["transfer_id", "asset_id", "equipment_category", "lane_id", "origin_zone_id", "destination_zone_id",
-               "period", "vehicle_id", "asset_lock_time_hours", "departure_time_hours",
+               "period", "vehicle_id", "trip_number", "asset_lock_time_hours", "departure_time_hours",
                "planned_arrival_time_hours", "non_vehicle_transfer_cost_toman"])
     write_csv(args.output_dir / "demand_outcomes.csv",
               [row.model_dump(mode="json") for row in result.demand_outcomes],
@@ -57,13 +57,27 @@ def main() -> None:
                 **stop,
             })
     write_csv(args.output_dir / "route_loads.csv", route_load_rows,
-              ["period", "vehicle_id", "route_column_id", "task_id", "task_type",
+              ["period", "vehicle_id", "route_column_id", "trip_number", "task_id", "task_type",
                "equipment_category", "asset_id", "location_id", "pair_id", "pair_role",
                "service_start_min", "service_min", "load_delta", "load_after_units",
                "load_delta_kg", "load_after_kg", "load_delta_m3", "load_after_m3"])
 
+    trip_rows = []
+    for route in result.route_selections:
+        for trip in route.trips:
+            trip_rows.append({
+                "period": route.period, "vehicle_id": route.vehicle_id,
+                "trip_number": trip.trip_number,
+                "departure_min": trip.departure_min, "return_min": trip.return_min,
+                "elapsed_min": trip.elapsed_min, "total_distance_km": trip.total_distance_km,
+                "route_column_id": route.route_column_id,
+            })
+    write_csv(args.output_dir / "vehicle_trip_schedules.csv", trip_rows,
+              ["period", "vehicle_id", "trip_number", "departure_min", "return_min",
+               "elapsed_min", "total_distance_km", "route_column_id"])
+
     lines = [
-        "# MEPO 0.16 — Integrated Multi-Category Operations Plan", "",
+        "# MEPO 0.17 — Integrated Multi-Category Multi-Trip Operations Plan", "",
         f"- Scenario: `{scenario.scenario_id}`", f"- Status: `{result.status}`",
         f"- Categories: `{', '.join(scenario.equipment_categories)}`",
         f"- Planning periods: {scenario.horizon_periods}",
@@ -79,11 +93,11 @@ def main() -> None:
         f"- Unmet units: {result.total_unmet_units}",
         f"- Route columns generated: {result.route_columns_generated}",
         "", "## Selected vehicle routes", "",
-        "| Period | Vehicle | Categories | Assets moved | Route cost (Toman) |", "|---:|---|---|---:|---:|",
+        "| Period | Vehicle | Trips | Categories | Assets moved | Schedule cost (Toman) |", "|---:|---|---:|---|---:|---:|",
     ]
     for route in result.route_selections:
         route_categories = ", ".join(route.equipment_categories)
-        lines.append(f"| {route.period} | {route.vehicle_id} | {route_categories} | {len(route.moved_asset_ids)} | {route.route_cost_toman:,.0f} |")
+        lines.append(f"| {route.period} | {route.vehicle_id} | {route.trip_count} | {route_categories} | {len(route.moved_asset_ids)} | {route.route_cost_toman:,.0f} |")
     lines += [
         "", "## Selected purchases", "", "| Asset | Home zone | Available period | Cost (Toman) |", "|---|---|---:|---:|",
     ]
@@ -99,6 +113,7 @@ def main() -> None:
     print(f"Scenario={scenario.scenario_id}; status={result.status}; categories={len(scenario.equipment_categories)}")
     print(f"Objective={result.objective_cost_toman}; served={result.total_served_units}; unmet={result.total_unmet_units}")
     print(f"Purchased={result.purchased_asset_count}; moved={result.moved_asset_count}; route_columns={result.route_columns_generated}")
+    print(f"Selected vehicle-day schedules={len(result.route_selections)}; trips={sum(route.trip_count for route in result.route_selections)}")
     print(f"Wrote outputs to {args.output_dir}")
 
 

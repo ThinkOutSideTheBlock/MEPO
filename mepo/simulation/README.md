@@ -66,3 +66,8 @@ The 0.12 aggregate MILP and the 0.13 asset-level route adapter are separate sequ
 The exact simulator schedule carries three separate timestamps: `asset_lock_time_hours` (start of pickup/loading and rental reservation), `departure_time_hours` (vehicle departure after pickup service), and `planned_arrival_time_hours` (service-complete unloading at destination). The CSV template `scheduled_asset_transfers_template.csv` includes the optional lock timestamp. For 0.13 route outputs, it is populated.
 
 The adapter supports one equipment category, 24-hour planning periods, a heterogeneous fleet, one route per vehicle per daily batch and at most nine physical transfers per batch. It does not support live dispatch, multiple vehicle trips per shift, reloads, breaks, cross-category shared capacity or time-dependent traffic.
+
+
+## MEPO 0.17 schedule provenance
+
+The current `scheduled_asset_transfers_template.csv` also accepts optional `vehicle_id`, `period` and `trip_number` fields so an integrated multi-trip plan can preserve which vehicle-day trip carries each physical asset. Legacy scheduled-transfer CSV headers from earlier versions remain accepted; those rows receive `vehicle_id=null`, `period=null` and `trip_number=1`. These are audit/provenance fields; the event simulator still checks asset location, availability and transfer timing independently.

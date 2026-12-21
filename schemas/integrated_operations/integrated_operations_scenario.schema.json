@@ -350,6 +350,18 @@
           "title": "Driver Cost Per Hour Toman",
           "type": "number"
         },
+        "depot_turnaround_min": {
+          "default": 30.0,
+          "ge": 0,
+          "title": "Depot Turnaround Min",
+          "type": "number"
+        },
+        "driver_rest_between_trips_min": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Driver Rest Between Trips Min",
+          "type": "number"
+        },
         "max_payload_weight_kg": {
           "anyOf": [
             {
@@ -537,6 +549,20 @@
       "maximum": 3,
       "minimum": 1,
       "title": "Max Moves Per Route",
+      "type": "integer"
+    },
+    "max_trips_per_vehicle_period": {
+      "default": 1,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Max Trips Per Vehicle Period",
+      "type": "integer"
+    },
+    "max_trip_schedule_columns_per_vehicle_period": {
+      "default": 5000,
+      "maximum": 50000,
+      "minimum": 1,
+      "title": "Max Trip Schedule Columns Per Vehicle Period",
       "type": "integer"
     },
     "time_limit_seconds": {
