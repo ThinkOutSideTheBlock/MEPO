@@ -1,0 +1,402 @@
+{
+  "$defs": {
+    "IntegratedAssetBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Zone Id"
+        },
+        "present_in_zone": {
+          "title": "Present In Zone",
+          "type": "boolean"
+        },
+        "available_for_new_rental": {
+          "title": "Available For New Rental",
+          "type": "boolean"
+        },
+        "occupied_by_rental": {
+          "title": "Occupied By Rental",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "period",
+        "zone_id",
+        "present_in_zone",
+        "available_for_new_rental",
+        "occupied_by_rental"
+      ],
+      "title": "IntegratedAssetBalance",
+      "type": "object"
+    },
+    "IntegratedAssetMove": {
+      "additionalProperties": false,
+      "properties": {
+        "transfer_id": {
+          "title": "Transfer Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "lane_id": {
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "vehicle_id": {
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "asset_lock_time_hours": {
+          "ge": 0,
+          "title": "Asset Lock Time Hours",
+          "type": "number"
+        },
+        "departure_time_hours": {
+          "ge": 0,
+          "title": "Departure Time Hours",
+          "type": "number"
+        },
+        "planned_arrival_time_hours": {
+          "ge": 0,
+          "title": "Planned Arrival Time Hours",
+          "type": "number"
+        },
+        "non_vehicle_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Non Vehicle Transfer Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "asset_id",
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "period",
+        "vehicle_id",
+        "asset_lock_time_hours",
+        "departure_time_hours",
+        "planned_arrival_time_hours",
+        "non_vehicle_transfer_cost_toman"
+      ],
+      "title": "IntegratedAssetMove",
+      "type": "object"
+    },
+    "IntegratedDemandOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "served_units": {
+          "title": "Served Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "demand_units",
+        "served_units",
+        "unmet_units",
+        "unmet_penalty_toman"
+      ],
+      "title": "IntegratedDemandOutcome",
+      "type": "object"
+    },
+    "IntegratedPurchaseDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "home_zone_id": {
+          "title": "Home Zone Id",
+          "type": "string"
+        },
+        "available_from_period": {
+          "title": "Available From Period",
+          "type": "integer"
+        },
+        "purchase_cost_toman": {
+          "ge": 0,
+          "title": "Purchase Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_id",
+        "home_zone_id",
+        "available_from_period",
+        "purchase_cost_toman"
+      ],
+      "title": "IntegratedPurchaseDecision",
+      "type": "object"
+    },
+    "IntegratedRouteSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "route_column_id": {
+          "title": "Route Column Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "vehicle_id": {
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "moved_asset_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Moved Asset Ids",
+          "type": "array"
+        },
+        "route_cost_toman": {
+          "ge": 0,
+          "title": "Route Cost Toman",
+          "type": "number"
+        },
+        "stops": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stops",
+          "type": "array"
+        }
+      },
+      "required": [
+        "route_column_id",
+        "period",
+        "vehicle_id",
+        "moved_asset_ids",
+        "route_cost_toman",
+        "stops"
+      ],
+      "title": "IntegratedRouteSelection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "infeasible",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "objective_cost_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Cost Toman"
+    },
+    "platform_service_contribution_toman": {
+      "title": "Platform Service Contribution Toman",
+      "type": "number"
+    },
+    "purchase_cost_toman": {
+      "ge": 0,
+      "title": "Purchase Cost Toman",
+      "type": "number"
+    },
+    "vehicle_route_cost_toman": {
+      "ge": 0,
+      "title": "Vehicle Route Cost Toman",
+      "type": "number"
+    },
+    "non_vehicle_transfer_cost_toman": {
+      "ge": 0,
+      "title": "Non Vehicle Transfer Cost Toman",
+      "type": "number"
+    },
+    "unmet_penalty_toman": {
+      "ge": 0,
+      "title": "Unmet Penalty Toman",
+      "type": "number"
+    },
+    "purchased_asset_count": {
+      "title": "Purchased Asset Count",
+      "type": "integer"
+    },
+    "moved_asset_count": {
+      "title": "Moved Asset Count",
+      "type": "integer"
+    },
+    "total_served_units": {
+      "title": "Total Served Units",
+      "type": "integer"
+    },
+    "total_unmet_units": {
+      "title": "Total Unmet Units",
+      "type": "integer"
+    },
+    "route_columns_generated": {
+      "title": "Route Columns Generated",
+      "type": "integer"
+    },
+    "purchase_decisions": {
+      "items": {
+        "$ref": "#/$defs/IntegratedPurchaseDecision"
+      },
+      "title": "Purchase Decisions",
+      "type": "array"
+    },
+    "route_selections": {
+      "items": {
+        "$ref": "#/$defs/IntegratedRouteSelection"
+      },
+      "title": "Route Selections",
+      "type": "array"
+    },
+    "asset_moves": {
+      "items": {
+        "$ref": "#/$defs/IntegratedAssetMove"
+      },
+      "title": "Asset Moves",
+      "type": "array"
+    },
+    "demand_outcomes": {
+      "items": {
+        "$ref": "#/$defs/IntegratedDemandOutcome"
+      },
+      "title": "Demand Outcomes",
+      "type": "array"
+    },
+    "asset_balances": {
+      "items": {
+        "$ref": "#/$defs/IntegratedAssetBalance"
+      },
+      "title": "Asset Balances",
+      "type": "array"
+    },
+    "simulation_schedule": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Simulation Schedule",
+      "type": "array"
+    },
+    "solver_gap": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Solver Gap"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "scenario_id",
+    "equipment_category",
+    "objective_cost_toman",
+    "platform_service_contribution_toman",
+    "purchase_cost_toman",
+    "vehicle_route_cost_toman",
+    "non_vehicle_transfer_cost_toman",
+    "unmet_penalty_toman",
+    "purchased_asset_count",
+    "moved_asset_count",
+    "total_served_units",
+    "total_unmet_units",
+    "route_columns_generated",
+    "purchase_decisions",
+    "route_selections",
+    "asset_moves",
+    "demand_outcomes",
+    "asset_balances",
+    "simulation_schedule",
+    "solver_gap",
+    "run_metadata"
+  ],
+  "title": "IntegratedOperationsPlan",
+  "type": "object"
+}

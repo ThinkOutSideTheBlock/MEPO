@@ -1,0 +1,106 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "initial_zone_id": {
+      "minLength": 1,
+      "title": "Initial Zone Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "owner_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Id"
+    },
+    "platform_net_contribution_per_rental_toman": {
+      "title": "Platform Net Contribution Per Rental Toman",
+      "type": "number"
+    },
+    "transfer_authorized": {
+      "title": "Transfer Authorized",
+      "type": "boolean"
+    },
+    "vehicle_load_units": {
+      "default": 1.0,
+      "gt": 0,
+      "title": "Vehicle Load Units",
+      "type": "number"
+    },
+    "available_from_min": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Available From Min",
+      "type": "number"
+    },
+    "available_until_min": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Available Until Min"
+    },
+    "purchase_candidate": {
+      "default": false,
+      "title": "Purchase Candidate",
+      "type": "boolean"
+    },
+    "available_from_period": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Available From Period",
+      "type": "integer"
+    },
+    "initial_occupied_until_period": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Initial Occupied Until Period",
+      "type": "integer"
+    },
+    "purchase_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Purchase Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "asset_id",
+    "equipment_category",
+    "initial_zone_id",
+    "channel",
+    "platform_net_contribution_per_rental_toman",
+    "transfer_authorized"
+  ],
+  "title": "IntegratedAsset",
+  "type": "object"
+}

@@ -126,3 +126,18 @@
 - Kept aggregate lane transfer costs and vehicle route costs separate to avoid accidental double-counting.
 - Explicitly bounded the adapter to one category, 24-hour planning periods, a homogeneous fleet, one daily route batch per vehicle, and at most nine physical transfers per batch; larger batches remain explicitly unrouted.
 - Added regression tests for physical asset selection, inventory reconciliation, authorization, availability, directed travel matrices, route timing, cross-period asset state, pickup reservation, schedule projection and CSV ingestion. All toy data are synthetic software-validation fixtures, not real travel, cost or business evidence.
+
+
+## 0.14.0 — Integrated Multi-Period Operations Optimization
+
+- Added a bounded joint MILP that chooses discrete owned-asset purchases, physical-asset rental starts, asset inventory flows between zones, feasible vehicle route columns and unmet demand within one multi-period formulation.
+- Added exact small-instance single-vehicle VRPTW route-column generation for every candidate movement subset up to the configured per-route move limit; uncertified or time-limited route subproblems abort rather than silently shrinking the candidate universe.
+- Added a shared wall-clock time budget for complete route-column generation plus the integrated master MILP.
+- Scoped optimality metadata to the complete generated route-column universe and disclosed non-zero MIP gaps without claiming an exact optimum.
+- Added an analyst CSV assembler for physical assets, zones, directed lanes, period demand, homogeneous fleet, directed travel arcs, owner transfer capacities and scenario metadata, including source SHA-256 fingerprints.
+- Added `initial_occupied_until_period` to represent existing rentals crossing the planning-horizon boundary; busy assets remain in the physical registry but cannot serve new demand or move before their first-free period.
+- Added a mandatory per-asset `platform_net_contribution_per_rental_toman` input to distinguish owned-asset rental receipts/direct variable cost from third-party retained commission/direct platform cost. The objective credits fulfilled-rental contribution separately from purchase and logistics costs and allows a negative net objective value. Terminal balances preserve rental occupation extending beyond the horizon.
+- Added simulation-schedule projection compatible with `ScheduledAssetTransfer`, objective cost reconciliation, purchase decisions, asset moves, demand outcomes and period asset balances.
+- Added Persian analyst handoff, mathematical specification, acceptance criteria, 12 JSON Schemas, synthetic two-zone purchase-versus-transfer fixture and independent small-instance enumeration checks.
+- Kept the model bounded to one category, up to seven daily periods, one depot, homogeneous fleet, static travel, no same-period transfer service, deterministic whole-period rental duration and at most eight authorized asset×lane movement options.
+- Synthetic examples are software-validation fixtures only, not market observations or buying recommendations.

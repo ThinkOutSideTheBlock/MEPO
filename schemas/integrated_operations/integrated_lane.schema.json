@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "lane_id": {
+      "minLength": 1,
+      "title": "Lane Id",
+      "type": "string"
+    },
+    "origin_zone_id": {
+      "minLength": 1,
+      "title": "Origin Zone Id",
+      "type": "string"
+    },
+    "destination_zone_id": {
+      "minLength": 1,
+      "title": "Destination Zone Id",
+      "type": "string"
+    },
+    "travel_time_hours": {
+      "gt": 0,
+      "title": "Travel Time Hours",
+      "type": "number"
+    },
+    "max_units_per_period": {
+      "exclusiveMinimum": 0,
+      "title": "Max Units Per Period",
+      "type": "integer"
+    },
+    "pickup_service_min": {
+      "default": 10.0,
+      "ge": 0,
+      "title": "Pickup Service Min",
+      "type": "number"
+    },
+    "delivery_service_min": {
+      "default": 10.0,
+      "ge": 0,
+      "title": "Delivery Service Min",
+      "type": "number"
+    },
+    "non_vehicle_transfer_cost_per_asset_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Non Vehicle Transfer Cost Per Asset Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "lane_id",
+    "origin_zone_id",
+    "destination_zone_id",
+    "travel_time_hours",
+    "max_units_per_period"
+  ],
+  "title": "IntegratedLane",
+  "type": "object"
+}

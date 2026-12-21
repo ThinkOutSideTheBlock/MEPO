@@ -1,0 +1,499 @@
+{
+  "$defs": {
+    "IntegratedAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "initial_zone_id": {
+          "minLength": 1,
+          "title": "Initial Zone Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "platform_net_contribution_per_rental_toman": {
+          "title": "Platform Net Contribution Per Rental Toman",
+          "type": "number"
+        },
+        "transfer_authorized": {
+          "title": "Transfer Authorized",
+          "type": "boolean"
+        },
+        "vehicle_load_units": {
+          "default": 1.0,
+          "gt": 0,
+          "title": "Vehicle Load Units",
+          "type": "number"
+        },
+        "available_from_min": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Available From Min",
+          "type": "number"
+        },
+        "available_until_min": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Available Until Min"
+        },
+        "purchase_candidate": {
+          "default": false,
+          "title": "Purchase Candidate",
+          "type": "boolean"
+        },
+        "available_from_period": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Available From Period",
+          "type": "integer"
+        },
+        "initial_occupied_until_period": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Initial Occupied Until Period",
+          "type": "integer"
+        },
+        "purchase_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Purchase Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_id",
+        "equipment_category",
+        "initial_zone_id",
+        "channel",
+        "platform_net_contribution_per_rental_toman",
+        "transfer_authorized"
+      ],
+      "title": "IntegratedAsset",
+      "type": "object"
+    },
+    "IntegratedDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "minimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "unmet_penalty_per_unit_toman": {
+          "gt": 0,
+          "title": "Unmet Penalty Per Unit Toman",
+          "type": "number"
+        },
+        "rental_duration_periods": {
+          "default": 1,
+          "maximum": 3650,
+          "minimum": 1,
+          "title": "Rental Duration Periods",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "zone_id",
+        "period",
+        "demand_units",
+        "unmet_penalty_per_unit_toman"
+      ],
+      "title": "IntegratedDemand",
+      "type": "object"
+    },
+    "IntegratedLane": {
+      "additionalProperties": false,
+      "properties": {
+        "lane_id": {
+          "minLength": 1,
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "minLength": 1,
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "minLength": 1,
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "travel_time_hours": {
+          "gt": 0,
+          "title": "Travel Time Hours",
+          "type": "number"
+        },
+        "max_units_per_period": {
+          "exclusiveMinimum": 0,
+          "title": "Max Units Per Period",
+          "type": "integer"
+        },
+        "pickup_service_min": {
+          "default": 10.0,
+          "ge": 0,
+          "title": "Pickup Service Min",
+          "type": "number"
+        },
+        "delivery_service_min": {
+          "default": 10.0,
+          "ge": 0,
+          "title": "Delivery Service Min",
+          "type": "number"
+        },
+        "non_vehicle_transfer_cost_per_asset_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Non Vehicle Transfer Cost Per Asset Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "travel_time_hours",
+        "max_units_per_period"
+      ],
+      "title": "IntegratedLane",
+      "type": "object"
+    },
+    "IntegratedTravelArc": {
+      "additionalProperties": false,
+      "properties": {
+        "distance_km": {
+          "ge": 0,
+          "title": "Distance Km",
+          "type": "number"
+        },
+        "travel_min": {
+          "ge": 0,
+          "title": "Travel Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "distance_km",
+        "travel_min"
+      ],
+      "title": "IntegratedTravelArc",
+      "type": "object"
+    },
+    "IntegratedZone": {
+      "additionalProperties": false,
+      "properties": {
+        "zone_id": {
+          "minLength": 1,
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "x_km": {
+          "title": "X Km",
+          "type": "number"
+        },
+        "y_km": {
+          "title": "Y Km",
+          "type": "number"
+        }
+      },
+      "required": [
+        "zone_id",
+        "x_km",
+        "y_km"
+      ],
+      "title": "IntegratedZone",
+      "type": "object"
+    },
+    "LocationInput": {
+      "additionalProperties": true,
+      "properties": {
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "x_km": {
+          "title": "X Km",
+          "type": "number"
+        },
+        "y_km": {
+          "title": "Y Km",
+          "type": "number"
+        }
+      },
+      "required": [
+        "location_id",
+        "x_km",
+        "y_km"
+      ],
+      "title": "LocationInput",
+      "type": "object"
+    },
+    "VehicleInput": {
+      "additionalProperties": true,
+      "properties": {
+        "vehicle_id": {
+          "minLength": 1,
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "capacity_units": {
+          "gt": 0,
+          "title": "Capacity Units",
+          "type": "number"
+        },
+        "shift_start_min": {
+          "ge": 0,
+          "title": "Shift Start Min",
+          "type": "number"
+        },
+        "shift_end_min": {
+          "ge": 0,
+          "title": "Shift End Min",
+          "type": "number"
+        },
+        "fixed_activation_cost_toman": {
+          "ge": 0,
+          "title": "Fixed Activation Cost Toman",
+          "type": "number"
+        },
+        "cost_per_km_toman": {
+          "ge": 0,
+          "title": "Cost Per Km Toman",
+          "type": "number"
+        },
+        "driver_cost_per_hour_toman": {
+          "ge": 0,
+          "title": "Driver Cost Per Hour Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "vehicle_id",
+        "capacity_units",
+        "shift_start_min",
+        "shift_end_min",
+        "fixed_activation_cost_toman",
+        "cost_per_km_toman",
+        "driver_cost_per_hour_toman"
+      ],
+      "title": "VehicleInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "horizon_periods": {
+      "exclusiveMinimum": 0,
+      "maximum": 7,
+      "title": "Horizon Periods",
+      "type": "integer"
+    },
+    "period_hours": {
+      "default": 24.0,
+      "gt": 0,
+      "title": "Period Hours",
+      "type": "number"
+    },
+    "initial_inventory_by_zone": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Initial Inventory By Zone",
+      "type": "object"
+    },
+    "zones": {
+      "items": {
+        "$ref": "#/$defs/IntegratedZone"
+      },
+      "title": "Zones",
+      "type": "array"
+    },
+    "lanes": {
+      "items": {
+        "$ref": "#/$defs/IntegratedLane"
+      },
+      "title": "Lanes",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/IntegratedAsset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "demand": {
+      "items": {
+        "$ref": "#/$defs/IntegratedDemand"
+      },
+      "title": "Demand",
+      "type": "array"
+    },
+    "vehicles": {
+      "items": {
+        "$ref": "#/$defs/VehicleInput"
+      },
+      "title": "Vehicles",
+      "type": "array"
+    },
+    "depot": {
+      "$ref": "#/$defs/LocationInput"
+    },
+    "average_vehicle_speed_kmh": {
+      "default": 25.0,
+      "gt": 0,
+      "title": "Average Vehicle Speed Kmh",
+      "type": "number"
+    },
+    "capital_budget_toman": {
+      "default": 1000000000000000.0,
+      "ge": 0,
+      "title": "Capital Budget Toman",
+      "type": "number"
+    },
+    "owner_transfer_capacity_per_period": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Owner Transfer Capacity Per Period",
+      "type": "object"
+    },
+    "max_movement_options_per_period": {
+      "default": 8,
+      "maximum": 8,
+      "minimum": 1,
+      "title": "Max Movement Options Per Period",
+      "type": "integer"
+    },
+    "max_moves_per_route": {
+      "default": 2,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Max Moves Per Route",
+      "type": "integer"
+    },
+    "time_limit_seconds": {
+      "default": 60.0,
+      "gt": 0,
+      "title": "Time Limit Seconds",
+      "type": "number"
+    },
+    "mip_rel_gap": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Mip Rel Gap",
+      "type": "number"
+    },
+    "data_provenance": {
+      "enum": [
+        "synthetic",
+        "observed",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "input_source_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Input Source Hashes",
+      "type": "object"
+    },
+    "travel_matrix": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "additionalProperties": {
+              "$ref": "#/$defs/IntegratedTravelArc"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Travel Matrix"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "equipment_category",
+    "horizon_periods",
+    "initial_inventory_by_zone",
+    "zones",
+    "lanes",
+    "assets",
+    "demand",
+    "vehicles",
+    "depot",
+    "data_provenance",
+    "data_provenance_note"
+  ],
+  "title": "IntegratedOperationsScenario",
+  "type": "object"
+}

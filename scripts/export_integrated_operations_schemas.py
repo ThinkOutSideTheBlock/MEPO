@@ -1,0 +1,40 @@
+"""Export MEPO 0.14 integrated-operations JSON Schemas."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from mepo.operations.integrated import (
+    IntegratedAsset, IntegratedAssetBalance, IntegratedAssetMove,
+    IntegratedDemand, IntegratedDemandOutcome, IntegratedLane,
+    IntegratedOperationsPlan, IntegratedOperationsScenario,
+    IntegratedPurchaseDecision, IntegratedRouteSelection,
+    IntegratedTravelArc, IntegratedZone,
+)
+
+
+def main() -> None:
+    out = Path("schemas/integrated_operations")
+    out.mkdir(parents=True, exist_ok=True)
+    models = {
+        "integrated_operations_scenario.schema.json": IntegratedOperationsScenario,
+        "integrated_operations_plan.schema.json": IntegratedOperationsPlan,
+        "integrated_asset.schema.json": IntegratedAsset,
+        "integrated_lane.schema.json": IntegratedLane,
+        "integrated_demand.schema.json": IntegratedDemand,
+        "integrated_zone.schema.json": IntegratedZone,
+        "integrated_travel_arc.schema.json": IntegratedTravelArc,
+        "integrated_demand_outcome.schema.json": IntegratedDemandOutcome,
+        "integrated_asset_balance.schema.json": IntegratedAssetBalance,
+        "integrated_route_selection.schema.json": IntegratedRouteSelection,
+        "integrated_purchase_decision.schema.json": IntegratedPurchaseDecision,
+        "integrated_asset_move.schema.json": IntegratedAssetMove,
+    }
+    for filename, model in models.items():
+        path = out / filename
+        path.write_text(json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Exported {len(models)} integrated-operations schemas to {out}")
+
+
+if __name__ == "__main__":
+    main()

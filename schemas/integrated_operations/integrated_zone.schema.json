@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "zone_id": {
+      "minLength": 1,
+      "title": "Zone Id",
+      "type": "string"
+    },
+    "x_km": {
+      "title": "X Km",
+      "type": "number"
+    },
+    "y_km": {
+      "title": "Y Km",
+      "type": "number"
+    }
+  },
+  "required": [
+    "zone_id",
+    "x_km",
+    "y_km"
+  ],
+  "title": "IntegratedZone",
+  "type": "object"
+}

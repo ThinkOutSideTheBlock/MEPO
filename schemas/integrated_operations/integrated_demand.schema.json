@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "zone_id": {
+      "minLength": 1,
+      "title": "Zone Id",
+      "type": "string"
+    },
+    "period": {
+      "minimum": 1,
+      "title": "Period",
+      "type": "integer"
+    },
+    "demand_units": {
+      "minimum": 0,
+      "title": "Demand Units",
+      "type": "integer"
+    },
+    "unmet_penalty_per_unit_toman": {
+      "gt": 0,
+      "title": "Unmet Penalty Per Unit Toman",
+      "type": "number"
+    },
+    "rental_duration_periods": {
+      "default": 1,
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Rental Duration Periods",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "zone_id",
+    "period",
+    "demand_units",
+    "unmet_penalty_per_unit_toman"
+  ],
+  "title": "IntegratedDemand",
+  "type": "object"
+}

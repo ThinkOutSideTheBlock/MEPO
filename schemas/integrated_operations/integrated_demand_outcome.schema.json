@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "zone_id": {
+      "title": "Zone Id",
+      "type": "string"
+    },
+    "period": {
+      "title": "Period",
+      "type": "integer"
+    },
+    "demand_units": {
+      "title": "Demand Units",
+      "type": "integer"
+    },
+    "served_units": {
+      "title": "Served Units",
+      "type": "integer"
+    },
+    "unmet_units": {
+      "title": "Unmet Units",
+      "type": "integer"
+    },
+    "unmet_penalty_toman": {
+      "ge": 0,
+      "title": "Unmet Penalty Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "zone_id",
+    "period",
+    "demand_units",
+    "served_units",
+    "unmet_units",
+    "unmet_penalty_toman"
+  ],
+  "title": "IntegratedDemandOutcome",
+  "type": "object"
+}

@@ -1,0 +1,19 @@
+{
+  "scenario_id": "replace-with-scenario-id",
+  "equipment_category": "replace-with-one-category",
+  "horizon_periods": 3,
+  "period_hours": 24.0,
+  "capital_budget_toman": 0,
+  "average_vehicle_speed_kmh": 25.0,
+  "max_movement_options_per_period": 8,
+  "max_moves_per_route": 2,
+  "time_limit_seconds": 60.0,
+  "mip_rel_gap": 0.0,
+  "data_provenance": "observed",
+  "data_provenance_note": "Document source, extraction window, assumptions and unresolved gaps.",
+  "depot": {
+    "location_id": "DEPOT",
+    "x_km": 0.0,
+    "y_km": 0.0
+  }
+}

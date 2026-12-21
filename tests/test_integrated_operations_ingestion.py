@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from examples.operations.build_toy_integrated_operations import build_scenario
+from mepo.operations.integrated_ingestion import HEADERS, assemble_integrated_scenario
+
+
+def _write_csv(path: Path, header: list[str], rows: list[dict]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=header, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _build_input_dir(root: Path) -> Path:
+    scenario = build_scenario().model_dump(mode="json")
+    root.mkdir(parents=True, exist_ok=True)
+    _write_csv(root / "integrated_assets.csv", HEADERS["assets"], scenario["assets"])
+    _write_csv(root / "zones.csv", HEADERS["zones"], scenario["zones"])
+    _write_csv(root / "lanes.csv", HEADERS["lanes"], scenario["lanes"])
+    _write_csv(root / "period_demand.csv", HEADERS["demand"], scenario["demand"])
+    _write_csv(root / "vehicle_fleet.csv", HEADERS["fleet"], scenario["vehicles"])
+    matrix_rows = [
+        {"origin_location_id": origin, "destination_location_id": destination, **arc}
+        for origin, destinations in scenario["travel_matrix"].items()
+        for destination, arc in destinations.items()
+    ]
+    _write_csv(root / "directed_travel_matrix.csv", HEADERS["travel_matrix"], matrix_rows)
+    _write_csv(root / "owner_transfer_capacity.csv", HEADERS["owner_capacity"], [])
+    metadata = {
+        key: scenario[key]
+        for key in (
+            "scenario_id", "equipment_category", "horizon_periods", "period_hours",
+            "capital_budget_toman", "average_vehicle_speed_kmh", "max_movement_options_per_period",
+            "max_moves_per_route", "time_limit_seconds", "mip_rel_gap", "data_provenance",
+            "data_provenance_note", "depot",
+        )
+    }
+    metadata_path = root / "scenario_metadata.json"
+    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    return metadata_path
+
+
+def test_integrated_csv_roundtrip_preserves_assets_and_hashes(tmp_path: Path) -> None:
+    input_dir = tmp_path / "inputs"
+    metadata = _build_input_dir(input_dir)
+    scenario = assemble_integrated_scenario(input_dir, metadata)
+    assert len(scenario.assets) == 2
+    assert scenario.assets[0].initial_occupied_until_period == 1
+    assert scenario.assets[0].platform_net_contribution_per_rental_toman == pytest.approx(0.0)
+    assert scenario.initial_inventory_by_zone == {"ZONE-A": 1, "ZONE-B": 0}
+    assert scenario.travel_matrix is not None
+    assert len(scenario.input_source_hashes) == 8
+    assert all(len(value) == 64 for value in scenario.input_source_hashes.values())
+
+
+def test_integrated_csv_assembler_rejects_header_mismatch(tmp_path: Path) -> None:
+    input_dir = tmp_path / "inputs"
+    metadata = _build_input_dir(input_dir)
+    _write_csv(input_dir / "zones.csv", ["zone_id", "x", "y"], [{"zone_id": "A", "x": 1, "y": 2}])
+    with pytest.raises(ValueError, match="zones CSV header mismatch"):
+        assemble_integrated_scenario(input_dir, metadata)
+
+
+def test_integrated_csv_assembler_rejects_duplicate_directed_travel_arcs(tmp_path: Path) -> None:
+    input_dir = tmp_path / "inputs"
+    metadata = _build_input_dir(input_dir)
+    with (input_dir / "directed_travel_matrix.csv").open("a", encoding="utf-8") as stream:
+        stream.write("DEPOT,ZONE-A,1.0,6.0\n")
+    with pytest.raises(ValueError, match="duplicate directed travel arc"):
+        assemble_integrated_scenario(input_dir, metadata)
+
+
+def test_integrated_csv_assembler_rejects_non_boolean_flags(tmp_path: Path) -> None:
+    input_dir = tmp_path / "inputs"
+    metadata = _build_input_dir(input_dir)
+    rows = list(csv.DictReader((input_dir / "integrated_assets.csv").open(encoding="utf-8")))
+    rows[0]["transfer_authorized"] = "yes"
+    _write_csv(input_dir / "integrated_assets.csv", HEADERS["assets"], rows)
+    with pytest.raises(ValueError, match="must be exactly true or false"):
+        assemble_integrated_scenario(input_dir, metadata)
+
+
+def test_integrated_csv_assembler_rejects_missing_platform_net_contribution(tmp_path: Path) -> None:
+    input_dir = tmp_path / "inputs"
+    metadata = _build_input_dir(input_dir)
+    rows = list(csv.DictReader((input_dir / "integrated_assets.csv").open(encoding="utf-8")))
+    rows[0]["platform_net_contribution_per_rental_toman"] = ""
+    _write_csv(input_dir / "integrated_assets.csv", HEADERS["assets"], rows)
+    with pytest.raises(ValueError, match="required numeric field platform_net_contribution_per_rental_toman is blank"):
+        assemble_integrated_scenario(input_dir, metadata)

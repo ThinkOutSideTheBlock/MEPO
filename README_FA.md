@@ -1,4 +1,4 @@
-# MEPO — بستهٔ داده و راهنمای نسخهٔ ۰.۱۲
+# MEPO — راهنمای داده و توسعهٔ نسخهٔ ۰.۱۴
 
 این بسته شامل قالب‌های داده و JSON Schemaهای فعلی MEPO است.
 
@@ -22,9 +22,27 @@
 
 مقدار نامعلوم را خالی بگذارید و در metadata/یادداشت تحویل توضیح دهید. صفر فقط وقتی ثبت شود که منبع واقعاً صفر را تأیید کرده باشد.
 
+## قابلیت جدید ۰.۱۴: بهینه‌سازی یکپارچهٔ چنددوره‌ای
+
+نسخهٔ ۰.۱۴ تصمیم خرید گزینه‌های مشخص، تخصیص دارایی‌های فیزیکی به تقاضای منطقه‌ای، انتقال بین مناطق، انتخاب مسیرهای ممکن خودرو و تقاضای برآورده‌نشده را در یک MILP محدود ترکیب می‌کند. برای هر دارایی، سهم خالص پلتفرم از اجارهٔ موفق نیز به‌صورت ورودی صریح وارد تابع هدف می‌شود؛ این مقدار باید با سیاست قرارداد و تسویهٔ همان کانال سازگار باشد. انتقال دورهٔ `t` در ابتدای دورهٔ `t+1` وارد موجودی مقصد می‌شود و برای خدمت همان دوره استفاده نمی‌شود.
+
+قالب‌های جدید تحلیلگر در `data/templates/integrated_operations/` قرار دارند. راهنمای دقیق فارسی این پوشه را بخوانید؛ این قالب‌ها فرم روزانهٔ تیم عملیات نیستند. محدودیت‌های یک دستهٔ تجهیز در هر اجرا، افق حداکثر هفت روز، ناوگان همگن، یک دپو، سفر ثابت، و زمان‌بندی اجارهٔ قطعی در مستند فنی آمده‌اند.
+
+برای ساخت و اجرای نمونهٔ مصنوعی:
+
+```bash
+python -m examples.operations.build_toy_integrated_operations
+python -m examples.operations.run_integrated_operations \
+  --input data/synthetic/integrated/integrated_operations_scenario_0_14.json \
+  --output-dir outputs/0.14/integrated_operations
+```
+
 ## مرجع
 
 - `docs/MEPO_0.4_DATA_COLLECTION_SPEC.md`
 - `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md`
 - `docs/MEPO_0.12_TEAM_DATA_HANDOFF_FA.md`
 - `docs/MEPO_0.12_DATA_PACK_INDEX_FA.md`
+
+- `docs/MEPO_0.14_INTEGRATED_MULTI_PERIOD_OPERATIONS.md`
+- `docs/MEPO_0.14_TEAM_DATA_HANDOFF_FA.md`

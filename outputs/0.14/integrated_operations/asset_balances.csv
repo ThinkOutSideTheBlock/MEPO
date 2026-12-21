@@ -1,0 +1,7 @@
+asset_id,period,zone_id,present_in_zone,available_for_new_rental,occupied_by_rental
+OXY-OWNED-EXISTING-001,1,ZONE-A,True,True,False
+OXY-OWNED-EXISTING-001,2,ZONE-B,True,False,True
+OXY-OWNED-EXISTING-001,3,ZONE-B,True,True,False
+OXY-OWNED-CANDIDATE-001,1,,False,False,False
+OXY-OWNED-CANDIDATE-001,2,,False,False,False
+OXY-OWNED-CANDIDATE-001,3,,False,False,False

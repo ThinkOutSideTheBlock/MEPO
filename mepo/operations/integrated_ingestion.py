@@ -1,0 +1,194 @@
+"""Strict CSV/JSON assembler for MEPO 0.14 integrated operations scenarios."""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from mepo.operations.integrated import IntegratedOperationsScenario
+
+
+HEADERS = {
+    "assets": [
+        "asset_id", "equipment_category", "initial_zone_id", "channel", "owner_id",
+        "platform_net_contribution_per_rental_toman", "transfer_authorized", "vehicle_load_units",
+        "available_from_min", "available_until_min",
+        "purchase_candidate", "available_from_period", "initial_occupied_until_period", "purchase_cost_toman",
+    ],
+    "zones": ["zone_id", "x_km", "y_km"],
+    "lanes": [
+        "lane_id", "origin_zone_id", "destination_zone_id", "travel_time_hours",
+        "max_units_per_period", "pickup_service_min", "delivery_service_min",
+        "non_vehicle_transfer_cost_per_asset_toman",
+    ],
+    "demand": [
+        "zone_id", "period", "demand_units", "unmet_penalty_per_unit_toman",
+        "rental_duration_periods",
+    ],
+    "fleet": [
+        "vehicle_id", "capacity_units", "shift_start_min", "shift_end_min",
+        "fixed_activation_cost_toman", "cost_per_km_toman", "driver_cost_per_hour_toman",
+    ],
+    "travel_matrix": ["origin_location_id", "destination_location_id", "distance_km", "travel_min"],
+    "owner_capacity": ["owner_id", "transfer_capacity_per_period"],
+}
+
+
+def _read_csv(path: Path, role: str, *, allow_empty: bool = False) -> tuple[list[dict[str, str]], str]:
+    if not path.is_file():
+        raise FileNotFoundError(f"missing {role} input CSV: {path.name}")
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != HEADERS[role]:
+            raise ValueError(f"{role} CSV header mismatch; expected={HEADERS[role]}, observed={reader.fieldnames}")
+        rows = list(reader)
+    cleaned = []
+    for index, row in enumerate(rows, start=2):
+        if None in row:
+            raise ValueError(f"{role} CSV row {index} contains extra unnamed fields")
+        if any(value is None for value in row.values()):
+            raise ValueError(f"{role} CSV row {index} has missing cells")
+        cleaned.append(row)
+    if not cleaned and not allow_empty:
+        raise ValueError(f"{role} CSV must contain at least one data row")
+    return cleaned, digest
+
+
+def _float(value: str, field: str, *, nullable: bool = False) -> float | None:
+    if value == "" and nullable:
+        return None
+    if value == "":
+        raise ValueError(f"required numeric field {field} is blank")
+    try:
+        return float(value)
+    except ValueError as exc:
+        raise ValueError(f"field {field} must be numeric") from exc
+
+
+def _int(value: str, field: str) -> int:
+    try:
+        number = int(value)
+    except ValueError as exc:
+        raise ValueError(f"field {field} must be an integer") from exc
+    return number
+
+
+def _bool(value: str, field: str) -> bool:
+    normalized = value.strip().lower()
+    if normalized == "true":
+        return True
+    if normalized == "false":
+        return False
+    raise ValueError(f"field {field} must be exactly true or false")
+
+
+def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Path) -> IntegratedOperationsScenario:
+    root = Path(input_dir)
+    metadata_file = Path(metadata_path)
+    metadata_raw = metadata_file.read_bytes()
+    metadata = json.loads(metadata_raw.decode("utf-8"))
+    hashes: dict[str, str] = {"scenario_metadata": hashlib.sha256(metadata_raw).hexdigest()}
+
+    names = {
+        "assets": "integrated_assets.csv",
+        "zones": "zones.csv",
+        "lanes": "lanes.csv",
+        "demand": "period_demand.csv",
+        "fleet": "vehicle_fleet.csv",
+        "travel_matrix": "directed_travel_matrix.csv",
+        "owner_capacity": "owner_transfer_capacity.csv",
+    }
+    rows: dict[str, list[dict[str, str]]] = {}
+    for role, filename in names.items():
+        rows[role], hashes[role] = _read_csv(root / filename, role, allow_empty=role in {"lanes", "travel_matrix", "owner_capacity"})
+
+    assets = []
+    for row in rows["assets"]:
+        assets.append({
+            "asset_id": row["asset_id"], "equipment_category": row["equipment_category"],
+            "initial_zone_id": row["initial_zone_id"], "channel": row["channel"],
+            "owner_id": row["owner_id"] or None,
+            "platform_net_contribution_per_rental_toman": _float(
+                row["platform_net_contribution_per_rental_toman"], "platform_net_contribution_per_rental_toman"
+            ),
+            "transfer_authorized": _bool(row["transfer_authorized"], "transfer_authorized"),
+            "vehicle_load_units": _float(row["vehicle_load_units"], "vehicle_load_units"),
+            "available_from_min": _float(row["available_from_min"], "available_from_min"),
+            "available_until_min": _float(row["available_until_min"], "available_until_min", nullable=True),
+            "purchase_candidate": _bool(row["purchase_candidate"], "purchase_candidate"),
+            "available_from_period": _int(row["available_from_period"], "available_from_period"),
+            "initial_occupied_until_period": _int(row["initial_occupied_until_period"], "initial_occupied_until_period"),
+            "purchase_cost_toman": _float(row["purchase_cost_toman"], "purchase_cost_toman"),
+        })
+    zones = [{
+        "zone_id": row["zone_id"], "x_km": _float(row["x_km"], "x_km"),
+        "y_km": _float(row["y_km"], "y_km"),
+    } for row in rows["zones"]]
+    lanes = [{
+        "lane_id": row["lane_id"], "origin_zone_id": row["origin_zone_id"],
+        "destination_zone_id": row["destination_zone_id"],
+        "travel_time_hours": _float(row["travel_time_hours"], "travel_time_hours"),
+        "max_units_per_period": _int(row["max_units_per_period"], "max_units_per_period"),
+        "pickup_service_min": _float(row["pickup_service_min"], "pickup_service_min"),
+        "delivery_service_min": _float(row["delivery_service_min"], "delivery_service_min"),
+        "non_vehicle_transfer_cost_per_asset_toman": _float(
+            row["non_vehicle_transfer_cost_per_asset_toman"], "non_vehicle_transfer_cost_per_asset_toman"
+        ),
+    } for row in rows["lanes"]]
+    demand = [{
+        "zone_id": row["zone_id"], "period": _int(row["period"], "period"),
+        "demand_units": _int(row["demand_units"], "demand_units"),
+        "unmet_penalty_per_unit_toman": _float(row["unmet_penalty_per_unit_toman"], "unmet_penalty_per_unit_toman"),
+        "rental_duration_periods": _int(row["rental_duration_periods"], "rental_duration_periods"),
+    } for row in rows["demand"]]
+    fleet = [{
+        "vehicle_id": row["vehicle_id"], "capacity_units": _float(row["capacity_units"], "capacity_units"),
+        "shift_start_min": _float(row["shift_start_min"], "shift_start_min"),
+        "shift_end_min": _float(row["shift_end_min"], "shift_end_min"),
+        "fixed_activation_cost_toman": _float(row["fixed_activation_cost_toman"], "fixed_activation_cost_toman"),
+        "cost_per_km_toman": _float(row["cost_per_km_toman"], "cost_per_km_toman"),
+        "driver_cost_per_hour_toman": _float(row["driver_cost_per_hour_toman"], "driver_cost_per_hour_toman"),
+    } for row in rows["fleet"]]
+    owner_capacity = {
+        row["owner_id"]: _int(row["transfer_capacity_per_period"], "transfer_capacity_per_period")
+        for row in rows["owner_capacity"]
+    }
+    if len(owner_capacity) != len(rows["owner_capacity"]):
+        raise ValueError("owner_transfer_capacity.csv contains duplicate owner_id rows")
+
+    travel_matrix: dict[str, dict[str, dict[str, float]]] | None = None
+    if rows["travel_matrix"]:
+        travel_matrix = {}
+        seen_arcs: set[tuple[str, str]] = set()
+        for row in rows["travel_matrix"]:
+            origin, destination = row["origin_location_id"], row["destination_location_id"]
+            key = (origin, destination)
+            if key in seen_arcs:
+                raise ValueError(f"duplicate directed travel arc {origin!r}->{destination!r}")
+            seen_arcs.add(key)
+            travel_matrix.setdefault(origin, {})[destination] = {
+                "distance_km": _float(row["distance_km"], "distance_km"),
+                "travel_min": _float(row["travel_min"], "travel_min"),
+            }
+
+    initial_inventory = {zone["zone_id"]: 0 for zone in zones}
+    for asset in assets:
+        if not asset["purchase_candidate"]:
+            initial_inventory[asset["initial_zone_id"]] = initial_inventory.get(asset["initial_zone_id"], 0) + 1
+    payload: dict[str, Any] = {
+        **metadata,
+        "initial_inventory_by_zone": initial_inventory,
+        "assets": assets,
+        "zones": zones,
+        "lanes": lanes,
+        "demand": demand,
+        "vehicles": fleet,
+        "owner_transfer_capacity_per_period": owner_capacity,
+        "input_source_hashes": hashes,
+        "travel_matrix": travel_matrix,
+    }
+    return IntegratedOperationsScenario.model_validate(payload)

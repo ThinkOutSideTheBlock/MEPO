@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "transfer_id": {
+      "title": "Transfer Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "lane_id": {
+      "title": "Lane Id",
+      "type": "string"
+    },
+    "origin_zone_id": {
+      "title": "Origin Zone Id",
+      "type": "string"
+    },
+    "destination_zone_id": {
+      "title": "Destination Zone Id",
+      "type": "string"
+    },
+    "period": {
+      "title": "Period",
+      "type": "integer"
+    },
+    "vehicle_id": {
+      "title": "Vehicle Id",
+      "type": "string"
+    },
+    "asset_lock_time_hours": {
+      "ge": 0,
+      "title": "Asset Lock Time Hours",
+      "type": "number"
+    },
+    "departure_time_hours": {
+      "ge": 0,
+      "title": "Departure Time Hours",
+      "type": "number"
+    },
+    "planned_arrival_time_hours": {
+      "ge": 0,
+      "title": "Planned Arrival Time Hours",
+      "type": "number"
+    },
+    "non_vehicle_transfer_cost_toman": {
+      "ge": 0,
+      "title": "Non Vehicle Transfer Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "transfer_id",
+    "asset_id",
+    "lane_id",
+    "origin_zone_id",
+    "destination_zone_id",
+    "period",
+    "vehicle_id",
+    "asset_lock_time_hours",
+    "departure_time_hours",
+    "planned_arrival_time_hours",
+    "non_vehicle_transfer_cost_toman"
+  ],
+  "title": "IntegratedAssetMove",
+  "type": "object"
+}

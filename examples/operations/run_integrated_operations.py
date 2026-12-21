@@ -1,0 +1,91 @@
+"""Solve MEPO 0.14 integrated multi-period asset operations."""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+from mepo.operations.integrated import IntegratedOperationsScenario, solve_integrated_operations
+
+
+def write_csv(path: Path, rows: list[dict[str, Any]], fields: list[str]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n", extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key: row.get(key) for key in fields})
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+
+    scenario = IntegratedOperationsScenario.model_validate(json.loads(args.input.read_text(encoding="utf-8")))
+    result = solve_integrated_operations(scenario)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    (args.output_dir / "integrated_operations_plan.json").write_text(
+        result.model_dump_json(indent=2) + "\n", encoding="utf-8"
+    )
+    (args.output_dir / "simulation_schedule.json").write_text(
+        json.dumps(result.simulation_schedule, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    write_csv(args.output_dir / "purchase_decisions.csv",
+              [row.model_dump(mode="json") for row in result.purchase_decisions],
+              ["asset_id", "home_zone_id", "available_from_period", "purchase_cost_toman"])
+    write_csv(args.output_dir / "asset_moves.csv",
+              [row.model_dump(mode="json") for row in result.asset_moves],
+              ["transfer_id", "asset_id", "lane_id", "origin_zone_id", "destination_zone_id",
+               "period", "vehicle_id", "asset_lock_time_hours", "departure_time_hours",
+               "planned_arrival_time_hours", "non_vehicle_transfer_cost_toman"])
+    write_csv(args.output_dir / "demand_outcomes.csv",
+              [row.model_dump(mode="json") for row in result.demand_outcomes],
+              ["zone_id", "period", "demand_units", "served_units", "unmet_units", "unmet_penalty_toman"])
+    write_csv(args.output_dir / "asset_balances.csv",
+              [row.model_dump(mode="json") for row in result.asset_balances],
+              ["asset_id", "period", "zone_id", "present_in_zone", "available_for_new_rental", "occupied_by_rental"])
+
+    lines = [
+        "# MEPO 0.14 — Integrated Multi-Period Operations Plan", "",
+        f"- Scenario: `{scenario.scenario_id}`", f"- Status: `{result.status}`",
+        f"- Category: `{scenario.equipment_category}`",
+        f"- Planning periods: {scenario.horizon_periods}",
+        f"- Objective net cost (Toman): {result.objective_cost_toman:,.0f}" if result.objective_cost_toman is not None else "- Objective cost: unavailable",
+        f"- Platform service net contribution (Toman): {result.platform_service_contribution_toman:,.0f}",
+        f"- Purchase cost (Toman): {result.purchase_cost_toman:,.0f}",
+        f"- Vehicle route cost (Toman): {result.vehicle_route_cost_toman:,.0f}",
+        f"- Non-vehicle transfer cost (Toman): {result.non_vehicle_transfer_cost_toman:,.0f}",
+        f"- Unmet demand penalty (Toman): {result.unmet_penalty_toman:,.0f}",
+        f"- Purchased assets: {result.purchased_asset_count}",
+        f"- Moved assets: {result.moved_asset_count}",
+        f"- Served units: {result.total_served_units}",
+        f"- Unmet units: {result.total_unmet_units}",
+        f"- Route columns generated: {result.route_columns_generated}",
+        "", "## Selected vehicle routes", "",
+        "| Period | Vehicle | Assets moved | Route cost (Toman) |", "|---:|---|---:|---:|",
+    ]
+    for route in result.route_selections:
+        lines.append(f"| {route.period} | {route.vehicle_id} | {len(route.moved_asset_ids)} | {route.route_cost_toman:,.0f} |")
+    lines += [
+        "", "## Selected purchases", "", "| Asset | Home zone | Available period | Cost (Toman) |", "|---|---|---:|---:|",
+    ]
+    for purchase in result.purchase_decisions:
+        lines.append(f"| {purchase.asset_id} | {purchase.home_zone_id} | {purchase.available_from_period} | {purchase.purchase_cost_toman:,.0f} |")
+    lines += [
+        "", "## Optimality and interpretation boundary", "",
+        *[f"- {value}" for value in result.run_metadata.get("limitations", [])],
+        "", "## Run metadata", "", "```json",
+        json.dumps(result.run_metadata, indent=2, ensure_ascii=False), "```",
+    ]
+    (args.output_dir / "integrated_operations_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Scenario={scenario.scenario_id}; status={result.status}")
+    print(f"Objective={result.objective_cost_toman}; served={result.total_served_units}; unmet={result.total_unmet_units}")
+    print(f"Purchased={result.purchased_asset_count}; moved={result.moved_asset_count}; route_columns={result.route_columns_generated}")
+    print(f"Wrote outputs to {args.output_dir}")
+
+
+if __name__ == "__main__":
+    main()

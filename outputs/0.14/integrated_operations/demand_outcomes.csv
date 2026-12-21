@@ -1,0 +1,5 @@
+zone_id,period,demand_units,served_units,unmet_units,unmet_penalty_toman
+ZONE-A,1,0,0,0,0.0
+ZONE-A,2,0,0,0,0.0
+ZONE-B,1,0,0,0,0.0
+ZONE-B,2,1,1,0,0.0

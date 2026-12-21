@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "home_zone_id": {
+      "title": "Home Zone Id",
+      "type": "string"
+    },
+    "available_from_period": {
+      "title": "Available From Period",
+      "type": "integer"
+    },
+    "purchase_cost_toman": {
+      "ge": 0,
+      "title": "Purchase Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "asset_id",
+    "home_zone_id",
+    "available_from_period",
+    "purchase_cost_toman"
+  ],
+  "title": "IntegratedPurchaseDecision",
+  "type": "object"
+}

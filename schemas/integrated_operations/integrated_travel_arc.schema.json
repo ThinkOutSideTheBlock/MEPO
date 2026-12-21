@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "distance_km": {
+      "ge": 0,
+      "title": "Distance Km",
+      "type": "number"
+    },
+    "travel_min": {
+      "ge": 0,
+      "title": "Travel Min",
+      "type": "number"
+    }
+  },
+  "required": [
+    "distance_km",
+    "travel_min"
+  ],
+  "title": "IntegratedTravelArc",
+  "type": "object"
+}

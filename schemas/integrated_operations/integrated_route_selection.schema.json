@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "route_column_id": {
+      "title": "Route Column Id",
+      "type": "string"
+    },
+    "period": {
+      "title": "Period",
+      "type": "integer"
+    },
+    "vehicle_id": {
+      "title": "Vehicle Id",
+      "type": "string"
+    },
+    "moved_asset_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Moved Asset Ids",
+      "type": "array"
+    },
+    "route_cost_toman": {
+      "ge": 0,
+      "title": "Route Cost Toman",
+      "type": "number"
+    },
+    "stops": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Stops",
+      "type": "array"
+    }
+  },
+  "required": [
+    "route_column_id",
+    "period",
+    "vehicle_id",
+    "moved_asset_ids",
+    "route_cost_toman",
+    "stops"
+  ],
+  "title": "IntegratedRouteSelection",
+  "type": "object"
+}
