@@ -48,7 +48,7 @@ def test_joint_model_prefers_existing_asset_transfer_over_new_purchase() -> None
         result.purchase_cost_toman + result.vehicle_route_cost_toman
         + result.non_vehicle_transfer_cost_toman + result.unmet_penalty_toman
     )
-    assert result.run_metadata["model_version"] == "0.14.0"
+    assert result.run_metadata["model_version"] == "0.15.0"
 
 
 def test_purchase_candidate_is_jointly_selected_when_no_transfer_lane_exists() -> None:
@@ -441,3 +441,26 @@ def test_exclusive_availability_end_rejects_pickup_finishing_at_boundary() -> No
     outcomes = {(row.zone_id, row.period): row for row in result.demand_outcomes}
     assert outcomes[("ZONE-B", 2)].served_units == 0
     assert outcomes[("ZONE-B", 2)].unmet_units == 1
+
+
+def test_heterogeneous_fleet_selects_vehicle_specific_feasible_route() -> None:
+    payload = _scenario_payload()
+    payload["vehicles"] = [
+        {
+            "vehicle_id": "SMALL-VAN", "capacity_units": 0.5,
+            "shift_start_min": 480, "shift_end_min": 1080,
+            "fixed_activation_cost_toman": 1_000,
+            "cost_per_km_toman": 1_000, "driver_cost_per_hour_toman": 1_000,
+        },
+        {
+            "vehicle_id": "LARGE-VAN", "capacity_units": 2.0,
+            "shift_start_min": 480, "shift_end_min": 1080,
+            "fixed_activation_cost_toman": 10_000,
+            "cost_per_km_toman": 10_000, "driver_cost_per_hour_toman": 50_000,
+        },
+    ]
+    result = solve_integrated_operations(IntegratedOperationsScenario.model_validate(payload))
+    assert result.status == "optimal"
+    assert result.moved_asset_count == 1
+    assert result.asset_moves[0].vehicle_id == "LARGE-VAN"
+    assert {route.vehicle_id for route in result.route_selections} == {"LARGE-VAN"}

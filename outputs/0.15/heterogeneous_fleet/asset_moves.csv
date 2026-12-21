@@ -1,0 +1,2 @@
+transfer_id,asset_id,lane_id,origin_zone_id,destination_zone_id,period,vehicle_id,asset_lock_time_hours,departure_time_hours,planned_arrival_time_hours,non_vehicle_transfer_cost_toman
+MOVE-c3e498accb66,OXY-OWNED-EXISTING-001,A-TO-B,ZONE-A,ZONE-B,1,LARGE-VAN,8.1,8.266666666666667,9.516666666666667,100000.0

@@ -168,12 +168,6 @@ class IntegratedOperationsScenario(IntegratedContract):
             raise ValueError("initial inventory cannot be negative")
         if set(zone_ids) != set(self.initial_inventory_by_zone):
             raise ValueError("zone coordinates and initial inventory must define the same zones")
-        if len({
-            (float(v.capacity_units), float(v.shift_start_min), float(v.shift_end_min),
-             float(v.fixed_activation_cost_toman), float(v.cost_per_km_toman),
-             float(v.driver_cost_per_hour_toman)) for v in self.vehicles
-        }) != 1:
-            raise ValueError("MEPO 0.14 currently requires a homogeneous vehicle fleet")
         for vehicle in self.vehicles:
             if float(vehicle.shift_end_min) <= float(vehicle.shift_start_min):
                 raise ValueError("vehicle shift must have positive duration")
@@ -348,10 +342,12 @@ class IntegratedOperationsPlan(IntegratedContract):
 
 
 class _RouteColumn:
-    def __init__(self, column_id: str, period: int, movement_keys: tuple[tuple[str, str], ...],
-                 route_cost: float, stops: list[dict[str, Any]]):
+    def __init__(self, column_id: str, period: int, vehicle_id: str,
+                 movement_keys: tuple[tuple[str, str], ...], route_cost: float,
+                 stops: list[dict[str, Any]]):
         self.column_id = column_id
         self.period = period
+        self.vehicle_id = vehicle_id
         self.movement_keys = movement_keys
         self.route_cost = float(route_cost)
         self.stops = stops
@@ -361,8 +357,9 @@ def _movement_token(asset_id: str, lane_id: str, period: int) -> str:
     return f"MOVE-{stable_payload_hash((asset_id, lane_id, period))[:20]}"
 
 
-def _route_column_id(period: int, movement_keys: tuple[tuple[str, str], ...]) -> str:
-    return f"RC-P{period}-{stable_payload_hash(movement_keys)[:16]}"
+def _route_column_id(period: int, vehicle_id: str,
+                     movement_keys: tuple[tuple[str, str], ...]) -> str:
+    return f"RC-P{period}-{stable_payload_hash((vehicle_id, movement_keys))[:16]}"
 
 
 def _generate_route_columns(
@@ -372,7 +369,6 @@ def _generate_route_columns(
     lanes = {lane.lane_id: lane for lane in model.lanes}
     zones = {zone.zone_id: zone for zone in model.zones}
     movement_options = sorted((asset_id, lane_id) for asset_id in assets for lane_id in lanes)
-    representative_vehicle = model.vehicles[0].model_dump(mode="json")
     depot = model.depot.model_dump(mode="json")
     travel_matrix = None
     if model.travel_matrix is not None:
@@ -405,11 +401,8 @@ def _generate_route_columns(
                     if asset.available_until_min is not None and float(asset.available_until_min) <= period_start_min:
                         feasible_subset = False
                         break
-                    earliest_local = max(
-                        float(model.vehicles[0].shift_start_min),
-                        float(asset.available_from_min) - period_start_min,
-                    )
-                    latest_local = float(model.vehicles[0].shift_end_min)
+                    earliest_local = max(0.0, float(asset.available_from_min) - period_start_min)
+                    latest_local = 1440.0
                     if asset.available_until_min is not None:
                         # The asset's pickup window ends exclusively: loading must be
                         # completed strictly before available_until_min. The VRPTW
@@ -446,8 +439,8 @@ def _generate_route_columns(
                             "task_id": delivery_id, "task_type": "supplier_return",
                             "x_km": destination.x_km, "y_km": destination.y_km,
                             "service_min": float(lane.delivery_service_min),
-                            "earliest_min": float(model.vehicles[0].shift_start_min),
-                            "latest_min": float(model.vehicles[0].shift_end_min),
+                            "earliest_min": 0.0,
+                            "latest_min": 1440.0,
                             "load_units": float(asset.vehicle_load_units),
                             "load_delta": -float(asset.vehicle_load_units),
                             "pair_id": pair_id, "pair_role": "delivery",
@@ -460,42 +453,67 @@ def _generate_route_columns(
                     task_to_move[delivery_id] = (asset_id, lane_id, "delivery")
                 if not feasible_subset:
                     continue
-                remaining = deadline - monotonic()
-                if remaining <= 0:
-                    raise TimeoutError(
-                        "integrated time limit exhausted while generating the complete route-column universe"
-                    )
-                route = solve_vrptw(
-                    tasks, [representative_vehicle], depot,
-                    {"logistics": {"average_vehicle_speed_kmh": float(model.average_vehicle_speed_kmh)}},
-                    time_limit_seconds=remaining,
-                    travel_matrix=travel_matrix,
-                )
-                if route.status == "infeasible":
-                    continue
-                if route.status != "optimal":
-                    if route.status == "feasible_limit":
-                        raise TimeoutError(
-                            "integrated time limit reached before a route subset was solved exactly; "
-                            "refusing an incomplete route-column universe"
-                        )
-                    raise RuntimeError(
-                        "route-column generation was not certified optimal for movement subset "
-                        f"{subset!r}: status={route.status}; refusing an incomplete candidate universe"
-                    )
-                if len(route.routes) != 1:
-                    raise RuntimeError("single-vehicle route-column solver returned an unexpected route count")
-                stops = route.routes[0]["stops"]
-                if sorted(stop["task_id"] for stop in stops) != sorted(task_to_move):
-                    raise RuntimeError(
-                        "route-column solver returned an optimal route with an incomplete movement task set; "
-                        "refusing to silently omit a candidate column"
-                    )
                 key_tuple = tuple(subset)
-                columns.append(_RouteColumn(
-                    _route_column_id(period, key_tuple), period, key_tuple,
-                    float(route.objective_toman or 0.0), stops,
-                ))
+                for vehicle in model.vehicles:
+                    vehicle_payload = vehicle.model_dump(mode="json")
+                    # A route column is feasible and costed for one specific vehicle.
+                    vehicle_tasks = []
+                    for task in tasks:
+                        adjusted = dict(task)
+                        if adjusted["pair_role"] == "pickup":
+                            adjusted["earliest_min"] = max(
+                                float(vehicle.shift_start_min),
+                                float(adjusted["earliest_min"]),
+                            )
+                            adjusted["latest_min"] = min(
+                                float(adjusted["latest_min"]),
+                                float(vehicle.shift_end_min) - float(adjusted["service_min"]) - 1e-6,
+                            )
+                        else:
+                            adjusted["earliest_min"] = max(
+                                float(adjusted["earliest_min"]), float(vehicle.shift_start_min)
+                            )
+                            adjusted["latest_min"] = min(
+                                float(adjusted["latest_min"]), float(vehicle.shift_end_min)
+                            )
+                        vehicle_tasks.append(adjusted)
+                    if any(float(t["earliest_min"]) > float(t["latest_min"]) for t in vehicle_tasks):
+                        continue
+                    remaining = deadline - monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError(
+                            "integrated time limit exhausted while generating the complete route-column universe"
+                        )
+                    route = solve_vrptw(
+                        vehicle_tasks, [vehicle_payload], depot,
+                        {"logistics": {"average_vehicle_speed_kmh": float(model.average_vehicle_speed_kmh)}},
+                        time_limit_seconds=remaining,
+                        travel_matrix=travel_matrix,
+                    )
+                    if route.status == "infeasible":
+                        continue
+                    if route.status != "optimal":
+                        if route.status == "feasible_limit":
+                            raise TimeoutError(
+                                "integrated time limit reached before a route subset/vehicle pair was solved exactly; "
+                                "refusing an incomplete candidate universe"
+                            )
+                        raise RuntimeError(
+                            "route-column generation was not certified optimal for movement subset "
+                            f"{subset!r}, vehicle {vehicle.vehicle_id!r}: status={route.status}"
+                        )
+                    if len(route.routes) != 1:
+                        raise RuntimeError("single-vehicle route-column solver returned an unexpected route count")
+                    stops = route.routes[0]["stops"]
+                    if sorted(stop["task_id"] for stop in stops) != sorted(task_to_move):
+                        raise RuntimeError(
+                            "route-column solver returned an optimal route with an incomplete movement task set"
+                        )
+                    columns.append(_RouteColumn(
+                        _route_column_id(period, vehicle.vehicle_id, key_tuple),
+                        period, vehicle.vehicle_id, key_tuple,
+                        float(route.objective_toman or 0.0), stops,
+                    ))
     return columns
 
 
@@ -641,10 +659,17 @@ def solve_integrated_operations(
                 owner_period_columns.setdefault((asset.owner_id, column.period), []).append(column.column_id)
             lane_period_columns.setdefault((lane_id, column.period), []).append(column.column_id)
 
-    # Each selected route-column is one vehicle's daily route; the fleet is homogeneous.
+    # Each route column is tied to one specific vehicle; a vehicle can run
+    # at most one route in a planning period, while different vehicles may
+    # have different capacities, shifts, fixed costs and variable costs.
+    vehicle_period_columns: dict[tuple[str, int], list[str]] = {}
+    for column in route_columns:
+        vehicle_period_columns.setdefault((column.vehicle_id, column.period), []).append(column.column_id)
     for period in periods:
-        add_row({r_idx[column_id]: 1.0 for column_id in columns_by_period[period]},
-                ub=len(model.vehicles))
+        for vehicle in model.vehicles:
+            ids = vehicle_period_columns.get((vehicle.vehicle_id, period), [])
+            if ids:
+                add_row({r_idx[column_id]: 1.0 for column_id in ids}, ub=1.0)
         for asset_id in assets:
             ids = asset_period_columns.get((asset_id, period), [])
             if ids:
@@ -745,12 +770,12 @@ def solve_integrated_operations(
         metadata = build_run_metadata(
             model_name="integrated_multi_period_asset_inventory_routing",
             optimality_scope="no_feasible_integrated_plan_found_within_declared_candidate_route_universe",
-            assumptions=["one equipment category", "24-hour planning periods", "homogeneous fleet"],
+            assumptions=["one equipment category", "24-hour planning periods", "vehicle-specific route columns"],
             limitations=["route candidates are enumerated up to configured movement-option and per-route limits"],
             input_payload=model.model_dump(mode="json"), config_payload={"max_moves_per_route": model.max_moves_per_route},
             solver_name="scipy.optimize.milp", solver_version=_solve_backend_version(),
             termination_status=status, time_limit_seconds=float(model.time_limit_seconds),
-            model_version="0.14.0", input_contract_version="0.14.0",
+            model_version="0.15.0", input_contract_version="0.15.0",
         )
         return IntegratedOperationsPlan(
             status=status, message=str(result.message), scenario_id=model.scenario_id,
@@ -780,15 +805,9 @@ def solve_integrated_operations(
     simulation_schedule: list[dict[str, Any]] = []
     route_vehicle_cost = 0.0
     lane_cost = 0.0
-    used_vehicle_by_period: dict[int, list[str]] = {period: [] for period in periods}
-    vehicle_ids = [vehicle.vehicle_id for vehicle in model.vehicles]
     zone_by_lane = {lane.lane_id: lane for lane in model.lanes}
     for column in selected_columns:
-        available_ids = [v for v in vehicle_ids if v not in used_vehicle_by_period[column.period]]
-        if not available_ids:
-            raise RuntimeError("integrated MILP selected more daily routes than available vehicles")
-        vehicle_id = available_ids[0]
-        used_vehicle_by_period[column.period].append(vehicle_id)
+        vehicle_id = column.vehicle_id
         route_vehicle_cost += column.route_cost
         stop_by_task = {stop["task_id"]: stop for stop in column.stops}
         move_tokens = []
@@ -925,7 +944,7 @@ def solve_integrated_operations(
             "24-hour planning periods; transfers selected in period t enter destination inventory at t+1",
             "period-t demand is served from opening-of-period asset locations; same-period arrivals are not counted toward period-t service",
             "each served demand unit consumes one physical asset for the deterministic rental_duration_periods",
-            "homogeneous fleet; at most one route per vehicle per period",
+            "heterogeneous fleet; at most one route per vehicle per period",
             "one route column contains at most max_moves_per_route asset transfers",
             "route travel is static and deterministic; vehicle starts and ends at one common depot",
             "the configured time limit is shared by route-column generation and the integrated master MILP",
@@ -936,7 +955,7 @@ def solve_integrated_operations(
             "candidate asset-lane movement options are capped by max_movement_options_per_period",
             "existing assets are available from the first planning period; available_from_period is reserved for purchase candidates",
             "route columns are limited by max_moves_per_route and the existing exact VRPTW task cap",
-            "homogeneous vehicles only; no driver breaks, congestion, stochastic travel or mid-route reload",
+            "one route per vehicle per period; no driver breaks, congestion, stochastic travel or mid-route reload",
             "deterministic rental duration in whole periods; no stochastic duration or within-period rental start timing",
             "one equipment category per run; no cross-category shared vehicle capacity",
             "purchase candidates are enumerated inputs; no continuous procurement quantity or supplier lead-time model",
@@ -952,7 +971,7 @@ def solve_integrated_operations(
         solver_name="scipy.optimize.milp", solver_version=_solve_backend_version(),
         termination_status=status, solver_gap=solver_gap_value,
         time_limit_seconds=float(model.time_limit_seconds),
-        model_version="0.14.0", input_contract_version="0.14.0",
+        model_version="0.15.0", input_contract_version="0.15.0",
     )
     return IntegratedOperationsPlan(
         status=status, message=str(result.message), scenario_id=model.scenario_id,

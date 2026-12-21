@@ -10,3 +10,8 @@ The rebalancing model is not a vehicle-routing solver and does not assign physic
 - `integrated_ingestion.py`: strict analyst CSV/JSON assembly and source fingerprints for the integrated operations model.
 
 The 0.14 optimizer's exactness is limited to its complete generated route-column universe, short daily-period horizon and deterministic assumptions. It is not a live dispatch system.
+
+
+## Integrated heterogeneous fleet (0.15)
+
+`integrated.py` now creates route columns for each `(period, vehicle_id, movement_subset)` tuple. Each route is solved against that vehicle's capacity, shift and cost parameters. The integrated master MILP prevents selecting more than one route for the same vehicle in a planning period. One equipment category per run remains a deliberate boundary.

@@ -141,3 +141,10 @@
 - Added Persian analyst handoff, mathematical specification, acceptance criteria, 12 JSON Schemas, synthetic two-zone purchase-versus-transfer fixture and independent small-instance enumeration checks.
 - Kept the model bounded to one category, up to seven daily periods, one depot, homogeneous fleet, static travel, no same-period transfer service, deterministic whole-period rental duration and at most eight authorized asset×lane movement options.
 - Synthetic examples are software-validation fixtures only, not market observations or buying recommendations.
+
+## [0.15.0] — Heterogeneous fleet in integrated operations
+
+- Replaced the homogeneous-fleet restriction in the integrated operations model with vehicle-specific route columns.
+- Route feasibility and cost now use each vehicle's own load capacity, shift window, activation cost, distance cost and driver-hour cost.
+- The master MILP limits each vehicle to at most one selected route per planning period and can select different vehicle types in the same period.
+- Preserved one-category-per-run, common-depot, static travel, bounded route-column and one-route-per-vehicle-period limitations.

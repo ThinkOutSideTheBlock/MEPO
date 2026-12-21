@@ -172,3 +172,8 @@ python -m examples.operations.run_integrated_operations \
 python -m examples.operations.assemble_integrated_operations --help
 PYTHONPATH=. python scripts/export_integrated_operations_schemas.py
 ```
+
+
+## MEPO 0.15 — Heterogeneous fleet integration
+
+The integrated multi-period operations MILP now generates vehicle-specific route columns. Vehicles may differ in capacity, shift window, fixed activation cost, distance cost and driver hourly cost. The master model selects routes by `vehicle_id` and enforces at most one route per vehicle per 24-hour planning period. The model remains limited to one equipment category per solve; cross-category shared fleet capacity is deferred. See `docs/MEPO_0.15_HETEROGENEOUS_FLEET_INTEGRATION.md`.
