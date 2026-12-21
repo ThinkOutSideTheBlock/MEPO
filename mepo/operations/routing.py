@@ -151,6 +151,26 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
     # instance must not become a way to bypass malformed model inputs.
     task_models = [RouteTaskInput.model_validate(task) for task in tasks]
     vehicle_models = [VehicleInput.model_validate(vehicle) for vehicle in vehicles]
+    if any(vehicle.max_payload_weight_kg is not None for vehicle in vehicle_models):
+        missing = [task.task_id for task in task_models if "load_delta_kg" not in task.model_fields_set]
+        if missing:
+            raise ValueError(f"vehicle weight capacity requires explicit load_delta_kg on every route task; missing={missing[:8]}")
+    if any(vehicle.max_payload_volume_m3 is not None for vehicle in vehicle_models):
+        missing = [task.task_id for task in task_models if "load_delta_m3" not in task.model_fields_set]
+        if missing:
+            raise ValueError(f"vehicle volume capacity requires explicit load_delta_m3 on every route task; missing={missing[:8]}")
+    for vehicle in vehicle_models:
+        if vehicle.supported_equipment_categories is not None:
+            task_categories = {task.equipment_category for task in task_models}
+            if None in task_categories:
+                raise ValueError(
+                    "category-restricted vehicle requires equipment_category on every route task"
+                )
+            unsupported = task_categories - set(vehicle.supported_equipment_categories)
+            if unsupported:
+                raise ValueError(
+                    f"vehicle {vehicle.vehicle_id!r} is incompatible with route task categories: {sorted(unsupported)}"
+                )
     depot_model = LocationInput.model_validate({
         "location_id": str(depot.get("location_id", "DEPOT")),
         "x_km": depot["x_km"], "y_km": depot["y_km"],
@@ -240,6 +260,8 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
             float(v["fixed_activation_cost_toman"]),
             float(v["cost_per_km_toman"]),
             float(v["driver_cost_per_hour_toman"]),
+            v.get("max_payload_weight_kg"), v.get("max_payload_volume_m3"),
+            tuple(v.get("supported_equipment_categories") or ()),
         )
 
     signatures = {vehicle_signature(v) for v in vehicles}
@@ -252,8 +274,16 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
     fixed_cost = float(vehicle["fixed_activation_cost_toman"])
     cost_per_km = float(vehicle["cost_per_km_toman"])
     driver_cost_per_hour = float(vehicle["driver_cost_per_hour_toman"])
+    max_payload_weight_kg = vehicle.get("max_payload_weight_kg")
+    max_payload_volume_m3 = vehicle.get("max_payload_volume_m3")
+    max_payload_weight_kg = None if max_payload_weight_kg is None else float(max_payload_weight_kg)
+    max_payload_volume_m3 = None if max_payload_volume_m3 is None else float(max_payload_volume_m3)
 
     deltas = [_load_delta(t) for t in tasks]
+    weight_deltas = [float(t.get("load_delta_kg", 0.0) or 0.0) for t in tasks]
+    volume_deltas = [float(t.get("load_delta_m3", 0.0) or 0.0) for t in tasks]
+    if any(not isfinite(value) for value in weight_deltas + volume_deltas):
+        raise ValueError("payload dimension deltas must be finite")
     earliest = [float(t["earliest_min"]) for t in tasks]
     latest = [float(t["latest_min"]) for t in tasks]
     service = [float(t["service_min"]) for t in tasks]
@@ -301,6 +331,10 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
         pickup_idx, delivery_idx = roles["pickup"], roles["delivery"]
         if abs(deltas[pickup_idx] + deltas[delivery_idx]) > 1e-9:
             raise ValueError(f"Pair {pair_id} pickup/delivery load deltas must sum to zero")
+        if abs(weight_deltas[pickup_idx] + weight_deltas[delivery_idx]) > 1e-9:
+            raise ValueError(f"Pair {pair_id} pickup/delivery weight deltas must sum to zero")
+        if abs(volume_deltas[pickup_idx] + volume_deltas[delivery_idx]) > 1e-9:
+            raise ValueError(f"Pair {pair_id} pickup/delivery volume deltas must sum to zero")
         delivery_to_pickup[delivery_idx] = pickup_idx
         pair_bits.append((1 << pickup_idx, 1 << delivery_idx))
         pair_id_by_delivery[delivery_idx] = pair_id
@@ -339,7 +373,15 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
     state_labels: dict[tuple[int, int], list[dict]] = {}
     for j in range(n):
         load = deltas[j]
-        if load < -1e-9 or load > capacity + 1e-9:
+        weight_load = weight_deltas[j]
+        volume_load = volume_deltas[j]
+        if (
+            load < -1e-9 or load > capacity + 1e-9
+            or weight_load < -1e-9
+            or volume_load < -1e-9
+            or (max_payload_weight_kg is not None and weight_load > max_payload_weight_kg + 1e-9)
+            or (max_payload_volume_m3 is not None and volume_load > max_payload_volume_m3 + 1e-9)
+        ):
             continue
         start = max(shift_start + depot_travel[j], earliest[j])
         if start <= latest[j] + 1e-9:
@@ -352,6 +394,10 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                 "depart": start + service[j],
                 "path": (j,), "starts": (start,), "load": load,
                 "max_load": max(0.0, load),
+                "weight_load": weight_load,
+                "volume_load": volume_load,
+                "max_weight_load": max(0.0, weight_load),
+                "max_volume_load": max(0.0, volume_load),
                 "pair_pickup_completion": pair_pickup_completion,
             }]
 
@@ -369,6 +415,15 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                         continue
                     new_load = label["load"] + deltas[nxt]
                     if new_load < -1e-9 or new_load > capacity + 1e-9:
+                        continue
+                    new_weight_load = label["weight_load"] + weight_deltas[nxt]
+                    new_volume_load = label["volume_load"] + volume_deltas[nxt]
+                    if (
+                        new_weight_load < -1e-9
+                        or new_volume_load < -1e-9
+                        or (max_payload_weight_kg is not None and new_weight_load > max_payload_weight_kg + 1e-9)
+                        or (max_payload_volume_m3 is not None and new_volume_load > max_payload_volume_m3 + 1e-9)
+                    ):
                         continue
                     arrival = label["depart"] + travel[last][nxt]
                     delivery_pair_id = pair_id_by_delivery.get(nxt)
@@ -397,6 +452,10 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                         "starts": label["starts"] + (start,),
                         "load": new_load,
                         "max_load": max(label["max_load"], new_load),
+                        "weight_load": new_weight_load,
+                        "volume_load": new_volume_load,
+                        "max_weight_load": max(label["max_weight_load"], new_weight_load),
+                        "max_volume_load": max(label["max_volume_load"], new_volume_load),
                         "pair_pickup_completion": pair_pickup_completion,
                     }
                     state_labels.setdefault((new_mask, nxt), [])
@@ -422,12 +481,17 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
             if old is None or route_cost < old["cost"]:
                 stops = []
                 current_load = 0.0
+                current_weight_load = 0.0
+                current_volume_load = 0.0
                 for position, task_idx in enumerate(label["path"]):
                     current_load += deltas[task_idx]
+                    current_weight_load += weight_deltas[task_idx]
+                    current_volume_load += volume_deltas[task_idx]
                     task = tasks[task_idx]
                     stops.append({
                         "task_id": str(task["task_id"]),
                         "task_type": task.get("task_type"),
+                        "equipment_category": task.get("equipment_category"),
                         "booking_id": task.get("booking_id"),
                         "pair_id": task.get("pair_id", ""),
                         "pair_role": task.get("pair_role", ""),
@@ -439,6 +503,10 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                         "load_units": abs(deltas[task_idx]),
                         "load_delta": deltas[task_idx],
                         "load_after_units": round(current_load, 6),
+                        "load_delta_kg": weight_deltas[task_idx],
+                        "load_delta_m3": volume_deltas[task_idx],
+                        "load_after_kg": round(current_weight_load, 6),
+                        "load_after_m3": round(current_volume_load, 6),
                     })
                 route_by_mask[mask] = {
                     "mask": mask,
@@ -447,6 +515,8 @@ def solve_vrptw(tasks: list[dict], vehicles: list[dict], depot: dict,
                     "travel_min": total_travel_min,
                     "elapsed_min": end_time - shift_start,
                     "max_load_units": label["max_load"],
+                    "max_load_weight_kg": label["max_weight_load"],
+                    "max_load_volume_m3": label["max_volume_load"],
                     "stops": stops,
                 }
 

@@ -57,6 +57,10 @@
           "title": "Asset Id",
           "type": "string"
         },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
         "lane_id": {
           "title": "Lane Id",
           "type": "string"
@@ -101,6 +105,7 @@
       "required": [
         "transfer_id",
         "asset_id",
+        "equipment_category",
         "lane_id",
         "origin_zone_id",
         "destination_zone_id",
@@ -117,6 +122,10 @@
     "IntegratedDemandOutcome": {
       "additionalProperties": false,
       "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
         "zone_id": {
           "title": "Zone Id",
           "type": "string"
@@ -144,6 +153,7 @@
         }
       },
       "required": [
+        "equipment_category",
         "zone_id",
         "period",
         "demand_units",
@@ -206,6 +216,13 @@
           "title": "Moved Asset Ids",
           "type": "array"
         },
+        "equipment_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Equipment Categories",
+          "type": "array"
+        },
         "route_cost_toman": {
           "ge": 0,
           "title": "Route Cost Toman",
@@ -255,6 +272,13 @@
     "equipment_category": {
       "title": "Equipment Category",
       "type": "string"
+    },
+    "equipment_categories": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Equipment Categories",
+      "type": "array"
     },
     "objective_cost_toman": {
       "anyOf": [

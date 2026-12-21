@@ -1,0 +1,331 @@
+{
+  "status": "optimal",
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "scenario_id": "synthetic_two_category_shared_fleet_0_16",
+  "equipment_category": "multiple",
+  "equipment_categories": [
+    "oxygen_concentrator",
+    "wheelchair"
+  ],
+  "objective_cost_toman": 496666.6666666667,
+  "platform_service_contribution_toman": 0.0,
+  "purchase_cost_toman": 0.0,
+  "vehicle_route_cost_toman": 296666.6666666667,
+  "non_vehicle_transfer_cost_toman": 200000.0,
+  "unmet_penalty_toman": 0.0,
+  "purchased_asset_count": 0,
+  "moved_asset_count": 2,
+  "total_served_units": 2,
+  "total_unmet_units": 0,
+  "route_columns_generated": 6,
+  "purchase_decisions": [],
+  "route_selections": [
+    {
+      "route_column_id": "RC-P1-bd13035881ccc42a",
+      "period": 1,
+      "vehicle_id": "MIXED-VAN-01",
+      "moved_asset_ids": [
+        "OXY-001",
+        "WCH-001"
+      ],
+      "equipment_categories": [
+        "oxygen_concentrator",
+        "wheelchair"
+      ],
+      "route_cost_toman": 296666.6666666667,
+      "stops": [
+        {
+          "task_id": "MOVE-c0f2c71b824070af2091::PICKUP",
+          "task_type": "supplier_pickup",
+          "equipment_category": "wheelchair",
+          "booking_id": null,
+          "pair_id": "MOVE-c0f2c71b824070af2091",
+          "pair_role": "pickup",
+          "location_id": "ZONE-A",
+          "asset_id": "WCH-001",
+          "transfer_id": "MOVE-c0f2c71b824070af2091",
+          "service_start_min": 486.0,
+          "service_min": 10.0,
+          "load_units": 1.0,
+          "load_delta": 1.0,
+          "load_after_units": 1.0,
+          "load_delta_kg": 5.0,
+          "load_delta_m3": 0.35,
+          "load_after_kg": 5.0,
+          "load_after_m3": 0.35
+        },
+        {
+          "task_id": "MOVE-012dacd3877dbd9ab329::PICKUP",
+          "task_type": "supplier_pickup",
+          "equipment_category": "oxygen_concentrator",
+          "booking_id": null,
+          "pair_id": "MOVE-012dacd3877dbd9ab329",
+          "pair_role": "pickup",
+          "location_id": "ZONE-A",
+          "asset_id": "OXY-001",
+          "transfer_id": "MOVE-012dacd3877dbd9ab329",
+          "service_start_min": 496.0,
+          "service_min": 10.0,
+          "load_units": 1.0,
+          "load_delta": 1.0,
+          "load_after_units": 2.0,
+          "load_delta_kg": 8.0,
+          "load_delta_m3": 0.45,
+          "load_after_kg": 13.0,
+          "load_after_m3": 0.8
+        },
+        {
+          "task_id": "MOVE-012dacd3877dbd9ab329::DELIVERY",
+          "task_type": "supplier_return",
+          "equipment_category": "oxygen_concentrator",
+          "booking_id": null,
+          "pair_id": "MOVE-012dacd3877dbd9ab329",
+          "pair_role": "delivery",
+          "location_id": "ZONE-B",
+          "asset_id": "OXY-001",
+          "transfer_id": "MOVE-012dacd3877dbd9ab329",
+          "service_start_min": 566.0,
+          "service_min": 15.0,
+          "load_units": 1.0,
+          "load_delta": -1.0,
+          "load_after_units": 1.0,
+          "load_delta_kg": -8.0,
+          "load_delta_m3": -0.45,
+          "load_after_kg": 5.0,
+          "load_after_m3": 0.35
+        },
+        {
+          "task_id": "MOVE-c0f2c71b824070af2091::DELIVERY",
+          "task_type": "supplier_return",
+          "equipment_category": "wheelchair",
+          "booking_id": null,
+          "pair_id": "MOVE-c0f2c71b824070af2091",
+          "pair_role": "delivery",
+          "location_id": "ZONE-B",
+          "asset_id": "WCH-001",
+          "transfer_id": "MOVE-c0f2c71b824070af2091",
+          "service_start_min": 581.0,
+          "service_min": 15.0,
+          "load_units": 1.0,
+          "load_delta": -1.0,
+          "load_after_units": 0.0,
+          "load_delta_kg": -5.0,
+          "load_delta_m3": -0.35,
+          "load_after_kg": 0.0,
+          "load_after_m3": 0.0
+        }
+      ]
+    }
+  ],
+  "asset_moves": [
+    {
+      "transfer_id": "MOVE-012dacd3877d",
+      "asset_id": "OXY-001",
+      "equipment_category": "oxygen_concentrator",
+      "lane_id": "A-TO-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "period": 1,
+      "vehicle_id": "MIXED-VAN-01",
+      "asset_lock_time_hours": 8.266666666666667,
+      "departure_time_hours": 8.433333333333334,
+      "planned_arrival_time_hours": 9.683333333333334,
+      "non_vehicle_transfer_cost_toman": 100000.0
+    },
+    {
+      "transfer_id": "MOVE-c0f2c71b8240",
+      "asset_id": "WCH-001",
+      "equipment_category": "wheelchair",
+      "lane_id": "A-TO-B",
+      "origin_zone_id": "ZONE-A",
+      "destination_zone_id": "ZONE-B",
+      "period": 1,
+      "vehicle_id": "MIXED-VAN-01",
+      "asset_lock_time_hours": 8.1,
+      "departure_time_hours": 8.266666666666667,
+      "planned_arrival_time_hours": 9.933333333333334,
+      "non_vehicle_transfer_cost_toman": 100000.0
+    }
+  ],
+  "demand_outcomes": [
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "wheelchair",
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "wheelchair",
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "wheelchair",
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "wheelchair",
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    }
+  ],
+  "asset_balances": [
+    {
+      "asset_id": "OXY-001",
+      "period": 1,
+      "zone_id": "ZONE-A",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "OXY-001",
+      "period": 2,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": false,
+      "occupied_by_rental": true
+    },
+    {
+      "asset_id": "OXY-001",
+      "period": 3,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "WCH-001",
+      "period": 1,
+      "zone_id": "ZONE-A",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "WCH-001",
+      "period": 2,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": false,
+      "occupied_by_rental": true
+    },
+    {
+      "asset_id": "WCH-001",
+      "period": 3,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    }
+  ],
+  "simulation_schedule": [
+    {
+      "transfer_id": "MOVE-012dacd3877d",
+      "asset_id": "OXY-001",
+      "lane_id": "A-TO-B",
+      "asset_lock_time_hours": 8.266667,
+      "departure_time_hours": 8.433333,
+      "planned_arrival_time_hours": 9.683333
+    },
+    {
+      "transfer_id": "MOVE-c0f2c71b8240",
+      "asset_id": "WCH-001",
+      "lane_id": "A-TO-B",
+      "asset_lock_time_hours": 8.1,
+      "departure_time_hours": 8.266667,
+      "planned_arrival_time_hours": 9.933333
+    }
+  ],
+  "solver_gap": 0.0,
+  "run_metadata": {
+    "model_name": "integrated_multi_period_asset_inventory_routing",
+    "model_version": "0.16.0",
+    "optimality_scope": "global MILP optimum over all generated route columns for the declared asset-lane options; each column is the exact best single-vehicle VRPTW route for its movement subset under static travel",
+    "assumptions": [
+      "multiple equipment categories are modelled in one demand/inventory MILP",
+      "all categories share vehicle-period activation and route capacity constraints",
+      "vehicle category compatibility is explicit when supported_equipment_categories is populated",
+      "vehicle payload load units are additive across categories; optional kg and m3 capacities are enforced along the route stop sequence",
+      "24-hour planning periods; transfers selected in period t enter destination inventory at t+1",
+      "period-t demand is served from opening-of-period asset locations; same-period arrivals are not counted toward period-t service",
+      "each served demand unit consumes one physical asset for the deterministic rental_duration_periods",
+      "heterogeneous fleet; at most one route per vehicle per period",
+      "one route column contains at most max_moves_per_route asset transfers",
+      "route travel is static and deterministic; vehicle starts and ends at one common depot",
+      "the configured time limit is shared by route-column generation and the integrated master MILP",
+      "purchase candidate assets are platform-owned and available only at their declared availability period",
+      "non_vehicle_transfer_cost_per_asset excludes vehicle/driver route costs"
+    ],
+    "limitations": [
+      "candidate asset-lane movement options are capped by max_movement_options_per_period",
+      "existing assets are available from the first planning period; available_from_period is reserved for purchase candidates",
+      "route columns are limited by max_moves_per_route and the existing exact VRPTW task cap",
+      "one route per vehicle per period; no driver breaks, congestion, stochastic travel or mid-route reload",
+      "deterministic rental duration in whole periods; no stochastic duration or within-period rental start timing",
+      "purchase candidates are enumerated inputs; no continuous procurement quantity or supplier lead-time model",
+      "aggregate service demand is not individual-customer Listing choice and does not authorize silent substitution"
+    ],
+    "input_contract_version": "0.16.0",
+    "input_hash": "90eb241cdb966a17368db141f6ae99c3d2cf14386eedb9e353ff36613089c49d",
+    "config_hash": "7a539c5a5eea87d7ef49a235773ae8fdf6d7462e3f75944d1582414a4ead1044",
+    "solver_name": "scipy.optimize.milp",
+    "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+    "termination_status": "optimal",
+    "solver_gap": 0.0,
+    "time_limit_seconds": 30.0,
+    "random_seed": null
+  }
+}

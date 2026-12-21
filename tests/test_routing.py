@@ -250,3 +250,76 @@ def test_minimum_elapsed_pair_time_is_only_valid_on_paired_delivery():
             [task], [], {"location_id": "DEPOT", "x_km": 0, "y_km": 0},
             {"logistics": {"average_vehicle_speed_kmh": 60}},
         )
+
+
+def test_routing_requires_explicit_payload_weight_on_every_task_when_vehicle_has_weight_cap():
+    import pytest
+
+    tasks = [{
+        "task_id": "WEIGHT-PU", "task_type": "supplier_pickup",
+        "x_km": 1, "y_km": 0, "service_min": 0,
+        "earliest_min": 0, "latest_min": 20,
+        "load_units": 1, "load_delta": 1,
+    }]
+    vehicles = [{
+        "vehicle_id": "V1", "capacity_units": 2, "shift_start_min": 0,
+        "shift_end_min": 60, "fixed_activation_cost_toman": 0,
+        "cost_per_km_toman": 0, "driver_cost_per_hour_toman": 0,
+        "max_payload_weight_kg": 20,
+    }]
+    with pytest.raises(ValueError, match="requires explicit load_delta_kg"):
+        solve_vrptw(
+            tasks, vehicles, {"x_km": 0, "y_km": 0},
+            {"logistics": {"average_vehicle_speed_kmh": 30}},
+        )
+
+
+def test_routing_requires_explicit_payload_volume_on_every_task_when_vehicle_has_volume_cap():
+    import pytest
+
+    tasks = [{
+        "task_id": "VOLUME-PU", "task_type": "supplier_pickup",
+        "x_km": 1, "y_km": 0, "service_min": 0,
+        "earliest_min": 0, "latest_min": 20,
+        "load_units": 1, "load_delta": 1,
+    }]
+    vehicles = [{
+        "vehicle_id": "V1", "capacity_units": 2, "shift_start_min": 0,
+        "shift_end_min": 60, "fixed_activation_cost_toman": 0,
+        "cost_per_km_toman": 0, "driver_cost_per_hour_toman": 0,
+        "max_payload_volume_m3": 1.0,
+    }]
+    with pytest.raises(ValueError, match="requires explicit load_delta_m3"):
+        solve_vrptw(
+            tasks, vehicles, {"x_km": 0, "y_km": 0},
+            {"logistics": {"average_vehicle_speed_kmh": 30}},
+        )
+
+
+def test_category_restricted_route_requires_category_and_rejects_unsupported_task():
+    import pytest
+
+    base_task = {
+        "task_id": "CAT-PU", "task_type": "supplier_pickup",
+        "x_km": 1, "y_km": 0, "service_min": 0,
+        "earliest_min": 0, "latest_min": 20,
+        "load_units": 1, "load_delta": 1,
+    }
+    vehicle = [{
+        "vehicle_id": "WHEELCHAIR-VAN", "capacity_units": 2, "shift_start_min": 0,
+        "shift_end_min": 60, "fixed_activation_cost_toman": 0,
+        "cost_per_km_toman": 0, "driver_cost_per_hour_toman": 0,
+        "supported_equipment_categories": ["wheelchair"],
+    }]
+    with pytest.raises(ValueError, match="requires equipment_category"):
+        solve_vrptw(
+            [base_task], vehicle, {"x_km": 0, "y_km": 0},
+            {"logistics": {"average_vehicle_speed_kmh": 30}},
+        )
+
+    task = {**base_task, "equipment_category": "oxygen_concentrator"}
+    with pytest.raises(ValueError, match="incompatible with route task categories"):
+        solve_vrptw(
+            [task], vehicle, {"x_km": 0, "y_km": 0},
+            {"logistics": {"average_vehicle_speed_kmh": 30}},
+        )

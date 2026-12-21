@@ -9,6 +9,10 @@
       "title": "Asset Id",
       "type": "string"
     },
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
     "lane_id": {
       "title": "Lane Id",
       "type": "string"
@@ -53,6 +57,7 @@
   "required": [
     "transfer_id",
     "asset_id",
+    "equipment_category",
     "lane_id",
     "origin_zone_id",
     "destination_zone_id",

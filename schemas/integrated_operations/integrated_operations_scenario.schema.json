@@ -52,6 +52,32 @@
           "title": "Vehicle Load Units",
           "type": "number"
         },
+        "vehicle_load_weight_kg": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vehicle Load Weight Kg"
+        },
+        "vehicle_load_volume_m3": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vehicle Load Volume M3"
+        },
         "available_from_min": {
           "default": 0.0,
           "ge": 0,
@@ -109,6 +135,18 @@
     "IntegratedDemand": {
       "additionalProperties": false,
       "properties": {
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
         "zone_id": {
           "minLength": 1,
           "title": "Zone Id",
@@ -311,6 +349,47 @@
           "ge": 0,
           "title": "Driver Cost Per Hour Toman",
           "type": "number"
+        },
+        "max_payload_weight_kg": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Payload Weight Kg"
+        },
+        "max_payload_volume_m3": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Payload Volume M3"
+        },
+        "supported_equipment_categories": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supported Equipment Categories"
         }
       },
       "required": [
@@ -334,9 +413,23 @@
       "type": "string"
     },
     "equipment_category": {
-      "minLength": 1,
-      "title": "Equipment Category",
-      "type": "string"
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Category"
+    },
+    "equipment_categories": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Equipment Categories",
+      "type": "array"
     },
     "horizon_periods": {
       "exclusiveMinimum": 0,
@@ -356,6 +449,24 @@
       },
       "title": "Initial Inventory By Zone",
       "type": "object"
+    },
+    "initial_inventory_by_category_zone": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Initial Inventory By Category Zone"
     },
     "zones": {
       "items": {
@@ -482,9 +593,7 @@
   },
   "required": [
     "scenario_id",
-    "equipment_category",
     "horizon_periods",
-    "initial_inventory_by_zone",
     "zones",
     "lanes",
     "assets",

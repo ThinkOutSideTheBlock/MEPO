@@ -1,6 +1,10 @@
 {
   "scenario_id": "replace-with-scenario-id",
-  "equipment_category": "replace-with-one-category",
+  "equipment_categories": ["oxygen_concentrator", "wheelchair"],
+  "initial_inventory_by_category_zone": {
+    "oxygen_concentrator": {"ZONE-A": 2, "ZONE-B": 0},
+    "wheelchair": {"ZONE-A": 3, "ZONE-B": 1}
+  },
   "horizon_periods": 3,
   "period_hours": 24.0,
   "capital_budget_toman": 0,

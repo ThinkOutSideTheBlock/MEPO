@@ -1,4 +1,4 @@
-"""Solve MEPO 0.14 integrated multi-period asset operations."""
+"""Solve MEPO 0.16 multi-category integrated multi-period asset operations."""
 from __future__ import annotations
 
 import argparse
@@ -38,20 +38,34 @@ def main() -> None:
               ["asset_id", "home_zone_id", "available_from_period", "purchase_cost_toman"])
     write_csv(args.output_dir / "asset_moves.csv",
               [row.model_dump(mode="json") for row in result.asset_moves],
-              ["transfer_id", "asset_id", "lane_id", "origin_zone_id", "destination_zone_id",
+              ["transfer_id", "asset_id", "equipment_category", "lane_id", "origin_zone_id", "destination_zone_id",
                "period", "vehicle_id", "asset_lock_time_hours", "departure_time_hours",
                "planned_arrival_time_hours", "non_vehicle_transfer_cost_toman"])
     write_csv(args.output_dir / "demand_outcomes.csv",
               [row.model_dump(mode="json") for row in result.demand_outcomes],
-              ["zone_id", "period", "demand_units", "served_units", "unmet_units", "unmet_penalty_toman"])
+              ["equipment_category", "zone_id", "period", "demand_units", "served_units", "unmet_units", "unmet_penalty_toman"])
     write_csv(args.output_dir / "asset_balances.csv",
               [row.model_dump(mode="json") for row in result.asset_balances],
               ["asset_id", "period", "zone_id", "present_in_zone", "available_for_new_rental", "occupied_by_rental"])
+    route_load_rows = []
+    for route in result.route_selections:
+        for stop in route.stops:
+            route_load_rows.append({
+                "period": route.period,
+                "vehicle_id": route.vehicle_id,
+                "route_column_id": route.route_column_id,
+                **stop,
+            })
+    write_csv(args.output_dir / "route_loads.csv", route_load_rows,
+              ["period", "vehicle_id", "route_column_id", "task_id", "task_type",
+               "equipment_category", "asset_id", "location_id", "pair_id", "pair_role",
+               "service_start_min", "service_min", "load_delta", "load_after_units",
+               "load_delta_kg", "load_after_kg", "load_delta_m3", "load_after_m3"])
 
     lines = [
-        "# MEPO 0.14 — Integrated Multi-Period Operations Plan", "",
+        "# MEPO 0.16 — Integrated Multi-Category Operations Plan", "",
         f"- Scenario: `{scenario.scenario_id}`", f"- Status: `{result.status}`",
-        f"- Category: `{scenario.equipment_category}`",
+        f"- Categories: `{', '.join(scenario.equipment_categories)}`",
         f"- Planning periods: {scenario.horizon_periods}",
         f"- Objective net cost (Toman): {result.objective_cost_toman:,.0f}" if result.objective_cost_toman is not None else "- Objective cost: unavailable",
         f"- Platform service net contribution (Toman): {result.platform_service_contribution_toman:,.0f}",
@@ -65,10 +79,11 @@ def main() -> None:
         f"- Unmet units: {result.total_unmet_units}",
         f"- Route columns generated: {result.route_columns_generated}",
         "", "## Selected vehicle routes", "",
-        "| Period | Vehicle | Assets moved | Route cost (Toman) |", "|---:|---|---:|---:|",
+        "| Period | Vehicle | Categories | Assets moved | Route cost (Toman) |", "|---:|---|---|---:|---:|",
     ]
     for route in result.route_selections:
-        lines.append(f"| {route.period} | {route.vehicle_id} | {len(route.moved_asset_ids)} | {route.route_cost_toman:,.0f} |")
+        route_categories = ", ".join(route.equipment_categories)
+        lines.append(f"| {route.period} | {route.vehicle_id} | {route_categories} | {len(route.moved_asset_ids)} | {route.route_cost_toman:,.0f} |")
     lines += [
         "", "## Selected purchases", "", "| Asset | Home zone | Available period | Cost (Toman) |", "|---|---|---:|---:|",
     ]
@@ -81,7 +96,7 @@ def main() -> None:
         json.dumps(result.run_metadata, indent=2, ensure_ascii=False), "```",
     ]
     (args.output_dir / "integrated_operations_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Scenario={scenario.scenario_id}; status={result.status}")
+    print(f"Scenario={scenario.scenario_id}; status={result.status}; categories={len(scenario.equipment_categories)}")
     print(f"Objective={result.objective_cost_toman}; served={result.total_served_units}; unmet={result.total_unmet_units}")
     print(f"Purchased={result.purchased_asset_count}; moved={result.moved_asset_count}; route_columns={result.route_columns_generated}")
     print(f"Wrote outputs to {args.output_dir}")

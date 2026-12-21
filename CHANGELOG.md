@@ -148,3 +148,16 @@
 - Route feasibility and cost now use each vehicle's own load capacity, shift window, activation cost, distance cost and driver-hour cost.
 - The master MILP limits each vehicle to at most one selected route per planning period and can select different vehicle types in the same period.
 - Preserved one-category-per-run, common-depot, static travel, bounded route-column and one-route-per-vehicle-period limitations.
+
+
+## [0.16.0] — Multi-category shared-fleet integrated optimization
+
+- Extended the integrated operations MILP from one equipment category per solve to multiple categories with category-specific demand and category-by-zone initial inventory reconciliation.
+- Preserved unique physical asset identity and immutable equipment category; assets can only serve same-category demand, preventing silent cross-category substitution.
+- Shared vehicle-period route selection across all categories in one master MILP; each selected route consumes the same vehicle's single-period route allowance.
+- Added explicit vehicle category compatibility through `supported_equipment_categories`.
+- Added normalized load-unit, optional kg and m³ payload capacities to the paired-pickup/delivery route DP, with cumulative feasibility checked after every stop.
+- Added strict CSV support for category-tagged demand, category-specific opening inventory and JSON-encoded vehicle compatibility. Preserved legacy single-category inputs and historical CSV projection compatibility.
+- Added multi-category synthetic fixture, route-load reports, 12 refreshed JSON Schemas, Persian team handoff, mathematical specification, acceptance criteria and regression tests for shared fleet, category compatibility, inventory reconciliation, payload dimensions and legacy compatibility.
+- Scope remains bounded to at most seven 24-hour periods, one depot, static travel, at most one route per vehicle-period, bounded route subsets and deterministic whole-period service. No 3D packing, driver scheduling, live dispatch or market-calibrated claims are made.
+- Synthetic outputs are software-validation fixtures only, not observed demand, fleet capability, market estimates or purchase recommendations.

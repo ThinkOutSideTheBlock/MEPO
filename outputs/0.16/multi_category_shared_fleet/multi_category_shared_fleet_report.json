@@ -1,0 +1,102 @@
+{
+  "scenario_id": "synthetic_two_category_shared_fleet_0_16",
+  "data_provenance": "synthetic",
+  "status": "optimal",
+  "objective_cost_toman": 496666.6666666667,
+  "equipment_categories": [
+    "oxygen_concentrator",
+    "wheelchair"
+  ],
+  "physical_asset_count": 2,
+  "vehicle_count": 1,
+  "moved_asset_count": 2,
+  "total_served_units": 2,
+  "total_unmet_units": 0,
+  "route_selections": [
+    {
+      "period": 1,
+      "vehicle_id": "MIXED-VAN-01",
+      "assets": [
+        "OXY-001",
+        "WCH-001"
+      ],
+      "categories": [
+        "oxygen_concentrator",
+        "wheelchair"
+      ],
+      "max_load_units": 2.0,
+      "max_load_weight_kg": 13.0,
+      "max_load_volume_m3": 0.8,
+      "capacity_units": 2.0,
+      "max_payload_weight_kg": 20.0,
+      "max_payload_volume_m3": 1.0
+    }
+  ],
+  "demand_outcomes": [
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "wheelchair",
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    }
+  ],
+  "limitations": [
+    "candidate asset-lane movement options are capped by max_movement_options_per_period",
+    "existing assets are available from the first planning period; available_from_period is reserved for purchase candidates",
+    "route columns are limited by max_moves_per_route and the existing exact VRPTW task cap",
+    "one route per vehicle per period; no driver breaks, congestion, stochastic travel or mid-route reload",
+    "deterministic rental duration in whole periods; no stochastic duration or within-period rental start timing",
+    "purchase candidates are enumerated inputs; no continuous procurement quantity or supplier lead-time model",
+    "aggregate service demand is not individual-customer Listing choice and does not authorize silent substitution"
+  ],
+  "run_metadata": {
+    "model_name": "integrated_multi_period_asset_inventory_routing",
+    "model_version": "0.16.0",
+    "optimality_scope": "global MILP optimum over all generated route columns for the declared asset-lane options; each column is the exact best single-vehicle VRPTW route for its movement subset under static travel",
+    "assumptions": [
+      "multiple equipment categories are modelled in one demand/inventory MILP",
+      "all categories share vehicle-period activation and route capacity constraints",
+      "vehicle category compatibility is explicit when supported_equipment_categories is populated",
+      "vehicle payload load units are additive across categories; optional kg and m3 capacities are enforced along the route stop sequence",
+      "24-hour planning periods; transfers selected in period t enter destination inventory at t+1",
+      "period-t demand is served from opening-of-period asset locations; same-period arrivals are not counted toward period-t service",
+      "each served demand unit consumes one physical asset for the deterministic rental_duration_periods",
+      "heterogeneous fleet; at most one route per vehicle per period",
+      "one route column contains at most max_moves_per_route asset transfers",
+      "route travel is static and deterministic; vehicle starts and ends at one common depot",
+      "the configured time limit is shared by route-column generation and the integrated master MILP",
+      "purchase candidate assets are platform-owned and available only at their declared availability period",
+      "non_vehicle_transfer_cost_per_asset excludes vehicle/driver route costs"
+    ],
+    "limitations": [
+      "candidate asset-lane movement options are capped by max_movement_options_per_period",
+      "existing assets are available from the first planning period; available_from_period is reserved for purchase candidates",
+      "route columns are limited by max_moves_per_route and the existing exact VRPTW task cap",
+      "one route per vehicle per period; no driver breaks, congestion, stochastic travel or mid-route reload",
+      "deterministic rental duration in whole periods; no stochastic duration or within-period rental start timing",
+      "purchase candidates are enumerated inputs; no continuous procurement quantity or supplier lead-time model",
+      "aggregate service demand is not individual-customer Listing choice and does not authorize silent substitution"
+    ],
+    "input_contract_version": "0.16.0",
+    "input_hash": "90eb241cdb966a17368db141f6ae99c3d2cf14386eedb9e353ff36613089c49d",
+    "config_hash": "7a539c5a5eea87d7ef49a235773ae8fdf6d7462e3f75944d1582414a4ead1044",
+    "solver_name": "scipy.optimize.milp",
+    "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+    "termination_status": "optimal",
+    "solver_gap": 0.0,
+    "time_limit_seconds": 30.0,
+    "random_seed": null
+  }
+}

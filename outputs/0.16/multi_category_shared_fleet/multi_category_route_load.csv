@@ -1,0 +1,5 @@
+period,vehicle_id,equipment_category,asset_id,task_id,task_type,service_start_min,load_after_units,load_after_kg,load_after_m3,vehicle_capacity_units,vehicle_max_payload_weight_kg,vehicle_max_payload_volume_m3
+1,MIXED-VAN-01,wheelchair,WCH-001,MOVE-c0f2c71b824070af2091::PICKUP,supplier_pickup,486.0,1.0,5.0,0.35,2.0,20.0,1.0
+1,MIXED-VAN-01,oxygen_concentrator,OXY-001,MOVE-012dacd3877dbd9ab329::PICKUP,supplier_pickup,496.0,2.0,13.0,0.8,2.0,20.0,1.0
+1,MIXED-VAN-01,oxygen_concentrator,OXY-001,MOVE-012dacd3877dbd9ab329::DELIVERY,supplier_return,566.0,1.0,5.0,0.35,2.0,20.0,1.0
+1,MIXED-VAN-01,wheelchair,WCH-001,MOVE-c0f2c71b824070af2091::DELIVERY,supplier_return,581.0,0.0,0.0,0.0,2.0,20.0,1.0

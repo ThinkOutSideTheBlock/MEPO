@@ -48,7 +48,7 @@ def _make_files(tmp_path: Path):
     lanes_path = tmp_path / "lanes.csv"
     _write_csv(lanes_path, LANE_HEADER, [x.model_dump() for x in scenario.lanes])
     vehicles_path = tmp_path / "vehicles.csv"
-    _write_csv(vehicles_path, VEHICLE_HEADER, [x.model_dump() for x in scenario.vehicles])
+    _write_csv(vehicles_path, VEHICLE_HEADER, [{key: x.model_dump().get(key) for key in VEHICLE_HEADER} for x in scenario.vehicles])
     matrix_path = tmp_path / "matrix.csv"
     matrix_rows = []
     for origin, destinations in scenario.travel_matrix.items():

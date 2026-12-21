@@ -301,3 +301,15 @@ def test_direct_route_solver_rejects_boolean_travel_matrix_metrics():
             {"logistics": {"average_vehicle_speed_kmh": 30}},
             travel_matrix=matrix,
         )
+
+
+def test_legacy_transfer_router_rejects_undeclared_dimension_capacity_and_incompatible_vehicle():
+    payload = _routing_payload(units=1)
+    payload["vehicles"][0]["max_payload_weight_kg"] = 20.0
+    with pytest.raises(ValidationError, match="no per-asset weight/volume fields"):
+        AssetTransferRoutingScenario.model_validate(payload)
+
+    payload = _routing_payload(units=1)
+    payload["vehicles"][0]["supported_equipment_categories"] = ["wheelchair"]
+    with pytest.raises(ValidationError, match="not compatible with scenario equipment_category"):
+        AssetTransferRoutingScenario.model_validate(payload)

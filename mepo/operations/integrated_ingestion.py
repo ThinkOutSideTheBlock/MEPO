@@ -1,4 +1,4 @@
-"""Strict CSV/JSON assembler for MEPO 0.14 integrated operations scenarios."""
+"""Strict CSV/JSON assembler for MEPO 0.16 multi-category integrated operations scenarios."""
 from __future__ import annotations
 
 import csv
@@ -14,6 +14,7 @@ HEADERS = {
     "assets": [
         "asset_id", "equipment_category", "initial_zone_id", "channel", "owner_id",
         "platform_net_contribution_per_rental_toman", "transfer_authorized", "vehicle_load_units",
+        "vehicle_load_weight_kg", "vehicle_load_volume_m3",
         "available_from_min", "available_until_min",
         "purchase_candidate", "available_from_period", "initial_occupied_until_period", "purchase_cost_toman",
     ],
@@ -24,12 +25,13 @@ HEADERS = {
         "non_vehicle_transfer_cost_per_asset_toman",
     ],
     "demand": [
-        "zone_id", "period", "demand_units", "unmet_penalty_per_unit_toman",
+        "equipment_category", "zone_id", "period", "demand_units", "unmet_penalty_per_unit_toman",
         "rental_duration_periods",
     ],
     "fleet": [
         "vehicle_id", "capacity_units", "shift_start_min", "shift_end_min",
         "fixed_activation_cost_toman", "cost_per_km_toman", "driver_cost_per_hour_toman",
+        "max_payload_weight_kg", "max_payload_volume_m3", "supported_equipment_categories_json",
     ],
     "travel_matrix": ["origin_location_id", "destination_location_id", "distance_km", "travel_min"],
     "owner_capacity": ["owner_id", "transfer_capacity_per_period"],
@@ -117,6 +119,8 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
             ),
             "transfer_authorized": _bool(row["transfer_authorized"], "transfer_authorized"),
             "vehicle_load_units": _float(row["vehicle_load_units"], "vehicle_load_units"),
+            "vehicle_load_weight_kg": _float(row["vehicle_load_weight_kg"], "vehicle_load_weight_kg", nullable=True),
+            "vehicle_load_volume_m3": _float(row["vehicle_load_volume_m3"], "vehicle_load_volume_m3", nullable=True),
             "available_from_min": _float(row["available_from_min"], "available_from_min"),
             "available_until_min": _float(row["available_until_min"], "available_until_min", nullable=True),
             "purchase_candidate": _bool(row["purchase_candidate"], "purchase_candidate"),
@@ -140,6 +144,7 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
         ),
     } for row in rows["lanes"]]
     demand = [{
+        "equipment_category": row["equipment_category"] or None,
         "zone_id": row["zone_id"], "period": _int(row["period"], "period"),
         "demand_units": _int(row["demand_units"], "demand_units"),
         "unmet_penalty_per_unit_toman": _float(row["unmet_penalty_per_unit_toman"], "unmet_penalty_per_unit_toman"),
@@ -152,6 +157,12 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
         "fixed_activation_cost_toman": _float(row["fixed_activation_cost_toman"], "fixed_activation_cost_toman"),
         "cost_per_km_toman": _float(row["cost_per_km_toman"], "cost_per_km_toman"),
         "driver_cost_per_hour_toman": _float(row["driver_cost_per_hour_toman"], "driver_cost_per_hour_toman"),
+        "max_payload_weight_kg": _float(row["max_payload_weight_kg"], "max_payload_weight_kg", nullable=True),
+        "max_payload_volume_m3": _float(row["max_payload_volume_m3"], "max_payload_volume_m3", nullable=True),
+        "supported_equipment_categories": (
+            json.loads(row["supported_equipment_categories_json"])
+            if row["supported_equipment_categories_json"] else None
+        ),
     } for row in rows["fleet"]]
     owner_capacity = {
         row["owner_id"]: _int(row["transfer_capacity_per_period"], "transfer_capacity_per_period")
@@ -176,12 +187,26 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
             }
 
     initial_inventory = {zone["zone_id"]: 0 for zone in zones}
+    initial_inventory_by_category_zone = {
+        category: {zone["zone_id"]: 0 for zone in zones}
+        for category in metadata.get("equipment_categories", [])
+    }
+    if not initial_inventory_by_category_zone and metadata.get("equipment_category"):
+        initial_inventory_by_category_zone[metadata["equipment_category"]] = {
+            zone["zone_id"]: 0 for zone in zones
+        }
     for asset in assets:
         if not asset["purchase_candidate"]:
             initial_inventory[asset["initial_zone_id"]] = initial_inventory.get(asset["initial_zone_id"], 0) + 1
+            initial_inventory_by_category_zone.setdefault(
+                asset["equipment_category"], {zone["zone_id"]: 0 for zone in zones}
+            )[asset["initial_zone_id"]] += 1
     payload: dict[str, Any] = {
         **metadata,
         "initial_inventory_by_zone": initial_inventory,
+        "initial_inventory_by_category_zone": metadata.get(
+            "initial_inventory_by_category_zone", initial_inventory_by_category_zone
+        ),
         "assets": assets,
         "zones": zones,
         "lanes": lanes,

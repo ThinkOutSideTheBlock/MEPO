@@ -158,11 +158,23 @@ class AssetTransferRoutingScenario(RoutingContract):
             if not role.strip() or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
                 raise ValueError("input_source_hashes must map non-empty roles to lowercase SHA-256 hex digests")
         # The existing route-column solver supports a homogeneous fleet only.
+        for vehicle in self.vehicles:
+            if vehicle.supported_equipment_categories is not None and self.equipment_category not in vehicle.supported_equipment_categories:
+                raise ValueError(
+                    f"vehicle {vehicle.vehicle_id!r} is not compatible with scenario equipment_category {self.equipment_category!r}"
+                )
+            if vehicle.max_payload_weight_kg is not None or vehicle.max_payload_volume_m3 is not None:
+                raise ValueError(
+                    "the 0.13 transfer-routing adapter has no per-asset weight/volume fields; "
+                    "use the 0.16 integrated-operations input contract for payload-dimension limits"
+                )
         vehicle_signatures = {
             (
                 float(v.capacity_units), float(v.shift_start_min), float(v.shift_end_min),
                 float(v.fixed_activation_cost_toman), float(v.cost_per_km_toman),
                 float(v.driver_cost_per_hour_toman),
+                tuple(v.supported_equipment_categories or ()),
+                v.max_payload_weight_kg, v.max_payload_volume_m3,
             ) for v in self.vehicles
         }
         vehicle_ids = [vehicle.vehicle_id for vehicle in self.vehicles]

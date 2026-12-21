@@ -20,6 +20,13 @@
       "title": "Moved Asset Ids",
       "type": "array"
     },
+    "equipment_categories": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Equipment Categories",
+      "type": "array"
+    },
     "route_cost_toman": {
       "ge": 0,
       "title": "Route Cost Toman",

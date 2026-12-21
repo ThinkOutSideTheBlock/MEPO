@@ -1,4 +1,4 @@
-"""Export MEPO 0.14 integrated-operations JSON Schemas."""
+"""Export MEPO 0.16 multi-category integrated-operations JSON Schemas."""
 from __future__ import annotations
 
 import json

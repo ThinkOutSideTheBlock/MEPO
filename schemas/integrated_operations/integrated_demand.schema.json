@@ -1,6 +1,18 @@
 {
   "additionalProperties": false,
   "properties": {
+    "equipment_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Category"
+    },
     "zone_id": {
       "minLength": 1,
       "title": "Zone Id",

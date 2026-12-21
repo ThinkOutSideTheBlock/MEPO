@@ -50,6 +50,32 @@
       "title": "Vehicle Load Units",
       "type": "number"
     },
+    "vehicle_load_weight_kg": {
+      "anyOf": [
+        {
+          "gt": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vehicle Load Weight Kg"
+    },
+    "vehicle_load_volume_m3": {
+      "anyOf": [
+        {
+          "gt": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vehicle Load Volume M3"
+    },
     "available_from_min": {
       "default": 0.0,
       "ge": 0,

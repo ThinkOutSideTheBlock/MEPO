@@ -1,6 +1,10 @@
 {
   "additionalProperties": false,
   "properties": {
+    "equipment_category": {
+      "title": "Equipment Category",
+      "type": "string"
+    },
     "zone_id": {
       "title": "Zone Id",
       "type": "string"
@@ -28,6 +32,7 @@
     }
   },
   "required": [
+    "equipment_category",
     "zone_id",
     "period",
     "demand_units",

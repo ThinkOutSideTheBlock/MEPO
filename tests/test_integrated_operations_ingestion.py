@@ -24,7 +24,14 @@ def _build_input_dir(root: Path) -> Path:
     _write_csv(root / "zones.csv", HEADERS["zones"], scenario["zones"])
     _write_csv(root / "lanes.csv", HEADERS["lanes"], scenario["lanes"])
     _write_csv(root / "period_demand.csv", HEADERS["demand"], scenario["demand"])
-    _write_csv(root / "vehicle_fleet.csv", HEADERS["fleet"], scenario["vehicles"])
+    fleet_rows = []
+    for row in scenario["vehicles"]:
+        fleet_rows.append({
+            **{key: row.get(key) for key in HEADERS["fleet"] if key != "supported_equipment_categories_json"},
+            "supported_equipment_categories_json": json.dumps(row.get("supported_equipment_categories"), separators=(",", ":"))
+            if row.get("supported_equipment_categories") is not None else "",
+        })
+    _write_csv(root / "vehicle_fleet.csv", HEADERS["fleet"], fleet_rows)
     matrix_rows = [
         {"origin_location_id": origin, "destination_location_id": destination, **arc}
         for origin, destinations in scenario["travel_matrix"].items()
@@ -35,10 +42,10 @@ def _build_input_dir(root: Path) -> Path:
     metadata = {
         key: scenario[key]
         for key in (
-            "scenario_id", "equipment_category", "horizon_periods", "period_hours",
+            "scenario_id", "equipment_category", "equipment_categories", "horizon_periods", "period_hours",
             "capital_budget_toman", "average_vehicle_speed_kmh", "max_movement_options_per_period",
             "max_moves_per_route", "time_limit_seconds", "mip_rel_gap", "data_provenance",
-            "data_provenance_note", "depot",
+            "data_provenance_note", "depot", "initial_inventory_by_category_zone",
         )
     }
     metadata_path = root / "scenario_metadata.json"
@@ -94,3 +101,55 @@ def test_integrated_csv_assembler_rejects_missing_platform_net_contribution(tmp_
     _write_csv(input_dir / "integrated_assets.csv", HEADERS["assets"], rows)
     with pytest.raises(ValueError, match="required numeric field platform_net_contribution_per_rental_toman is blank"):
         assemble_integrated_scenario(input_dir, metadata)
+
+
+def test_multi_category_csv_roundtrip_preserves_category_inventory_and_fleet_compatibility(tmp_path: Path) -> None:
+    from examples.operations.build_toy_multi_category_integrated import build_scenario as build_multi
+
+    scenario = build_multi().model_dump(mode="json")
+    input_dir = tmp_path / "multi_inputs"
+    input_dir.mkdir(parents=True)
+    for role, filename in {
+        "assets": "integrated_assets.csv",
+        "zones": "zones.csv",
+        "lanes": "lanes.csv",
+        "demand": "period_demand.csv",
+    }.items():
+        _write_csv(input_dir / filename, HEADERS[role], scenario[role])
+
+    fleet_rows = []
+    for row in scenario["vehicles"]:
+        fleet_rows.append({
+            **{key: row.get(key) for key in HEADERS["fleet"] if key != "supported_equipment_categories_json"},
+            "supported_equipment_categories_json": json.dumps(
+                row.get("supported_equipment_categories"), separators=(",", ":")
+            ) if row.get("supported_equipment_categories") is not None else "",
+        })
+    _write_csv(input_dir / "vehicle_fleet.csv", HEADERS["fleet"], fleet_rows)
+
+    matrix_rows = [
+        {"origin_location_id": origin, "destination_location_id": destination, **arc}
+        for origin, destinations in scenario["travel_matrix"].items()
+        for destination, arc in destinations.items()
+    ]
+    _write_csv(input_dir / "directed_travel_matrix.csv", HEADERS["travel_matrix"], matrix_rows)
+    _write_csv(input_dir / "owner_transfer_capacity.csv", HEADERS["owner_capacity"], [])
+
+    metadata = {
+        key: scenario[key]
+        for key in (
+            "scenario_id", "equipment_categories", "initial_inventory_by_category_zone",
+            "horizon_periods", "period_hours", "capital_budget_toman",
+            "average_vehicle_speed_kmh", "max_movement_options_per_period",
+            "max_moves_per_route", "time_limit_seconds", "mip_rel_gap",
+            "data_provenance", "data_provenance_note", "depot",
+        )
+    }
+    metadata_path = input_dir / "scenario_metadata.json"
+    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+    assembled = assemble_integrated_scenario(input_dir, metadata_path)
+    assert assembled.equipment_categories == ["oxygen_concentrator", "wheelchair"]
+    assert assembled.initial_inventory_by_category_zone == scenario["initial_inventory_by_category_zone"]
+    assert assembled.vehicles[0].supported_equipment_categories == ["oxygen_concentrator", "wheelchair"]
+    assert len(assembled.input_source_hashes) == 8

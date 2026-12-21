@@ -47,6 +47,12 @@ class RouteTaskInput(MEPOModel):
     latest_min: NonNegativeFinite
     load_units: PositiveFinite
     load_delta: FiniteFloat
+    # Optional physical payload dimensions. They are signed just like
+    # load_delta: positive at pickup and negative at delivery. Zero keeps
+    # legacy routing tasks dimension-neutral.
+    load_delta_kg: FiniteFloat = 0.0
+    load_delta_m3: FiniteFloat = 0.0
+    equipment_category: str | None = None
     pair_id: str | None = None
     pair_role: Literal["pickup", "delivery"] | None = None
     location_id: str | None = None
@@ -58,6 +64,8 @@ class RouteTaskInput(MEPOModel):
 
     @model_validator(mode="after")
     def validate_task_semantics(self):
+        if self.equipment_category is not None and not self.equipment_category.strip():
+            raise ValueError("equipment_category must be null or a non-blank identifier")
         if self.latest_min < self.earliest_min:
             raise ValueError("latest_min must be greater than or equal to earliest_min")
         expected_positive = self.task_type in {"supplier_pickup", "customer_pickup"}
@@ -67,6 +75,10 @@ class RouteTaskInput(MEPOModel):
             raise ValueError("delivery/return task must have negative load_delta")
         if abs(abs(self.load_delta) - self.load_units) > 1e-8:
             raise ValueError("abs(load_delta) must equal load_units")
+        if expected_positive and (self.load_delta_kg < 0 or self.load_delta_m3 < 0):
+            raise ValueError("pickup payload dimensions must be non-negative")
+        if not expected_positive and (self.load_delta_kg > 0 or self.load_delta_m3 > 0):
+            raise ValueError("delivery payload dimensions must be non-positive")
         if self.pair_id:
             expected_role = "pickup" if expected_positive else "delivery"
             if self.pair_role != expected_role:
@@ -87,11 +99,25 @@ class VehicleInput(MEPOModel):
     fixed_activation_cost_toman: NonNegativeFinite
     cost_per_km_toman: NonNegativeFinite
     driver_cost_per_hour_toman: NonNegativeFinite
+    # None means no constraint is declared for that dimension. In integrated
+    # scenarios, if a vehicle declares a dimension, every transferable asset
+    # must provide the corresponding measurement.
+    max_payload_weight_kg: PositiveFinite | None = None
+    max_payload_volume_m3: PositiveFinite | None = None
+    # None means all categories are supported; a non-empty list is explicit.
+    supported_equipment_categories: list[str] | None = None
 
     @model_validator(mode="after")
     def validate_shift(self):
         if self.shift_end_min < self.shift_start_min:
             raise ValueError("shift_end_min must be >= shift_start_min")
+        if self.supported_equipment_categories is not None:
+            values = [value.strip() for value in self.supported_equipment_categories]
+            if not values or any(not value for value in values):
+                raise ValueError("supported_equipment_categories must be null or a non-empty list of non-blank categories")
+            if len(values) != len(set(values)):
+                raise ValueError("supported_equipment_categories must be unique")
+            object.__setattr__(self, "supported_equipment_categories", values)
         return self
 
 

@@ -1,4 +1,4 @@
-"""Assemble strict analyst CSVs into a validated MEPO 0.14 JSON scenario."""
+"""Assemble strict analyst CSVs into a validated MEPO 0.16 scenario."""
 from __future__ import annotations
 
 import argparse

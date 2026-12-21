@@ -48,7 +48,7 @@ def test_joint_model_prefers_existing_asset_transfer_over_new_purchase() -> None
         result.purchase_cost_toman + result.vehicle_route_cost_toman
         + result.non_vehicle_transfer_cost_toman + result.unmet_penalty_toman
     )
-    assert result.run_metadata["model_version"] == "0.15.0"
+    assert result.run_metadata["model_version"] == "0.16.0"
 
 
 def test_purchase_candidate_is_jointly_selected_when_no_transfer_lane_exists() -> None:
