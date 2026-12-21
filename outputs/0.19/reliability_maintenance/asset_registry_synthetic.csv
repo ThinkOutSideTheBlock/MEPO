@@ -1,0 +1,4 @@
+"asset_id","equipment_category","model_name","channel","owner_id","location_id","acquired_at","purchase_cost_toman","useful_life_months","residual_value_toman","vehicle_load_units","technical_status","first_listed_at","retired_at"
+"OXY-A1","oxygen_concentrator","OXY-MODEL-A","owned_listing","PLATFORM","ZONE-A","2025-02-01T00:00:00Z",1600000.0,60.0,180000.0,1.0,"verified_operational","2025-03-01T00:00:00Z",""
+"OXY-A2","oxygen_concentrator","OXY-MODEL-A","owned_listing","PLATFORM","ZONE-A","2025-08-01T00:00:00Z",1550000.0,60.0,150000.0,1.0,"verified_operational","",""
+"WC-B1","wheelchair","WC-MODEL-B","third_party_listing","OWNER-7","ZONE-B","","","","","","verified_operational","2026-01-01T00:00:00Z",""

@@ -1,0 +1,17 @@
+{
+  "dataset_id": "synthetic-asset-service-history-0.19",
+  "data_provenance": "synthetic",
+  "source_system": "MEPO synthetic reliability demonstration",
+  "extraction_timestamp": "2026-07-02T00:00:00Z",
+  "observation_start": "2026-01-01",
+  "observation_end_exclusive": "2026-07-01",
+  "timezone": "UTC",
+  "currency": "TOMAN",
+  "coverage_notes": "Complete synthetic six-month service-history fixture; not observed operational data.",
+  "known_missing_periods": [],
+  "transformation_notes": [
+    "Generated deterministically for software validation."
+  ],
+  "prepared_by_role": "synthetic_fixture_generator",
+  "contains_direct_personal_identifiers": false
+}

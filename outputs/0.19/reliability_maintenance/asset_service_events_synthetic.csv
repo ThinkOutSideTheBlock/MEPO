@@ -1,0 +1,6 @@
+"service_event_id","asset_id","service_type","unavailable_from","available_again_at","status","cost_event_id","issue_category","note"
+"SVC-OXY-001","OXY-A1","repair","2026-02-01T08:00:00Z","2026-02-01T12:00:00Z","completed","","compressor","Synthetic repair event"
+"SVC-OXY-002","OXY-A1","preventive_maintenance","2026-03-15T08:00:00Z","2026-03-15T11:00:00Z","completed","","","Synthetic preventive service event"
+"SVC-OXY-003","OXY-A1","repair","2026-05-10T08:00:00Z","2026-05-10T14:00:00Z","completed","","cooling_fan","Synthetic repair event"
+"SVC-OXY-004","OXY-A2","repair","2026-04-01T09:00:00Z","2026-04-01T14:00:00Z","completed","","power_supply","Synthetic repair event"
+"SVC-WC-001","WC-B1","repair","2026-06-20T08:00:00Z","2026-06-20T16:00:00Z","completed","","wheel_lock","Synthetic repair event"

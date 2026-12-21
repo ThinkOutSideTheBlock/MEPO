@@ -1,0 +1,9 @@
+{
+  "scenario_id": "replace-with-unique-scenario-id",
+  "horizon_months": 24,
+  "monthly_required_operating_hours": 120.0,
+  "annual_discount_rate": 0.25,
+  "minimum_expected_availability_fraction": null,
+  "data_provenance": "observed",
+  "data_provenance_note": "Document source, forecast window, action assumptions, and decision ownership. Post-repair/post-replacement failure rates must be explicit assumptions supported by a separate source; do not infer causal improvement from before/after observations."
+}

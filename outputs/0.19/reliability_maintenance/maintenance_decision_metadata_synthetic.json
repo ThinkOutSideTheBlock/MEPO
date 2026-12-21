@@ -1,0 +1,9 @@
+{
+  "scenario_id": "synthetic_maintenance_decision_0_19",
+  "horizon_months": 24,
+  "monthly_required_operating_hours": 100.0,
+  "annual_discount_rate": 0.25,
+  "minimum_expected_availability_fraction": 0.95,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Synthetic maintenance options and cost assumptions; not a real repair, replacement or procurement recommendation."
+}

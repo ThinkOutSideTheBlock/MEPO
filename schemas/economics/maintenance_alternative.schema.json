@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "option_id": {
+      "minLength": 1,
+      "title": "Option Id",
+      "type": "string"
+    },
+    "action_kind": {
+      "enum": [
+        "continue",
+        "repair",
+        "replace"
+      ],
+      "title": "Action Kind",
+      "type": "string"
+    },
+    "upfront_action_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Upfront Action Cost Toman",
+      "type": "number"
+    },
+    "replacement_capex_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Replacement Capex Toman",
+      "type": "number"
+    },
+    "scheduled_downtime_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Scheduled Downtime Hours",
+      "type": "number"
+    },
+    "failure_rate_per_1000_operating_hours": {
+      "ge": 0,
+      "title": "Failure Rate Per 1000 Operating Hours",
+      "type": "number"
+    },
+    "expected_repair_cost_per_failure_toman": {
+      "ge": 0,
+      "title": "Expected Repair Cost Per Failure Toman",
+      "type": "number"
+    },
+    "expected_repair_duration_hours": {
+      "ge": 0,
+      "title": "Expected Repair Duration Hours",
+      "type": "number"
+    },
+    "downtime_opportunity_cost_per_hour_toman": {
+      "ge": 0,
+      "title": "Downtime Opportunity Cost Per Hour Toman",
+      "type": "number"
+    },
+    "terminal_disposal_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Terminal Disposal Cost Toman",
+      "type": "number"
+    },
+    "terminal_residual_value_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Terminal Residual Value Toman",
+      "type": "number"
+    },
+    "analyst_assumption_note": {
+      "minLength": 1,
+      "title": "Analyst Assumption Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "option_id",
+    "action_kind",
+    "failure_rate_per_1000_operating_hours",
+    "expected_repair_cost_per_failure_toman",
+    "expected_repair_duration_hours",
+    "downtime_opportunity_cost_per_hour_toman",
+    "analyst_assumption_note"
+  ],
+  "title": "MaintenanceAlternative",
+  "type": "object"
+}

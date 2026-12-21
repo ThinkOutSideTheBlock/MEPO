@@ -1,0 +1,2 @@
+asset_id,status,baseline_option_id,recommended_option_id,recommended_action_kind,recommended_expected_cost_npv_toman,expected_cost_savings_vs_continue_toman,recommended_expected_availability_fraction
+OXY-A1,recommendation_available,continue-current,repair-current,repair,198814.33015433082,793137.180133903,0.9984040925883167

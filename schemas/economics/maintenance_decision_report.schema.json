@@ -1,0 +1,305 @@
+{
+  "$defs": {
+    "AssetMaintenanceDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "recommendation_available",
+            "no_option_meets_availability_floor"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "baseline_option_id": {
+          "title": "Baseline Option Id",
+          "type": "string"
+        },
+        "recommended_option_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recommended Option Id"
+        },
+        "recommended_action_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "continue",
+                "repair",
+                "replace"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recommended Action Kind"
+        },
+        "recommended_expected_cost_npv_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recommended Expected Cost Npv Toman"
+        },
+        "expected_cost_savings_vs_continue_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Cost Savings Vs Continue Toman"
+        },
+        "recommended_expected_availability_fraction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recommended Expected Availability Fraction"
+        },
+        "option_evaluations": {
+          "items": {
+            "$ref": "#/$defs/MaintenanceOptionEvaluation"
+          },
+          "title": "Option Evaluations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "status",
+        "baseline_option_id",
+        "recommended_option_id",
+        "recommended_action_kind",
+        "recommended_expected_cost_npv_toman",
+        "expected_cost_savings_vs_continue_toman",
+        "recommended_expected_availability_fraction",
+        "option_evaluations"
+      ],
+      "title": "AssetMaintenanceDecision",
+      "type": "object"
+    },
+    "MaintenanceOptionEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "option_id": {
+          "title": "Option Id",
+          "type": "string"
+        },
+        "action_kind": {
+          "enum": [
+            "continue",
+            "repair",
+            "replace"
+          ],
+          "title": "Action Kind",
+          "type": "string"
+        },
+        "upfront_action_cost_toman": {
+          "ge": 0,
+          "title": "Upfront Action Cost Toman",
+          "type": "number"
+        },
+        "replacement_capex_toman": {
+          "ge": 0,
+          "title": "Replacement Capex Toman",
+          "type": "number"
+        },
+        "upfront_scheduled_downtime_cost_toman": {
+          "ge": 0,
+          "title": "Upfront Scheduled Downtime Cost Toman",
+          "type": "number"
+        },
+        "expected_failure_count": {
+          "ge": 0,
+          "title": "Expected Failure Count",
+          "type": "number"
+        },
+        "expected_failure_repair_cost_pv_toman": {
+          "ge": 0,
+          "title": "Expected Failure Repair Cost Pv Toman",
+          "type": "number"
+        },
+        "expected_failure_downtime_hours": {
+          "ge": 0,
+          "title": "Expected Failure Downtime Hours",
+          "type": "number"
+        },
+        "expected_failure_downtime_cost_pv_toman": {
+          "ge": 0,
+          "title": "Expected Failure Downtime Cost Pv Toman",
+          "type": "number"
+        },
+        "expected_total_downtime_hours": {
+          "ge": 0,
+          "title": "Expected Total Downtime Hours",
+          "type": "number"
+        },
+        "expected_available_hours": {
+          "ge": 0,
+          "title": "Expected Available Hours",
+          "type": "number"
+        },
+        "expected_availability_fraction": {
+          "ge": 0,
+          "le": 1,
+          "title": "Expected Availability Fraction",
+          "type": "number"
+        },
+        "terminal_disposal_cost_pv_toman": {
+          "ge": 0,
+          "title": "Terminal Disposal Cost Pv Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_pv_toman": {
+          "ge": 0,
+          "title": "Terminal Residual Value Pv Toman",
+          "type": "number"
+        },
+        "expected_total_cost_npv_toman": {
+          "title": "Expected Total Cost Npv Toman",
+          "type": "number"
+        },
+        "incremental_cost_vs_continue_toman": {
+          "title": "Incremental Cost Vs Continue Toman",
+          "type": "number"
+        },
+        "analyst_assumption_note": {
+          "title": "Analyst Assumption Note",
+          "type": "string"
+        },
+        "calculation_hash": {
+          "title": "Calculation Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "option_id",
+        "action_kind",
+        "upfront_action_cost_toman",
+        "replacement_capex_toman",
+        "upfront_scheduled_downtime_cost_toman",
+        "expected_failure_count",
+        "expected_failure_repair_cost_pv_toman",
+        "expected_failure_downtime_hours",
+        "expected_failure_downtime_cost_pv_toman",
+        "expected_total_downtime_hours",
+        "expected_available_hours",
+        "expected_availability_fraction",
+        "terminal_disposal_cost_pv_toman",
+        "terminal_residual_value_pv_toman",
+        "expected_total_cost_npv_toman",
+        "incremental_cost_vs_continue_toman",
+        "analyst_assumption_note",
+        "calculation_hash"
+      ],
+      "title": "MaintenanceOptionEvaluation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decision_method": {
+      "default": "discounted_expected_cost_comparison_of_explicit_continue_repair_replace_alternatives",
+      "title": "Decision Method",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "horizon_months": {
+      "title": "Horizon Months",
+      "type": "integer"
+    },
+    "monthly_required_operating_hours": {
+      "gt": 0,
+      "title": "Monthly Required Operating Hours",
+      "type": "number"
+    },
+    "annual_discount_rate": {
+      "ge": 0,
+      "le": 1,
+      "title": "Annual Discount Rate",
+      "type": "number"
+    },
+    "minimum_expected_availability_fraction": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Minimum Expected Availability Fraction"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/AssetMaintenanceDecision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "horizon_months",
+    "monthly_required_operating_hours",
+    "annual_discount_rate",
+    "minimum_expected_availability_fraction",
+    "data_provenance",
+    "data_provenance_note",
+    "decisions",
+    "run_metadata"
+  ],
+  "title": "MaintenanceDecisionReport",
+  "type": "object"
+}

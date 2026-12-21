@@ -184,3 +184,17 @@
 - Kept actual capex separate from the operational objective and depreciation outside the objective to avoid double counting. Legacy capex mode remains unchanged when no lifecycle profile file is provided.
 - Added standalone lifecycle valuation CLI, integrated report outputs, JSON Schemas, synthetic example, Persian handoff and acceptance criteria.
 - Existing owned-asset profiles are valuation-only; repair/downtime expected values remain analyst inputs, not estimated event distributions.
+
+
+## [0.19.0] — Empirical asset reliability and maintenance decision analysis
+
+- Added a repairable-asset reliability estimator using asset registry exposure and asset-service-event history.
+- Preferred first-listed timestamp as the operating exposure start, with a warned acquisition-date fallback; retired assets require a retirement date.
+- Counted repair starts inside the observation window as failure proxies, unioned overlapping non-cancelled service downtime, and right-censored ongoing/cutoff-crossing repairs.
+- Added per-asset and pooled category/model/channel failure rates, exact Garwood Poisson confidence intervals, MTBF, completed-repair MTTR summaries and historical availability. Zero-failure assets retain a positive upper confidence bound and report MTBF as null.
+- Added an explicit continue/repair/replace discounted-cost comparison with action costs, month-one planned downtime, expected repair cost/downtime, horizon-end disposal and residual values, plus an optional expected-availability floor.
+- Added a helper to build the continue baseline from an empirical reliability estimate using either the point rate or the upper confidence bound; missing MTTR requires an explicit analyst override.
+- Post-repair and replacement reliability are analyst-supplied scenario assumptions; the model does not infer causal repair effectiveness from observational before/after data.
+- Added reliability estimation and maintenance decision CLIs, a synthetic end-to-end demo, 9 JSON Schemas, templates, Persian/English handoff and acceptance documentation.
+- The reliability layer is not yet connected to stochastic in-rental interruptions in the event simulator or to physical asset availability constraints in the integrated operations MILP.
+- Synthetic outputs are software-validation fixtures only, not measured asset reliability, maintenance recommendations or procurement evidence.

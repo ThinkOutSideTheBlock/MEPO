@@ -1,0 +1,55 @@
+{
+  "estimator": "constant_rate_repairable_asset_reliability_with_right_censored_exposure",
+  "failure_model": "homogeneous_poisson_failures_equivalent_to_exponential_inter_failure_times",
+  "observation_start": "2026-01-01T00:00:00Z",
+  "observation_end_exclusive": "2026-07-01T00:00:00Z",
+  "observation_timezone": "UTC",
+  "confidence_level": 0.95,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "MEPO synthetic reliability demonstration; Complete synthetic six-month service-history fixture; not observed operational data.; observation window 2026-01-01 to 2026-07-01",
+  "asset_count_registered": 3,
+  "asset_count_estimated": 3,
+  "asset_count_without_observed_failures": 0,
+  "service_event_count": 5,
+  "repair_event_count": 4,
+  "completed_repair_event_count": 4,
+  "ongoing_repair_event_count": 0,
+  "cancelled_event_count": 0,
+  "source_hashes": {
+    "asset_registry": "036f9f8d33ff12d186c1f7ae0ce38f60804a8ee34f30b40c9ba8ed7b5652d4cd",
+    "asset_service_events": "b7827282a3c6983b06b4d6a3f7247d0a02bc800af8374a3c3ddefdc98da770db",
+    "observation_metadata": "3ad6aff4ff00898a82f6f0c0723832b328dde1df7bb1aedec3eab68543e574df"
+  },
+  "warnings": [
+    "asset OXY-A2: exposure start uses acquired_at_fallback"
+  ],
+  "run_metadata": {
+    "model_name": "asset_reliability_estimation",
+    "model_version": "0.2.0",
+    "optimality_scope": "descriptive pooled and per-asset constant-rate Poisson reliability estimation over explicitly observed operating exposure",
+    "assumptions": [
+      "repair events beginning in the observation window count as failures",
+      "all non-cancelled service event intervals reduce availability exposure; overlapping intervals are unioned",
+      "ongoing/cutoff-crossing service episodes are right-censored at the observation end",
+      "failure events follow a homogeneous Poisson process with constant rate over the observation window",
+      "exact Garwood confidence intervals are used for the Poisson event rate"
+    ],
+    "limitations": [
+      "no Weibull, covariate-dependent hazard, recurrent-event dependence, or condition-sensor model",
+      "MTTR uses completed repair events only; ongoing and cutoff-crossing repairs are excluded from repair-duration summaries",
+      "service event records do not distinguish root-cause failures from all corrective repairs; repair starts are used as the failure proxy",
+      "inspection, cleaning, calibration and preventive maintenance affect measured availability but do not count as failures",
+      "availability is historical time-in-service share, not a forecast guarantee",
+      "unknown missing service records and unrecorded off-platform owner repairs cannot be corrected by the estimator"
+    ],
+    "input_contract_version": "0.2.0",
+    "input_hash": "3ace8c8820d05dec874e811481f8d9f66c844d209367fdbed5b8c2f37daf032a",
+    "config_hash": "3cf81a750fb468bc8175aa17675ea19cecea25f7974123405ee5238b92473963",
+    "solver_name": null,
+    "solver_version": null,
+    "termination_status": null,
+    "solver_gap": null,
+    "time_limit_seconds": null,
+    "random_seed": null
+  }
+}

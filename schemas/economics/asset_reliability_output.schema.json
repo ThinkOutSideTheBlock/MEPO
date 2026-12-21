@@ -1,0 +1,481 @@
+{
+  "$defs": {
+    "AssetReliabilityEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "exposure_hours": {
+          "ge": 0,
+          "title": "Exposure Hours",
+          "type": "number"
+        },
+        "total_service_downtime_hours": {
+          "ge": 0,
+          "title": "Total Service Downtime Hours",
+          "type": "number"
+        },
+        "operating_exposure_hours": {
+          "ge": 0,
+          "title": "Operating Exposure Hours",
+          "type": "number"
+        },
+        "repair_failure_count": {
+          "minimum": 0,
+          "title": "Repair Failure Count",
+          "type": "integer"
+        },
+        "completed_repair_count": {
+          "minimum": 0,
+          "title": "Completed Repair Count",
+          "type": "integer"
+        },
+        "ongoing_repair_count": {
+          "minimum": 0,
+          "title": "Ongoing Repair Count",
+          "type": "integer"
+        },
+        "cancelled_service_event_count": {
+          "minimum": 0,
+          "title": "Cancelled Service Event Count",
+          "type": "integer"
+        },
+        "mean_time_between_failures_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Time Between Failures Hours"
+        },
+        "failure_rate_per_1000_operating_hours": {
+          "ge": 0,
+          "title": "Failure Rate Per 1000 Operating Hours",
+          "type": "number"
+        },
+        "failure_rate_ci_lower_per_1000_hours": {
+          "ge": 0,
+          "title": "Failure Rate Ci Lower Per 1000 Hours",
+          "type": "number"
+        },
+        "failure_rate_ci_upper_per_1000_hours": {
+          "ge": 0,
+          "title": "Failure Rate Ci Upper Per 1000 Hours",
+          "type": "number"
+        },
+        "mtbf_ci_lower_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mtbf Ci Lower Hours"
+        },
+        "mtbf_ci_upper_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mtbf Ci Upper Hours"
+        },
+        "operational_availability_fraction": {
+          "ge": 0,
+          "le": 1,
+          "title": "Operational Availability Fraction",
+          "type": "number"
+        },
+        "mean_time_to_repair_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Time To Repair Hours"
+        },
+        "median_repair_duration_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Repair Duration Hours"
+        },
+        "p90_repair_duration_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P90 Repair Duration Hours"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "equipment_category",
+        "model_name",
+        "channel",
+        "exposure_hours",
+        "total_service_downtime_hours",
+        "operating_exposure_hours",
+        "repair_failure_count",
+        "completed_repair_count",
+        "ongoing_repair_count",
+        "cancelled_service_event_count",
+        "mean_time_between_failures_hours",
+        "failure_rate_per_1000_operating_hours",
+        "failure_rate_ci_lower_per_1000_hours",
+        "failure_rate_ci_upper_per_1000_hours",
+        "mtbf_ci_lower_hours",
+        "mtbf_ci_upper_hours",
+        "operational_availability_fraction",
+        "mean_time_to_repair_hours",
+        "median_repair_duration_hours",
+        "p90_repair_duration_hours"
+      ],
+      "title": "AssetReliabilityEstimate",
+      "type": "object"
+    },
+    "AssetReliabilityRunReport": {
+      "additionalProperties": false,
+      "properties": {
+        "estimator": {
+          "default": "constant_rate_repairable_asset_reliability_with_right_censored_exposure",
+          "title": "Estimator",
+          "type": "string"
+        },
+        "failure_model": {
+          "default": "homogeneous_poisson_failures_equivalent_to_exponential_inter_failure_times",
+          "title": "Failure Model",
+          "type": "string"
+        },
+        "observation_start": {
+          "format": "date-time",
+          "title": "Observation Start",
+          "type": "string"
+        },
+        "observation_end_exclusive": {
+          "format": "date-time",
+          "title": "Observation End Exclusive",
+          "type": "string"
+        },
+        "observation_timezone": {
+          "title": "Observation Timezone",
+          "type": "string"
+        },
+        "confidence_level": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "synthetic",
+            "mixed"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "asset_count_registered": {
+          "minimum": 0,
+          "title": "Asset Count Registered",
+          "type": "integer"
+        },
+        "asset_count_estimated": {
+          "minimum": 0,
+          "title": "Asset Count Estimated",
+          "type": "integer"
+        },
+        "asset_count_without_observed_failures": {
+          "minimum": 0,
+          "title": "Asset Count Without Observed Failures",
+          "type": "integer"
+        },
+        "service_event_count": {
+          "minimum": 0,
+          "title": "Service Event Count",
+          "type": "integer"
+        },
+        "repair_event_count": {
+          "minimum": 0,
+          "title": "Repair Event Count",
+          "type": "integer"
+        },
+        "completed_repair_event_count": {
+          "minimum": 0,
+          "title": "Completed Repair Event Count",
+          "type": "integer"
+        },
+        "ongoing_repair_event_count": {
+          "minimum": 0,
+          "title": "Ongoing Repair Event Count",
+          "type": "integer"
+        },
+        "cancelled_event_count": {
+          "minimum": 0,
+          "title": "Cancelled Event Count",
+          "type": "integer"
+        },
+        "source_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Source Hashes",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "observation_start",
+        "observation_end_exclusive",
+        "observation_timezone",
+        "confidence_level",
+        "data_provenance",
+        "data_provenance_note",
+        "asset_count_registered",
+        "asset_count_estimated",
+        "asset_count_without_observed_failures",
+        "service_event_count",
+        "repair_event_count",
+        "completed_repair_event_count",
+        "ongoing_repair_event_count",
+        "cancelled_event_count",
+        "source_hashes",
+        "run_metadata"
+      ],
+      "title": "AssetReliabilityRunReport",
+      "type": "object"
+    },
+    "ReliabilityGroupEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "asset_count": {
+          "minimum": 0,
+          "title": "Asset Count",
+          "type": "integer"
+        },
+        "exposure_hours": {
+          "ge": 0,
+          "title": "Exposure Hours",
+          "type": "number"
+        },
+        "total_service_downtime_hours": {
+          "ge": 0,
+          "title": "Total Service Downtime Hours",
+          "type": "number"
+        },
+        "operating_exposure_hours": {
+          "ge": 0,
+          "title": "Operating Exposure Hours",
+          "type": "number"
+        },
+        "repair_failure_count": {
+          "minimum": 0,
+          "title": "Repair Failure Count",
+          "type": "integer"
+        },
+        "completed_repair_count": {
+          "minimum": 0,
+          "title": "Completed Repair Count",
+          "type": "integer"
+        },
+        "failure_rate_per_1000_operating_hours": {
+          "ge": 0,
+          "title": "Failure Rate Per 1000 Operating Hours",
+          "type": "number"
+        },
+        "failure_rate_ci_lower_per_1000_hours": {
+          "ge": 0,
+          "title": "Failure Rate Ci Lower Per 1000 Hours",
+          "type": "number"
+        },
+        "failure_rate_ci_upper_per_1000_hours": {
+          "ge": 0,
+          "title": "Failure Rate Ci Upper Per 1000 Hours",
+          "type": "number"
+        },
+        "mean_time_between_failures_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Time Between Failures Hours"
+        },
+        "operational_availability_fraction": {
+          "ge": 0,
+          "le": 1,
+          "title": "Operational Availability Fraction",
+          "type": "number"
+        },
+        "mean_time_to_repair_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Time To Repair Hours"
+        },
+        "median_repair_duration_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Repair Duration Hours"
+        },
+        "p90_repair_duration_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P90 Repair Duration Hours"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "model_name",
+        "channel",
+        "asset_count",
+        "exposure_hours",
+        "total_service_downtime_hours",
+        "operating_exposure_hours",
+        "repair_failure_count",
+        "completed_repair_count",
+        "failure_rate_per_1000_operating_hours",
+        "failure_rate_ci_lower_per_1000_hours",
+        "failure_rate_ci_upper_per_1000_hours",
+        "mean_time_between_failures_hours",
+        "operational_availability_fraction",
+        "mean_time_to_repair_hours",
+        "median_repair_duration_hours",
+        "p90_repair_duration_hours"
+      ],
+      "title": "ReliabilityGroupEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report": {
+      "$ref": "#/$defs/AssetReliabilityRunReport"
+    },
+    "asset_estimates": {
+      "items": {
+        "$ref": "#/$defs/AssetReliabilityEstimate"
+      },
+      "title": "Asset Estimates",
+      "type": "array"
+    },
+    "group_estimates": {
+      "items": {
+        "$ref": "#/$defs/ReliabilityGroupEstimate"
+      },
+      "title": "Group Estimates",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report",
+    "asset_estimates",
+    "group_estimates"
+  ],
+  "title": "AssetReliabilityOutput",
+  "type": "object"
+}

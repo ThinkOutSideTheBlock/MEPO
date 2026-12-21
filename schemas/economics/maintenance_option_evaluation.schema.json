@@ -1,0 +1,122 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "option_id": {
+      "title": "Option Id",
+      "type": "string"
+    },
+    "action_kind": {
+      "enum": [
+        "continue",
+        "repair",
+        "replace"
+      ],
+      "title": "Action Kind",
+      "type": "string"
+    },
+    "upfront_action_cost_toman": {
+      "ge": 0,
+      "title": "Upfront Action Cost Toman",
+      "type": "number"
+    },
+    "replacement_capex_toman": {
+      "ge": 0,
+      "title": "Replacement Capex Toman",
+      "type": "number"
+    },
+    "upfront_scheduled_downtime_cost_toman": {
+      "ge": 0,
+      "title": "Upfront Scheduled Downtime Cost Toman",
+      "type": "number"
+    },
+    "expected_failure_count": {
+      "ge": 0,
+      "title": "Expected Failure Count",
+      "type": "number"
+    },
+    "expected_failure_repair_cost_pv_toman": {
+      "ge": 0,
+      "title": "Expected Failure Repair Cost Pv Toman",
+      "type": "number"
+    },
+    "expected_failure_downtime_hours": {
+      "ge": 0,
+      "title": "Expected Failure Downtime Hours",
+      "type": "number"
+    },
+    "expected_failure_downtime_cost_pv_toman": {
+      "ge": 0,
+      "title": "Expected Failure Downtime Cost Pv Toman",
+      "type": "number"
+    },
+    "expected_total_downtime_hours": {
+      "ge": 0,
+      "title": "Expected Total Downtime Hours",
+      "type": "number"
+    },
+    "expected_available_hours": {
+      "ge": 0,
+      "title": "Expected Available Hours",
+      "type": "number"
+    },
+    "expected_availability_fraction": {
+      "ge": 0,
+      "le": 1,
+      "title": "Expected Availability Fraction",
+      "type": "number"
+    },
+    "terminal_disposal_cost_pv_toman": {
+      "ge": 0,
+      "title": "Terminal Disposal Cost Pv Toman",
+      "type": "number"
+    },
+    "terminal_residual_value_pv_toman": {
+      "ge": 0,
+      "title": "Terminal Residual Value Pv Toman",
+      "type": "number"
+    },
+    "expected_total_cost_npv_toman": {
+      "title": "Expected Total Cost Npv Toman",
+      "type": "number"
+    },
+    "incremental_cost_vs_continue_toman": {
+      "title": "Incremental Cost Vs Continue Toman",
+      "type": "number"
+    },
+    "analyst_assumption_note": {
+      "title": "Analyst Assumption Note",
+      "type": "string"
+    },
+    "calculation_hash": {
+      "title": "Calculation Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "option_id",
+    "action_kind",
+    "upfront_action_cost_toman",
+    "replacement_capex_toman",
+    "upfront_scheduled_downtime_cost_toman",
+    "expected_failure_count",
+    "expected_failure_repair_cost_pv_toman",
+    "expected_failure_downtime_hours",
+    "expected_failure_downtime_cost_pv_toman",
+    "expected_total_downtime_hours",
+    "expected_available_hours",
+    "expected_availability_fraction",
+    "terminal_disposal_cost_pv_toman",
+    "terminal_residual_value_pv_toman",
+    "expected_total_cost_npv_toman",
+    "incremental_cost_vs_continue_toman",
+    "analyst_assumption_note",
+    "calculation_hash"
+  ],
+  "title": "MaintenanceOptionEvaluation",
+  "type": "object"
+}
