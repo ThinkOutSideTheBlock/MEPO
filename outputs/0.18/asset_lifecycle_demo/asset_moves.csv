@@ -1,0 +1,1 @@
+transfer_id,asset_id,equipment_category,lane_id,origin_zone_id,destination_zone_id,period,vehicle_id,trip_number,asset_lock_time_hours,departure_time_hours,planned_arrival_time_hours,non_vehicle_transfer_cost_toman

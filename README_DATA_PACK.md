@@ -1,4 +1,4 @@
-# MEPO 0.17 — Data, Schema and Analyst Template Pack
+# MEPO 0.18 — Data, Schema and Analyst Template Pack
 
 This pack preserves the prior MEPO data contracts and adds multi-trip shared-fleet scheduling inputs and outputs.
 
@@ -15,11 +15,16 @@ This pack preserves the prior MEPO data contracts and adds multi-trip shared-fle
 - `docs/MEPO_0.17_MULTI_TRIP_FLEET_SCHEDULING.md` — sequential vehicle-day trip scheduling, turnaround, rest and cost accounting.
 - `docs/MEPO_0.17_TEAM_DATA_HANDOFF_FA.md` — Persian vehicle-data/analyst handoff.
 - `docs/MEPO_0.17_ACCEPTANCE_CRITERIA.md` — version 0.17 acceptance checks.
+- `docs/MEPO_0.18_ASSET_LIFECYCLE_ECONOMICS.md` — discounted lifecycle cash-flow valuation and integration into purchase decisions.
+- `docs/MEPO_0.18_TEAM_DATA_HANDOFF_FA.md` — Persian lifecycle data guidance.
+- `docs/MEPO_0.18_ACCEPTANCE_CRITERIA.md` — lifecycle valuation and integrated MILP acceptance checks.
 - `data/synthetic/integrated/` — labelled synthetic integrated and multi-trip examples only.
 
 ## Important distinction
 
 Raw operational history (requests, rentals, asset identity, owner offers, transfers, finance and cost events) should be recorded from actual source systems and de-identified before entering MEPO. Files under `integrated_operations/` are analyst-prepared scenario inputs, not operational data-entry forms. Purchase candidates, demand by period, lane costs, road matrices, fleet economics, unmet-demand penalties and `platform_net_contribution_per_rental_toman` must be evidence-backed or explicitly labelled synthetic/assumed.
+
+Optional `asset_lifecycle_profiles.csv` activates lifecycle-cost mode. It must contain explicit documented inputs; when present, every purchase candidate requires a matching profile. Acquisition plus installation remains in the capital-budget constraint, while the operational objective uses equivalent daily ownership cost. The full-life NPV and straight-line management depreciation are reported separately; depreciation is not double-counted in the objective. If lifecycle profiles are used, rental contribution must exclude the same maintenance/repair/insurance/downtime costs.
 
 Vehicle schedule inputs are per actual vehicle. In 0.17, `depot_turnaround_min` and `driver_rest_between_trips_min` are separate, sequential intervals between trips. Current fleet templates include both fields. The exact legacy 0.16 fleet header is still accepted with the documented compatibility defaults (30-minute turnaround and zero rest); multi-trip observed-data work should use the current template and evidence-backed values.
 

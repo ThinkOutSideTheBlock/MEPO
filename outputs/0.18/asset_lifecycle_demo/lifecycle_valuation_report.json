@@ -1,0 +1,55 @@
+{
+  "valuation_method": "discounted_expected_lifecycle_cost_with_eac",
+  "depreciation_method": "straight_line_economic_depreciation_for_management_reporting_only",
+  "currency": "Toman",
+  "valuations": [
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "useful_life_months": 60,
+      "acquisition_cost_toman": 1400000.0,
+      "installation_commissioning_cost_toman": 100000.0,
+      "initial_capex_toman": 1500000.0,
+      "planned_maintenance_pv_toman": 1074607.86927078,
+      "expected_repair_pv_toman": 537303.93463539,
+      "insurance_pv_toman": 179101.31154512998,
+      "downtime_pv_toman": 214921.57385415598,
+      "disposal_cost_pv_toman": 3276.7999999999824,
+      "residual_value_pv_toman": 32767.999999999825,
+      "net_terminal_cost_pv_toman": -29491.199999999844,
+      "lifecycle_npv_cost_toman": 3476443.489305456,
+      "equivalent_monthly_ownership_cost_toman": 97052.42969227117,
+      "equivalent_daily_ownership_cost_toman": 3188.6463275967444,
+      "straight_line_economic_depreciation_per_month_toman": 23333.333333333332,
+      "annual_discount_rate": 0.25,
+      "monthly_discount_rate": 0.018769265121506118,
+      "calculation_hash": "16d4bee921f291a4b553564963f1fb2d2e2782f9db6fff7f920bb967163a2003"
+    }
+  ],
+  "run_metadata": {
+    "model_name": "asset_lifecycle_economics",
+    "model_version": "0.2.0",
+    "optimality_scope": "deterministic discounted-cash-flow valuation under explicit monthly expected-cost assumptions",
+    "assumptions": [
+      "acquisition and installation cash outflows occur at time zero",
+      "monthly operating costs occur at each month end",
+      "residual recovery and disposal cost occur at the end of useful life",
+      "monthly discount rate is derived from an effective annual discount rate",
+      "economic depreciation is straight-line and is reported separately from cash-flow NPV"
+    ],
+    "limitations": [
+      "expected repair and downtime costs are monthly analyst inputs, not fitted failure distributions",
+      "no inflation, tax, financing schedule, changing utilization, or salvage-price uncertainty is modelled",
+      "straight-line economic depreciation is a management metric, not statutory or tax depreciation",
+      "downtime opportunity cost can double count service shortfall if the same loss is also charged elsewhere"
+    ],
+    "input_contract_version": "0.2.0",
+    "input_hash": "e48f7bfb7563305e1eba8aafd11dffcc18c34355958638b2e366dbc02c0f19d0",
+    "config_hash": "9ddc137206152fcef2b9d81701cb6c03d053d17cc16c7829898d752ce075a163",
+    "solver_name": null,
+    "solver_version": null,
+    "termination_status": null,
+    "solver_gap": null,
+    "time_limit_seconds": null,
+    "random_seed": null
+  }
+}

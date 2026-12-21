@@ -1,0 +1,84 @@
+{
+  "additionalProperties": false,
+  "description": "Explicit monthly expected-cost profile for one platform-owned asset.",
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "acquisition_cost_toman": {
+      "gt": 0,
+      "title": "Acquisition Cost Toman",
+      "type": "number"
+    },
+    "installation_commissioning_cost_toman": {
+      "ge": 0,
+      "title": "Installation Commissioning Cost Toman",
+      "type": "number"
+    },
+    "useful_life_months": {
+      "exclusiveMinimum": 0,
+      "maximum": 600,
+      "title": "Useful Life Months",
+      "type": "integer"
+    },
+    "residual_value_toman": {
+      "ge": 0,
+      "title": "Residual Value Toman",
+      "type": "number"
+    },
+    "annual_discount_rate": {
+      "ge": 0,
+      "le": 1,
+      "title": "Annual Discount Rate",
+      "type": "number"
+    },
+    "planned_maintenance_cost_per_month_toman": {
+      "ge": 0,
+      "title": "Planned Maintenance Cost Per Month Toman",
+      "type": "number"
+    },
+    "expected_repair_cost_per_month_toman": {
+      "ge": 0,
+      "title": "Expected Repair Cost Per Month Toman",
+      "type": "number"
+    },
+    "insurance_cost_per_month_toman": {
+      "ge": 0,
+      "title": "Insurance Cost Per Month Toman",
+      "type": "number"
+    },
+    "expected_downtime_hours_per_month": {
+      "ge": 0,
+      "title": "Expected Downtime Hours Per Month",
+      "type": "number"
+    },
+    "downtime_opportunity_cost_per_hour_toman": {
+      "ge": 0,
+      "title": "Downtime Opportunity Cost Per Hour Toman",
+      "type": "number"
+    },
+    "end_of_life_disposal_cost_toman": {
+      "ge": 0,
+      "title": "End Of Life Disposal Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "asset_id",
+    "acquisition_cost_toman",
+    "installation_commissioning_cost_toman",
+    "useful_life_months",
+    "residual_value_toman",
+    "annual_discount_rate",
+    "planned_maintenance_cost_per_month_toman",
+    "expected_repair_cost_per_month_toman",
+    "insurance_cost_per_month_toman",
+    "expected_downtime_hours_per_month",
+    "downtime_opportunity_cost_per_hour_toman",
+    "end_of_life_disposal_cost_toman"
+  ],
+  "title": "AssetLifecycleProfile",
+  "type": "object"
+}

@@ -174,3 +174,13 @@
 - Added a synthetic two-category/two-trip scenario and regression tests for sequential timing, rest/turnaround, shift-end feasibility, one-time activation cost, schedule caps, schema validation and legacy CSV compatibility.
 - Scope remains deterministic: a fixed 24-hour planning period, one common depot, static directed travel, one daily schedule per vehicle, no continuous-driving break calendar, no dynamic congestion, no stochastic travel or live dispatch.
 - Synthetic outputs are software-validation fixtures only, not observed vehicle, road, cost or business evidence.
+
+
+## [0.18.0] — Asset lifecycle economics
+
+- Added explicit discounted lifecycle valuation for platform-owned assets: acquisition, installation/commissioning, useful life, residual value, annual discount rate, planned maintenance, expected repair, insurance, downtime opportunity cost and end-of-life disposal.
+- Added full-life lifecycle NPV, equivalent monthly/daily ownership cost, separate straight-line management depreciation and stable calculation fingerprints.
+- Added optional `asset_lifecycle_profiles.csv` ingestion and lifecycle mode in the integrated purchase/operations MILP. Candidate acquisition plus installation is enforced by the capital budget; equivalent daily ownership cost is allocated over remaining 24-hour planning periods.
+- Kept actual capex separate from the operational objective and depreciation outside the objective to avoid double counting. Legacy capex mode remains unchanged when no lifecycle profile file is provided.
+- Added standalone lifecycle valuation CLI, integrated report outputs, JSON Schemas, synthetic example, Persian handoff and acceptance criteria.
+- Existing owned-asset profiles are valuation-only; repair/downtime expected values remain analyst inputs, not estimated event distributions.

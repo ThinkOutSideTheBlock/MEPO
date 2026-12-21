@@ -36,6 +36,13 @@ HEADERS = {
     ],
     "travel_matrix": ["origin_location_id", "destination_location_id", "distance_km", "travel_min"],
     "owner_capacity": ["owner_id", "transfer_capacity_per_period"],
+    "lifecycle_profiles": [
+        "asset_id", "acquisition_cost_toman", "installation_commissioning_cost_toman",
+        "useful_life_months", "residual_value_toman", "annual_discount_rate",
+        "planned_maintenance_cost_per_month_toman", "expected_repair_cost_per_month_toman",
+        "insurance_cost_per_month_toman", "expected_downtime_hours_per_month",
+        "downtime_opportunity_cost_per_hour_toman", "end_of_life_disposal_cost_toman",
+    ],
 }
 
 
@@ -118,6 +125,13 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
     rows: dict[str, list[dict[str, str]]] = {}
     for role, filename in names.items():
         rows[role], hashes[role] = _read_csv(root / filename, role, allow_empty=role in {"lanes", "travel_matrix", "owner_capacity"})
+    lifecycle_path = root / "asset_lifecycle_profiles.csv"
+    if lifecycle_path.exists():
+        rows["lifecycle_profiles"], hashes["lifecycle_profiles"] = _read_csv(
+            lifecycle_path, "lifecycle_profiles", allow_empty=True
+        )
+    else:
+        rows["lifecycle_profiles"] = []
 
     assets = []
     for row in rows["assets"]:
@@ -179,6 +193,20 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
             if row["supported_equipment_categories_json"] else None
         ),
     } for row in rows["fleet"]]
+    lifecycle_profiles = [{
+        "asset_id": row["asset_id"],
+        "acquisition_cost_toman": _float(row["acquisition_cost_toman"], "acquisition_cost_toman"),
+        "installation_commissioning_cost_toman": _float(row["installation_commissioning_cost_toman"], "installation_commissioning_cost_toman"),
+        "useful_life_months": _int(row["useful_life_months"], "useful_life_months"),
+        "residual_value_toman": _float(row["residual_value_toman"], "residual_value_toman"),
+        "annual_discount_rate": _float(row["annual_discount_rate"], "annual_discount_rate"),
+        "planned_maintenance_cost_per_month_toman": _float(row["planned_maintenance_cost_per_month_toman"], "planned_maintenance_cost_per_month_toman"),
+        "expected_repair_cost_per_month_toman": _float(row["expected_repair_cost_per_month_toman"], "expected_repair_cost_per_month_toman"),
+        "insurance_cost_per_month_toman": _float(row["insurance_cost_per_month_toman"], "insurance_cost_per_month_toman"),
+        "expected_downtime_hours_per_month": _float(row["expected_downtime_hours_per_month"], "expected_downtime_hours_per_month"),
+        "downtime_opportunity_cost_per_hour_toman": _float(row["downtime_opportunity_cost_per_hour_toman"], "downtime_opportunity_cost_per_hour_toman"),
+        "end_of_life_disposal_cost_toman": _float(row["end_of_life_disposal_cost_toman"], "end_of_life_disposal_cost_toman"),
+    } for row in rows["lifecycle_profiles"]]
     owner_capacity = {
         row["owner_id"]: _int(row["transfer_capacity_per_period"], "transfer_capacity_per_period")
         for row in rows["owner_capacity"]
@@ -230,5 +258,6 @@ def assemble_integrated_scenario(input_dir: str | Path, metadata_path: str | Pat
         "owner_transfer_capacity_per_period": owner_capacity,
         "input_source_hashes": hashes,
         "travel_matrix": travel_matrix,
+        "lifecycle_profiles": lifecycle_profiles,
     }
     return IntegratedOperationsScenario.model_validate(payload)

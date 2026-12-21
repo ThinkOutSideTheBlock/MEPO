@@ -1,0 +1,154 @@
+{
+  "scenario_id": "synthetic_lifecycle_owned_vs_3p_0_18",
+  "equipment_category": "oxygen_concentrator",
+  "equipment_categories": [
+    "oxygen_concentrator"
+  ],
+  "horizon_periods": 2,
+  "period_hours": 24.0,
+  "initial_inventory_by_zone": {
+    "ZONE-A": 0,
+    "ZONE-B": 1
+  },
+  "initial_inventory_by_category_zone": {
+    "oxygen_concentrator": {
+      "ZONE-A": 0,
+      "ZONE-B": 1
+    }
+  },
+  "zones": [
+    {
+      "zone_id": "ZONE-A",
+      "x_km": 1.0,
+      "y_km": 0.0
+    },
+    {
+      "zone_id": "ZONE-B",
+      "x_km": 4.0,
+      "y_km": 0.0
+    }
+  ],
+  "lanes": [],
+  "assets": [
+    {
+      "asset_id": "OXY-3P-EXISTING-001",
+      "equipment_category": "oxygen_concentrator",
+      "initial_zone_id": "ZONE-B",
+      "channel": "third_party_listing",
+      "owner_id": "OWNER-1",
+      "platform_net_contribution_per_rental_toman": 100000.0,
+      "transfer_authorized": false,
+      "vehicle_load_units": 1.0,
+      "vehicle_load_weight_kg": null,
+      "vehicle_load_volume_m3": null,
+      "available_from_min": 0.0,
+      "available_until_min": null,
+      "purchase_candidate": false,
+      "available_from_period": 1,
+      "initial_occupied_until_period": 1,
+      "purchase_cost_toman": 0.0
+    },
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "equipment_category": "oxygen_concentrator",
+      "initial_zone_id": "ZONE-B",
+      "channel": "owned_listing",
+      "owner_id": null,
+      "platform_net_contribution_per_rental_toman": 450000.0,
+      "transfer_authorized": true,
+      "vehicle_load_units": 1.0,
+      "vehicle_load_weight_kg": 12.0,
+      "vehicle_load_volume_m3": 0.25,
+      "available_from_min": 0.0,
+      "available_until_min": null,
+      "purchase_candidate": true,
+      "available_from_period": 1,
+      "initial_occupied_until_period": 1,
+      "purchase_cost_toman": 1400000.0
+    }
+  ],
+  "demand": [
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 2000000.0,
+      "rental_duration_periods": 1
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 1,
+      "unmet_penalty_per_unit_toman": 2000000.0,
+      "rental_duration_periods": 1
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 2000000.0,
+      "rental_duration_periods": 1
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 0,
+      "unmet_penalty_per_unit_toman": 2000000.0,
+      "rental_duration_periods": 1
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VAN-01",
+      "capacity_units": 2.0,
+      "shift_start_min": 480.0,
+      "shift_end_min": 1080.0,
+      "fixed_activation_cost_toman": 100000.0,
+      "cost_per_km_toman": 10000.0,
+      "driver_cost_per_hour_toman": 50000.0,
+      "depot_turnaround_min": 30.0,
+      "driver_rest_between_trips_min": 0.0,
+      "max_payload_weight_kg": 50.0,
+      "max_payload_volume_m3": 2.0,
+      "supported_equipment_categories": null
+    }
+  ],
+  "depot": {
+    "location_id": "DEPOT",
+    "x_km": 0.0,
+    "y_km": 0.0
+  },
+  "average_vehicle_speed_kmh": 25.0,
+  "capital_budget_toman": 1500000.0,
+  "owner_transfer_capacity_per_period": {},
+  "max_movement_options_per_period": 4,
+  "max_moves_per_route": 1,
+  "max_trips_per_vehicle_period": 1,
+  "max_trip_schedule_columns_per_vehicle_period": 5000,
+  "time_limit_seconds": 30.0,
+  "mip_rel_gap": 0.0,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Synthetic asset lifecycle and owned-versus-third-party decision fixture. No observed operating data or investment recommendation.",
+  "input_source_hashes": {},
+  "travel_matrix": null,
+  "lifecycle_profiles": [
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "acquisition_cost_toman": 1400000.0,
+      "installation_commissioning_cost_toman": 100000.0,
+      "useful_life_months": 60,
+      "residual_value_toman": 100000.0,
+      "annual_discount_rate": 0.25,
+      "planned_maintenance_cost_per_month_toman": 30000.0,
+      "expected_repair_cost_per_month_toman": 15000.0,
+      "insurance_cost_per_month_toman": 5000.0,
+      "expected_downtime_hours_per_month": 6.0,
+      "downtime_opportunity_cost_per_hour_toman": 1000.0,
+      "end_of_life_disposal_cost_toman": 10000.0
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "status": "optimal",
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "scenario_id": "synthetic_lifecycle_owned_vs_3p_0_18",
+  "equipment_category": "oxygen_concentrator",
+  "equipment_categories": [
+    "oxygen_concentrator"
+  ],
+  "objective_cost_toman": -443622.7073448065,
+  "platform_service_contribution_toman": 450000.0,
+  "purchase_cost_toman": 0.0,
+  "purchase_capex_toman": 1500000.0,
+  "lifecycle_ownership_cost_toman": 6377.292655193489,
+  "economic_depreciation_toman": 1533.2279239135642,
+  "lifecycle_mode": "equivalent_daily_ownership_cost",
+  "lifecycle_valuations": [
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "useful_life_months": 60,
+      "acquisition_cost_toman": 1400000.0,
+      "installation_commissioning_cost_toman": 100000.0,
+      "initial_capex_toman": 1500000.0,
+      "planned_maintenance_pv_toman": 1074607.86927078,
+      "expected_repair_pv_toman": 537303.93463539,
+      "insurance_pv_toman": 179101.31154512998,
+      "downtime_pv_toman": 214921.57385415598,
+      "disposal_cost_pv_toman": 3276.7999999999824,
+      "residual_value_pv_toman": 32767.999999999825,
+      "net_terminal_cost_pv_toman": -29491.199999999844,
+      "lifecycle_npv_cost_toman": 3476443.489305456,
+      "equivalent_monthly_ownership_cost_toman": 97052.42969227117,
+      "equivalent_daily_ownership_cost_toman": 3188.6463275967444,
+      "straight_line_economic_depreciation_per_month_toman": 23333.333333333332,
+      "annual_discount_rate": 0.25,
+      "monthly_discount_rate": 0.018769265121506118,
+      "calculation_hash": "16d4bee921f291a4b553564963f1fb2d2e2782f9db6fff7f920bb967163a2003"
+    }
+  ],
+  "vehicle_route_cost_toman": 0.0,
+  "non_vehicle_transfer_cost_toman": 0.0,
+  "unmet_penalty_toman": 0.0,
+  "purchased_asset_count": 1,
+  "moved_asset_count": 0,
+  "total_served_units": 1,
+  "total_unmet_units": 0,
+  "route_columns_generated": 0,
+  "purchase_decisions": [
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "home_zone_id": "ZONE-B",
+      "available_from_period": 1,
+      "purchase_cost_toman": 1400000.0,
+      "installation_commissioning_cost_toman": 100000.0,
+      "total_capex_toman": 1500000.0,
+      "lifecycle_npv_cost_toman": 3476443.489305456,
+      "equivalent_daily_ownership_cost_toman": 3188.6463275967444
+    }
+  ],
+  "route_selections": [],
+  "asset_moves": [],
+  "demand_outcomes": [
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-A",
+      "period": 1,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-A",
+      "period": 2,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 1,
+      "demand_units": 1,
+      "served_units": 1,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    },
+    {
+      "equipment_category": "oxygen_concentrator",
+      "zone_id": "ZONE-B",
+      "period": 2,
+      "demand_units": 0,
+      "served_units": 0,
+      "unmet_units": 0,
+      "unmet_penalty_toman": 0.0
+    }
+  ],
+  "asset_balances": [
+    {
+      "asset_id": "OXY-3P-EXISTING-001",
+      "period": 1,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "OXY-3P-EXISTING-001",
+      "period": 2,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "OXY-3P-EXISTING-001",
+      "period": 3,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "period": 1,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": false,
+      "occupied_by_rental": true
+    },
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "period": 2,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    },
+    {
+      "asset_id": "OXY-OWNED-CANDIDATE-001",
+      "period": 3,
+      "zone_id": "ZONE-B",
+      "present_in_zone": true,
+      "available_for_new_rental": true,
+      "occupied_by_rental": false
+    }
+  ],
+  "simulation_schedule": [],
+  "solver_gap": 0.0,
+  "run_metadata": {
+    "model_name": "integrated_multi_period_asset_inventory_routing",
+    "model_version": "0.18.0",
+    "optimality_scope": "global MILP optimum over the complete generated ordered vehicle-day schedule columns under the declared movement/trip bounds; each trip uses the cost-minimal deterministic VRPTW route retained for its movement subset at its actual scheduled departure under static travel",
+    "assumptions": [
+      "multiple equipment categories are modelled in one demand/inventory MILP",
+      "all categories share vehicle-period activation and route capacity constraints",
+      "vehicle category compatibility is explicit when supported_equipment_categories is populated",
+      "vehicle payload load units are additive across categories; optional kg and m3 capacities are enforced along the route stop sequence",
+      "24-hour planning periods; transfers selected in period t enter destination inventory at t+1",
+      "period-t demand is served from opening-of-period asset locations; same-period arrivals are not counted toward period-t service",
+      "each served demand unit consumes one physical asset for the deterministic rental_duration_periods",
+      "heterogeneous fleet; at most one complete daily schedule per vehicle per period",
+      "a daily schedule may contain up to max_trips_per_vehicle_period sequential depot-to-depot trips",
+      "each individual trip contains at most max_moves_per_route asset transfers",
+      "each next trip is re-optimized after the prior return plus depot turnaround and driver rest",
+      "route travel is static and deterministic; vehicle starts and ends at one common depot",
+      "the configured time limit is shared by route-column generation and the integrated master MILP",
+      "purchase candidate assets are platform-owned and available only at their declared availability period",
+      "non_vehicle_transfer_cost_per_asset excludes vehicle/driver route costs",
+      "when lifecycle profiles are supplied, acquisition/installation occur at time zero and recurring profile costs are levelized through equivalent monthly/daily ownership cost",
+      "lifecycle-profile depreciation is a separate straight-line management measure and is not part of the discounted cash-flow objective"
+    ],
+    "limitations": [
+      "candidate asset-lane movement options are capped by max_movement_options_per_period",
+      "trip schedule enumeration is capped per vehicle-period; a cap breach rejects the scenario rather than solving an incomplete universe",
+      "depot turnaround and driver rest are deterministic, sequential and non-overlapping; continuous-driving break rules are not modelled",
+      "driver cost is charged across the paid span from first shift departure to final depot return, including intervening turnaround/rest",
+      "existing assets are available from the first planning period; available_from_period is reserved for purchase candidates",
+      "route columns are limited by max_moves_per_route and the existing exact VRPTW task cap",
+      "one cost-minimal VRPTW trip route is retained for each evaluated movement subset and actual departure; alternative Pareto route-time patterns are not retained",
+      "one complete multi-trip schedule per vehicle per period; each trip begins and ends at the common depot",
+      "existing owned-asset acquisition is sunk in the operational objective; lifecycle profiles for existing assets are valuation-only",
+      "economic depreciation is reported separately and is not added to the discounted cash-flow objective",
+      "between trips, depot turnaround and declared driver rest are sequential; no continuous-driving break calendar, congestion, stochastic travel or mid-route reload",
+      "deterministic rental duration in whole periods; no stochastic duration or within-period rental start timing",
+      "purchase candidates are enumerated inputs; no continuous procurement quantity or supplier lead-time model",
+      "lifecycle profiles, when supplied, convert full-life discounted ownership costs to an equivalent daily charge over the remaining planning periods",
+      "aggregate service demand is not individual-customer Listing choice and does not authorize silent substitution"
+    ],
+    "input_contract_version": "0.18.0",
+    "input_hash": "05ab7a18f8a1b6833ae6d387e7638ce592f7460066f8a3f920b90c87031f7bff",
+    "config_hash": "8bf555c4a96c287b168108c8944399af2c4a0d593cef3977f810a3618d966a23",
+    "solver_name": "scipy.optimize.milp",
+    "solver_version": "SciPy 1.17.0; HiGHS 1.8.0",
+    "termination_status": "optimal",
+    "solver_gap": 0.0,
+    "time_limit_seconds": 30.0,
+    "random_seed": null
+  }
+}

@@ -1,0 +1,2 @@
+asset_id,home_zone_id,available_from_period,purchase_cost_toman,installation_commissioning_cost_toman,total_capex_toman,lifecycle_npv_cost_toman,equivalent_daily_ownership_cost_toman
+OXY-OWNED-CANDIDATE-001,ZONE-B,1,1400000.0,100000.0,1500000.0,3476443.489305456,3188.6463275967444

@@ -1,0 +1,1 @@
+period,vehicle_id,route_column_id,trip_number,task_id,task_type,equipment_category,asset_id,location_id,pair_id,pair_role,service_start_min,service_min,load_delta,load_after_units,load_delta_kg,load_after_kg,load_delta_m3,load_after_m3

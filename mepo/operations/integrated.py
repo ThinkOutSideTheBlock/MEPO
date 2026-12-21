@@ -22,6 +22,10 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import lil_matrix
 
 from mepo.operations.routing import solve_vrptw
+from mepo.economics.lifecycle import (
+    AssetLifecycleProfile, AssetLifecycleValuation, AVERAGE_MONTH_HOURS,
+    value_asset_lifecycle,
+)
 from mepo.schemas import (
     FiniteFloat, LocationInput, NonNegativeFinite, PositiveFinite, VehicleInput,
     build_run_metadata, stable_payload_hash,
@@ -63,7 +67,9 @@ class IntegratedAsset(IntegratedContract):
     channel: Literal["owned_listing", "third_party_listing"]
     owner_id: str | None = None
     # Platform net contribution per fulfilled rental, excluding purchase
-    # capex and all vehicle/lane transfer costs modeled separately.
+    # capex and all vehicle/lane transfer costs modeled separately. When
+    # lifecycle profiles are supplied, also exclude that profile's recurring
+    # maintenance, repair, insurance and downtime costs to avoid double count.
     platform_net_contribution_per_rental_toman: FiniteFloat
     transfer_authorized: StrictBool
     vehicle_load_units: PositiveFinite = 1.0
@@ -168,6 +174,9 @@ class IntegratedOperationsScenario(IntegratedContract):
     data_provenance_note: str = Field(min_length=1)
     input_source_hashes: dict[str, str] = Field(default_factory=dict)
     travel_matrix: dict[str, dict[str, IntegratedTravelArc]] | None = None
+    # Optional profiles activate lifecycle-cost mode. If supplied, every
+    # purchase candidate must have a matching owned-asset profile.
+    lifecycle_profiles: list[AssetLifecycleProfile] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_scenario(self):
@@ -331,6 +340,32 @@ class IntegratedOperationsScenario(IntegratedContract):
                 "candidate asset-lane movement options exceed max_movement_options_per_period; "
                 f"options={len(options)}, limit={self.max_movement_options_per_period}"
             )
+        if self.lifecycle_profiles:
+            profile_ids = [profile.asset_id for profile in self.lifecycle_profiles]
+            if len(profile_ids) != len(set(profile_ids)):
+                raise ValueError("lifecycle profile asset_id values must be unique")
+            unknown_profiles = sorted(set(profile_ids) - set(asset_ids))
+            if unknown_profiles:
+                raise ValueError(f"lifecycle profiles reference unknown assets: {unknown_profiles[:8]}")
+            profile_by_id = {profile.asset_id: profile for profile in self.lifecycle_profiles}
+            for profile in self.lifecycle_profiles:
+                asset = next(item for item in self.assets if item.asset_id == profile.asset_id)
+                if asset.channel != "owned_listing":
+                    raise ValueError("asset lifecycle profiles are only valid for platform-owned assets")
+                if asset.purchase_candidate and abs(
+                    float(profile.acquisition_cost_toman) - float(asset.purchase_cost_toman)
+                ) > max(1e-4, 1e-8 * max(1.0, float(asset.purchase_cost_toman))):
+                    raise ValueError(
+                        f"lifecycle acquisition cost for {asset.asset_id!r} must match purchase_cost_toman"
+                    )
+            missing_candidate_profiles = sorted(
+                asset.asset_id for asset in candidates if asset.asset_id not in profile_by_id
+            )
+            if missing_candidate_profiles:
+                raise ValueError(
+                    "lifecycle mode requires a profile for every purchase candidate; "
+                    f"missing={missing_candidate_profiles[:8]}"
+                )
         if self.travel_matrix is not None:
             known = zone_set | {self.depot.location_id}
             matrix_pairs = set()
@@ -417,6 +452,10 @@ class IntegratedPurchaseDecision(IntegratedContract):
     home_zone_id: str
     available_from_period: StrictInt
     purchase_cost_toman: NonNegativeFinite
+    installation_commissioning_cost_toman: NonNegativeFinite = 0.0
+    total_capex_toman: NonNegativeFinite | None = None
+    lifecycle_npv_cost_toman: float | None = None
+    equivalent_daily_ownership_cost_toman: NonNegativeFinite | None = None
 
 
 class IntegratedAssetMove(IntegratedContract):
@@ -444,7 +483,15 @@ class IntegratedOperationsPlan(IntegratedContract):
     # Net objective cost may be negative when platform contribution exceeds costs.
     objective_cost_toman: FiniteFloat | None
     platform_service_contribution_toman: FiniteFloat
+    # `purchase_cost_toman` is the legacy objective charge. In lifecycle mode
+    # it is zero because actual capex is a budget/cash-outflow metric, not a
+    # one-week operating cost. `purchase_capex_toman` always reports cash capex.
     purchase_cost_toman: NonNegativeFinite
+    purchase_capex_toman: NonNegativeFinite = 0.0
+    lifecycle_ownership_cost_toman: NonNegativeFinite = 0.0
+    economic_depreciation_toman: NonNegativeFinite = 0.0
+    lifecycle_mode: Literal["legacy_capex", "equivalent_daily_ownership_cost"] = "legacy_capex"
+    lifecycle_valuations: list[AssetLifecycleValuation] = Field(default_factory=list)
     vehicle_route_cost_toman: NonNegativeFinite
     non_vehicle_transfer_cost_toman: NonNegativeFinite
     unmet_penalty_toman: NonNegativeFinite
@@ -466,8 +513,9 @@ class IntegratedOperationsPlan(IntegratedContract):
     def reconcile_objective(self):
         if self.status in {"optimal", "feasible_limit"}:
             expected = (
-                float(self.purchase_cost_toman) + float(self.vehicle_route_cost_toman)
-                + float(self.non_vehicle_transfer_cost_toman) + float(self.unmet_penalty_toman)
+                float(self.purchase_cost_toman) + float(self.lifecycle_ownership_cost_toman)
+                + float(self.vehicle_route_cost_toman) + float(self.non_vehicle_transfer_cost_toman)
+                + float(self.unmet_penalty_toman)
                 - float(self.platform_service_contribution_toman)
             )
             if self.objective_cost_toman is None or abs(float(self.objective_cost_toman) - expected) > 1e-4:
@@ -840,8 +888,29 @@ def solve_integrated_operations(
                 row = demand[key]
                 upper[u_idx[key]] = int(row.demand_units)
                 objective[u_idx[key]] = float(row.unmet_penalty_per_unit_toman)
+    lifecycle_valuations_by_id = {
+        item.asset_id: item for item in
+        (value_asset_lifecycle(profile) for profile in model.lifecycle_profiles)
+    }
+    lifecycle_mode = bool(model.lifecycle_profiles)
+    lifecycle_period_cost_by_id: dict[str, float] = {}
+    lifecycle_depreciation_period_by_id: dict[str, float] = {}
     for asset_id in p_keys:
-        objective[p_idx[asset_id]] = float(assets[asset_id].purchase_cost_toman)
+        asset = assets[asset_id]
+        if lifecycle_mode:
+            valuation = lifecycle_valuations_by_id[asset_id]
+            lifecycle_period_cost_by_id[asset_id] = (
+                float(valuation.equivalent_monthly_ownership_cost_toman)
+                * float(model.period_hours) / AVERAGE_MONTH_HOURS
+            )
+            lifecycle_depreciation_period_by_id[asset_id] = (
+                float(valuation.straight_line_economic_depreciation_per_month_toman)
+                * float(model.period_hours) / AVERAGE_MONTH_HOURS
+            )
+            remaining_periods = int(model.horizon_periods) - int(asset.available_from_period) + 1
+            objective[p_idx[asset_id]] = lifecycle_period_cost_by_id[asset_id] * remaining_periods
+        else:
+            objective[p_idx[asset_id]] = float(asset.purchase_cost_toman)
     for asset_id in assets:
         for zone in zones:
             for period in periods:
@@ -1012,8 +1081,13 @@ def solve_integrated_operations(
 
     # Purchase budget is a hard first-stage capital constraint.
     if p_keys:
-        add_row({p_idx[asset_id]: float(assets[asset_id].purchase_cost_toman) for asset_id in p_keys},
-                ub=float(model.capital_budget_toman))
+        add_row({
+            p_idx[asset_id]: (
+                float(assets[asset_id].purchase_cost_toman)
+                + (float(lifecycle_valuations_by_id[asset_id].installation_commissioning_cost_toman)
+                   if lifecycle_mode else 0.0)
+            ) for asset_id in p_keys
+        }, ub=float(model.capital_budget_toman))
 
     matrix = lil_matrix((len(rows), nvars), dtype=float)
     for row_i, coeffs in enumerate(rows):
@@ -1051,15 +1125,18 @@ def solve_integrated_operations(
             },
             solver_name="scipy.optimize.milp", solver_version=_solve_backend_version(),
             termination_status=status, time_limit_seconds=float(model.time_limit_seconds),
-            model_version="0.17.0", input_contract_version="0.17.0",
+            model_version="0.18.0", input_contract_version="0.18.0",
         )
         return IntegratedOperationsPlan(
             status=status, message=str(result.message), scenario_id=model.scenario_id,
             equipment_category=model.equipment_category or "multiple", equipment_categories=categories,
             objective_cost_toman=None,
             platform_service_contribution_toman=0.0,
-            purchase_cost_toman=0.0, vehicle_route_cost_toman=0.0,
-            non_vehicle_transfer_cost_toman=0.0, unmet_penalty_toman=0.0,
+            purchase_cost_toman=0.0, purchase_capex_toman=0.0,
+            lifecycle_ownership_cost_toman=0.0, economic_depreciation_toman=0.0,
+            lifecycle_mode="equivalent_daily_ownership_cost" if lifecycle_mode else "legacy_capex",
+            lifecycle_valuations=list(lifecycle_valuations_by_id.values()),
+            vehicle_route_cost_toman=0.0, non_vehicle_transfer_cost_toman=0.0, unmet_penalty_toman=0.0,
             purchased_asset_count=0, moved_asset_count=0, total_served_units=0,
             total_unmet_units=sum(int(row.demand_units) for row in model.demand),
             route_columns_generated=len(route_columns), purchase_decisions=[],
@@ -1073,6 +1150,23 @@ def solve_integrated_operations(
             asset_id=asset_id, home_zone_id=assets[asset_id].initial_zone_id,
             available_from_period=int(assets[asset_id].available_from_period),
             purchase_cost_toman=float(assets[asset_id].purchase_cost_toman),
+            installation_commissioning_cost_toman=(
+                float(lifecycle_valuations_by_id[asset_id].installation_commissioning_cost_toman)
+                if lifecycle_mode else 0.0
+            ),
+            total_capex_toman=(
+                float(assets[asset_id].purchase_cost_toman)
+                + (float(lifecycle_valuations_by_id[asset_id].installation_commissioning_cost_toman)
+                   if lifecycle_mode else 0.0)
+            ),
+            lifecycle_npv_cost_toman=(
+                float(lifecycle_valuations_by_id[asset_id].lifecycle_npv_cost_toman)
+                if lifecycle_mode else None
+            ),
+            equivalent_daily_ownership_cost_toman=(
+                float(lifecycle_valuations_by_id[asset_id].equivalent_daily_ownership_cost_toman)
+                if lifecycle_mode else None
+            ),
         ) for asset_id in p_keys if values[p_idx[asset_id]] > 0.5
     ]
     selected_columns = [column for column in route_columns if values[r_idx[column.column_id]] > 0.5]
@@ -1128,7 +1222,18 @@ def solve_integrated_operations(
             stops=column.stops, trip_count=len(column.trips), trips=column.trips,
         ))
 
-    purchase_cost = sum(float(x.purchase_cost_toman) for x in chosen_purchases)
+    purchase_capex = sum(float(x.total_capex_toman or x.purchase_cost_toman) for x in chosen_purchases)
+    purchase_cost = 0.0 if lifecycle_mode else sum(float(x.purchase_cost_toman) for x in chosen_purchases)
+    lifecycle_ownership_cost = sum(
+        lifecycle_period_cost_by_id[item.asset_id]
+        * (int(model.horizon_periods) - int(assets[item.asset_id].available_from_period) + 1)
+        for item in chosen_purchases
+    ) if lifecycle_mode else 0.0
+    economic_depreciation = sum(
+        lifecycle_depreciation_period_by_id[item.asset_id]
+        * (int(model.horizon_periods) - int(assets[item.asset_id].available_from_period) + 1)
+        for item in chosen_purchases
+    ) if lifecycle_mode else 0.0
     demand_outcomes: list[IntegratedDemandOutcome] = []
     total_served = 0
     total_unmet = 0
@@ -1187,7 +1292,7 @@ def solve_integrated_operations(
         for asset_id in assets for zone in zones for period in periods
     )
     objective_value = (
-        purchase_cost + route_vehicle_cost + lane_cost + unmet_cost
+        purchase_cost + lifecycle_ownership_cost + route_vehicle_cost + lane_cost + unmet_cost
         - platform_service_contribution
     )
     solver_objective = float(result.fun)
@@ -1243,6 +1348,8 @@ def solve_integrated_operations(
             "the configured time limit is shared by route-column generation and the integrated master MILP",
             "purchase candidate assets are platform-owned and available only at their declared availability period",
             "non_vehicle_transfer_cost_per_asset excludes vehicle/driver route costs",
+            "when lifecycle profiles are supplied, acquisition/installation occur at time zero and recurring profile costs are levelized through equivalent monthly/daily ownership cost",
+            "lifecycle-profile depreciation is a separate straight-line management measure and is not part of the discounted cash-flow objective",
         ],
         limitations=[
             "candidate asset-lane movement options are capped by max_movement_options_per_period",
@@ -1253,13 +1360,20 @@ def solve_integrated_operations(
             "route columns are limited by max_moves_per_route and the existing exact VRPTW task cap",
             "one cost-minimal VRPTW trip route is retained for each evaluated movement subset and actual departure; alternative Pareto route-time patterns are not retained",
             "one complete multi-trip schedule per vehicle per period; each trip begins and ends at the common depot",
+            "existing owned-asset acquisition is sunk in the operational objective; lifecycle profiles for existing assets are valuation-only",
+            "economic depreciation is reported separately and is not added to the discounted cash-flow objective",
             "between trips, depot turnaround and declared driver rest are sequential; no continuous-driving break calendar, congestion, stochastic travel or mid-route reload",
             "deterministic rental duration in whole periods; no stochastic duration or within-period rental start timing",
             "purchase candidates are enumerated inputs; no continuous procurement quantity or supplier lead-time model",
+            "lifecycle profiles, when supplied, convert full-life discounted ownership costs to an equivalent daily charge over the remaining planning periods",
             "aggregate service demand is not individual-customer Listing choice and does not authorize silent substitution",
         ],
         input_payload=model.model_dump(mode="json"),
         config_payload={
+            "lifecycle_mode": "equivalent_daily_ownership_cost" if lifecycle_mode else "legacy_capex",
+            "lifecycle_profile_count": len(model.lifecycle_profiles),
+            "capital_budget_basis": "acquisition_plus_installation" if lifecycle_mode else "acquisition_cost_only_legacy",
+            "lifecycle_cost_allocation": "equivalent_monthly_cost_prorated_to_24h_periods_from_asset_availability",
             "max_movement_options_per_period": int(model.max_movement_options_per_period),
             "max_moves_per_route": int(model.max_moves_per_route),
             "max_trips_per_vehicle_period": int(model.max_trips_per_vehicle_period),
@@ -1270,14 +1384,19 @@ def solve_integrated_operations(
         solver_name="scipy.optimize.milp", solver_version=_solve_backend_version(),
         termination_status=status, solver_gap=solver_gap_value,
         time_limit_seconds=float(model.time_limit_seconds),
-        model_version="0.17.0", input_contract_version="0.17.0",
+        model_version="0.18.0", input_contract_version="0.18.0",
     )
     return IntegratedOperationsPlan(
         status=status, message=str(result.message), scenario_id=model.scenario_id,
         equipment_category=model.equipment_category or "multiple", equipment_categories=categories,
         objective_cost_toman=objective_value,
         platform_service_contribution_toman=platform_service_contribution,
-        purchase_cost_toman=purchase_cost, vehicle_route_cost_toman=route_vehicle_cost,
+        purchase_cost_toman=purchase_cost, purchase_capex_toman=purchase_capex,
+        lifecycle_ownership_cost_toman=lifecycle_ownership_cost,
+        economic_depreciation_toman=economic_depreciation,
+        lifecycle_mode="equivalent_daily_ownership_cost" if lifecycle_mode else "legacy_capex",
+        lifecycle_valuations=list(lifecycle_valuations_by_id.values()),
+        vehicle_route_cost_toman=route_vehicle_cost,
         non_vehicle_transfer_cost_toman=lane_cost, unmet_penalty_toman=unmet_cost,
         purchased_asset_count=len(chosen_purchases), moved_asset_count=len(asset_moves),
         total_served_units=total_served, total_unmet_units=total_unmet,

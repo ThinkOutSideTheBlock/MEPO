@@ -1,0 +1,5 @@
+equipment_category,zone_id,period,demand_units,served_units,unmet_units,unmet_penalty_toman
+oxygen_concentrator,ZONE-A,1,0,0,0,0.0
+oxygen_concentrator,ZONE-A,2,0,0,0,0.0
+oxygen_concentrator,ZONE-B,1,1,1,0,0.0
+oxygen_concentrator,ZONE-B,2,0,0,0,0.0

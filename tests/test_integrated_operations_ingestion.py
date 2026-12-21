@@ -184,3 +184,30 @@ def test_integrated_csv_assembler_roundtrips_multitrip_vehicle_schedule_paramete
     assert scenario.vehicles[0].driver_rest_between_trips_min == pytest.approx(20.0)
     assert scenario.max_trips_per_vehicle_period == 2
     assert scenario.max_trip_schedule_columns_per_vehicle_period == 250
+
+
+def test_integrated_csv_assembler_loads_optional_lifecycle_profiles_and_hashes_file(tmp_path: Path) -> None:
+    input_dir = tmp_path / "lifecycle_inputs"
+    metadata = _build_input_dir(input_dir)
+    scenario = build_scenario()
+    profile = {
+        "asset_id": "OXY-OWNED-CANDIDATE-001",
+        "acquisition_cost_toman": "1400000",
+        "installation_commissioning_cost_toman": "100000",
+        "useful_life_months": "60",
+        "residual_value_toman": "100000",
+        "annual_discount_rate": "0.25",
+        "planned_maintenance_cost_per_month_toman": "30000",
+        "expected_repair_cost_per_month_toman": "15000",
+        "insurance_cost_per_month_toman": "5000",
+        "expected_downtime_hours_per_month": "6",
+        "downtime_opportunity_cost_per_hour_toman": "1000",
+        "end_of_life_disposal_cost_toman": "10000",
+    }
+    _write_csv(input_dir / "asset_lifecycle_profiles.csv", HEADERS["lifecycle_profiles"], [profile])
+    assembled = assemble_integrated_scenario(input_dir, metadata)
+    assert len(assembled.lifecycle_profiles) == 1
+    assert assembled.lifecycle_profiles[0].asset_id == "OXY-OWNED-CANDIDATE-001"
+    assert assembled.lifecycle_profiles[0].useful_life_months == 60
+    assert "lifecycle_profiles" in assembled.input_source_hashes
+    assert len(assembled.input_source_hashes) == 9

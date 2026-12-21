@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "AssetLifecycleValuation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "useful_life_months": {
+          "title": "Useful Life Months",
+          "type": "integer"
+        },
+        "acquisition_cost_toman": {
+          "ge": 0,
+          "title": "Acquisition Cost Toman",
+          "type": "number"
+        },
+        "installation_commissioning_cost_toman": {
+          "ge": 0,
+          "title": "Installation Commissioning Cost Toman",
+          "type": "number"
+        },
+        "initial_capex_toman": {
+          "ge": 0,
+          "title": "Initial Capex Toman",
+          "type": "number"
+        },
+        "planned_maintenance_pv_toman": {
+          "ge": 0,
+          "title": "Planned Maintenance Pv Toman",
+          "type": "number"
+        },
+        "expected_repair_pv_toman": {
+          "ge": 0,
+          "title": "Expected Repair Pv Toman",
+          "type": "number"
+        },
+        "insurance_pv_toman": {
+          "ge": 0,
+          "title": "Insurance Pv Toman",
+          "type": "number"
+        },
+        "downtime_pv_toman": {
+          "ge": 0,
+          "title": "Downtime Pv Toman",
+          "type": "number"
+        },
+        "disposal_cost_pv_toman": {
+          "ge": 0,
+          "title": "Disposal Cost Pv Toman",
+          "type": "number"
+        },
+        "residual_value_pv_toman": {
+          "ge": 0,
+          "title": "Residual Value Pv Toman",
+          "type": "number"
+        },
+        "net_terminal_cost_pv_toman": {
+          "title": "Net Terminal Cost Pv Toman",
+          "type": "number"
+        },
+        "lifecycle_npv_cost_toman": {
+          "title": "Lifecycle Npv Cost Toman",
+          "type": "number"
+        },
+        "equivalent_monthly_ownership_cost_toman": {
+          "title": "Equivalent Monthly Ownership Cost Toman",
+          "type": "number"
+        },
+        "equivalent_daily_ownership_cost_toman": {
+          "title": "Equivalent Daily Ownership Cost Toman",
+          "type": "number"
+        },
+        "straight_line_economic_depreciation_per_month_toman": {
+          "ge": 0,
+          "title": "Straight Line Economic Depreciation Per Month Toman",
+          "type": "number"
+        },
+        "annual_discount_rate": {
+          "ge": 0,
+          "le": 1,
+          "title": "Annual Discount Rate",
+          "type": "number"
+        },
+        "monthly_discount_rate": {
+          "ge": 0,
+          "title": "Monthly Discount Rate",
+          "type": "number"
+        },
+        "calculation_hash": {
+          "title": "Calculation Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "useful_life_months",
+        "acquisition_cost_toman",
+        "installation_commissioning_cost_toman",
+        "initial_capex_toman",
+        "planned_maintenance_pv_toman",
+        "expected_repair_pv_toman",
+        "insurance_pv_toman",
+        "downtime_pv_toman",
+        "disposal_cost_pv_toman",
+        "residual_value_pv_toman",
+        "net_terminal_cost_pv_toman",
+        "lifecycle_npv_cost_toman",
+        "equivalent_monthly_ownership_cost_toman",
+        "equivalent_daily_ownership_cost_toman",
+        "straight_line_economic_depreciation_per_month_toman",
+        "annual_discount_rate",
+        "monthly_discount_rate",
+        "calculation_hash"
+      ],
+      "title": "AssetLifecycleValuation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "valuation_method": {
+      "default": "discounted_expected_lifecycle_cost_with_eac",
+      "title": "Valuation Method",
+      "type": "string"
+    },
+    "depreciation_method": {
+      "default": "straight_line_economic_depreciation_for_management_reporting_only",
+      "title": "Depreciation Method",
+      "type": "string"
+    },
+    "currency": {
+      "default": "Toman",
+      "title": "Currency",
+      "type": "string"
+    },
+    "valuations": {
+      "items": {
+        "$ref": "#/$defs/AssetLifecycleValuation"
+      },
+      "title": "Valuations",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "valuations",
+    "run_metadata"
+  ],
+  "title": "LifecycleValuationReport",
+  "type": "object"
+}

@@ -39,3 +39,13 @@ __all__ += [
     "ThirdPartyCapacityScenario",
     "solve_integrated_sourcing",
 ]
+
+from .lifecycle import (
+    AssetLifecycleProfile, AssetLifecycleValuation, LifecycleValuationReport,
+    build_lifecycle_valuation_report, value_asset_lifecycle,
+)
+
+__all__ += [
+    "AssetLifecycleProfile", "AssetLifecycleValuation", "LifecycleValuationReport",
+    "build_lifecycle_valuation_report", "value_asset_lifecycle",
+]

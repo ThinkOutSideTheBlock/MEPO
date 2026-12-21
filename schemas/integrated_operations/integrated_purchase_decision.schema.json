@@ -17,6 +17,50 @@
       "ge": 0,
       "title": "Purchase Cost Toman",
       "type": "number"
+    },
+    "installation_commissioning_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Installation Commissioning Cost Toman",
+      "type": "number"
+    },
+    "total_capex_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Capex Toman"
+    },
+    "lifecycle_npv_cost_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lifecycle Npv Cost Toman"
+    },
+    "equivalent_daily_ownership_cost_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equivalent Daily Ownership Cost Toman"
     }
   },
   "required": [
