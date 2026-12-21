@@ -214,6 +214,91 @@ class ScheduledAssetTransfer(SimulationContract):
         return self
 
 
+class AssetReliabilityPolicy(SimulationContract):
+    """Asset-specific in-rental failure and corrective-repair assumptions.
+
+    Failure intensity is expressed per 1,000 operating rental hours. A policy
+    must identify its evidence basis; this prevents an unlabelled default rate
+    from silently becoming an empirical claim. Repair response delay and
+    repair duration are separate triangular inputs.
+    """
+
+    asset_id: str = Field(min_length=1)
+    channel: Literal["owned_listing", "third_party_listing"]
+    owner_id: str | None = None
+    failure_rate_per_1000_operating_hours: NonNegativeFinite
+    repair_response_delay_min_hours: NonNegativeFinite = 0.0
+    repair_response_delay_mode_hours: NonNegativeFinite = 0.0
+    repair_response_delay_max_hours: NonNegativeFinite = 0.0
+    repair_duration_min_hours: NonNegativeFinite
+    repair_duration_mode_hours: NonNegativeFinite
+    repair_duration_max_hours: NonNegativeFinite
+    post_repair_check_hours: NonNegativeFinite = 0.0
+    repair_cost_per_failure_toman: NonNegativeFinite
+    cost_bearer: Literal["platform", "owner"] = "platform"
+    policy_basis: Literal["observed_estimate", "analyst_assumption", "synthetic_fixture"]
+    source_note: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_policy(self):
+        if self.channel == "owned_listing" and self.owner_id is not None:
+            raise ValueError("owned asset reliability policy must not have owner_id")
+        if self.channel == "third_party_listing" and not self.owner_id:
+            raise ValueError("third-party asset reliability policy requires owner_id")
+        if not (
+            self.repair_response_delay_min_hours
+            <= self.repair_response_delay_mode_hours
+            <= self.repair_response_delay_max_hours
+        ):
+            raise ValueError("repair response delay must satisfy min <= mode <= max")
+        if not (
+            self.repair_duration_min_hours
+            <= self.repair_duration_mode_hours
+            <= self.repair_duration_max_hours
+        ):
+            raise ValueError("repair duration must satisfy min <= mode <= max")
+        if float(self.failure_rate_per_1000_operating_hours) > 0 and float(self.repair_duration_max_hours) <= 0:
+            raise ValueError("positive failure rate requires a positive maximum repair duration")
+        if not self.source_note.strip():
+            raise ValueError("reliability policy source_note must be non-blank")
+        if self.cost_bearer == "owner" and self.channel != "third_party_listing":
+            raise ValueError("owner-borne repair cost is only valid for third-party assets")
+        return self
+
+
+class ReliabilityPolicyEconomicsInput(SimulationContract):
+    """Analyst inputs not supplied by the historical reliability estimator.
+
+    This is the companion JSON contract consumed by the 0.19-to-0.20 policy
+    adapter. Costs, response delays and post-repair checks must be documented
+    separately; they are never inferred from failure counts or MTTR.
+    """
+
+    repair_costs_toman: dict[str, NonNegativeFinite]
+    cost_bearers: dict[str, Literal["platform", "owner"]]
+    owner_ids: dict[str, str] = Field(default_factory=dict)
+    repair_duration_overrides_hours: dict[str, NonNegativeFinite] = Field(default_factory=dict)
+    response_delay_by_asset_hours: dict[str, tuple[NonNegativeFinite, NonNegativeFinite, NonNegativeFinite]] = Field(default_factory=dict)
+    post_repair_check_hours_by_asset: dict[str, NonNegativeFinite] = Field(default_factory=dict)
+    source_note: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_analyst_inputs(self):
+        if set(self.repair_costs_toman) != set(self.cost_bearers):
+            raise ValueError("repair_costs_toman and cost_bearers must contain identical asset IDs")
+        if not self.repair_costs_toman:
+            raise ValueError("at least one per-asset repair cost is required")
+        if not self.source_note.strip():
+            raise ValueError("source_note must be non-blank")
+        for asset_id, owner_id in self.owner_ids.items():
+            if not asset_id.strip() or not owner_id.strip():
+                raise ValueError("owner_ids keys and values must be non-blank")
+        for asset_id, values in self.response_delay_by_asset_hours.items():
+            if not values[0] <= values[1] <= values[2]:
+                raise ValueError(f"response delay for {asset_id!r} must satisfy min <= mode <= max")
+        return self
+
+
 class SupplierReliabilityPolicy(SimulationContract):
     """Supplier response/acceptance/delivery behavior, calibrated from MEPO 0.6."""
 
@@ -242,7 +327,7 @@ class SupplierReliabilityPolicy(SimulationContract):
 
 
 class EventSimulationConfig(SimulationContract):
-    """Scenario for a single policy in MEPO 0.13."""
+    """Scenario for a single policy in MEPO 0.20."""
 
     scenario_id: str = Field(min_length=1)
     policy_id: str = Field(min_length=1)
@@ -260,6 +345,7 @@ class EventSimulationConfig(SimulationContract):
     transfer_lanes: list[TransferLane] = Field(default_factory=list)
     asset_initial_locations: list[AssetInitialLocation] = Field(default_factory=list)
     scheduled_asset_transfers: list[ScheduledAssetTransfer] = Field(default_factory=list)
+    asset_reliability_policies: list[AssetReliabilityPolicy] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_references(self):
@@ -331,6 +417,27 @@ class EventSimulationConfig(SimulationContract):
                 asset_zones.setdefault(asset_id, set()).add(segment.service_zone_id)
                 if listing.channel == "third_party_listing":
                     owner_assets[str(listing.owner_id)].add(asset_id)
+        reliability_ids = [row.asset_id for row in self.asset_reliability_policies]
+        if len(reliability_ids) != len(set(reliability_ids)):
+            raise ValueError("asset_reliability_policies must contain at most one row per asset_id")
+        for policy in self.asset_reliability_policies:
+            identity = asset_identity.get(policy.asset_id)
+            if identity is None:
+                raise ValueError(
+                    f"asset reliability policy references unknown physical asset {policy.asset_id!r}"
+                )
+            if identity[0] != policy.channel or identity[1] != policy.owner_id:
+                raise ValueError(
+                    f"asset reliability policy channel/owner does not match physical asset {policy.asset_id!r}"
+                )
+            if policy.policy_basis == "observed_estimate" and self.data_provenance == "synthetic":
+                raise ValueError(
+                    "observed_estimate reliability policies cannot be used in a wholly synthetic scenario"
+                )
+            if policy.policy_basis == "synthetic_fixture" and self.data_provenance == "observed":
+                raise ValueError(
+                    "synthetic_fixture reliability policies require synthetic or mixed scenario provenance"
+                )
         initial_location_rows = list(self.asset_initial_locations)
         initial_location_ids = [row.asset_id for row in initial_location_rows]
         if len(initial_location_ids) != len(set(initial_location_ids)):

@@ -125,3 +125,16 @@ python -m examples.operations.run_integrated_operations \
 برای تیم عملیات قالب جدید اجباری وجود ندارد؛ همان `asset_registry` و `asset_service_events` را با داده‌های واقعی تکمیل کنید. `maintenance_options_template.csv` و فایل metadata آن مخصوص تحلیلگرند.
 
 مشخصات: `docs/MEPO_0.19_ASSET_RELIABILITY_MAINTENANCE.md`؛ راهنمای فارسی: `docs/MEPO_0.19_TEAM_DATA_HANDOFF_FA.md`؛ معیارهای پذیرش: `docs/MEPO_0.19_ACCEPTANCE_CRITERIA.md`؛ گزارش تست: `docs/MEPO_0.19_TEST_RESULTS.md`. تمام مثال‌ها مصنوعی‌اند و هنوز خرابی تصادفی داخل شبیه‌ساز رخدادمحور یا محدودیت outage در MILP عملیاتی وارد نشده است.
+
+
+## قابلیت نسخهٔ ۰.۲۰: اتصال قابلیت اتکای دارایی به شبیه‌ساز رخدادمحور
+
+نسخهٔ ۰.۲۰ سیاست خرابی و تعمیر را برای هر `asset_id` فیزیکی به موتور شبیه‌سازی اضافه می‌کند. نرخ خرابی به ازای ۱۰۰۰ ساعت اجارهٔ فعال تعریف می‌شود؛ زمان خرابی در حالت idle یا هنگام تعمیر جلو نمی‌رود. پس از تعمیر کامل، ساعت کارکرد دوباره شروع می‌شود و خرابی تکراری در همان اجاره امکان‌پذیر است.
+
+خرابی به همان Listing و دارایی انتخاب‌شده توسط مشتری متصل می‌ماند؛ سیستم مشتری را به Listing دیگری منتقل نمی‌کند. اگر تعمیر از برگشت مشتری دیرتر تمام شود، دارایی و ظرفیت مشترک مالک تا پایان تعمیر و آماده‌سازی پس از آن آزاد نمی‌شوند. هزینهٔ تعمیر نیز جداگانه بین پلتفرم و مالک تفکیک می‌شود.
+
+برای تبدیل خروجی تخمین‌گر ۰.۱۹ به سیاست شبیه‌ساز، فرمان `examples.simulation.build_asset_reliability_policies` را اجرا کنید. کران بالای Poisson پیش‌فرض است؛ هزینهٔ تعمیر، مسئول پرداخت، زمان پاسخ مالک و کنترل پس از تعمیر باید تحلیلگر صریح وارد کند. این موارد از نرخ خرابی یا MTTR استنتاج نمی‌شوند. JSON خروجی را می‌توان مستقیم در `EventSimulationConfig` قرار داد یا از assembler نسخهٔ ۰.۲۰ با `--asset-reliability-policies` وارد کرد. این پارامتر JSON و CSV را می‌پذیرد.
+
+برای تیم عملیات قالب خام جدید اجباری نیست؛ فقط `asset_registry` و `asset_service_events` را از روی سوابق واقعی کامل کنید. دو قالب `asset_reliability_policies_template.csv` و `reliability_policy_economics_template.json` مخصوص تحلیلگرند. راهنمای فایل‌ها در `data/templates/simulation/README_FA.md` آمده است.
+
+مشخصات فنی: `docs/MEPO_0.20_RELIABILITY_AWARE_OPERATIONAL_TWIN.md`؛ راهنمای فارسی تیم: `docs/MEPO_0.20_TEAM_DATA_HANDOFF_FA.md`؛ معیارهای پذیرش: `docs/MEPO_0.20_ACCEPTANCE_CRITERIA.md`؛ گزارش تست‌ها: `docs/MEPO_0.20_TEST_RESULTS.md`. تمام دموهای ۰.۲۰ مصنوعی‌اند و نرخ خرابی/هزینهٔ واقعی بازار را نشان نمی‌دهند.

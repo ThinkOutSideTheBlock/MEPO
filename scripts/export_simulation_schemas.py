@@ -1,4 +1,4 @@
-"""Export JSON Schemas for the MEPO 0.11 simulation contracts."""
+"""Export JSON Schemas for the MEPO 0.20 simulation contracts."""
 from __future__ import annotations
 
 import json
@@ -9,6 +9,8 @@ from mepo.simulation.calibration import (
 )
 from mepo.simulation.contracts import (
     EventSimulationConfig,
+    AssetReliabilityPolicy,
+    ReliabilityPolicyEconomicsInput,
     MetricSummary,
     PolicyComparisonReport,
     SimulationListing,
@@ -27,6 +29,8 @@ def main() -> None:
     destination.mkdir(parents=True, exist_ok=True)
     models = {
         "event_simulation_config": EventSimulationConfig,
+        "asset_reliability_policy": AssetReliabilityPolicy,
+        "reliability_policy_economics_input": ReliabilityPolicyEconomicsInput,
         "simulation_segment": SimulationSegment,
         "simulation_listing": SimulationListing,
         "duration_survival_point": DurationSurvivalPoint,

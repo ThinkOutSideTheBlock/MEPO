@@ -1,4 +1,4 @@
-"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.12 simulation inputs."""
+"""Strict CSV/JSON assembly for analyst-prepared MEPO 0.20 simulation inputs."""
 from __future__ import annotations
 
 import csv
@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from mepo.simulation.contracts import EventSimulationConfig
+from mepo.simulation.contracts import AssetReliabilityPolicy, EventSimulationConfig
 
 SEGMENT_HEADER = [
     "segment_id", "equipment_category", "service_zone_id", "timezone_name",
@@ -47,6 +47,14 @@ SCHEDULED_ASSET_TRANSFER_HEADER = [
 LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER = [
     "transfer_id", "asset_id", "lane_id", "asset_lock_time_hours",
     "departure_time_hours", "planned_arrival_time_hours",
+]
+ASSET_RELIABILITY_POLICY_HEADER = [
+    "asset_id", "channel", "owner_id", "failure_rate_per_1000_operating_hours",
+    "repair_response_delay_min_hours", "repair_response_delay_mode_hours",
+    "repair_response_delay_max_hours", "repair_duration_min_hours",
+    "repair_duration_mode_hours", "repair_duration_max_hours",
+    "post_repair_check_hours", "repair_cost_per_failure_toman", "cost_bearer",
+    "policy_basis", "source_note",
 ]
 
 
@@ -125,6 +133,7 @@ def assemble_simulation_config(
     transfer_lanes_path: str | Path | None = None,
     asset_initial_locations_path: str | Path | None = None,
     scheduled_transfers_path: str | Path | None = None,
+    asset_reliability_policies_path: str | Path | None = None,
 ) -> EventSimulationConfig:
     """Assemble analyst-facing CSV/JSON inputs into the canonical validated config.
 
@@ -139,6 +148,7 @@ def assemble_simulation_config(
     transfer_lane_file = Path(transfer_lanes_path) if transfer_lanes_path else None
     asset_location_file = Path(asset_initial_locations_path) if asset_initial_locations_path else None
     scheduled_transfer_file = Path(scheduled_transfers_path) if scheduled_transfers_path else None
+    reliability_policy_file = Path(asset_reliability_policies_path) if asset_reliability_policies_path else None
 
     if scheduled_transfer_file is not None and transfer_lane_file is None:
         raise ValueError("scheduled_transfers_path requires transfer_lanes_path")
@@ -278,6 +288,58 @@ def assemble_simulation_config(
                 ),
             })
 
+    asset_reliability_policies: list[dict[str, Any]] = []
+    if reliability_policy_file is not None:
+        if reliability_policy_file.suffix.lower() == ".json":
+            raw_policies = json.loads(reliability_policy_file.read_text(encoding="utf-8"))
+            if not isinstance(raw_policies, list):
+                raise ValueError(f"{reliability_policy_file}: reliability policies JSON must be an array")
+            for index, raw_policy in enumerate(raw_policies, start=1):
+                if not isinstance(raw_policy, dict):
+                    raise ValueError(f"{reliability_policy_file}: item {index} must be an object")
+                asset_reliability_policies.append(
+                    AssetReliabilityPolicy.model_validate(raw_policy).model_dump(mode="json")
+                )
+        else:
+            for row_number, row in enumerate(
+                _read_csv(reliability_policy_file, ASSET_RELIABILITY_POLICY_HEADER), start=2
+            ):
+                asset_reliability_policies.append({
+                    "asset_id": _required(row, "asset_id", reliability_policy_file, row_number),
+                    "channel": _required(row, "channel", reliability_policy_file, row_number),
+                    "owner_id": row.get("owner_id") or None,
+                    "failure_rate_per_1000_operating_hours": _float(
+                        row, "failure_rate_per_1000_operating_hours", reliability_policy_file, row_number
+                    ),
+                    "repair_response_delay_min_hours": _float(
+                        row, "repair_response_delay_min_hours", reliability_policy_file, row_number, default=0.0
+                    ),
+                    "repair_response_delay_mode_hours": _float(
+                        row, "repair_response_delay_mode_hours", reliability_policy_file, row_number, default=0.0
+                    ),
+                    "repair_response_delay_max_hours": _float(
+                        row, "repair_response_delay_max_hours", reliability_policy_file, row_number, default=0.0
+                    ),
+                    "repair_duration_min_hours": _float(
+                        row, "repair_duration_min_hours", reliability_policy_file, row_number
+                    ),
+                    "repair_duration_mode_hours": _float(
+                        row, "repair_duration_mode_hours", reliability_policy_file, row_number
+                    ),
+                    "repair_duration_max_hours": _float(
+                        row, "repair_duration_max_hours", reliability_policy_file, row_number
+                    ),
+                    "post_repair_check_hours": _float(
+                        row, "post_repair_check_hours", reliability_policy_file, row_number, default=0.0
+                    ),
+                    "repair_cost_per_failure_toman": _float(
+                        row, "repair_cost_per_failure_toman", reliability_policy_file, row_number
+                    ),
+                    "cost_bearer": _required(row, "cost_bearer", reliability_policy_file, row_number),
+                    "policy_basis": _required(row, "policy_basis", reliability_policy_file, row_number),
+                    "source_note": _required(row, "source_note", reliability_policy_file, row_number),
+                })
+
     canonical = {
         **metadata,
         "segments": segments,
@@ -286,5 +348,6 @@ def assemble_simulation_config(
         "transfer_lanes": transfer_lanes,
         "asset_initial_locations": asset_initial_locations,
         "scheduled_asset_transfers": scheduled_transfers,
+        "asset_reliability_policies": asset_reliability_policies,
     }
     return EventSimulationConfig.model_validate(canonical)

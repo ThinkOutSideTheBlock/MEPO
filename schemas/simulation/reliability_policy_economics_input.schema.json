@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "description": "Analyst inputs not supplied by the historical reliability estimator.\n\nThis is the companion JSON contract consumed by the 0.19-to-0.20 policy\nadapter. Costs, response delays and post-repair checks must be documented\nseparately; they are never inferred from failure counts or MTTR.",
+  "properties": {
+    "repair_costs_toman": {
+      "additionalProperties": {
+        "ge": 0,
+        "type": "number"
+      },
+      "title": "Repair Costs Toman",
+      "type": "object"
+    },
+    "cost_bearers": {
+      "additionalProperties": {
+        "enum": [
+          "platform",
+          "owner"
+        ],
+        "type": "string"
+      },
+      "title": "Cost Bearers",
+      "type": "object"
+    },
+    "owner_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Owner Ids",
+      "type": "object"
+    },
+    "repair_duration_overrides_hours": {
+      "additionalProperties": {
+        "ge": 0,
+        "type": "number"
+      },
+      "title": "Repair Duration Overrides Hours",
+      "type": "object"
+    },
+    "response_delay_by_asset_hours": {
+      "additionalProperties": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "ge": 0,
+            "type": "number"
+          },
+          {
+            "ge": 0,
+            "type": "number"
+          },
+          {
+            "ge": 0,
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Response Delay By Asset Hours",
+      "type": "object"
+    },
+    "post_repair_check_hours_by_asset": {
+      "additionalProperties": {
+        "ge": 0,
+        "type": "number"
+      },
+      "title": "Post Repair Check Hours By Asset",
+      "type": "object"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "repair_costs_toman",
+    "cost_bearers",
+    "source_note"
+  ],
+  "title": "ReliabilityPolicyEconomicsInput",
+  "type": "object"
+}

@@ -1,0 +1,24 @@
+{
+  "repair_costs_toman": {
+    "OXY-A1": 120000,
+    "OXY-A2": 100000,
+    "WC-B1": 80000
+  },
+  "cost_bearers": {
+    "OXY-A1": "platform",
+    "OXY-A2": "platform",
+    "WC-B1": "owner"
+  },
+  "owner_ids": {
+    "WC-B1": "OWNER-7"
+  },
+  "response_delay_by_asset_hours": {
+    "WC-B1": [1.0, 2.0, 4.0]
+  },
+  "post_repair_check_hours_by_asset": {
+    "OXY-A1": 0.5,
+    "OXY-A2": 0.5,
+    "WC-B1": 0.25
+  },
+  "source_note": "Synthetic demonstration cost and response assumptions only; these values are not observed business costs or owner SLAs."
+}

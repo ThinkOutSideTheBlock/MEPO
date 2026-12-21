@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 from pathlib import Path
 from typing import Annotated, TypeVar, Type, get_args, get_origin
@@ -24,6 +25,16 @@ def _contains_strict_int(annotation) -> bool:
 
 class CSVValidationError(ValueError):
     """Raised with row-level context when a CSV fails its model contract."""
+
+
+def _contains_list(annotation) -> bool:
+    """Return true for list fields, including optional/union-wrapped lists."""
+    origin = get_origin(annotation)
+    if origin is list:
+        return True
+    if origin is not None:
+        return any(_contains_list(item) for item in get_args(annotation))
+    return False
 
 
 def read_validated_csv(path: str | Path, model: Type[T]) -> list[T]:
@@ -52,6 +63,11 @@ def read_validated_csv(path: str | Path, model: Type[T]) -> list[T]:
                     continue
                 if value == "":
                     payload[key] = None
+                elif _contains_list(model.model_fields[key].annotation):
+                    try:
+                        payload[key] = json.loads(value)
+                    except json.JSONDecodeError:
+                        payload[key] = value  # Pydantic will reject a non-JSON list cell.
                 elif (
                     model.model_fields[key].annotation is int
                     and any(getattr(meta, "strict", False) for meta in model.model_fields[key].metadata)

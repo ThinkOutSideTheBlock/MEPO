@@ -20,7 +20,7 @@ from mepo.simulation.contracts import (
 )
 
 MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
-MODEL_VERSION = "0.13.0"
+MODEL_VERSION = "0.20.0"
 
 LIMITATIONS = [
     "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
@@ -33,6 +33,11 @@ LIMITATIONS = [
     "Cross-zone asset moves can be pre-scheduled on fixed zone lanes; asset lock, pickup/departure and service-complete arrival times can be imported from the 0.13 vehicle-routing adapter, but live dispatch, congestion and transfer failure uncertainty are not optimized.",
     "Geographic rebalancing optimization uses aggregate interchangeable units; physical IDs are assigned by the separate analyst-approved 0.13 asset-level vehicle-routing adapter.",
     "Contribution uses the management-accounting unit formula; taxes, refunds, deposits, working capital and full cash settlement are excluded.",
+    "In-rental equipment failures are generated only for physical assets with an explicit AssetReliabilityPolicy; assets without a policy have no simulated failures.",
+    "Failure intensity is a constant-rate exponential process over rental operating hours; failures while idle, age-dependent hazards, degradation and common-cause failures are not modelled.",
+    "A failed rental remains attached to its selected physical asset; the model records service interruption and repair but never silently substitutes another Listing or asset.",
+    "Corrective repair response delay, repair duration and cost bearer are explicit policy inputs; repair completion during a rental restores service, while completion after return extends the asset/owner capacity block.",
+    "Corrective repair cost is reported separately from platform contribution; statutory accounting, insurance recovery, customer compensation and causal repair effectiveness are not modelled.",
     "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system.",
 ]
 
@@ -66,6 +71,12 @@ class _Request:
     asset_id: str | None = None
     owner_capacity_slot: int | None = None
     planned_duration_days: float | None = None
+    operating_end_time: float | None = None
+    post_return_service_hours: float = 0.0
+    failure_count: int = 0
+    repair_in_progress: bool = False
+    repair_interruption_hours: float = 0.0
+    repair_cost_toman: float = 0.0
 
 
 def _stable_int(value: str) -> int:
@@ -176,6 +187,7 @@ def _simulate_replication(
     segments = {x.segment_id: x for x in model.segments}
     listings = {x.listing_id: x for x in model.listings}
     owners = {x.owner_id: x for x in model.supplier_policies}
+    reliability_policies = {x.asset_id: x for x in model.asset_reliability_policies}
     queue = _build_arrivals(model, replication)
     heapq.heapify(queue)
     sequence = max((x.sequence for x in queue), default=-1) + 1
@@ -261,6 +273,9 @@ def _simulate_replication(
         "selected_requests_pending_at_horizon": 0, "accepted_suppliers_pending_delivery_at_horizon": 0,
         "rentals_returned": 0, "active_rentals_at_horizon": 0,
         "rental_duration_tail_unresolved": 0,
+        "asset_failure_events": 0, "owned_asset_failure_events": 0,
+        "third_party_asset_failure_events": 0,
+        "asset_repairs_completed": 0, "asset_repairs_ongoing_at_horizon": 0,
         "late_deliveries": 0, "extensions": 0,
         "asset_transfers_started": 0, "asset_transfers_completed": 0,
         "asset_transfer_failures": 0, "asset_transfers_in_transit_at_horizon": 0,
@@ -276,7 +291,20 @@ def _simulate_replication(
     deliveries_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
     rental_hours_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
     maintenance_hours_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    failure_events_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
+    repair_completed_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
+    repair_ongoing_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
+    repair_downtime_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    repair_interruption_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    repair_cost_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
     owner_capacity_occupied_hours = {owner_id: 0.0 for owner_id in owner_slot_capacity}
+    asset_repair_cost_total = 0.0
+    platform_borne_asset_repair_cost = 0.0
+    owner_borne_asset_repair_cost = 0.0
+    platform_borne_asset_repair_cost_pv = 0.0
+    owner_borne_asset_repair_cost_pv = 0.0
+    asset_repair_downtime_hours_total = 0.0
+    rental_service_interruption_hours_total = 0.0
     arrival_counts_by_hour = [0] * 24
     arrival_counts_by_weekday = [0] * 7
 
@@ -304,6 +332,121 @@ def _simulate_replication(
                 "status": request.status,
                 "detail": detail,
             })
+
+    def schedule_next_asset_failure(request: _Request, from_time_hours: float) -> None:
+        """Schedule the next failure during operating rental hours, if any.
+
+        Independent stream keys keep failure draws reproducible and prevent
+        reliability policies from changing arrivals, customer choice or the
+        existing delivery/duration random streams. Repair time is excluded
+        from operating exposure.
+        """
+        if request.asset_id is None or request.operating_end_time is None:
+            return
+        policy = reliability_policies.get(request.asset_id)
+        if policy is None or float(policy.failure_rate_per_1000_operating_hours) <= 0:
+            return
+        available_operating_hours = min(request.operating_end_time, horizon) - from_time_hours
+        if available_operating_hours <= 1e-9:
+            return
+        failure_index = request.failure_count + 1
+        rng = np.random.default_rng(_child_seed(
+            model.seed, replication,
+            f"asset-failure:{request.asset_id}:{request.request_id}:{failure_index}",
+        ))
+        u = min(max(float(rng.random()), np.finfo(float).tiny), 1.0 - np.finfo(float).eps)
+        rate_per_hour = float(policy.failure_rate_per_1000_operating_hours) / 1000.0
+        time_to_failure = -math.log1p(-u) / rate_per_hour
+        if time_to_failure < available_operating_hours - 1e-9:
+            push(
+                from_time_hours + time_to_failure, -1, "asset_failure", request,
+                {"failure_index": failure_index},
+            )
+
+    def schedule_repair_completion(request: _Request, failure_time: float, failure_index: int) -> None:
+        nonlocal asset_repair_cost_total, platform_borne_asset_repair_cost
+        nonlocal owner_borne_asset_repair_cost, platform_borne_asset_repair_cost_pv
+        nonlocal owner_borne_asset_repair_cost_pv, asset_repair_downtime_hours_total
+        nonlocal rental_service_interruption_hours_total
+        asset_id = request.asset_id
+        if asset_id is None:
+            raise RuntimeError("asset failure event is missing its physical asset_id")
+        policy = reliability_policies[asset_id]
+        rng = np.random.default_rng(_child_seed(
+            model.seed, replication,
+            f"asset-repair:{asset_id}:{request.request_id}:{failure_index}",
+        ))
+        response_delay = _triangular_from_u(
+            float(rng.random()),
+            float(policy.repair_response_delay_min_hours),
+            float(policy.repair_response_delay_mode_hours),
+            float(policy.repair_response_delay_max_hours),
+        )
+        repair_duration = _triangular_from_u(
+            float(rng.random()),
+            float(policy.repair_duration_min_hours),
+            float(policy.repair_duration_mode_hours),
+            float(policy.repair_duration_max_hours),
+        )
+        repair_complete_at = (
+            failure_time + response_delay + repair_duration
+            + float(policy.post_repair_check_hours)
+        )
+        request.repair_in_progress = True
+        observed_repair_downtime = max(0.0, min(repair_complete_at, horizon) - failure_time)
+        rental_end = request.operating_end_time if request.operating_end_time is not None else horizon
+        interruption = max(0.0, min(repair_complete_at, rental_end, horizon) - failure_time)
+        request.repair_interruption_hours += interruption
+        repair_cost = float(policy.repair_cost_per_failure_toman)
+        request.repair_cost_toman += repair_cost
+        failure_events_by_asset[asset_id] += 1
+        repair_downtime_by_asset[asset_id] += observed_repair_downtime
+        repair_interruption_by_asset[asset_id] += interruption
+        repair_cost_by_asset[asset_id] += repair_cost
+        asset_repair_downtime_hours_total += observed_repair_downtime
+        rental_service_interruption_hours_total += interruption
+        asset_repair_cost_total += repair_cost
+
+        discount_factor = 1.0 / (
+            (1.0 + float(model.annual_discount_rate))
+            ** (failure_time / 24.0 / 365.0)
+        )
+        discounted_repair_cost = repair_cost * discount_factor
+        if policy.cost_bearer == "platform":
+            platform_borne_asset_repair_cost += repair_cost
+            platform_borne_asset_repair_cost_pv += discounted_repair_cost
+        else:
+            owner_borne_asset_repair_cost += repair_cost
+            owner_borne_asset_repair_cost_pv += discounted_repair_cost
+
+        # If repair finishes after customer return, keep the physical asset
+        # and its owner-capacity slot blocked until repair plus post-return
+        # cleaning/maintenance have both finished.
+        if repair_complete_at > rental_end + 1e-9:
+            release_at = repair_complete_at + request.post_return_service_hours
+            previous_asset_release = asset_free_at[asset_id]
+            asset_free_at[asset_id] = max(asset_free_at[asset_id], release_at)
+            if request.owner_id is not None and request.owner_capacity_slot is not None:
+                previous_owner_release = owner_slot_free_at[request.owner_id][request.owner_capacity_slot]
+                owner_slot_free_at[request.owner_id][request.owner_capacity_slot] = max(
+                    previous_owner_release, release_at
+                )
+                owner_capacity_occupied_hours[request.owner_id] += max(
+                    0.0,
+                    min(release_at, horizon) - min(previous_owner_release, horizon),
+                )
+
+        push(
+            repair_complete_at, -2, "asset_repair_complete", request,
+            {"failure_index": failure_index, "repair_duration_hours": repair_duration,
+             "response_delay_hours": response_delay},
+        )
+        log(
+            failure_time, "asset_failure", request,
+            f"failure_index={failure_index};response_delay_hours={response_delay:.4f};"
+            f"repair_duration_hours={repair_duration:.4f};repair_complete_at={repair_complete_at:.4f};"
+            f"cost_bearer={policy.cost_bearer};repair_cost_toman={repair_cost:.2f}",
+        )
 
     while queue:
         event = heapq.heappop(queue)
@@ -539,7 +682,37 @@ def _simulate_replication(
             continue
         listing = listings[request.listing_id]
         segment = segments[request.segment_id]
-        if event.event_type == "customer_cancel":
+        if event.event_type == "asset_failure":
+            if request.status != "delivered" or request.repair_in_progress:
+                continue
+            failure_index = int(event.payload["failure_index"])
+            if failure_index != request.failure_count + 1:
+                raise RuntimeError("asset failure event sequence is inconsistent")
+            request.failure_count += 1
+            counts["asset_failure_events"] += 1
+            if listing.channel == "owned_listing":
+                counts["owned_asset_failure_events"] += 1
+            else:
+                counts["third_party_asset_failure_events"] += 1
+            schedule_repair_completion(request, event.time_hours, failure_index)
+        elif event.event_type == "asset_repair_complete":
+            if not request.repair_in_progress:
+                continue
+            request.repair_in_progress = False
+            asset_id = request.asset_id
+            if asset_id is None:
+                raise RuntimeError("asset repair completion is missing asset_id")
+            counts["asset_repairs_completed"] += 1
+            repair_completed_by_asset[asset_id] += 1
+            log(
+                event.time_hours, "asset_repair_complete", request,
+                f"failure_index={event.payload['failure_index']};"
+                f"repair_duration_hours={event.payload['repair_duration_hours']:.4f};"
+                f"response_delay_hours={event.payload['response_delay_hours']:.4f}",
+            )
+            if request.status == "delivered":
+                schedule_next_asset_failure(request, event.time_hours)
+        elif event.event_type == "customer_cancel":
             if request.status in {"pending", "owner_accepted"}:
                 if request.status == "owner_accepted":
                     counts["customer_cancellations_after_acceptance"] += 1
@@ -701,6 +874,8 @@ def _simulate_replication(
                     0.0, min(resource_release, horizon) - event.time_hours
                 )
             request.return_time = actual_return
+            request.operating_end_time = actual_return if actual_return is not None else horizon
+            request.post_return_service_hours = cleaning_hours + maintenance_hours
             rental_hours_by_listing[listing.listing_id] += observed_rental_hours
             maintenance_hours_by_listing[listing.listing_id] += observed_downtime_hours
             deliveries_by_asset[asset_id] += 1
@@ -714,6 +889,7 @@ def _simulate_replication(
             log(event.time_hours, "rental_delivered", request,
                 f"{duration_label};unit_index={request.unit_index};asset_id={asset_id};"
                 f"owner_slot={owner_slot};duration_tail_unresolved={duration_tail_unresolved}")
+            schedule_next_asset_failure(request, event.time_hours)
             if actual_return is not None:
                 push(actual_return, 0, "rental_return", request)
         elif event.event_type == "rental_return":
@@ -723,6 +899,11 @@ def _simulate_replication(
                 log(event.time_hours, "rental_return", request)
 
     counts["active_rentals_at_horizon"] = sum(1 for x in requests.values() if x.status == "delivered")
+    ongoing_repairs = [x for x in requests.values() if x.repair_in_progress]
+    counts["asset_repairs_ongoing_at_horizon"] = len(ongoing_repairs)
+    for request in ongoing_repairs:
+        if request.asset_id is not None:
+            repair_ongoing_by_asset[request.asset_id] += 1
     counts["asset_transfers_in_transit_at_horizon"] = len(asset_in_transit)
     counts["selected_requests_pending_at_horizon"] = sum(
         1 for x in requests.values() if x.status == "pending"
@@ -760,6 +941,18 @@ def _simulate_replication(
         "mean_owner_response_hours": (float(np.mean(response_latencies)) if response_latencies else 0.0),
         "mean_observed_rental_duration_days": (float(np.mean(observed_rental_durations)) if observed_rental_durations else 0.0),
         "platform_contribution_toman": float(contribution),
+        "platform_borne_asset_repair_cost_toman": float(platform_borne_asset_repair_cost),
+        "platform_borne_asset_repair_cost_pv_toman": float(platform_borne_asset_repair_cost_pv),
+        "owner_borne_asset_repair_cost_toman": float(owner_borne_asset_repair_cost),
+        "owner_borne_asset_repair_cost_pv_toman": float(owner_borne_asset_repair_cost_pv),
+        "asset_repair_cost_toman": float(asset_repair_cost_total),
+        "platform_contribution_after_platform_repair_cost_toman": float(
+            contribution - platform_borne_asset_repair_cost_pv
+        ),
+        "asset_repair_downtime_hours": float(asset_repair_downtime_hours_total),
+        "rental_service_interruption_hours": float(rental_service_interruption_hours_total),
+        "assets_with_reliability_policy": float(len(reliability_policies)),
+        "assets_without_reliability_policy": float(len(asset_listing_ids) - len(reliability_policies)),
         "rental_asset_utilization": (total_rental_hours / total_capacity_hours if total_capacity_hours else 0.0),
         "unique_physical_assets": float(len(asset_free_at)),
         "asset_transfer_cost_toman": float(counts.get("asset_transfer_cost_toman", 0.0)),
@@ -816,6 +1009,13 @@ def _simulate_replication(
             "deliveries": deliveries_by_asset[asset_id],
             "rental_occupancy_hours": round(rental_hours_by_asset[asset_id], 6),
             "post_return_downtime_hours": round(maintenance_hours_by_asset[asset_id], 6),
+            "reliability_policy_configured": asset_id in reliability_policies,
+            "failure_events": failure_events_by_asset[asset_id],
+            "repairs_completed": repair_completed_by_asset[asset_id],
+            "repairs_ongoing_at_horizon": repair_ongoing_by_asset[asset_id],
+            "repair_downtime_hours": round(repair_downtime_by_asset[asset_id], 6),
+            "rental_service_interruption_hours": round(repair_interruption_by_asset[asset_id], 6),
+            "failure_repair_cost_toman": round(repair_cost_by_asset[asset_id], 6),
             "utilization": rental_hours_by_asset[asset_id] / capacity if capacity else 0.0,
         })
     return ReplicationResult(
@@ -947,6 +1147,7 @@ def run_simulation(
             "in_transit_at_horizon_probability": 0.0,
             "listing_ids": first_asset["listing_ids"],
             "asset_id_source": first_asset["asset_id_source"],
+            "reliability_policy_configured": first_asset["reliability_policy_configured"],
         }
         final_zone_counts: dict[str, int] = {}
         transit_count = 0
@@ -962,7 +1163,10 @@ def run_simulation(
         summary_row["in_transit_at_horizon_probability"] = transit_count / len(results)
         for metric in ("deliveries", "rental_occupancy_hours",
                        "post_return_downtime_hours", "utilization",
-                       "transfers_started", "transfer_cost_toman"):
+                       "transfers_started", "transfer_cost_toman",
+                       "failure_events", "repairs_completed", "repairs_ongoing_at_horizon",
+                       "repair_downtime_hours", "rental_service_interruption_hours",
+                       "failure_repair_cost_toman"):
             vals = np.asarray([
                 float(next(row for row in rep.per_asset if row["asset_id"] == asset_id)[metric])
                 for rep in results

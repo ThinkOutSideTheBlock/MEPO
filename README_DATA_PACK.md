@@ -1,6 +1,6 @@
-# MEPO 0.18 — Data, Schema and Analyst Template Pack
+# MEPO 0.20 — Data, Schema and Analyst Template Pack
 
-This pack preserves the prior MEPO data contracts and adds multi-trip shared-fleet scheduling inputs and outputs.
+This pack preserves the MEPO data contracts through 0.20 and adds the current analyst templates and reliability-aware simulation schemas.
 
 ## Included content
 
@@ -33,3 +33,10 @@ Vehicle schedule inputs are per actual vehicle. In 0.17, `depot_turnaround_min` 
 Do not put names, phone numbers, national IDs, medical records, precise home addresses, bank credentials or other direct identifiers in this research pack.
 
 `MANIFEST.sha256` contains SHA-256 fingerprints for packed files. It excludes itself.
+
+
+## MEPO 0.20 — Reliability-aware simulation
+
+This pack adds the analyst-prepared `asset_reliability_policies_template.csv` and `reliability_policy_economics_template.json`, plus `asset_reliability_policy.schema.json` and `reliability_policy_economics_input.schema.json`. The raw operational history remains in the existing asset registry and service-event tables. Do not treat the policy templates as observed failure records.
+
+The 0.19-to-0.20 adapter uses the upper Poisson confidence bound by default and requires explicit repair costs, cost bearers and third-party owner mapping. Response delay and post-repair checks are analyst assumptions unless backed by source data. The simulator does not model idle failures, ageing, customer compensation, replacement units or repair crew/spare-part constraints.

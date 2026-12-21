@@ -1,0 +1,116 @@
+{
+  "additionalProperties": false,
+  "description": "Asset-specific in-rental failure and corrective-repair assumptions.\n\nFailure intensity is expressed per 1,000 operating rental hours. A policy\nmust identify its evidence basis; this prevents an unlabelled default rate\nfrom silently becoming an empirical claim. Repair response delay and\nrepair duration are separate triangular inputs.",
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "owner_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Id"
+    },
+    "failure_rate_per_1000_operating_hours": {
+      "ge": 0,
+      "title": "Failure Rate Per 1000 Operating Hours",
+      "type": "number"
+    },
+    "repair_response_delay_min_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Repair Response Delay Min Hours",
+      "type": "number"
+    },
+    "repair_response_delay_mode_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Repair Response Delay Mode Hours",
+      "type": "number"
+    },
+    "repair_response_delay_max_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Repair Response Delay Max Hours",
+      "type": "number"
+    },
+    "repair_duration_min_hours": {
+      "ge": 0,
+      "title": "Repair Duration Min Hours",
+      "type": "number"
+    },
+    "repair_duration_mode_hours": {
+      "ge": 0,
+      "title": "Repair Duration Mode Hours",
+      "type": "number"
+    },
+    "repair_duration_max_hours": {
+      "ge": 0,
+      "title": "Repair Duration Max Hours",
+      "type": "number"
+    },
+    "post_repair_check_hours": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Post Repair Check Hours",
+      "type": "number"
+    },
+    "repair_cost_per_failure_toman": {
+      "ge": 0,
+      "title": "Repair Cost Per Failure Toman",
+      "type": "number"
+    },
+    "cost_bearer": {
+      "default": "platform",
+      "enum": [
+        "platform",
+        "owner"
+      ],
+      "title": "Cost Bearer",
+      "type": "string"
+    },
+    "policy_basis": {
+      "enum": [
+        "observed_estimate",
+        "analyst_assumption",
+        "synthetic_fixture"
+      ],
+      "title": "Policy Basis",
+      "type": "string"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "channel",
+    "failure_rate_per_1000_operating_hours",
+    "repair_duration_min_hours",
+    "repair_duration_mode_hours",
+    "repair_duration_max_hours",
+    "repair_cost_per_failure_toman",
+    "policy_basis",
+    "source_note"
+  ],
+  "title": "AssetReliabilityPolicy",
+  "type": "object"
+}

@@ -198,3 +198,15 @@
 - Added reliability estimation and maintenance decision CLIs, a synthetic end-to-end demo, 9 JSON Schemas, templates, Persian/English handoff and acceptance documentation.
 - The reliability layer is not yet connected to stochastic in-rental interruptions in the event simulator or to physical asset availability constraints in the integrated operations MILP.
 - Synthetic outputs are software-validation fixtures only, not measured asset reliability, maintenance recommendations or procurement evidence.
+
+
+## [0.20.0] — Reliability-aware operational simulation
+
+- Added asset-specific in-rental failure and corrective-repair policies to the event-driven simulator, with explicit channel/owner/provenance matching and recurrent failures after repair.
+- Added exponential time-to-failure sampling per 1,000 active rental operating hours using keyed random streams that do not alter arrival, choice, rental-duration or supplier streams.
+- Added response delay, repair duration, post-repair check, service-interruption and repair-cost attribution for platform and third-party owners.
+- Kept the selected customer Listing/physical asset fixed during failure; no silent substitution, refunds or compensation are assumed. Repairs that outlast rental return extend asset and third-party owner-capacity unavailability.
+- Added an adapter from 0.19 per-asset reliability estimates to 0.20 simulator policies, defaulting to the upper Poisson confidence bound and requiring explicit repair cost/bearer/owner inputs and MTTR override when needed. Mixed provenance is not labelled fully observed.
+- Added JSON and CSV reliability-policy ingestion to the simulation assembler, a typed analyst-economics input contract, JSON Schemas, templates, Persian handoff and a synthetic paired-baseline/event-trace demonstration.
+- Added tests for recurrent failures, repair-in-progress horizon censoring, cost-bearer separation, post-return capacity blocks, determinism, legacy no-policy behavior, estimator CSV/JSON integration and schema round trips.
+- Synthetic examples remain software-validation fixtures only; the constant hazard, no-idle-failure, repair response/duration and cost assumptions do not establish real equipment reliability or operating economics.

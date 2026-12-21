@@ -1,0 +1,9 @@
+{
+  "repair_costs_toman": {},
+  "cost_bearers": {},
+  "owner_ids": {},
+  "repair_duration_overrides_hours": {},
+  "response_delay_by_asset_hours": {},
+  "post_repair_check_hours_by_asset": {},
+  "source_note": "REPLACE with the documented source, scope and limitations of these analyst-supplied values."
+}

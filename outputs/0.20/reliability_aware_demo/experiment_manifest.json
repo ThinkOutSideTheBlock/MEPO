@@ -1,0 +1,11 @@
+{
+  "base_seed": 20261222,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Synthetic MEPO 0.19 reliability example plus explicit synthetic analyst cost/response assumptions.",
+  "experiment": "mepo_0_20_reliability_aware_operational_simulation",
+  "model_version": "0.20.0",
+  "reliability_policy_source_sha256": "8a14807bc307ad6567cbab367870e1b1fd6f6db859fee0c70a7adfdfbf1c56fc",
+  "replications": 40,
+  "scenario_sha256": "b7b27b1b31491cc8d2c89f56f36c8c6c3bb59cf550db38c25dda0ae1c9286f81",
+  "trace_seed": 20261234
+}
