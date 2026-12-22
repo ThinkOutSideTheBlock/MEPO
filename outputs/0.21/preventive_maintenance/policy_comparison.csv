@@ -1,0 +1,3 @@
+policy,deliveries_mean,failures_mean,repair_downtime_mean_hours,preventive_downtime_mean_hours,preventive_cost_mean_toman,missed_pm_mean,platform_contribution_mean_toman
+no_preventive_maintenance,3.925,0.225,0.8250000000000002,0.0,0.0,0.0,169346.87653695268
+planned_preventive_maintenance,3.875,0.125,0.375,3.5,35000.0,0.0,132861.5433965655

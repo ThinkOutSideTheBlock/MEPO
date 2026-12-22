@@ -1,0 +1,125 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "team_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Team Id"
+    },
+    "day_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Day Index"
+    },
+    "action": {
+      "enum": [
+        "schedule",
+        "defer"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "start_time_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Start Time Hours"
+    },
+    "end_time_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "End Time Hours"
+    },
+    "expected_failures": {
+      "ge": 0,
+      "title": "Expected Failures",
+      "type": "number"
+    },
+    "expected_corrective_failure_cost_pv_toman": {
+      "ge": 0,
+      "title": "Expected Corrective Failure Cost Pv Toman",
+      "type": "number"
+    },
+    "scheduled_maintenance_cost_pv_toman": {
+      "ge": 0,
+      "title": "Scheduled Maintenance Cost Pv Toman",
+      "type": "number"
+    },
+    "scheduled_downtime_cost_pv_toman": {
+      "ge": 0,
+      "title": "Scheduled Downtime Cost Pv Toman",
+      "type": "number"
+    },
+    "total_expected_cost_npv_toman": {
+      "ge": 0,
+      "title": "Total Expected Cost Npv Toman",
+      "type": "number"
+    },
+    "expected_availability_fraction": {
+      "ge": 0,
+      "le": 1,
+      "title": "Expected Availability Fraction",
+      "type": "number"
+    },
+    "selected": {
+      "default": false,
+      "title": "Selected",
+      "type": "boolean"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "asset_id",
+    "team_id",
+    "day_index",
+    "action",
+    "start_time_hours",
+    "end_time_hours",
+    "expected_failures",
+    "expected_corrective_failure_cost_pv_toman",
+    "scheduled_maintenance_cost_pv_toman",
+    "scheduled_downtime_cost_pv_toman",
+    "total_expected_cost_npv_toman",
+    "expected_availability_fraction",
+    "explanation"
+  ],
+  "title": "PreventiveMaintenanceCandidateEvaluation",
+  "type": "object"
+}

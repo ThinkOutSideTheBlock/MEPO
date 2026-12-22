@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "team_id": {
+      "minLength": 1,
+      "title": "Team Id",
+      "type": "string"
+    },
+    "skills": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Skills",
+      "type": "array"
+    },
+    "daily_capacity_hours": {
+      "items": {
+        "ge": 0,
+        "type": "number"
+      },
+      "minItems": 1,
+      "title": "Daily Capacity Hours",
+      "type": "array"
+    },
+    "shift_start_hour": {
+      "exclusiveMaximum": 24,
+      "ge": 0,
+      "minimum": 0,
+      "title": "Shift Start Hour",
+      "type": "number"
+    }
+  },
+  "required": [
+    "team_id",
+    "skills",
+    "daily_capacity_hours",
+    "shift_start_hour"
+  ],
+  "title": "MaintenanceTeamCapacity",
+  "type": "object"
+}

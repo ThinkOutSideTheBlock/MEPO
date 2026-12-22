@@ -1,0 +1,8 @@
+{
+  "scenario_id": "replace-with-scenario-id",
+  "horizon_days": 14,
+  "annual_discount_rate": 0.0,
+  "data_provenance": "observed",
+  "data_provenance_note": "Document observation window, data sources, assumptions and missingness.",
+  "time_limit_seconds": 30.0
+}

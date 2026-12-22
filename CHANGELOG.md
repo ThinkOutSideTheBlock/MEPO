@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.21.0 — Preventive Maintenance Scheduling and Reliability-Aware Simulation
+
+- Added a binary MILP that assigns one preventive-maintenance task per physical asset to a day and qualified maintenance team, under shared skill-pool technician-hour capacities.
+- Added optional task deferral, mandatory task windows, minimum expected availability filters, discounted maintenance/repair/downtime costs, and an explicit analyst-supplied post-maintenance failure-rate multiplier.
+- Generated deterministic, non-overlapping within-day task windows by sequentially packing selected tasks from each team's shift start; crew capacity is shared across equipment categories.
+- Added a validated adapter from the optimizer plan to simulation maintenance windows. The event simulator reserves an idle asset during the planned window, records missed windows if the asset is rented or transferring, charges the declared cost bearer, and applies the post-maintenance failure-rate multiplier only after successful completion.
+- Preserved Listing choice and physical-asset identity; maintenance never substitutes another Listing or asset for the customer.
+- Added strict CSV/JSON scenario assembly, CLI planner, schedule export, 7 new JSON Schemas, Persian data handoff, synthetic end-to-end demo and regression tests.
+- Limitations are explicit: constant-rate Poisson failures, one preventive task per asset per horizon, day-level expected-exposure approximation, pooled team-hours rather than technician routing/parts inventory, and no automatic rescheduling when a planned window is missed.
+- Synthetic examples validate software behavior only; maintenance-effectiveness multipliers, repair costs, exposure hours and opportunity costs require evidence or analyst assumptions.
+
 ## Repository setup
 
 - Consolidated the existing 0.3.1 research kernel as the initial `MEPO` repository baseline.

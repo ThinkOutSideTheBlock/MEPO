@@ -67,3 +67,15 @@ __all__ += [
     "MaintenanceDecisionScenario", "MaintenanceOptionEvaluation",
     "continue_alternative_from_reliability_estimate", "evaluate_maintenance_decisions",
 ]
+
+from .preventive import (
+    MaintenanceTeamCapacity, PreventiveMaintenanceTask, PreventiveMaintenanceScenario,
+    PreventiveMaintenanceCandidateEvaluation, PreventiveMaintenanceTaskDecision,
+    PreventiveMaintenancePlan, solve_preventive_maintenance_schedule,
+)
+
+__all__ += [
+    "MaintenanceTeamCapacity", "PreventiveMaintenanceTask", "PreventiveMaintenanceScenario",
+    "PreventiveMaintenanceCandidateEvaluation", "PreventiveMaintenanceTaskDecision",
+    "PreventiveMaintenancePlan", "solve_preventive_maintenance_schedule",
+]

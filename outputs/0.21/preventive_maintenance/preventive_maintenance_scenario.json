@@ -1,0 +1,69 @@
+{
+  "scenario_id": "synthetic-preventive-maintenance-demo",
+  "horizon_days": 3,
+  "annual_discount_rate": 0.12,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Deterministic software fixture; not observed equipment reliability or technician capacity.",
+  "tasks": [
+    {
+      "task_id": "PM-OXY-001",
+      "asset_id": "ASSET-OXY-01",
+      "equipment_category": "oxygen_concentrator",
+      "required_skill": "respiratory",
+      "earliest_day_index": 0,
+      "latest_day_index": 1,
+      "duration_hours": 2.0,
+      "maintenance_cost_toman": 25000.0,
+      "downtime_opportunity_cost_per_hour_toman": 1000.0,
+      "failure_rate_per_1000_operating_hours": 12.0,
+      "post_maintenance_failure_rate_multiplier": 0.3,
+      "operating_hours_per_day": 16.0,
+      "expected_corrective_repair_cost_per_failure_toman": 150000.0,
+      "expected_corrective_repair_downtime_hours": 18.0,
+      "mandatory": true,
+      "deferral_penalty_toman": 0.0,
+      "minimum_expected_availability_fraction": null,
+      "cost_bearer": "platform",
+      "action_kind": "preventive_maintenance",
+      "source_note": "Synthetic example assumptions only."
+    },
+    {
+      "task_id": "PM-WCH-001",
+      "asset_id": "ASSET-WCH-01",
+      "equipment_category": "wheelchair",
+      "required_skill": "mobility",
+      "earliest_day_index": 0,
+      "latest_day_index": 1,
+      "duration_hours": 1.5,
+      "maintenance_cost_toman": 10000.0,
+      "downtime_opportunity_cost_per_hour_toman": 300.0,
+      "failure_rate_per_1000_operating_hours": 22.0,
+      "post_maintenance_failure_rate_multiplier": 0.45,
+      "operating_hours_per_day": 10.0,
+      "expected_corrective_repair_cost_per_failure_toman": 30000.0,
+      "expected_corrective_repair_downtime_hours": 6.0,
+      "mandatory": true,
+      "deferral_penalty_toman": 0.0,
+      "minimum_expected_availability_fraction": null,
+      "cost_bearer": "platform",
+      "action_kind": "inspection",
+      "source_note": "Synthetic example assumptions only."
+    }
+  ],
+  "teams": [
+    {
+      "team_id": "BIOMED-TEAM-01",
+      "skills": [
+        "respiratory",
+        "mobility"
+      ],
+      "daily_capacity_hours": [
+        4.0,
+        4.0,
+        0.0
+      ],
+      "shift_start_hour": 0.0
+    }
+  ],
+  "time_limit_seconds": 30.0
+}

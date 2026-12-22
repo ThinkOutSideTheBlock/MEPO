@@ -20,7 +20,7 @@ from mepo.simulation.contracts import (
 )
 
 MODEL_NAME = "medical_equipment_marketplace_discrete_event_simulation"
-MODEL_VERSION = "0.20.0"
+MODEL_VERSION = "0.21.0"
 
 LIMITATIONS = [
     "Demand arrivals use a piecewise-constant hourly/weekday Poisson profile; temporal correlation and burst clustering are not modelled.",
@@ -38,6 +38,8 @@ LIMITATIONS = [
     "A failed rental remains attached to its selected physical asset; the model records service interruption and repair but never silently substitutes another Listing or asset.",
     "Corrective repair response delay, repair duration and cost bearer are explicit policy inputs; repair completion during a rental restores service, while completion after return extends the asset/owner capacity block.",
     "Corrective repair cost is reported separately from platform contribution; statutory accounting, insurance recovery, customer compensation and causal repair effectiveness are not modelled.",
+    "Scheduled preventive-maintenance windows reserve an asset only when the window starts and the asset is idle; occupied/in-transit assets cause the window to be marked missed, with no automatic rescheduling.",
+    "Preventive-maintenance windows are deterministic and imported from an upstream planner; the event engine does not optimize maintenance crew capacity or predict future rental conflicts.",
     "This is an analytical simulator, not a live reservation, payment, owner-contact or dispatch system.",
 ]
 
@@ -188,9 +190,19 @@ def _simulate_replication(
     listings = {x.listing_id: x for x in model.listings}
     owners = {x.owner_id: x for x in model.supplier_policies}
     reliability_policies = {x.asset_id: x for x in model.asset_reliability_policies}
+    asset_failure_rate_multiplier = {
+        asset_id: 1.0 for listing in model.listings for asset_id in _listing_asset_ids(listing)
+    }
+    preventive_maintenance_map = {x.task_id: x for x in model.scheduled_preventive_maintenance}
     queue = _build_arrivals(model, replication)
     heapq.heapify(queue)
     sequence = max((x.sequence for x in queue), default=-1) + 1
+    for maintenance in sorted(model.scheduled_preventive_maintenance, key=lambda row: (row.start_time_hours, row.task_id)):
+        heapq.heappush(queue, _Event(
+            float(maintenance.start_time_hours), 1, sequence,
+            "preventive_maintenance_start", payload={"task_id": maintenance.task_id},
+        ))
+        sequence += 1
     for transfer in sorted(model.scheduled_asset_transfers, key=lambda row: (row.departure_time_hours, row.transfer_id)):
         if transfer.asset_lock_time_hours is not None:
             heapq.heappush(queue, _Event(
@@ -280,6 +292,14 @@ def _simulate_replication(
         "asset_transfers_started": 0, "asset_transfers_completed": 0,
         "asset_transfer_failures": 0, "asset_transfers_in_transit_at_horizon": 0,
         "geographic_capacity_failures": 0,
+        "preventive_maintenance_scheduled": len(model.scheduled_preventive_maintenance),
+        "preventive_maintenance_started": 0,
+        "preventive_maintenance_completed": 0,
+        "preventive_maintenance_missed": 0,
+        "preventive_maintenance_cost_toman": 0.0,
+        "platform_borne_preventive_maintenance_cost_toman": 0.0,
+        "owner_borne_preventive_maintenance_cost_toman": 0.0,
+        "preventive_maintenance_downtime_hours": 0.0,
     }
     response_latencies: list[float] = []
     contribution = 0.0
@@ -297,6 +317,11 @@ def _simulate_replication(
     repair_downtime_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
     repair_interruption_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
     repair_cost_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    preventive_maintenance_downtime_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    preventive_maintenance_cost_by_asset = {asset_id: 0.0 for asset_id in asset_listing_ids}
+    preventive_maintenance_missed_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
+    preventive_maintenance_started_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
+    preventive_maintenance_completed_by_asset = {asset_id: 0 for asset_id in asset_listing_ids}
     owner_capacity_occupied_hours = {owner_id: 0.0 for owner_id in owner_slot_capacity}
     asset_repair_cost_total = 0.0
     platform_borne_asset_repair_cost = 0.0
@@ -355,7 +380,10 @@ def _simulate_replication(
             f"asset-failure:{request.asset_id}:{request.request_id}:{failure_index}",
         ))
         u = min(max(float(rng.random()), np.finfo(float).tiny), 1.0 - np.finfo(float).eps)
-        rate_per_hour = float(policy.failure_rate_per_1000_operating_hours) / 1000.0
+        rate_per_hour = (
+            float(policy.failure_rate_per_1000_operating_hours)
+            * float(asset_failure_rate_multiplier.get(request.asset_id, 1.0)) / 1000.0
+        )
         time_to_failure = -math.log1p(-u) / rate_per_hour
         if time_to_failure < available_operating_hours - 1e-9:
             push(
@@ -557,6 +585,81 @@ def _simulate_replication(
                     else:
                         push(event.time_hours + latency, 3, "owner_response", request,
                              {"response_latency_hours": latency})
+            continue
+
+        if event.event_type == "preventive_maintenance_start":
+            maintenance = preventive_maintenance_map[event.payload["task_id"]]
+            asset_id = maintenance.asset_id
+            start_time = float(maintenance.start_time_hours)
+            end_time = float(maintenance.end_time_hours)
+            if (
+                asset_free_at[asset_id] > event.time_hours + 1e-9
+                or asset_id in asset_in_transit
+                or asset_id in asset_transfer_reserved
+            ):
+                counts["preventive_maintenance_missed"] += 1
+                preventive_maintenance_missed_by_asset[asset_id] += 1
+                if capture_event_log:
+                    event_log.append({
+                        "time_hours": round(float(event.time_hours), 6),
+                        "event_type": "preventive_maintenance_missed",
+                        "request_id": None, "listing_id": None, "asset_id": asset_id,
+                        "maintenance_task_id": maintenance.task_id,
+                        "team_id": maintenance.team_id, "status": "missed",
+                        "detail": "asset was occupied, reserved for transfer or in transit at the planned maintenance start",
+                    })
+                continue
+            asset_free_at[asset_id] = max(asset_free_at[asset_id], end_time)
+            counts["preventive_maintenance_started"] += 1
+            preventive_maintenance_started_by_asset[asset_id] += 1
+            downtime = max(0.0, end_time - start_time)
+            cost = float(maintenance.direct_cost_toman)
+            preventive_maintenance_downtime_by_asset[asset_id] += downtime
+            preventive_maintenance_cost_by_asset[asset_id] += cost
+            counts["preventive_maintenance_downtime_hours"] += downtime
+            counts["preventive_maintenance_cost_toman"] += cost
+            discount_factor = 1.0 / (
+                (1.0 + float(model.annual_discount_rate))
+                ** (start_time / 24.0 / 365.0)
+            )
+            if maintenance.cost_bearer == "platform":
+                contribution -= cost * discount_factor
+                counts["platform_borne_preventive_maintenance_cost_toman"] += cost
+            else:
+                counts["owner_borne_preventive_maintenance_cost_toman"] += cost
+            if capture_event_log:
+                event_log.append({
+                    "time_hours": round(float(event.time_hours), 6),
+                    "event_type": "preventive_maintenance_started",
+                    "request_id": None, "listing_id": None, "asset_id": asset_id,
+                    "maintenance_task_id": maintenance.task_id,
+                    "team_id": maintenance.team_id, "status": "in_maintenance",
+                    "detail": (f"action={maintenance.action_kind};end_time_hours={end_time:.4f};"
+                               f"cost_toman={cost:.2f};cost_bearer={maintenance.cost_bearer}"),
+                })
+            heapq.heappush(queue, _Event(
+                end_time, -3, sequence, "preventive_maintenance_complete",
+                payload={"task_id": maintenance.task_id},
+            ))
+            sequence += 1
+            continue
+
+        if event.event_type == "preventive_maintenance_complete":
+            maintenance = preventive_maintenance_map[event.payload["task_id"]]
+            asset_failure_rate_multiplier[maintenance.asset_id] = float(
+                maintenance.post_maintenance_failure_rate_multiplier
+            )
+            preventive_maintenance_completed_by_asset[maintenance.asset_id] += 1
+            counts["preventive_maintenance_completed"] += 1
+            if capture_event_log:
+                event_log.append({
+                    "time_hours": round(float(event.time_hours), 6),
+                    "event_type": "preventive_maintenance_completed",
+                    "request_id": None, "listing_id": None, "asset_id": maintenance.asset_id,
+                    "maintenance_task_id": maintenance.task_id,
+                    "team_id": maintenance.team_id, "status": "available",
+                    "detail": "planned maintenance window completed; the physical asset is eligible for subsequent use",
+                })
             continue
 
         if event.event_type == "asset_transfer_lock":
@@ -950,11 +1053,21 @@ def _simulate_replication(
             contribution - platform_borne_asset_repair_cost_pv
         ),
         "asset_repair_downtime_hours": float(asset_repair_downtime_hours_total),
+        "preventive_maintenance_downtime_hours": float(counts["preventive_maintenance_downtime_hours"]),
+        "preventive_maintenance_cost_toman": float(counts["preventive_maintenance_cost_toman"]),
+        "platform_borne_preventive_maintenance_cost_toman": float(counts["platform_borne_preventive_maintenance_cost_toman"]),
+        "owner_borne_preventive_maintenance_cost_toman": float(counts["owner_borne_preventive_maintenance_cost_toman"]),
+        "platform_contribution_after_all_asset_service_costs_toman": float(
+            contribution - platform_borne_asset_repair_cost_pv
+        ),
         "rental_service_interruption_hours": float(rental_service_interruption_hours_total),
         "assets_with_reliability_policy": float(len(reliability_policies)),
         "assets_without_reliability_policy": float(len(asset_listing_ids) - len(reliability_policies)),
         "rental_asset_utilization": (total_rental_hours / total_capacity_hours if total_capacity_hours else 0.0),
         "unique_physical_assets": float(len(asset_free_at)),
+        "effective_failure_rate_multiplier_at_horizon": (
+            float(np.mean(list(asset_failure_rate_multiplier.values()))) if asset_failure_rate_multiplier else 1.0
+        ),
         "asset_transfer_cost_toman": float(counts.get("asset_transfer_cost_toman", 0.0)),
         "platform_borne_transfer_cost_toman": float(counts.get("platform_borne_transfer_cost_toman", 0.0)),
         "owner_borne_transfer_cost_toman": float(owner_transfer_cost),
@@ -1016,6 +1129,13 @@ def _simulate_replication(
             "repair_downtime_hours": round(repair_downtime_by_asset[asset_id], 6),
             "rental_service_interruption_hours": round(repair_interruption_by_asset[asset_id], 6),
             "failure_repair_cost_toman": round(repair_cost_by_asset[asset_id], 6),
+            "preventive_maintenance_count_scheduled": sum(1 for row in model.scheduled_preventive_maintenance if row.asset_id == asset_id),
+            "preventive_maintenance_count_started": preventive_maintenance_started_by_asset[asset_id],
+            "preventive_maintenance_count_completed": preventive_maintenance_completed_by_asset[asset_id],
+            "preventive_maintenance_missed": preventive_maintenance_missed_by_asset[asset_id],
+            "preventive_maintenance_downtime_hours": round(preventive_maintenance_downtime_by_asset[asset_id], 6),
+            "preventive_maintenance_cost_toman": round(preventive_maintenance_cost_by_asset[asset_id], 6),
+            "effective_failure_rate_multiplier_at_horizon": round(asset_failure_rate_multiplier[asset_id], 8),
             "utilization": rental_hours_by_asset[asset_id] / capacity if capacity else 0.0,
         })
     return ReplicationResult(
@@ -1166,7 +1286,9 @@ def run_simulation(
                        "transfers_started", "transfer_cost_toman",
                        "failure_events", "repairs_completed", "repairs_ongoing_at_horizon",
                        "repair_downtime_hours", "rental_service_interruption_hours",
-                       "failure_repair_cost_toman"):
+                       "failure_repair_cost_toman", "preventive_maintenance_count_scheduled",
+                       "preventive_maintenance_count_completed", "preventive_maintenance_missed", "preventive_maintenance_downtime_hours",
+                       "preventive_maintenance_cost_toman", "effective_failure_rate_multiplier_at_horizon"):
             vals = np.asarray([
                 float(next(row for row in rep.per_asset if row["asset_id"] == asset_id)[metric])
                 for rep in results

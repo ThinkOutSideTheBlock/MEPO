@@ -8,6 +8,10 @@ from mepo.economics.reliability import (
     AssetReliabilityEstimate, ReliabilityGroupEstimate,
     AssetReliabilityRunReport, AssetReliabilityOutput,
 )
+from mepo.economics.preventive import (
+    MaintenanceTeamCapacity, PreventiveMaintenanceTask, PreventiveMaintenanceScenario,
+    PreventiveMaintenanceCandidateEvaluation, PreventiveMaintenanceTaskDecision, PreventiveMaintenancePlan,
+)
 from mepo.economics.maintenance import (
     MaintenanceAlternative, MaintenanceDecisionScenario, MaintenanceOptionEvaluation,
     AssetMaintenanceDecision, MaintenanceDecisionReport,
@@ -25,6 +29,12 @@ MODELS = {
     "maintenance_option_evaluation.schema.json": MaintenanceOptionEvaluation,
     "asset_maintenance_decision.schema.json": AssetMaintenanceDecision,
     "maintenance_decision_report.schema.json": MaintenanceDecisionReport,
+    "maintenance_team_capacity.schema.json": MaintenanceTeamCapacity,
+    "preventive_maintenance_task.schema.json": PreventiveMaintenanceTask,
+    "preventive_maintenance_scenario.schema.json": PreventiveMaintenanceScenario,
+    "preventive_maintenance_candidate_evaluation.schema.json": PreventiveMaintenanceCandidateEvaluation,
+    "preventive_maintenance_task_decision.schema.json": PreventiveMaintenanceTaskDecision,
+    "preventive_maintenance_plan.schema.json": PreventiveMaintenancePlan,
 }
 
 

@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from mepo.simulation.contracts import AssetReliabilityPolicy, EventSimulationConfig
+from mepo.simulation.contracts import (
+    AssetReliabilityPolicy, EventSimulationConfig, ScheduledPreventiveMaintenance,
+)
 
 SEGMENT_HEADER = [
     "segment_id", "equipment_category", "service_zone_id", "timezone_name",
@@ -47,6 +49,11 @@ SCHEDULED_ASSET_TRANSFER_HEADER = [
 LEGACY_SCHEDULED_ASSET_TRANSFER_HEADER = [
     "transfer_id", "asset_id", "lane_id", "asset_lock_time_hours",
     "departure_time_hours", "planned_arrival_time_hours",
+]
+SCHEDULED_PREVENTIVE_MAINTENANCE_HEADER = [
+    "task_id", "asset_id", "action_kind", "team_id", "start_time_hours",
+    "end_time_hours", "direct_cost_toman", "post_maintenance_failure_rate_multiplier",
+    "cost_bearer", "source_note",
 ]
 ASSET_RELIABILITY_POLICY_HEADER = [
     "asset_id", "channel", "owner_id", "failure_rate_per_1000_operating_hours",
@@ -134,6 +141,7 @@ def assemble_simulation_config(
     asset_initial_locations_path: str | Path | None = None,
     scheduled_transfers_path: str | Path | None = None,
     asset_reliability_policies_path: str | Path | None = None,
+    scheduled_preventive_maintenance_path: str | Path | None = None,
 ) -> EventSimulationConfig:
     """Assemble analyst-facing CSV/JSON inputs into the canonical validated config.
 
@@ -149,6 +157,7 @@ def assemble_simulation_config(
     asset_location_file = Path(asset_initial_locations_path) if asset_initial_locations_path else None
     scheduled_transfer_file = Path(scheduled_transfers_path) if scheduled_transfers_path else None
     reliability_policy_file = Path(asset_reliability_policies_path) if asset_reliability_policies_path else None
+    preventive_maintenance_file = Path(scheduled_preventive_maintenance_path) if scheduled_preventive_maintenance_path else None
 
     if scheduled_transfer_file is not None and transfer_lane_file is None:
         raise ValueError("scheduled_transfers_path requires transfer_lanes_path")
@@ -340,6 +349,35 @@ def assemble_simulation_config(
                     "source_note": _required(row, "source_note", reliability_policy_file, row_number),
                 })
 
+    scheduled_preventive_maintenance: list[dict[str, Any]] = []
+    if preventive_maintenance_file is not None:
+        if preventive_maintenance_file.suffix.lower() == ".json":
+            raw_windows = json.loads(preventive_maintenance_file.read_text(encoding="utf-8"))
+            if not isinstance(raw_windows, list):
+                raise ValueError(f"{preventive_maintenance_file}: scheduled preventive maintenance JSON must be an array")
+            for index, raw_window in enumerate(raw_windows, start=1):
+                if not isinstance(raw_window, dict):
+                    raise ValueError(f"{preventive_maintenance_file}: item {index} must be an object")
+                scheduled_preventive_maintenance.append(
+                    ScheduledPreventiveMaintenance.model_validate(raw_window).model_dump(mode="json")
+                )
+        else:
+            for row_number, row in enumerate(
+                _read_csv(preventive_maintenance_file, SCHEDULED_PREVENTIVE_MAINTENANCE_HEADER), start=2
+            ):
+                scheduled_preventive_maintenance.append({
+                    "task_id": _required(row, "task_id", preventive_maintenance_file, row_number),
+                    "asset_id": _required(row, "asset_id", preventive_maintenance_file, row_number),
+                    "action_kind": _required(row, "action_kind", preventive_maintenance_file, row_number),
+                    "team_id": _required(row, "team_id", preventive_maintenance_file, row_number),
+                    "start_time_hours": _float(row, "start_time_hours", preventive_maintenance_file, row_number),
+                    "end_time_hours": _float(row, "end_time_hours", preventive_maintenance_file, row_number),
+                    "direct_cost_toman": _float(row, "direct_cost_toman", preventive_maintenance_file, row_number),
+                    "post_maintenance_failure_rate_multiplier": _float(row, "post_maintenance_failure_rate_multiplier", preventive_maintenance_file, row_number),
+                    "cost_bearer": _required(row, "cost_bearer", preventive_maintenance_file, row_number),
+                    "source_note": _required(row, "source_note", preventive_maintenance_file, row_number),
+                })
+
     canonical = {
         **metadata,
         "segments": segments,
@@ -349,5 +387,6 @@ def assemble_simulation_config(
         "asset_initial_locations": asset_initial_locations,
         "scheduled_asset_transfers": scheduled_transfers,
         "asset_reliability_policies": asset_reliability_policies,
+        "scheduled_preventive_maintenance": scheduled_preventive_maintenance,
     }
     return EventSimulationConfig.model_validate(canonical)

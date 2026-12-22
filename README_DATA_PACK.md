@@ -1,8 +1,16 @@
-# MEPO 0.20 — Data, Schema and Analyst Template Pack
+# MEPO 0.21 — Data, Schema and Analyst Template Pack
 
-This pack preserves the MEPO data contracts through 0.20 and adds the current analyst templates and reliability-aware simulation schemas.
+This pack preserves the MEPO data contracts through 0.21 and adds preventive-maintenance analyst templates and simulation schemas.
 
 ## Included content
+
+## Version 0.21 inventory
+
+- 52 CSV templates and 10 JSON input/metadata templates across the repository's data-template catalogue.
+- 112 JSON Schemas, including six preventive-maintenance economics contracts and the scheduled-maintenance simulation contract.
+- Four version 0.21 technical, team handoff, acceptance and test documents.
+- Synthetic planner, plan-to-simulator configuration, baseline/maintenance reports, event trace and policy comparison outputs under `outputs/0.21/preventive_maintenance/`.
+
 
 - `data/templates/` — current templates across estimation, portfolio, sourcing, rebalancing, simulation, vehicle routing and integrated operations.
 - `schemas/` — published JSON Schemas, including the updated integrated plan/route/trip schemas and simulator scheduled-transfer schema.
@@ -40,3 +48,7 @@ Do not put names, phone numbers, national IDs, medical records, precise home add
 This pack adds the analyst-prepared `asset_reliability_policies_template.csv` and `reliability_policy_economics_template.json`, plus `asset_reliability_policy.schema.json` and `reliability_policy_economics_input.schema.json`. The raw operational history remains in the existing asset registry and service-event tables. Do not treat the policy templates as observed failure records.
 
 The 0.19-to-0.20 adapter uses the upper Poisson confidence bound by default and requires explicit repair costs, cost bearers and third-party owner mapping. Response delay and post-repair checks are analyst assumptions unless backed by source data. The simulator does not model idle failures, ageing, customer compensation, replacement units or repair crew/spare-part constraints.
+
+## MEPO 0.21 — Preventive Maintenance
+
+The `data/templates/preventive_maintenance/` folder contains analyst-prepared planning metadata, task and technician-team templates, and the simulator schedule format. It is not a mandatory operations form. Actual maintenance and repair episodes continue to be recorded in the existing `asset_service_events` and cost-event tables. The post-maintenance failure-rate multiplier is an explicit evidence-backed or analyst-supplied assumption; it is not inferred by the 0.19 reliability estimator.

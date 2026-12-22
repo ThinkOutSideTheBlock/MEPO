@@ -1,0 +1,145 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "required_skill": {
+      "minLength": 1,
+      "title": "Required Skill",
+      "type": "string"
+    },
+    "earliest_day_index": {
+      "minimum": 0,
+      "title": "Earliest Day Index",
+      "type": "integer"
+    },
+    "latest_day_index": {
+      "minimum": 0,
+      "title": "Latest Day Index",
+      "type": "integer"
+    },
+    "duration_hours": {
+      "gt": 0,
+      "title": "Duration Hours",
+      "type": "number"
+    },
+    "maintenance_cost_toman": {
+      "ge": 0,
+      "title": "Maintenance Cost Toman",
+      "type": "number"
+    },
+    "downtime_opportunity_cost_per_hour_toman": {
+      "ge": 0,
+      "title": "Downtime Opportunity Cost Per Hour Toman",
+      "type": "number"
+    },
+    "failure_rate_per_1000_operating_hours": {
+      "ge": 0,
+      "title": "Failure Rate Per 1000 Operating Hours",
+      "type": "number"
+    },
+    "post_maintenance_failure_rate_multiplier": {
+      "ge": 0,
+      "le": 1,
+      "title": "Post Maintenance Failure Rate Multiplier",
+      "type": "number"
+    },
+    "operating_hours_per_day": {
+      "gt": 0,
+      "maximum": 24,
+      "title": "Operating Hours Per Day",
+      "type": "number"
+    },
+    "expected_corrective_repair_cost_per_failure_toman": {
+      "ge": 0,
+      "title": "Expected Corrective Repair Cost Per Failure Toman",
+      "type": "number"
+    },
+    "expected_corrective_repair_downtime_hours": {
+      "ge": 0,
+      "title": "Expected Corrective Repair Downtime Hours",
+      "type": "number"
+    },
+    "mandatory": {
+      "default": true,
+      "title": "Mandatory",
+      "type": "boolean"
+    },
+    "deferral_penalty_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Deferral Penalty Toman",
+      "type": "number"
+    },
+    "minimum_expected_availability_fraction": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Minimum Expected Availability Fraction"
+    },
+    "cost_bearer": {
+      "default": "platform",
+      "enum": [
+        "platform",
+        "owner"
+      ],
+      "title": "Cost Bearer",
+      "type": "string"
+    },
+    "action_kind": {
+      "default": "preventive_maintenance",
+      "enum": [
+        "preventive_maintenance",
+        "inspection",
+        "calibration"
+      ],
+      "title": "Action Kind",
+      "type": "string"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "asset_id",
+    "equipment_category",
+    "required_skill",
+    "earliest_day_index",
+    "latest_day_index",
+    "duration_hours",
+    "maintenance_cost_toman",
+    "downtime_opportunity_cost_per_hour_toman",
+    "failure_rate_per_1000_operating_hours",
+    "post_maintenance_failure_rate_multiplier",
+    "operating_hours_per_day",
+    "expected_corrective_repair_cost_per_failure_toman",
+    "expected_corrective_repair_downtime_hours",
+    "source_note"
+  ],
+  "title": "PreventiveMaintenanceTask",
+  "type": "object"
+}

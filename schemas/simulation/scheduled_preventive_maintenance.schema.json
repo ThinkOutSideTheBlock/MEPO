@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "description": "One preventive-maintenance or inspection window for a physical asset.",
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "action_kind": {
+      "enum": [
+        "preventive_maintenance",
+        "inspection",
+        "calibration"
+      ],
+      "title": "Action Kind",
+      "type": "string"
+    },
+    "team_id": {
+      "minLength": 1,
+      "title": "Team Id",
+      "type": "string"
+    },
+    "start_time_hours": {
+      "ge": 0,
+      "title": "Start Time Hours",
+      "type": "number"
+    },
+    "end_time_hours": {
+      "gt": 0,
+      "title": "End Time Hours",
+      "type": "number"
+    },
+    "direct_cost_toman": {
+      "ge": 0,
+      "title": "Direct Cost Toman",
+      "type": "number"
+    },
+    "post_maintenance_failure_rate_multiplier": {
+      "default": 1.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Post Maintenance Failure Rate Multiplier",
+      "type": "number"
+    },
+    "cost_bearer": {
+      "default": "platform",
+      "enum": [
+        "platform",
+        "owner"
+      ],
+      "title": "Cost Bearer",
+      "type": "string"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "asset_id",
+    "action_kind",
+    "team_id",
+    "start_time_hours",
+    "end_time_hours",
+    "direct_cost_toman",
+    "source_note"
+  ],
+  "title": "ScheduledPreventiveMaintenance",
+  "type": "object"
+}

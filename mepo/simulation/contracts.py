@@ -326,8 +326,33 @@ class SupplierReliabilityPolicy(SimulationContract):
         return self
 
 
+
+
+class ScheduledPreventiveMaintenance(SimulationContract):
+    """One preventive-maintenance or inspection window for a physical asset."""
+
+    task_id: str = Field(min_length=1)
+    asset_id: str = Field(min_length=1)
+    action_kind: Literal["preventive_maintenance", "inspection", "calibration"]
+    team_id: str = Field(min_length=1)
+    start_time_hours: NonNegativeFinite
+    end_time_hours: PositiveFinite
+    direct_cost_toman: NonNegativeFinite
+    post_maintenance_failure_rate_multiplier: UnitInterval = 1.0
+    cost_bearer: Literal["platform", "owner"] = "platform"
+    source_note: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_window(self):
+        if self.end_time_hours <= self.start_time_hours:
+            raise ValueError("maintenance end_time_hours must follow start_time_hours")
+        if not self.task_id.strip() or not self.asset_id.strip() or not self.team_id.strip() or not self.source_note.strip():
+            raise ValueError("maintenance task, asset, team and source identifiers must be non-blank")
+        return self
+
+
 class EventSimulationConfig(SimulationContract):
-    """Scenario for a single policy in MEPO 0.20."""
+    """Scenario for a single policy in MEPO 0.21."""
 
     scenario_id: str = Field(min_length=1)
     policy_id: str = Field(min_length=1)
@@ -346,6 +371,7 @@ class EventSimulationConfig(SimulationContract):
     asset_initial_locations: list[AssetInitialLocation] = Field(default_factory=list)
     scheduled_asset_transfers: list[ScheduledAssetTransfer] = Field(default_factory=list)
     asset_reliability_policies: list[AssetReliabilityPolicy] = Field(default_factory=list)
+    scheduled_preventive_maintenance: list[ScheduledPreventiveMaintenance] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_references(self):
@@ -438,6 +464,34 @@ class EventSimulationConfig(SimulationContract):
                 raise ValueError(
                     "synthetic_fixture reliability policies require synthetic or mixed scenario provenance"
                 )
+        maintenance_task_ids = [row.task_id for row in self.scheduled_preventive_maintenance]
+        if len(maintenance_task_ids) != len(set(maintenance_task_ids)):
+            raise ValueError("scheduled_preventive_maintenance task_id values must be unique")
+        maintenance_by_asset: dict[str, list[ScheduledPreventiveMaintenance]] = {}
+        for row in self.scheduled_preventive_maintenance:
+            identity = asset_identity.get(row.asset_id)
+            if identity is None:
+                raise ValueError(f"scheduled preventive maintenance references unknown asset {row.asset_id!r}")
+            if row.end_time_hours > self.horizon_days * 24.0 + 1e-9:
+                raise ValueError("scheduled preventive maintenance must finish within the simulation horizon")
+            if row.cost_bearer == "owner" and identity[0] != "third_party_listing":
+                raise ValueError("owner-borne preventive maintenance is only valid for third-party assets")
+            maintenance_by_asset.setdefault(row.asset_id, []).append(row)
+        for asset_id, windows in maintenance_by_asset.items():
+            ordered = sorted(windows, key=lambda item: (float(item.start_time_hours), item.task_id))
+            for previous, current in zip(ordered, ordered[1:]):
+                if float(current.start_time_hours) < float(previous.end_time_hours) - 1e-9:
+                    raise ValueError(f"scheduled preventive maintenance windows overlap for asset {asset_id!r}")
+
+        maintenance_by_team: dict[str, list[ScheduledPreventiveMaintenance]] = {}
+        for row in self.scheduled_preventive_maintenance:
+            maintenance_by_team.setdefault(row.team_id, []).append(row)
+        for team_id, windows in maintenance_by_team.items():
+            ordered = sorted(windows, key=lambda item: (float(item.start_time_hours), item.task_id))
+            for previous, current in zip(ordered, ordered[1:]):
+                if float(current.start_time_hours) < float(previous.end_time_hours) - 1e-9:
+                    raise ValueError(f"scheduled preventive maintenance windows overlap for team {team_id!r}")
+
         initial_location_rows = list(self.asset_initial_locations)
         initial_location_ids = [row.asset_id for row in initial_location_rows]
         if len(initial_location_ids) != len(set(initial_location_ids)):
@@ -521,6 +575,29 @@ class EventSimulationConfig(SimulationContract):
                     raise ValueError(
                         f"transfer lane {lane.lane_id!r} exceeds max_units_per_day on simulation day {day_index}"
                     )
+            for maintenance in self.scheduled_preventive_maintenance:
+                for transfer in self.scheduled_asset_transfers:
+                    if transfer.asset_id != maintenance.asset_id:
+                        continue
+                    lane = lane_map[transfer.lane_id]
+                    transfer_start = (
+                        float(transfer.asset_lock_time_hours)
+                        if transfer.asset_lock_time_hours is not None
+                        else float(transfer.departure_time_hours)
+                    )
+                    transfer_end = (
+                        float(transfer.planned_arrival_time_hours)
+                        if transfer.planned_arrival_time_hours is not None
+                        else float(transfer.departure_time_hours) + float(lane.travel_time_hours)
+                    )
+                    if (
+                        float(maintenance.start_time_hours) < transfer_end - 1e-9
+                        and transfer_start < float(maintenance.end_time_hours) - 1e-9
+                    ):
+                        raise ValueError(
+                            f"scheduled preventive maintenance for asset {maintenance.asset_id!r} "
+                            "overlaps a scheduled asset transfer"
+                        )
         elif self.transfer_lanes and any(segment.service_zone_id is None for segment in self.segments):
             raise ValueError("transfer lanes require service_zone_id on every simulation segment")
         owner_policy_map = {x.owner_id: x for x in self.supplier_policies}
