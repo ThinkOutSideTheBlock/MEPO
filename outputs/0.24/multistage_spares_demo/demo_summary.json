@@ -1,0 +1,49 @@
+{
+  "termination_status": "optimal",
+  "objective_total_system_cost_npv_toman": 6409.683182027822,
+  "expected_path_cost_npv_toman": 3973.4635538333578,
+  "cvar_path_cost_npv_toman": 9744.87851277786,
+  "non_anticipativity_enforced_by": "one decision-variable set per information-tree node; parent decisions inherited by descendants",
+  "orders": [
+    {
+      "decision_type": "regular",
+      "information_node_id": "ROOT-D0",
+      "order_day_index": 0,
+      "supplier_id": "REGULAR-A",
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "nominal_arrival_day_index": 2,
+      "quantity_units": 1,
+      "unit_cost_toman": 1000.0,
+      "fixed_order_cost_toman": 500.0,
+      "order_cost_npv_toman": 1500.0,
+      "source_note": "Synthetic regular supplier."
+    },
+    {
+      "decision_type": "emergency",
+      "information_node_id": "DELAYED-D2",
+      "order_day_index": 2,
+      "supplier_id": "EMERGENCY-B",
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "nominal_arrival_day_index": 2,
+      "quantity_units": 1,
+      "unit_cost_toman": 8000.0,
+      "fixed_order_cost_toman": 250.0,
+      "order_cost_npv_toman": 8244.87851277786,
+      "source_note": "Synthetic dependable same-day supplier."
+    }
+  ],
+  "leaf_costs": [
+    {
+      "leaf_node_id": "DELAYED-D2",
+      "probability": 0.3,
+      "total_path_cost_npv_toman": 9744.87851277786
+    },
+    {
+      "leaf_node_id": "ON-TIME-D2",
+      "probability": 0.7,
+      "total_path_cost_npv_toman": 1500.0
+    }
+  ]
+}

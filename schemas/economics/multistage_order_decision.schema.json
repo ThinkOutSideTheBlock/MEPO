@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "decision_type": {
+      "enum": [
+        "regular",
+        "emergency"
+      ],
+      "title": "Decision Type",
+      "type": "string"
+    },
+    "information_node_id": {
+      "title": "Information Node Id",
+      "type": "string"
+    },
+    "order_day_index": {
+      "minimum": 0,
+      "title": "Order Day Index",
+      "type": "integer"
+    },
+    "supplier_id": {
+      "title": "Supplier Id",
+      "type": "string"
+    },
+    "part_id": {
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "nominal_arrival_day_index": {
+      "minimum": 0,
+      "title": "Nominal Arrival Day Index",
+      "type": "integer"
+    },
+    "quantity_units": {
+      "exclusiveMinimum": 0,
+      "title": "Quantity Units",
+      "type": "integer"
+    },
+    "unit_cost_toman": {
+      "ge": 0,
+      "title": "Unit Cost Toman",
+      "type": "number"
+    },
+    "fixed_order_cost_toman": {
+      "ge": 0,
+      "title": "Fixed Order Cost Toman",
+      "type": "number"
+    },
+    "order_cost_npv_toman": {
+      "ge": 0,
+      "title": "Order Cost Npv Toman",
+      "type": "number"
+    },
+    "source_note": {
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_type",
+    "information_node_id",
+    "order_day_index",
+    "supplier_id",
+    "part_id",
+    "location_id",
+    "nominal_arrival_day_index",
+    "quantity_units",
+    "unit_cost_toman",
+    "fixed_order_cost_toman",
+    "order_cost_npv_toman",
+    "source_note"
+  ],
+  "title": "MultistageOrderDecision",
+  "type": "object"
+}

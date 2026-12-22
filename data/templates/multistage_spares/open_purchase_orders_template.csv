@@ -1,0 +1,1 @@
+order_id,order_type,supplier_id,part_id,location_id,quantity_units,nominal_arrival_day_index,status,expected_arrival_day_index,source_note

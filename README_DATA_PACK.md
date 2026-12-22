@@ -87,3 +87,13 @@ Run `python -m examples.economics.run_stochastic_spares_demo` for a clearly synt
 
 
 New 0.23 scenario templates are in `data/templates/stochastic_spares/`: uncertainty scenarios, corrective spare demand, regular supplier delivery shocks, emergency supplier options and a complete JSON scenario skeleton. Reuse the 0.22 inventory, regular supplier and maintenance part-requirement templates. First-stage regular purchase decisions are common across scenarios; emergency orders and shortage outcomes are scenario-specific. The two-stage perfect-information assumptions and limitations are documented in `docs/MEPO_0.23_STOCHASTIC_SPARE_RECOURSE.md`.
+
+## MEPO 0.24 — Multistage stochastic spare-parts planning
+
+This update adds four CSV analyst/review templates under `data/templates/multistage_spares/`: information nodes, node-level corrective demands, node-level supplier delivery shocks, and open purchase orders carried from a previous planning horizon. It also adds one complete JSON scenario template, nine JSON Schemas, a CLI, synthetic branch-specific demo outputs, and versioned technical, Persian handoff, acceptance, test and data-index documents. The complete catalogue now contains **65 CSV templates, 13 JSON templates and 143 JSON Schemas**.
+
+The JSON scenario is the executable input. The four CSV templates support scenario design and audit; a CSV-to-tree assembler is not yet provided. Each tree node describes information known at the start of that day. Decisions are represented once per information node and inherited by descendants, enforcing non-anticipativity. Supplier delivery shocks are revealed on the nominal arrival day.
+
+For daily replanning, include previously committed orders in `initial_open_orders`. Pending regular orders remain exposed to a shock at their nominal receipt node; known delayed orders carry the revised expected-arrival date; failed orders produce no receipt. Their historical purchase cost is sunk and is not charged again. Reconcile already received orders into current on-hand stock instead of leaving them open. `open_orders_carried_forward.csv` and node inventory pipeline projections support the reconciliation.
+
+The model is a finite analyst-authored tree, not a live purchasing system. Probabilities and events are not learned automatically; emergency suppliers are assumed dependable; maintenance timing is fixed; and there is no inter-location part transfer or ERP execution. See `docs/MEPO_0.24_MULTISTAGE_STOCHASTIC_SPARES.md`, `docs/MEPO_0.24_TEAM_DATA_HANDOFF_FA.md`, and `docs/MEPO_0.24_TEST_RESULTS.md`. All released 0.24 examples remain synthetic software-validation fixtures.

@@ -1,0 +1,584 @@
+{
+  "$defs": {
+    "ExistingSparePurchaseOrder": {
+      "additionalProperties": false,
+      "description": "A purchase order issued before the current rolling-horizon root.",
+      "properties": {
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "order_type": {
+          "enum": [
+            "regular",
+            "emergency"
+          ],
+          "title": "Order Type",
+          "type": "string"
+        },
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "nominal_arrival_day_index": {
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Nominal Arrival Day Index",
+          "type": "integer"
+        },
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "delayed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "expected_arrival_day_index": {
+          "anyOf": [
+            {
+              "maximum": 3650,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Arrival Day Index"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "order_type",
+        "supplier_id",
+        "part_id",
+        "location_id",
+        "quantity_units",
+        "nominal_arrival_day_index",
+        "source_note"
+      ],
+      "title": "ExistingSparePurchaseOrder",
+      "type": "object"
+    },
+    "MultistageInventoryNodeProjection": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "parent_node_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Node Id"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "node_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Node Probability",
+          "type": "number"
+        },
+        "part_id": {
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "opening_units": {
+          "minimum": 0,
+          "title": "Opening Units",
+          "type": "integer"
+        },
+        "regular_receipts_units": {
+          "minimum": 0,
+          "title": "Regular Receipts Units",
+          "type": "integer"
+        },
+        "emergency_receipts_units": {
+          "minimum": 0,
+          "title": "Emergency Receipts Units",
+          "type": "integer"
+        },
+        "regular_in_transit_units": {
+          "minimum": 0,
+          "title": "Regular In Transit Units",
+          "type": "integer"
+        },
+        "emergency_in_transit_units": {
+          "minimum": 0,
+          "title": "Emergency In Transit Units",
+          "type": "integer"
+        },
+        "planned_demand_units": {
+          "minimum": 0,
+          "title": "Planned Demand Units",
+          "type": "integer"
+        },
+        "planned_unmet_units": {
+          "minimum": 0,
+          "title": "Planned Unmet Units",
+          "type": "integer"
+        },
+        "corrective_demand_units": {
+          "minimum": 0,
+          "title": "Corrective Demand Units",
+          "type": "integer"
+        },
+        "corrective_unmet_units": {
+          "minimum": 0,
+          "title": "Corrective Unmet Units",
+          "type": "integer"
+        },
+        "closing_units": {
+          "minimum": 0,
+          "title": "Closing Units",
+          "type": "integer"
+        },
+        "safety_stock_units": {
+          "minimum": 0,
+          "title": "Safety Stock Units",
+          "type": "integer"
+        },
+        "safety_stock_shortfall_units": {
+          "minimum": 0,
+          "title": "Safety Stock Shortfall Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "node_id",
+        "parent_node_id",
+        "day_index",
+        "node_probability",
+        "part_id",
+        "location_id",
+        "opening_units",
+        "regular_receipts_units",
+        "emergency_receipts_units",
+        "regular_in_transit_units",
+        "emergency_in_transit_units",
+        "planned_demand_units",
+        "planned_unmet_units",
+        "corrective_demand_units",
+        "corrective_unmet_units",
+        "closing_units",
+        "safety_stock_units",
+        "safety_stock_shortfall_units"
+      ],
+      "title": "MultistageInventoryNodeProjection",
+      "type": "object"
+    },
+    "MultistageLeafCost": {
+      "additionalProperties": false,
+      "properties": {
+        "leaf_node_id": {
+          "title": "Leaf Node Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "total_path_cost_npv_toman": {
+          "ge": 0,
+          "title": "Total Path Cost Npv Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "leaf_node_id",
+        "probability",
+        "total_path_cost_npv_toman"
+      ],
+      "title": "MultistageLeafCost",
+      "type": "object"
+    },
+    "MultistageNodeCost": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "node_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Node Probability",
+          "type": "number"
+        },
+        "regular_procurement_cost_npv_toman": {
+          "ge": 0,
+          "title": "Regular Procurement Cost Npv Toman",
+          "type": "number"
+        },
+        "emergency_procurement_cost_npv_toman": {
+          "ge": 0,
+          "title": "Emergency Procurement Cost Npv Toman",
+          "type": "number"
+        },
+        "holding_cost_npv_toman": {
+          "ge": 0,
+          "title": "Holding Cost Npv Toman",
+          "type": "number"
+        },
+        "planned_shortage_cost_npv_toman": {
+          "ge": 0,
+          "title": "Planned Shortage Cost Npv Toman",
+          "type": "number"
+        },
+        "corrective_shortage_cost_npv_toman": {
+          "ge": 0,
+          "title": "Corrective Shortage Cost Npv Toman",
+          "type": "number"
+        },
+        "safety_stock_shortfall_cost_npv_toman": {
+          "ge": 0,
+          "title": "Safety Stock Shortfall Cost Npv Toman",
+          "type": "number"
+        },
+        "total_node_cost_npv_toman": {
+          "ge": 0,
+          "title": "Total Node Cost Npv Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "node_id",
+        "day_index",
+        "node_probability",
+        "regular_procurement_cost_npv_toman",
+        "emergency_procurement_cost_npv_toman",
+        "holding_cost_npv_toman",
+        "planned_shortage_cost_npv_toman",
+        "corrective_shortage_cost_npv_toman",
+        "safety_stock_shortfall_cost_npv_toman",
+        "total_node_cost_npv_toman"
+      ],
+      "title": "MultistageNodeCost",
+      "type": "object"
+    },
+    "MultistageOrderDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_type": {
+          "enum": [
+            "regular",
+            "emergency"
+          ],
+          "title": "Decision Type",
+          "type": "string"
+        },
+        "information_node_id": {
+          "title": "Information Node Id",
+          "type": "string"
+        },
+        "order_day_index": {
+          "minimum": 0,
+          "title": "Order Day Index",
+          "type": "integer"
+        },
+        "supplier_id": {
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "part_id": {
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "nominal_arrival_day_index": {
+          "minimum": 0,
+          "title": "Nominal Arrival Day Index",
+          "type": "integer"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "unit_cost_toman": {
+          "ge": 0,
+          "title": "Unit Cost Toman",
+          "type": "number"
+        },
+        "fixed_order_cost_toman": {
+          "ge": 0,
+          "title": "Fixed Order Cost Toman",
+          "type": "number"
+        },
+        "order_cost_npv_toman": {
+          "ge": 0,
+          "title": "Order Cost Npv Toman",
+          "type": "number"
+        },
+        "source_note": {
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_type",
+        "information_node_id",
+        "order_day_index",
+        "supplier_id",
+        "part_id",
+        "location_id",
+        "nominal_arrival_day_index",
+        "quantity_units",
+        "unit_cost_toman",
+        "fixed_order_cost_toman",
+        "order_cost_npv_toman",
+        "source_note"
+      ],
+      "title": "MultistageOrderDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_name": {
+      "default": "multistage_stochastic_spare_parts_scenario_tree_milp",
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "default": "0.24.0",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "horizon_days": {
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "termination_status": {
+      "enum": [
+        "optimal",
+        "time_limit",
+        "infeasible",
+        "solver_error"
+      ],
+      "title": "Termination Status",
+      "type": "string"
+    },
+    "objective_total_system_cost_npv_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Total System Cost Npv Toman"
+    },
+    "fixed_preventive_plan_cost_npv_toman": {
+      "ge": 0,
+      "title": "Fixed Preventive Plan Cost Npv Toman",
+      "type": "number"
+    },
+    "expected_path_cost_npv_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Path Cost Npv Toman"
+    },
+    "cvar_path_cost_npv_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cvar Path Cost Npv Toman"
+    },
+    "risk_aversion_lambda": {
+      "ge": 0,
+      "title": "Risk Aversion Lambda",
+      "type": "number"
+    },
+    "cvar_confidence_level": {
+      "title": "Cvar Confidence Level",
+      "type": "number"
+    },
+    "orders": {
+      "items": {
+        "$ref": "#/$defs/MultistageOrderDecision"
+      },
+      "title": "Orders",
+      "type": "array"
+    },
+    "open_orders_carried_forward": {
+      "items": {
+        "$ref": "#/$defs/ExistingSparePurchaseOrder"
+      },
+      "title": "Open Orders Carried Forward",
+      "type": "array"
+    },
+    "inventory_projection": {
+      "items": {
+        "$ref": "#/$defs/MultistageInventoryNodeProjection"
+      },
+      "title": "Inventory Projection",
+      "type": "array"
+    },
+    "node_costs": {
+      "items": {
+        "$ref": "#/$defs/MultistageNodeCost"
+      },
+      "title": "Node Costs",
+      "type": "array"
+    },
+    "leaf_costs": {
+      "items": {
+        "$ref": "#/$defs/MultistageLeafCost"
+      },
+      "title": "Leaf Costs",
+      "type": "array"
+    },
+    "node_probabilities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Node Probabilities",
+      "type": "object"
+    },
+    "non_anticipativity_enforced_by": {
+      "title": "Non Anticipativity Enforced By",
+      "type": "string"
+    },
+    "mip_gap": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mip Gap"
+    },
+    "solver_message": {
+      "title": "Solver Message",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "input_hash": {
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "horizon_days",
+    "termination_status",
+    "objective_total_system_cost_npv_toman",
+    "fixed_preventive_plan_cost_npv_toman",
+    "expected_path_cost_npv_toman",
+    "cvar_path_cost_npv_toman",
+    "risk_aversion_lambda",
+    "cvar_confidence_level",
+    "orders",
+    "open_orders_carried_forward",
+    "inventory_projection",
+    "node_costs",
+    "leaf_costs",
+    "node_probabilities",
+    "non_anticipativity_enforced_by",
+    "mip_gap",
+    "solver_message",
+    "data_provenance",
+    "data_provenance_note",
+    "input_hash",
+    "limitations",
+    "run_metadata"
+  ],
+  "title": "MultistageSparePlanningResult",
+  "type": "object"
+}

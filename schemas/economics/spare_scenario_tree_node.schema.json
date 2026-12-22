@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "CorrectiveSpareDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "demand_id": {
+          "minLength": 1,
+          "title": "Demand Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "demand_id",
+        "part_id",
+        "location_id",
+        "day_index",
+        "quantity_units",
+        "source_note"
+      ],
+      "title": "CorrectiveSpareDemand",
+      "type": "object"
+    },
+    "TreeSupplierDeliveryShock": {
+      "additionalProperties": false,
+      "properties": {
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "outcome": {
+          "default": "on_time",
+          "enum": [
+            "on_time",
+            "delayed",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "delay_days": {
+          "default": 0,
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Delay Days",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplier_id",
+        "source_note"
+      ],
+      "title": "TreeSupplierDeliveryShock",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "node_id": {
+      "minLength": 1,
+      "title": "Node Id",
+      "type": "string"
+    },
+    "day_index": {
+      "minimum": 0,
+      "title": "Day Index",
+      "type": "integer"
+    },
+    "parent_node_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Node Id"
+    },
+    "conditional_probability": {
+      "default": 1.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Conditional Probability",
+      "type": "number"
+    },
+    "corrective_demands": {
+      "items": {
+        "$ref": "#/$defs/CorrectiveSpareDemand"
+      },
+      "title": "Corrective Demands",
+      "type": "array"
+    },
+    "supplier_delivery_shocks": {
+      "items": {
+        "$ref": "#/$defs/TreeSupplierDeliveryShock"
+      },
+      "title": "Supplier Delivery Shocks",
+      "type": "array"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "node_id",
+    "day_index",
+    "source_note"
+  ],
+  "title": "SpareScenarioTreeNode",
+  "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "description": "A purchase order issued before the current rolling-horizon root.",
+  "properties": {
+    "order_id": {
+      "minLength": 1,
+      "title": "Order Id",
+      "type": "string"
+    },
+    "order_type": {
+      "enum": [
+        "regular",
+        "emergency"
+      ],
+      "title": "Order Type",
+      "type": "string"
+    },
+    "supplier_id": {
+      "minLength": 1,
+      "title": "Supplier Id",
+      "type": "string"
+    },
+    "part_id": {
+      "minLength": 1,
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "quantity_units": {
+      "exclusiveMinimum": 0,
+      "title": "Quantity Units",
+      "type": "integer"
+    },
+    "nominal_arrival_day_index": {
+      "maximum": 3650,
+      "minimum": 0,
+      "title": "Nominal Arrival Day Index",
+      "type": "integer"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "delayed",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "expected_arrival_day_index": {
+      "anyOf": [
+        {
+          "maximum": 3650,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Arrival Day Index"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "order_id",
+    "order_type",
+    "supplier_id",
+    "part_id",
+    "location_id",
+    "quantity_units",
+    "nominal_arrival_day_index",
+    "source_note"
+  ],
+  "title": "ExistingSparePurchaseOrder",
+  "type": "object"
+}

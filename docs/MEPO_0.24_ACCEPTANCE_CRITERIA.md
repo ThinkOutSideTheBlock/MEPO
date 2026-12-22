@@ -1,0 +1,28 @@
+# MEPO 0.24 — Acceptance Criteria
+
+- [ ] Exactly one root at relative day 0 with conditional probability 1.
+- [ ] Every child advances exactly one day and has positive conditional probability.
+- [ ] Child conditional probabilities sum to 1 for every internal node.
+- [ ] All leaves end on the final horizon day; unconditional leaf probabilities sum to 1.
+- [ ] Corrective demands belong to the node day where they are revealed.
+- [ ] Unknown supplier shocks are rejected.
+- [ ] A supplier shock affects orders only on their nominal arrival day, not earlier days.
+- [ ] Delayed regular orders arrive on nominal date plus delay; failed orders do not arrive.
+- [ ] Regular and emergency order decisions exist once per information node, not once per leaf path.
+- [ ] Parent inventory and decisions are inherited by all descendants.
+- [ ] Regular and emergency supplier capacities are shared across SKUs within an information node.
+- [ ] Inventory is conserved at every tree node and branch.
+- [ ] Planned and corrective shortages are distinct; safety-stock deficits are separately reported.
+- [ ] Preventive-plan fixed cost is included once on every complete path and its part demand is consumed on its scheduled day.
+- [ ] Expected cost, path costs, CVaR and risk-adjusted objective reconcile.
+- [ ] JSON CLI writes stable JSON/CSV outputs and output validates against schemas.
+- [ ] Version 0.23 two-stage planner remains unchanged and its tests pass.
+- [ ] Both pytest launchers, editable install, compileall, schema checks and `git diff --check` pass.
+- [ ] Synthetic results are labelled as software fixtures, not observed supplier evidence.
+- [ ] Inventory projections report regular/emergency open-order pipeline by information node, including delays already revealed on the path.
+- [ ] The fixed preventive-maintenance plan's declared objective cost is included once on every complete path and therefore in expected cost and CVaR.
+- [ ] Replanning procedure is documented: current stock and open orders are reconciled before a new root is created; past orders are not re-issued.
+- [ ] Existing pending/delayed/failed open POs are carried into a new root; receipts and pipeline are branch-aware, and sunk purchase cost is not double-counted.
+- [ ] Open emergency POs are deterministic unless already marked failed; emergency supplier failures are not newly simulated.
+- [ ] Initial open POs are carried into a new root; branch-aware receipts and pipeline quantities are reported; sunk procurement cost is not charged again.
+- [ ] CLI exports both newly selected node orders and carried-forward open POs.

@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "leaf_node_id": {
+      "title": "Leaf Node Id",
+      "type": "string"
+    },
+    "probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability",
+      "type": "number"
+    },
+    "total_path_cost_npv_toman": {
+      "ge": 0,
+      "title": "Total Path Cost Npv Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "leaf_node_id",
+    "probability",
+    "total_path_cost_npv_toman"
+  ],
+  "title": "MultistageLeafCost",
+  "type": "object"
+}

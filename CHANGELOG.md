@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.24.0 — Multistage Stochastic Spare Parts and Non-Anticipative Recourse
+
+- Added a finite scenario-tree MILP in which each information node has a single shared decision-variable set; parent orders/inventory are inherited by all descendants, enforcing non-anticipativity by construction.
+- Added day-by-day revelation of corrective spare demand and regular-supplier delivery outcomes, with delayed/failed arrivals applied only on the nominal arrival-day node and propagated down descendant paths.
+- Added node-indexed regular and emergency orders, shared per-supplier/day capacity across SKUs, branch-specific inventory conservation, planned/corrective shortages, safety-stock deficits, in-transit open-order reporting and leaf-path cost reporting.
+- Added root-level open-PO carry-forward (`pending`, known `delayed`, `failed`) for rolling-horizon replans; pre-horizon purchase costs remain sunk and are not double-counted.
+- Added optional path-wise CVaR over full discounted path cost, including the fixed preventive-maintenance plan cost when supplied. CVaR remains diagnostic when risk aversion is zero.
+- Added rolling-horizon operating protocol: each day reconcile current inventory/open orders/events and solve a newly rooted remaining-horizon tree. Live ERP connectivity and PO execution remain out of scope.
+- Added strict Pydantic contracts, JSON CLI, CSV exports, synthetic branch-specific disruption demo, nine JSON Schemas, four CSV review templates, JSON scenario template, Persian team guide, technical specification, acceptance criteria and tests.
+- Limitations: finite analyst-authored tree; emergency supplier assumed dependable; fixed preventive-maintenance schedule; no cross-location spare transfers, partial supplier fills, live inventory integration, or automated replan orchestration.
+- Synthetic outputs validate software behavior only and are not evidence of real supplier reliability or economic performance.
+
 ## 0.23.0 — Two-Stage Stochastic Spare Parts and Maintenance Recourse
 
 - Added a two-stage MILP in which regular spare orders are shared first-stage decisions across all uncertainty scenarios.

@@ -1,0 +1,5 @@
+node_id,parent_node_id,day_index,node_probability,part_id,location_id,opening_units,regular_receipts_units,emergency_receipts_units,regular_in_transit_units,emergency_in_transit_units,planned_demand_units,planned_unmet_units,corrective_demand_units,corrective_unmet_units,closing_units,safety_stock_units,safety_stock_shortfall_units
+ROOT-D0,,0,1.0,OXY-FILTER,AHVAZ-DEPOT,0,0,0,1,0,0,0,0,0,0,0,0
+COMMON-D1,ROOT-D0,1,1.0,OXY-FILTER,AHVAZ-DEPOT,0,0,0,1,0,0,0,0,0,0,0,0
+DELAYED-D2,COMMON-D1,2,0.3,OXY-FILTER,AHVAZ-DEPOT,0,0,1,1,0,0,0,1,0,0,0,0
+ON-TIME-D2,COMMON-D1,2,0.7,OXY-FILTER,AHVAZ-DEPOT,0,1,0,0,0,0,0,1,0,0,0,0

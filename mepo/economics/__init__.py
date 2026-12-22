@@ -119,3 +119,15 @@ __all__ += [
     "StochasticUnmetSpareDemand", "StochasticSpareScenarioResult",
     "StochasticSparePlanningResult", "solve_stochastic_spare_planning",
 ]
+
+from .multistage_spares import (
+    ExistingSparePurchaseOrder, TreeSupplierDeliveryShock, SpareScenarioTreeNode, MultistageSparePlanningScenario,
+    MultistageOrderDecision, MultistageInventoryNodeProjection, MultistageNodeCost,
+    MultistageLeafCost, MultistageSparePlanningResult, solve_multistage_spare_planning,
+)
+
+__all__ += [
+    "ExistingSparePurchaseOrder", "TreeSupplierDeliveryShock", "SpareScenarioTreeNode", "MultistageSparePlanningScenario",
+    "MultistageOrderDecision", "MultistageInventoryNodeProjection", "MultistageNodeCost",
+    "MultistageLeafCost", "MultistageSparePlanningResult", "solve_multistage_spare_planning",
+]

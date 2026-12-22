@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "node_id": {
+      "title": "Node Id",
+      "type": "string"
+    },
+    "day_index": {
+      "minimum": 0,
+      "title": "Day Index",
+      "type": "integer"
+    },
+    "node_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Node Probability",
+      "type": "number"
+    },
+    "regular_procurement_cost_npv_toman": {
+      "ge": 0,
+      "title": "Regular Procurement Cost Npv Toman",
+      "type": "number"
+    },
+    "emergency_procurement_cost_npv_toman": {
+      "ge": 0,
+      "title": "Emergency Procurement Cost Npv Toman",
+      "type": "number"
+    },
+    "holding_cost_npv_toman": {
+      "ge": 0,
+      "title": "Holding Cost Npv Toman",
+      "type": "number"
+    },
+    "planned_shortage_cost_npv_toman": {
+      "ge": 0,
+      "title": "Planned Shortage Cost Npv Toman",
+      "type": "number"
+    },
+    "corrective_shortage_cost_npv_toman": {
+      "ge": 0,
+      "title": "Corrective Shortage Cost Npv Toman",
+      "type": "number"
+    },
+    "safety_stock_shortfall_cost_npv_toman": {
+      "ge": 0,
+      "title": "Safety Stock Shortfall Cost Npv Toman",
+      "type": "number"
+    },
+    "total_node_cost_npv_toman": {
+      "ge": 0,
+      "title": "Total Node Cost Npv Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "node_id",
+    "day_index",
+    "node_probability",
+    "regular_procurement_cost_npv_toman",
+    "emergency_procurement_cost_npv_toman",
+    "holding_cost_npv_toman",
+    "planned_shortage_cost_npv_toman",
+    "corrective_shortage_cost_npv_toman",
+    "safety_stock_shortfall_cost_npv_toman",
+    "total_node_cost_npv_toman"
+  ],
+  "title": "MultistageNodeCost",
+  "type": "object"
+}
