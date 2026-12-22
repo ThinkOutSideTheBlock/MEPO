@@ -1,0 +1,5 @@
+{
+  "as_of": "2026-12-22T12:00:00+03:30",
+  "data_provenance": "observed",
+  "data_provenance_note": "Describe the source, observation window, index normalization protocol, missingness and measurement calibration."
+}

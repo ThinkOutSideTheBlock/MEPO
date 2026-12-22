@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "supplier_id": {
+      "title": "Supplier Id",
+      "type": "string"
+    },
+    "part_id": {
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "order_day_index": {
+      "minimum": 0,
+      "title": "Order Day Index",
+      "type": "integer"
+    },
+    "arrival_day_index": {
+      "minimum": 0,
+      "title": "Arrival Day Index",
+      "type": "integer"
+    },
+    "quantity_units": {
+      "exclusiveMinimum": 0,
+      "title": "Quantity Units",
+      "type": "integer"
+    },
+    "unit_cost_toman": {
+      "ge": 0,
+      "title": "Unit Cost Toman",
+      "type": "number"
+    },
+    "fixed_order_cost_toman": {
+      "ge": 0,
+      "title": "Fixed Order Cost Toman",
+      "type": "number"
+    },
+    "total_order_cost_toman": {
+      "ge": 0,
+      "title": "Total Order Cost Toman",
+      "type": "number"
+    },
+    "source_note": {
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "supplier_id",
+    "part_id",
+    "location_id",
+    "order_day_index",
+    "arrival_day_index",
+    "quantity_units",
+    "unit_cost_toman",
+    "fixed_order_cost_toman",
+    "total_order_cost_toman",
+    "source_note"
+  ],
+  "title": "SparePurchaseOrderDecision",
+  "type": "object"
+}

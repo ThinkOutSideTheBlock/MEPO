@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "baseline_failure_rate_per_1000_operating_hours": {
+      "ge": 0,
+      "title": "Baseline Failure Rate Per 1000 Operating Hours",
+      "type": "number"
+    },
+    "warning_threshold": {
+      "ge": 0,
+      "le": 1,
+      "title": "Warning Threshold",
+      "type": "number"
+    },
+    "maintenance_trigger_threshold": {
+      "ge": 0,
+      "le": 1,
+      "title": "Maintenance Trigger Threshold",
+      "type": "number"
+    },
+    "critical_threshold": {
+      "ge": 0,
+      "le": 1,
+      "title": "Critical Threshold",
+      "type": "number"
+    },
+    "multiplier_at_critical": {
+      "gt": 0,
+      "minimum": 1.0,
+      "title": "Multiplier At Critical",
+      "type": "number"
+    },
+    "severity_exponent": {
+      "default": 1.0,
+      "gt": 0,
+      "title": "Severity Exponent",
+      "type": "number"
+    },
+    "max_observation_age_days": {
+      "exclusiveMinimum": 0,
+      "maximum": 3650,
+      "title": "Max Observation Age Days",
+      "type": "integer"
+    },
+    "trend_window_days": {
+      "default": 90,
+      "exclusiveMinimum": 0,
+      "maximum": 3650,
+      "title": "Trend Window Days",
+      "type": "integer"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "baseline_failure_rate_per_1000_operating_hours",
+    "warning_threshold",
+    "maintenance_trigger_threshold",
+    "critical_threshold",
+    "multiplier_at_critical",
+    "max_observation_age_days",
+    "source_note"
+  ],
+  "title": "AssetConditionPolicy",
+  "type": "object"
+}

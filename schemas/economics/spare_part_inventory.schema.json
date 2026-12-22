@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "part_id": {
+      "minLength": 1,
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "initial_on_hand_units": {
+      "minimum": 0,
+      "title": "Initial On Hand Units",
+      "type": "integer"
+    },
+    "safety_stock_units": {
+      "minimum": 0,
+      "title": "Safety Stock Units",
+      "type": "integer"
+    },
+    "holding_cost_per_unit_day_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Holding Cost Per Unit Day Toman",
+      "type": "number"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "part_id",
+    "location_id",
+    "initial_on_hand_units",
+    "safety_stock_units",
+    "source_note"
+  ],
+  "title": "SparePartInventory",
+  "type": "object"
+}

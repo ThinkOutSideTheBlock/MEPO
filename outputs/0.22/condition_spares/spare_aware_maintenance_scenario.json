@@ -1,0 +1,133 @@
+{
+  "maintenance_scenario": {
+    "scenario_id": "synthetic-condition-spares-0-22",
+    "horizon_days": 3,
+    "annual_discount_rate": 0.12,
+    "data_provenance": "synthetic",
+    "data_provenance_note": "Synthetic preventive tasks and technician capacity. | synthetic condition assessment hash=d9910460e35e787a032cf71aee35245bc8294d04ee20dd72dfb312a0a4d3220f",
+    "tasks": [
+      {
+        "task_id": "PM-OXY-01",
+        "asset_id": "ASSET-OXY-01",
+        "equipment_category": "oxygen_concentrator",
+        "required_skill": "respiratory",
+        "earliest_day_index": 0,
+        "latest_day_index": 2,
+        "duration_hours": 2.0,
+        "maintenance_cost_toman": 24000.0,
+        "downtime_opportunity_cost_per_hour_toman": 1000.0,
+        "failure_rate_per_1000_operating_hours": 45.37079394479178,
+        "post_maintenance_failure_rate_multiplier": 0.35,
+        "operating_hours_per_day": 16.0,
+        "expected_corrective_repair_cost_per_failure_toman": 150000.0,
+        "expected_corrective_repair_downtime_hours": 18.0,
+        "mandatory": true,
+        "deferral_penalty_toman": 0.0,
+        "minimum_expected_availability_fraction": null,
+        "cost_bearer": "platform",
+        "action_kind": "preventive_maintenance",
+        "source_note": "Synthetic task assumptions. | condition assessment hash=d9910460e35e787a032cf71aee35245bc8294d04ee20dd72dfb312a0a4d3220f; status=maintenance_due; hazard_multiplier=2.520599663599543; as_of=2026-12-22T08:00:00+00:00"
+      },
+      {
+        "task_id": "PM-WCH-01",
+        "asset_id": "ASSET-WCH-01",
+        "equipment_category": "wheelchair",
+        "required_skill": "mobility",
+        "earliest_day_index": 0,
+        "latest_day_index": 2,
+        "duration_hours": 1.5,
+        "maintenance_cost_toman": 12000.0,
+        "downtime_opportunity_cost_per_hour_toman": 300.0,
+        "failure_rate_per_1000_operating_hours": 12.0,
+        "post_maintenance_failure_rate_multiplier": 0.5,
+        "operating_hours_per_day": 10.0,
+        "expected_corrective_repair_cost_per_failure_toman": 35000.0,
+        "expected_corrective_repair_downtime_hours": 6.0,
+        "mandatory": true,
+        "deferral_penalty_toman": 0.0,
+        "minimum_expected_availability_fraction": null,
+        "cost_bearer": "platform",
+        "action_kind": "preventive_maintenance",
+        "source_note": "Synthetic task assumptions. | condition assessment hash=d9910460e35e787a032cf71aee35245bc8294d04ee20dd72dfb312a0a4d3220f; status=normal; hazard_multiplier=1.0; as_of=2026-12-22T08:00:00+00:00"
+      }
+    ],
+    "teams": [
+      {
+        "team_id": "BIOMED-TEAM-01",
+        "skills": [
+          "respiratory",
+          "mobility"
+        ],
+        "daily_capacity_hours": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "shift_start_hour": 0.0
+      }
+    ],
+    "time_limit_seconds": 30.0
+  },
+  "part_requirements": [
+    {
+      "task_id": "PM-OXY-01",
+      "part_id": "FILTER-OXY",
+      "location_id": "DEPOT-1",
+      "quantity_units": 1,
+      "source_note": "One filter required per synthetic service."
+    },
+    {
+      "task_id": "PM-WCH-01",
+      "part_id": "TIRE-WCH",
+      "location_id": "DEPOT-1",
+      "quantity_units": 2,
+      "source_note": "Two tires required per synthetic service."
+    }
+  ],
+  "inventories": [
+    {
+      "part_id": "FILTER-OXY",
+      "location_id": "DEPOT-1",
+      "initial_on_hand_units": 0,
+      "safety_stock_units": 0,
+      "holding_cost_per_unit_day_toman": 100.0,
+      "source_note": "Synthetic initial stock."
+    },
+    {
+      "part_id": "TIRE-WCH",
+      "location_id": "DEPOT-1",
+      "initial_on_hand_units": 2,
+      "safety_stock_units": 0,
+      "holding_cost_per_unit_day_toman": 50.0,
+      "source_note": "Synthetic initial stock."
+    }
+  ],
+  "supplier_options": [
+    {
+      "supplier_id": "SUP-RESP-01",
+      "part_id": "FILTER-OXY",
+      "location_id": "DEPOT-1",
+      "lead_time_days": 1,
+      "unit_cost_toman": 8000.0,
+      "fixed_order_cost_toman": 2000.0,
+      "minimum_order_quantity": 1,
+      "maximum_order_quantity": 5,
+      "supplier_daily_capacity_units": 5,
+      "source_note": "Synthetic delivered spare-part offer."
+    },
+    {
+      "supplier_id": "SUP-MOB-01",
+      "part_id": "TIRE-WCH",
+      "location_id": "DEPOT-1",
+      "lead_time_days": 0,
+      "unit_cost_toman": 1500.0,
+      "fixed_order_cost_toman": 500.0,
+      "minimum_order_quantity": 1,
+      "maximum_order_quantity": 10,
+      "supplier_daily_capacity_units": 10,
+      "source_note": "Synthetic delivered spare-part offer."
+    }
+  ],
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Synthetic condition, maintenance, inventory and supplier fixtures only."
+}

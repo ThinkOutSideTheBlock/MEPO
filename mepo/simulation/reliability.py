@@ -70,6 +70,13 @@ def build_asset_reliability_policies(
     source_hash_text = ", ".join(
         f"{name}={digest}" for name, digest in sorted(output.report.source_hashes.items())
     ) or "source hashes unavailable"
+    condition_note = ""
+    if "condition_assessment" in output.report.source_hashes:
+        condition_hash = output.report.source_hashes.get("condition_assessment", "unavailable")
+        condition_note = (
+            f"; condition-adjusted reliability input; condition assessment hash={condition_hash}; "
+            "Poisson interval endpoints were scaled by an analyst hazard multiplier, not refitted"
+        )
     if output.report.data_provenance == "synthetic":
         policy_basis = "synthetic_fixture"
     elif output.report.data_provenance == "observed":
@@ -114,7 +121,7 @@ def build_asset_reliability_policies(
             f"{output.report.observation_end_exclusive.isoformat()} ({output.report.observation_timezone}); "
             f"rate_basis={rate_basis}; rate={failure_rate:.8g}/1000 operating hours; "
             f"{duration_basis_note}; repair cost and cost bearer analyst-supplied; "
-            f"response delay and post-repair check are analyst assumptions; {source_hash_text}"
+            f"response delay and post-repair check are analyst assumptions{condition_note}; {source_hash_text}"
         )
         if estimate.channel == "third_party_listing" and not owner_ids.get(asset_id):
             raise ValueError(

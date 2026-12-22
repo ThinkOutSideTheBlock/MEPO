@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "part_id": {
+      "minLength": 1,
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "quantity_units": {
+      "exclusiveMinimum": 0,
+      "title": "Quantity Units",
+      "type": "integer"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "part_id",
+    "location_id",
+    "quantity_units",
+    "source_note"
+  ],
+  "title": "MaintenancePartRequirement",
+  "type": "object"
+}

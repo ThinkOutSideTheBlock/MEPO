@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "observation_id": {
+      "minLength": 1,
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "degradation_index": {
+      "ge": 0,
+      "le": 1,
+      "title": "Degradation Index",
+      "type": "number"
+    },
+    "measurement_basis": {
+      "enum": [
+        "sensor_composite",
+        "inspection_composite",
+        "analyst_assessment"
+      ],
+      "title": "Measurement Basis",
+      "type": "string"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "observation_id",
+    "asset_id",
+    "observed_at",
+    "degradation_index",
+    "measurement_basis",
+    "source_note"
+  ],
+  "title": "AssetConditionObservation",
+  "type": "object"
+}

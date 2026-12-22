@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "supplier_id": {
+      "minLength": 1,
+      "title": "Supplier Id",
+      "type": "string"
+    },
+    "part_id": {
+      "minLength": 1,
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "lead_time_days": {
+      "maximum": 3650,
+      "minimum": 0,
+      "title": "Lead Time Days",
+      "type": "integer"
+    },
+    "unit_cost_toman": {
+      "ge": 0,
+      "title": "Unit Cost Toman",
+      "type": "number"
+    },
+    "fixed_order_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Fixed Order Cost Toman",
+      "type": "number"
+    },
+    "minimum_order_quantity": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Minimum Order Quantity",
+      "type": "integer"
+    },
+    "maximum_order_quantity": {
+      "exclusiveMinimum": 0,
+      "title": "Maximum Order Quantity",
+      "type": "integer"
+    },
+    "supplier_daily_capacity_units": {
+      "exclusiveMinimum": 0,
+      "title": "Supplier Daily Capacity Units",
+      "type": "integer"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "supplier_id",
+    "part_id",
+    "location_id",
+    "lead_time_days",
+    "unit_cost_toman",
+    "maximum_order_quantity",
+    "supplier_daily_capacity_units",
+    "source_note"
+  ],
+  "title": "SparePartSupplierOption",
+  "type": "object"
+}

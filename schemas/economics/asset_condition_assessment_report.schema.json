@@ -1,0 +1,246 @@
+{
+  "$defs": {
+    "AssetConditionAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "normal",
+            "warning",
+            "maintenance_due",
+            "critical"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "latest_observation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest Observation Id"
+        },
+        "latest_observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest Observed At"
+        },
+        "current_degradation_index": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Degradation Index"
+        },
+        "trend_slope_per_day": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trend Slope Per Day"
+        },
+        "days_to_critical_threshold": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Days To Critical Threshold"
+        },
+        "observation_count_in_trend_window": {
+          "minimum": 0,
+          "title": "Observation Count In Trend Window",
+          "type": "integer"
+        },
+        "observation_age_days": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observation Age Days"
+        },
+        "hazard_multiplier": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hazard Multiplier"
+        },
+        "baseline_failure_rate_per_1000_operating_hours": {
+          "ge": 0,
+          "title": "Baseline Failure Rate Per 1000 Operating Hours",
+          "type": "number"
+        },
+        "condition_adjusted_failure_rate_per_1000_operating_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Condition Adjusted Failure Rate Per 1000 Operating Hours"
+        },
+        "evidence_basis": {
+          "enum": [
+            "observed_condition",
+            "synthetic_condition",
+            "mixed_condition",
+            "missing_or_stale"
+          ],
+          "title": "Evidence Basis",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "status",
+        "latest_observation_id",
+        "latest_observed_at",
+        "current_degradation_index",
+        "trend_slope_per_day",
+        "days_to_critical_threshold",
+        "observation_count_in_trend_window",
+        "observation_age_days",
+        "hazard_multiplier",
+        "baseline_failure_rate_per_1000_operating_hours",
+        "condition_adjusted_failure_rate_per_1000_operating_hours",
+        "evidence_basis"
+      ],
+      "title": "AssetConditionAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assessment_method": {
+      "default": "normalized_condition_index_with_local_linear_trend_and_analyst_calibrated_hazard_multiplier",
+      "title": "Assessment Method",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "policy_count": {
+      "minimum": 0,
+      "title": "Policy Count",
+      "type": "integer"
+    },
+    "observation_count": {
+      "minimum": 0,
+      "title": "Observation Count",
+      "type": "integer"
+    },
+    "assessed_count": {
+      "minimum": 0,
+      "title": "Assessed Count",
+      "type": "integer"
+    },
+    "unknown_count": {
+      "minimum": 0,
+      "title": "Unknown Count",
+      "type": "integer"
+    },
+    "assessments": {
+      "items": {
+        "$ref": "#/$defs/AssetConditionAssessment"
+      },
+      "title": "Assessments",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "input_hash": {
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "as_of",
+    "data_provenance",
+    "data_provenance_note",
+    "policy_count",
+    "observation_count",
+    "assessed_count",
+    "unknown_count",
+    "assessments",
+    "input_hash",
+    "run_metadata"
+  ],
+  "title": "AssetConditionAssessmentReport",
+  "type": "object"
+}

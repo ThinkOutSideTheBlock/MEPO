@@ -1,0 +1,462 @@
+{
+  "$defs": {
+    "MaintenancePartRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "part_id",
+        "location_id",
+        "quantity_units",
+        "source_note"
+      ],
+      "title": "MaintenancePartRequirement",
+      "type": "object"
+    },
+    "MaintenanceTeamCapacity": {
+      "additionalProperties": false,
+      "properties": {
+        "team_id": {
+          "minLength": 1,
+          "title": "Team Id",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Skills",
+          "type": "array"
+        },
+        "daily_capacity_hours": {
+          "items": {
+            "ge": 0,
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Daily Capacity Hours",
+          "type": "array"
+        },
+        "shift_start_hour": {
+          "exclusiveMaximum": 24,
+          "ge": 0,
+          "minimum": 0,
+          "title": "Shift Start Hour",
+          "type": "number"
+        }
+      },
+      "required": [
+        "team_id",
+        "skills",
+        "daily_capacity_hours",
+        "shift_start_hour"
+      ],
+      "title": "MaintenanceTeamCapacity",
+      "type": "object"
+    },
+    "PreventiveMaintenanceScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "horizon_days": {
+          "exclusiveMinimum": 0,
+          "maximum": 3650,
+          "title": "Horizon Days",
+          "type": "integer"
+        },
+        "annual_discount_rate": {
+          "default": 0.0,
+          "ge": 0,
+          "le": 1,
+          "title": "Annual Discount Rate",
+          "type": "number"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "synthetic",
+            "mixed"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "minLength": 1,
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/PreventiveMaintenanceTask"
+          },
+          "minItems": 1,
+          "title": "Tasks",
+          "type": "array"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/$defs/MaintenanceTeamCapacity"
+          },
+          "minItems": 1,
+          "title": "Teams",
+          "type": "array"
+        },
+        "time_limit_seconds": {
+          "default": 30.0,
+          "gt": 0,
+          "title": "Time Limit Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "horizon_days",
+        "data_provenance",
+        "data_provenance_note",
+        "tasks",
+        "teams"
+      ],
+      "title": "PreventiveMaintenanceScenario",
+      "type": "object"
+    },
+    "PreventiveMaintenanceTask": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "required_skill": {
+          "minLength": 1,
+          "title": "Required Skill",
+          "type": "string"
+        },
+        "earliest_day_index": {
+          "minimum": 0,
+          "title": "Earliest Day Index",
+          "type": "integer"
+        },
+        "latest_day_index": {
+          "minimum": 0,
+          "title": "Latest Day Index",
+          "type": "integer"
+        },
+        "duration_hours": {
+          "gt": 0,
+          "title": "Duration Hours",
+          "type": "number"
+        },
+        "maintenance_cost_toman": {
+          "ge": 0,
+          "title": "Maintenance Cost Toman",
+          "type": "number"
+        },
+        "downtime_opportunity_cost_per_hour_toman": {
+          "ge": 0,
+          "title": "Downtime Opportunity Cost Per Hour Toman",
+          "type": "number"
+        },
+        "failure_rate_per_1000_operating_hours": {
+          "ge": 0,
+          "title": "Failure Rate Per 1000 Operating Hours",
+          "type": "number"
+        },
+        "post_maintenance_failure_rate_multiplier": {
+          "ge": 0,
+          "le": 1,
+          "title": "Post Maintenance Failure Rate Multiplier",
+          "type": "number"
+        },
+        "operating_hours_per_day": {
+          "gt": 0,
+          "maximum": 24,
+          "title": "Operating Hours Per Day",
+          "type": "number"
+        },
+        "expected_corrective_repair_cost_per_failure_toman": {
+          "ge": 0,
+          "title": "Expected Corrective Repair Cost Per Failure Toman",
+          "type": "number"
+        },
+        "expected_corrective_repair_downtime_hours": {
+          "ge": 0,
+          "title": "Expected Corrective Repair Downtime Hours",
+          "type": "number"
+        },
+        "mandatory": {
+          "default": true,
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "deferral_penalty_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Deferral Penalty Toman",
+          "type": "number"
+        },
+        "minimum_expected_availability_fraction": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Expected Availability Fraction"
+        },
+        "cost_bearer": {
+          "default": "platform",
+          "enum": [
+            "platform",
+            "owner"
+          ],
+          "title": "Cost Bearer",
+          "type": "string"
+        },
+        "action_kind": {
+          "default": "preventive_maintenance",
+          "enum": [
+            "preventive_maintenance",
+            "inspection",
+            "calibration"
+          ],
+          "title": "Action Kind",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "asset_id",
+        "equipment_category",
+        "required_skill",
+        "earliest_day_index",
+        "latest_day_index",
+        "duration_hours",
+        "maintenance_cost_toman",
+        "downtime_opportunity_cost_per_hour_toman",
+        "failure_rate_per_1000_operating_hours",
+        "post_maintenance_failure_rate_multiplier",
+        "operating_hours_per_day",
+        "expected_corrective_repair_cost_per_failure_toman",
+        "expected_corrective_repair_downtime_hours",
+        "source_note"
+      ],
+      "title": "PreventiveMaintenanceTask",
+      "type": "object"
+    },
+    "SparePartInventory": {
+      "additionalProperties": false,
+      "properties": {
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "initial_on_hand_units": {
+          "minimum": 0,
+          "title": "Initial On Hand Units",
+          "type": "integer"
+        },
+        "safety_stock_units": {
+          "minimum": 0,
+          "title": "Safety Stock Units",
+          "type": "integer"
+        },
+        "holding_cost_per_unit_day_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Holding Cost Per Unit Day Toman",
+          "type": "number"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part_id",
+        "location_id",
+        "initial_on_hand_units",
+        "safety_stock_units",
+        "source_note"
+      ],
+      "title": "SparePartInventory",
+      "type": "object"
+    },
+    "SparePartSupplierOption": {
+      "additionalProperties": false,
+      "properties": {
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "lead_time_days": {
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Lead Time Days",
+          "type": "integer"
+        },
+        "unit_cost_toman": {
+          "ge": 0,
+          "title": "Unit Cost Toman",
+          "type": "number"
+        },
+        "fixed_order_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Fixed Order Cost Toman",
+          "type": "number"
+        },
+        "minimum_order_quantity": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Minimum Order Quantity",
+          "type": "integer"
+        },
+        "maximum_order_quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Order Quantity",
+          "type": "integer"
+        },
+        "supplier_daily_capacity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Supplier Daily Capacity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplier_id",
+        "part_id",
+        "location_id",
+        "lead_time_days",
+        "unit_cost_toman",
+        "maximum_order_quantity",
+        "supplier_daily_capacity_units",
+        "source_note"
+      ],
+      "title": "SparePartSupplierOption",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "maintenance_scenario": {
+      "$ref": "#/$defs/PreventiveMaintenanceScenario"
+    },
+    "part_requirements": {
+      "items": {
+        "$ref": "#/$defs/MaintenancePartRequirement"
+      },
+      "title": "Part Requirements",
+      "type": "array"
+    },
+    "inventories": {
+      "items": {
+        "$ref": "#/$defs/SparePartInventory"
+      },
+      "title": "Inventories",
+      "type": "array"
+    },
+    "supplier_options": {
+      "items": {
+        "$ref": "#/$defs/SparePartSupplierOption"
+      },
+      "title": "Supplier Options",
+      "type": "array"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "maintenance_scenario",
+    "data_provenance",
+    "data_provenance_note"
+  ],
+  "title": "SpareAwareMaintenanceScenario",
+  "type": "object"
+}

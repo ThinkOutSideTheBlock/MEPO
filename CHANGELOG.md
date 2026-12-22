@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0 — Condition-Based Assessment and Spare-Aware Maintenance
+
+- Added normalized condition observations (0 = healthy, 1 = critical), freshness checks, warning/maintenance/critical statuses, a recent linear trend diagnostic and days-to-critical diagnostic.
+- Added an explicitly analyst-calibrated condition-to-hazard multiplier and strict adapter into the 0.21 preventive-maintenance scenario. Missing or stale condition evidence is `unknown`; strict application refuses to invent a rate.
+- Added a per-asset condition transformation for the 0.19 repairable-asset reliability output. It scales point estimates and baseline Poisson interval endpoints by an analyst multiplier; intervals are explicitly labelled transformed rather than refitted. Pooled group rates remain baseline and carry a warning.
+- Added a joint deterministic MILP for maintenance task day/team assignments, spare-part purchase orders, supplier lead times, shared supplier daily capacity, integer inventory balances and end-of-day safety stock.
+- Added strict CSV/JSON CLIs, 11 JSON Schemas, five CSV templates plus one JSON metadata template, synthetic end-to-end outputs and acceptance/test documentation.
+- Scope limits: no raw-sensor normalization, learned RUL, causal maintenance-effect estimation, stochastic corrective-part demand, uncertain supplier lead times, inter-location spare transfers, technician routing, or platform-only profit objective.
+
 ## 0.21.0 — Preventive Maintenance Scheduling and Reliability-Aware Simulation
 
 - Added a binary MILP that assigns one preventive-maintenance task per physical asset to a day and qualified maintenance team, under shared skill-pool technician-hour capacities.

@@ -79,3 +79,27 @@ __all__ += [
     "PreventiveMaintenanceCandidateEvaluation", "PreventiveMaintenanceTaskDecision",
     "PreventiveMaintenancePlan", "solve_preventive_maintenance_schedule",
 ]
+
+from .condition import (
+    AssetConditionObservation, AssetConditionPolicy, AssetConditionAssessment,
+    AssetConditionAssessmentReport, assess_asset_conditions,
+    apply_condition_assessments_to_preventive_scenario,
+    apply_condition_assessments_to_reliability_output,
+)
+from .spares import (
+    MaintenancePartRequirement, SparePartInventory, SparePartSupplierOption,
+    SpareAwareMaintenanceScenario, SparePurchaseOrderDecision,
+    SpareInventoryProjection, SpareAwareMaintenancePlan,
+    solve_spare_aware_maintenance,
+)
+
+__all__ += [
+    "AssetConditionObservation", "AssetConditionPolicy", "AssetConditionAssessment",
+    "AssetConditionAssessmentReport", "assess_asset_conditions",
+    "apply_condition_assessments_to_preventive_scenario",
+    "apply_condition_assessments_to_reliability_output",
+    "MaintenancePartRequirement", "SparePartInventory", "SparePartSupplierOption",
+    "SpareAwareMaintenanceScenario", "SparePurchaseOrderDecision",
+    "SpareInventoryProjection", "SpareAwareMaintenancePlan",
+    "solve_spare_aware_maintenance",
+]

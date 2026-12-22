@@ -1,0 +1,74 @@
+{
+  "assessment_method": "normalized_condition_index_with_local_linear_trend_and_analyst_calibrated_hazard_multiplier",
+  "as_of": "2026-12-22T08:00:00Z",
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Synthetic fixtures only; condition index and hazard curve are not observed data.",
+  "policy_count": 2,
+  "observation_count": 3,
+  "assessed_count": 2,
+  "unknown_count": 0,
+  "assessments": [
+    {
+      "asset_id": "ASSET-OXY-01",
+      "status": "maintenance_due",
+      "latest_observation_id": "COND-OXY-02",
+      "latest_observed_at": "2026-12-22T07:00:00Z",
+      "current_degradation_index": 0.82,
+      "trend_slope_per_day": 0.05106382978723398,
+      "days_to_critical_threshold": 1.56666666666667,
+      "observation_count_in_trend_window": 2,
+      "observation_age_days": 0.041666666666666664,
+      "hazard_multiplier": 2.520599663599543,
+      "baseline_failure_rate_per_1000_operating_hours": 18.0,
+      "condition_adjusted_failure_rate_per_1000_operating_hours": 45.37079394479178,
+      "evidence_basis": "synthetic_condition",
+      "warnings": [
+        "days_to_critical is a local linear extrapolation, not a calibrated remaining-useful-life estimate"
+      ]
+    },
+    {
+      "asset_id": "ASSET-WCH-01",
+      "status": "normal",
+      "latest_observation_id": "COND-WCH-01",
+      "latest_observed_at": "2026-12-22T07:30:00Z",
+      "current_degradation_index": 0.31,
+      "trend_slope_per_day": null,
+      "days_to_critical_threshold": null,
+      "observation_count_in_trend_window": 1,
+      "observation_age_days": 0.020833333333333332,
+      "hazard_multiplier": 1.0,
+      "baseline_failure_rate_per_1000_operating_hours": 12.0,
+      "condition_adjusted_failure_rate_per_1000_operating_hours": 12.0,
+      "evidence_basis": "synthetic_condition",
+      "warnings": [
+        "condition trend is unavailable; fewer than two distinct observation times"
+      ]
+    }
+  ],
+  "warnings": [],
+  "input_hash": "d9910460e35e787a032cf71aee35245bc8294d04ee20dd72dfb312a0a4d3220f",
+  "run_metadata": {
+    "model_name": "normalized_asset_condition_assessment",
+    "model_version": "0.2.0",
+    "optimality_scope": "latest fresh normalized degradation index with local linear trend and analyst-specified hazard uplift",
+    "assumptions": [
+      "condition indices are already harmonized to 0=healthy and 1=critical",
+      "hazard multipliers are analyst-calibrated assumptions, not causal effects or learned failure models",
+      "linear time-to-critical projection is diagnostic only and is not a remaining-useful-life forecast"
+    ],
+    "limitations": [
+      "raw heterogeneous sensor channels are not normalized by this module",
+      "no Weibull, recurrent-event, survival, covariate or causal maintenance-effect estimator is fitted",
+      "stale/missing condition evidence produces unknown status and no adjusted failure rate"
+    ],
+    "input_contract_version": "0.2.0",
+    "input_hash": "d9910460e35e787a032cf71aee35245bc8294d04ee20dd72dfb312a0a4d3220f",
+    "config_hash": "862d385aa3eba0521cac55da63d7ff3a693c319e8c85d5a60eddf0d90709a6e5",
+    "solver_name": null,
+    "solver_version": null,
+    "termination_status": null,
+    "solver_gap": null,
+    "time_limit_seconds": null,
+    "random_seed": null
+  }
+}

@@ -6,10 +6,10 @@ This pack preserves the MEPO data contracts through 0.21 and adds preventive-mai
 
 ## Version 0.21 inventory
 
-- 52 CSV templates and 10 JSON input/metadata templates across the repository's data-template catalogue.
-- 112 JSON Schemas, including six preventive-maintenance economics contracts and the scheduled-maintenance simulation contract.
-- Four version 0.21 technical, team handoff, acceptance and test documents.
-- Synthetic planner, plan-to-simulator configuration, baseline/maintenance reports, event trace and policy comparison outputs under `outputs/0.21/preventive_maintenance/`.
+- 57 CSV templates and 11 JSON input/metadata templates across the repository's data-template catalogue.
+- 123 JSON Schemas across estimation, simulation, routing, integrated operations, economics, condition assessment and spare-aware maintenance.
+- Versioned technical, team handoff, acceptance and test documents through MEPO 0.22.
+- Synthetic examples and reproducible outputs for estimation, integrated operations, reliability, preventive maintenance, condition assessment and spare-aware planning.
 
 
 - `data/templates/` — current templates across estimation, portfolio, sourcing, rebalancing, simulation, vehicle routing and integrated operations.
@@ -52,3 +52,26 @@ The 0.19-to-0.20 adapter uses the upper Poisson confidence bound by default and 
 ## MEPO 0.21 — Preventive Maintenance
 
 The `data/templates/preventive_maintenance/` folder contains analyst-prepared planning metadata, task and technician-team templates, and the simulator schedule format. It is not a mandatory operations form. Actual maintenance and repair episodes continue to be recorded in the existing `asset_service_events` and cost-event tables. The post-maintenance failure-rate multiplier is an explicit evidence-backed or analyst-supplied assumption; it is not inferred by the 0.19 reliability estimator.
+
+## MEPO 0.22 — Condition-Based Assessment and Spare-Aware Maintenance
+
+This update adds five CSV templates and one JSON metadata template:
+
+- `data/templates/condition_based/condition_observations_template.csv` — one already-normalized condition observation per asset/time; 0=healthy and 1=critical.
+- `data/templates/condition_based/condition_policies_template.csv` — analyst-owned warning/maintenance/critical thresholds, freshness and hazard-multiplier calibration.
+- `data/templates/condition_based/condition_metadata_template.json` — example `as_of` and provenance metadata.
+- `data/templates/spare_parts/maintenance_part_requirements_template.csv` — required part quantity per task/part/location.
+- `data/templates/spare_parts/spare_part_inventory_template.csv` — opening stock, safety stock and holding cost per part/location.
+- `data/templates/spare_parts/spare_part_supplier_options_template.csv` — deterministic lead time, delivered unit cost, fixed order cost, MOQ, max order and shared supplier daily capacity.
+
+It also adds 11 JSON Schemas under `schemas/economics/`, condition/spare CLIs, a synthetic end-to-end example and five technical/handoff/acceptance/test/data-index documents.
+
+The condition score is normalized outside MEPO. Its mapping to failure-rate multipliers is an analyst calibration assumption, not a learned or causal estimate. Missing/stale condition evidence remains unknown. The spare-aware MILP jointly schedules maintenance tasks, supplier orders and inventory flows; receipts occur at start of arrival day and maintenance consumes parts on the selected day. Daily supplier capacity is shared across part/location options. It does not model stochastic corrective-part demand, uncertain supplier delivery, inter-location spare transfers, technician travel or platform-only profit optimization.
+
+Run the synthetic example:
+
+```bash
+python -m examples.economics.run_condition_and_spares_demo
+```
+
+All demo measurements, hazard parameters, supplier quotes, lead times and stock quantities are synthetic fixtures, not operating evidence.

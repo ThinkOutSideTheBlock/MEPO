@@ -1,0 +1,1 @@
+supplier_id,part_id,location_id,lead_time_days,unit_cost_toman,fixed_order_cost_toman,minimum_order_quantity,maximum_order_quantity,supplier_daily_capacity_units,source_note
