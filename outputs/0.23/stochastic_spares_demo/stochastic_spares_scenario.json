@@ -1,0 +1,95 @@
+{
+  "scenario_id": "MEPO-0.23-SYNTHETIC-DEMO",
+  "horizon_days": 3,
+  "annual_discount_rate": 0.12,
+  "maintenance_plan": null,
+  "planned_part_requirements": [],
+  "inventories": [
+    {
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "initial_on_hand_units": 0,
+      "safety_stock_units": 0,
+      "holding_cost_per_unit_day_toman": 2000.0,
+      "source_note": "Synthetic demo stock; not observed inventory."
+    }
+  ],
+  "regular_supplier_options": [
+    {
+      "supplier_id": "REGULAR-SUPPLIER-A",
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "lead_time_days": 1,
+      "unit_cost_toman": 100000.0,
+      "fixed_order_cost_toman": 5000.0,
+      "minimum_order_quantity": 1,
+      "maximum_order_quantity": 8,
+      "supplier_daily_capacity_units": 8,
+      "source_note": "Synthetic regular supplier option."
+    }
+  ],
+  "emergency_supplier_options": [
+    {
+      "supplier_id": "EXPEDITED-SUPPLIER-B",
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "lead_time_days": 0,
+      "unit_cost_toman": 300000.0,
+      "fixed_order_cost_toman": 10000.0,
+      "minimum_order_quantity": 1,
+      "maximum_order_quantity": 8,
+      "supplier_daily_capacity_units": 8,
+      "source_note": "Synthetic emergency supplier option; assumed dependable."
+    }
+  ],
+  "uncertainty_scenarios": [
+    {
+      "scenario_id": "NORMAL-DELIVERY",
+      "probability": 0.7,
+      "corrective_demands": [
+        {
+          "demand_id": "CORR-001",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 1,
+          "quantity_units": 2,
+          "source_note": "Synthetic corrective demand in normal scenario."
+        }
+      ],
+      "supplier_delivery_shocks": [],
+      "source_note": "Normal regular-supplier delivery scenario; synthetic probability."
+    },
+    {
+      "scenario_id": "REGULAR-SUPPLIER-DELAY",
+      "probability": 0.3,
+      "corrective_demands": [
+        {
+          "demand_id": "CORR-002",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 1,
+          "quantity_units": 2,
+          "source_note": "Synthetic corrective demand in disruption scenario."
+        }
+      ],
+      "supplier_delivery_shocks": [
+        {
+          "supplier_id": "REGULAR-SUPPLIER-A",
+          "order_day_index": 0,
+          "outcome": "delayed",
+          "delay_days": 1,
+          "source_note": "Synthetic two-day effective arrival delay."
+        }
+      ],
+      "source_note": "Regular supplier delayed; synthetic probability."
+    }
+  ],
+  "planned_part_shortage_penalty_per_unit_toman": 500000.0,
+  "corrective_part_shortage_penalty_per_unit_toman": 750000.0,
+  "safety_stock_shortfall_penalty_per_unit_toman": 25000.0,
+  "risk_aversion_lambda": 0.25,
+  "cvar_confidence_level": 0.8,
+  "time_limit_seconds": 30.0,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "All prices, probabilities, quantities and delivery shocks are synthetic software fixtures."
+}

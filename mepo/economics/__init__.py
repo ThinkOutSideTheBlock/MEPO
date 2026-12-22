@@ -103,3 +103,19 @@ __all__ += [
     "SpareInventoryProjection", "SpareAwareMaintenancePlan",
     "solve_spare_aware_maintenance",
 ]
+
+from .stochastic_spares import (
+    CorrectiveSpareDemand, SupplierDeliveryShock, SpareUncertaintyScenario,
+    EmergencySpareSupplierOption, StochasticSparePlanningScenario,
+    StochasticFirstStageOrder, StochasticEmergencyOrder, StochasticInventoryDay,
+    StochasticUnmetSpareDemand, StochasticSpareScenarioResult,
+    StochasticSparePlanningResult, solve_stochastic_spare_planning,
+)
+
+__all__ += [
+    "CorrectiveSpareDemand", "SupplierDeliveryShock", "SpareUncertaintyScenario",
+    "EmergencySpareSupplierOption", "StochasticSparePlanningScenario",
+    "StochasticFirstStageOrder", "StochasticEmergencyOrder", "StochasticInventoryDay",
+    "StochasticUnmetSpareDemand", "StochasticSpareScenarioResult",
+    "StochasticSparePlanningResult", "solve_stochastic_spare_planning",
+]

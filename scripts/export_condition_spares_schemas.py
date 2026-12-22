@@ -8,6 +8,12 @@ from mepo.economics.condition import (
     AssetConditionObservation, AssetConditionPolicy, AssetConditionAssessment,
     AssetConditionAssessmentReport,
 )
+from mepo.economics.stochastic_spares import (
+    CorrectiveSpareDemand, SupplierDeliveryShock, SpareUncertaintyScenario,
+    EmergencySpareSupplierOption, StochasticSparePlanningScenario,
+    StochasticFirstStageOrder, StochasticEmergencyOrder, StochasticInventoryDay,
+    StochasticUnmetSpareDemand, StochasticSpareScenarioResult, StochasticSparePlanningResult,
+)
 from mepo.economics.spares import (
     MaintenancePartRequirement, SparePartInventory, SparePartSupplierOption,
     SpareAwareMaintenanceScenario, SparePurchaseOrderDecision,
@@ -28,6 +34,17 @@ MODELS = {
     "spare_purchase_order_decision.schema.json": SparePurchaseOrderDecision,
     "spare_inventory_projection.schema.json": SpareInventoryProjection,
     "spare_aware_maintenance_plan.schema.json": SpareAwareMaintenancePlan,
+    "corrective_spare_demand.schema.json": CorrectiveSpareDemand,
+    "supplier_delivery_shock.schema.json": SupplierDeliveryShock,
+    "spare_uncertainty_scenario.schema.json": SpareUncertaintyScenario,
+    "emergency_spare_supplier_option.schema.json": EmergencySpareSupplierOption,
+    "stochastic_spare_planning_scenario.schema.json": StochasticSparePlanningScenario,
+    "stochastic_first_stage_order.schema.json": StochasticFirstStageOrder,
+    "stochastic_emergency_order.schema.json": StochasticEmergencyOrder,
+    "stochastic_inventory_day.schema.json": StochasticInventoryDay,
+    "stochastic_unmet_spare_demand.schema.json": StochasticUnmetSpareDemand,
+    "stochastic_spare_scenario_result.schema.json": StochasticSpareScenarioResult,
+    "stochastic_spare_planning_result.schema.json": StochasticSparePlanningResult,
 }
 
 

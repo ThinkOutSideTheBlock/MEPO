@@ -1,0 +1,2 @@
+scenario_id,supplier_id,part_id,location_id,order_day_index,arrival_day_index,quantity_units,unit_cost_toman,fixed_order_cost_toman,total_cost_npv_toman,source_note
+REGULAR-SUPPLIER-DELAY,EXPEDITED-SUPPLIER-B,OXY-FILTER,AHVAZ-DEPOT,1,1,2,300000.0,10000.0,609810.6307753442,Synthetic emergency supplier option; assumed dependable.

@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "part_id": {
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "day_index": {
+      "minimum": 0,
+      "title": "Day Index",
+      "type": "integer"
+    },
+    "opening_units": {
+      "minimum": 0,
+      "title": "Opening Units",
+      "type": "integer"
+    },
+    "regular_receipts_units": {
+      "minimum": 0,
+      "title": "Regular Receipts Units",
+      "type": "integer"
+    },
+    "emergency_receipts_units": {
+      "minimum": 0,
+      "title": "Emergency Receipts Units",
+      "type": "integer"
+    },
+    "planned_demand_units": {
+      "minimum": 0,
+      "title": "Planned Demand Units",
+      "type": "integer"
+    },
+    "planned_unmet_units": {
+      "minimum": 0,
+      "title": "Planned Unmet Units",
+      "type": "integer"
+    },
+    "corrective_demand_units": {
+      "minimum": 0,
+      "title": "Corrective Demand Units",
+      "type": "integer"
+    },
+    "corrective_unmet_units": {
+      "minimum": 0,
+      "title": "Corrective Unmet Units",
+      "type": "integer"
+    },
+    "closing_units": {
+      "minimum": 0,
+      "title": "Closing Units",
+      "type": "integer"
+    },
+    "safety_stock_units": {
+      "minimum": 0,
+      "title": "Safety Stock Units",
+      "type": "integer"
+    },
+    "safety_stock_shortfall_units": {
+      "minimum": 0,
+      "title": "Safety Stock Shortfall Units",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "part_id",
+    "location_id",
+    "day_index",
+    "opening_units",
+    "regular_receipts_units",
+    "emergency_receipts_units",
+    "planned_demand_units",
+    "planned_unmet_units",
+    "corrective_demand_units",
+    "corrective_unmet_units",
+    "closing_units",
+    "safety_stock_units",
+    "safety_stock_shortfall_units"
+  ],
+  "title": "StochasticInventoryDay",
+  "type": "object"
+}

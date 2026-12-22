@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.23.0 — Two-Stage Stochastic Spare Parts and Maintenance Recourse
+
+- Added a two-stage MILP in which regular spare orders are shared first-stage decisions across all uncertainty scenarios.
+- Added finite uncertainty scenarios for corrective spare demand and regular supplier delivery outcomes (`on_time`, `delayed`, `failed`).
+- Added scenario-specific emergency procurement, supplier/day shared emergency capacity, inventory conservation, separate planned/corrective shortages and safety-stock shortfall penalties.
+- Added optional CVaR risk aversion over scenario recourse cost; CVaR remains reported as a diagnostic even when risk aversion is disabled.
+- Reused the fixed preventive-maintenance plan from 0.21/0.22 to derive planned spare consumption on selected service days.
+- Added JSON scenario CLI, CSV exports, synthetic disruption demo, 11 JSON Schemas, four analyst CSV templates and versioned documentation.
+- Limitations: two-stage perfect-information recourse (no daily within-scenario non-anticipativity), emergency suppliers assumed dependable, regular failed orders remain paid, no part transfers between depots, fixed maintenance dates, and scenario probabilities/shocks are analyst inputs.
+- All demonstration costs, demand, probabilities and supplier disruptions are synthetic software fixtures.
+
 ## 0.22.0 — Condition-Based Assessment and Spare-Aware Maintenance
 
 - Added normalized condition observations (0 = healthy, 1 = critical), freshness checks, warning/maintenance/critical statuses, a recent linear trend diagnostic and days-to-critical diagnostic.

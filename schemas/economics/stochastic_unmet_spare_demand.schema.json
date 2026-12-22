@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "part_id": {
+      "title": "Part Id",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "day_index": {
+      "minimum": 0,
+      "title": "Day Index",
+      "type": "integer"
+    },
+    "demand_type": {
+      "enum": [
+        "planned_maintenance",
+        "corrective"
+      ],
+      "title": "Demand Type",
+      "type": "string"
+    },
+    "demand_units": {
+      "exclusiveMinimum": 0,
+      "title": "Demand Units",
+      "type": "integer"
+    },
+    "unmet_units": {
+      "minimum": 0,
+      "title": "Unmet Units",
+      "type": "integer"
+    },
+    "shortage_cost_npv_toman": {
+      "ge": 0,
+      "title": "Shortage Cost Npv Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "part_id",
+    "location_id",
+    "day_index",
+    "demand_type",
+    "demand_units",
+    "unmet_units",
+    "shortage_cost_npv_toman"
+  ],
+  "title": "StochasticUnmetSpareDemand",
+  "type": "object"
+}

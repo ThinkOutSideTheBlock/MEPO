@@ -1,0 +1,916 @@
+{
+  "$defs": {
+    "CorrectiveSpareDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "demand_id": {
+          "minLength": 1,
+          "title": "Demand Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "demand_id",
+        "part_id",
+        "location_id",
+        "day_index",
+        "quantity_units",
+        "source_note"
+      ],
+      "title": "CorrectiveSpareDemand",
+      "type": "object"
+    },
+    "EmergencySpareSupplierOption": {
+      "additionalProperties": false,
+      "properties": {
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "lead_time_days": {
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Lead Time Days",
+          "type": "integer"
+        },
+        "unit_cost_toman": {
+          "ge": 0,
+          "title": "Unit Cost Toman",
+          "type": "number"
+        },
+        "fixed_order_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Fixed Order Cost Toman",
+          "type": "number"
+        },
+        "minimum_order_quantity": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Minimum Order Quantity",
+          "type": "integer"
+        },
+        "maximum_order_quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Order Quantity",
+          "type": "integer"
+        },
+        "supplier_daily_capacity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Supplier Daily Capacity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplier_id",
+        "part_id",
+        "location_id",
+        "lead_time_days",
+        "unit_cost_toman",
+        "maximum_order_quantity",
+        "supplier_daily_capacity_units",
+        "source_note"
+      ],
+      "title": "EmergencySpareSupplierOption",
+      "type": "object"
+    },
+    "MaintenancePartRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "part_id",
+        "location_id",
+        "quantity_units",
+        "source_note"
+      ],
+      "title": "MaintenancePartRequirement",
+      "type": "object"
+    },
+    "PreventiveMaintenanceCandidateEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "team_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Team Id"
+        },
+        "day_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Day Index"
+        },
+        "action": {
+          "enum": [
+            "schedule",
+            "defer"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "start_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start Time Hours"
+        },
+        "end_time_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End Time Hours"
+        },
+        "expected_failures": {
+          "ge": 0,
+          "title": "Expected Failures",
+          "type": "number"
+        },
+        "expected_corrective_failure_cost_pv_toman": {
+          "ge": 0,
+          "title": "Expected Corrective Failure Cost Pv Toman",
+          "type": "number"
+        },
+        "scheduled_maintenance_cost_pv_toman": {
+          "ge": 0,
+          "title": "Scheduled Maintenance Cost Pv Toman",
+          "type": "number"
+        },
+        "scheduled_downtime_cost_pv_toman": {
+          "ge": 0,
+          "title": "Scheduled Downtime Cost Pv Toman",
+          "type": "number"
+        },
+        "total_expected_cost_npv_toman": {
+          "ge": 0,
+          "title": "Total Expected Cost Npv Toman",
+          "type": "number"
+        },
+        "expected_availability_fraction": {
+          "ge": 0,
+          "le": 1,
+          "title": "Expected Availability Fraction",
+          "type": "number"
+        },
+        "selected": {
+          "default": false,
+          "title": "Selected",
+          "type": "boolean"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "asset_id",
+        "team_id",
+        "day_index",
+        "action",
+        "start_time_hours",
+        "end_time_hours",
+        "expected_failures",
+        "expected_corrective_failure_cost_pv_toman",
+        "scheduled_maintenance_cost_pv_toman",
+        "scheduled_downtime_cost_pv_toman",
+        "total_expected_cost_npv_toman",
+        "expected_availability_fraction",
+        "explanation"
+      ],
+      "title": "PreventiveMaintenanceCandidateEvaluation",
+      "type": "object"
+    },
+    "PreventiveMaintenancePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "preventive_maintenance_team_capacity_milp",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.21.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "horizon_days": {
+          "title": "Horizon Days",
+          "type": "integer"
+        },
+        "termination_status": {
+          "enum": [
+            "optimal",
+            "time_limit",
+            "infeasible",
+            "solver_error"
+          ],
+          "title": "Termination Status",
+          "type": "string"
+        },
+        "objective_total_expected_cost_npv_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Total Expected Cost Npv Toman"
+        },
+        "mip_gap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mip Gap"
+        },
+        "planned_task_count": {
+          "minimum": 0,
+          "title": "Planned Task Count",
+          "type": "integer"
+        },
+        "deferred_task_count": {
+          "minimum": 0,
+          "title": "Deferred Task Count",
+          "type": "integer"
+        },
+        "total_expected_failures": {
+          "ge": 0,
+          "title": "Total Expected Failures",
+          "type": "number"
+        },
+        "total_scheduled_downtime_hours": {
+          "ge": 0,
+          "title": "Total Scheduled Downtime Hours",
+          "type": "number"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/PreventiveMaintenanceTaskDecision"
+          },
+          "title": "Decisions",
+          "type": "array"
+        },
+        "candidate_evaluations": {
+          "items": {
+            "$ref": "#/$defs/PreventiveMaintenanceCandidateEvaluation"
+          },
+          "title": "Candidate Evaluations",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "synthetic",
+            "mixed"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "horizon_days",
+        "termination_status",
+        "objective_total_expected_cost_npv_toman",
+        "mip_gap",
+        "planned_task_count",
+        "deferred_task_count",
+        "total_expected_failures",
+        "total_scheduled_downtime_hours",
+        "decisions",
+        "candidate_evaluations",
+        "limitations",
+        "data_provenance",
+        "data_provenance_note",
+        "input_hash",
+        "run_metadata"
+      ],
+      "title": "PreventiveMaintenancePlan",
+      "type": "object"
+    },
+    "PreventiveMaintenanceTaskDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "scheduled",
+            "deferred"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "selected_team_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Team Id"
+        },
+        "selected_day_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Day Index"
+        },
+        "start_time_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start Time Hours"
+        },
+        "end_time_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End Time Hours"
+        },
+        "expected_failures": {
+          "ge": 0,
+          "title": "Expected Failures",
+          "type": "number"
+        },
+        "expected_availability_fraction": {
+          "ge": 0,
+          "le": 1,
+          "title": "Expected Availability Fraction",
+          "type": "number"
+        },
+        "expected_cost_npv_toman": {
+          "ge": 0,
+          "title": "Expected Cost Npv Toman",
+          "type": "number"
+        },
+        "direct_maintenance_cost_toman": {
+          "ge": 0,
+          "title": "Direct Maintenance Cost Toman",
+          "type": "number"
+        },
+        "post_maintenance_failure_rate_multiplier": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Post Maintenance Failure Rate Multiplier"
+        },
+        "baseline_no_maintenance_cost_npv_toman": {
+          "ge": 0,
+          "title": "Baseline No Maintenance Cost Npv Toman",
+          "type": "number"
+        },
+        "expected_cost_savings_vs_no_maintenance_toman": {
+          "title": "Expected Cost Savings Vs No Maintenance Toman",
+          "type": "number"
+        },
+        "selected_action_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "preventive_maintenance",
+                "inspection",
+                "calibration"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected Action Kind"
+        },
+        "cost_bearer": {
+          "anyOf": [
+            {
+              "enum": [
+                "platform",
+                "owner"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost Bearer"
+        },
+        "source_note": {
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "asset_id",
+        "status",
+        "selected_team_id",
+        "selected_day_index",
+        "start_time_hours",
+        "end_time_hours",
+        "expected_failures",
+        "expected_availability_fraction",
+        "expected_cost_npv_toman",
+        "direct_maintenance_cost_toman",
+        "post_maintenance_failure_rate_multiplier",
+        "baseline_no_maintenance_cost_npv_toman",
+        "expected_cost_savings_vs_no_maintenance_toman",
+        "selected_action_kind",
+        "cost_bearer",
+        "source_note"
+      ],
+      "title": "PreventiveMaintenanceTaskDecision",
+      "type": "object"
+    },
+    "SparePartInventory": {
+      "additionalProperties": false,
+      "properties": {
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "initial_on_hand_units": {
+          "minimum": 0,
+          "title": "Initial On Hand Units",
+          "type": "integer"
+        },
+        "safety_stock_units": {
+          "minimum": 0,
+          "title": "Safety Stock Units",
+          "type": "integer"
+        },
+        "holding_cost_per_unit_day_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Holding Cost Per Unit Day Toman",
+          "type": "number"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part_id",
+        "location_id",
+        "initial_on_hand_units",
+        "safety_stock_units",
+        "source_note"
+      ],
+      "title": "SparePartInventory",
+      "type": "object"
+    },
+    "SparePartSupplierOption": {
+      "additionalProperties": false,
+      "properties": {
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "lead_time_days": {
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Lead Time Days",
+          "type": "integer"
+        },
+        "unit_cost_toman": {
+          "ge": 0,
+          "title": "Unit Cost Toman",
+          "type": "number"
+        },
+        "fixed_order_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Fixed Order Cost Toman",
+          "type": "number"
+        },
+        "minimum_order_quantity": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Minimum Order Quantity",
+          "type": "integer"
+        },
+        "maximum_order_quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Order Quantity",
+          "type": "integer"
+        },
+        "supplier_daily_capacity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Supplier Daily Capacity Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplier_id",
+        "part_id",
+        "location_id",
+        "lead_time_days",
+        "unit_cost_toman",
+        "maximum_order_quantity",
+        "supplier_daily_capacity_units",
+        "source_note"
+      ],
+      "title": "SparePartSupplierOption",
+      "type": "object"
+    },
+    "SpareUncertaintyScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "gt": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "corrective_demands": {
+          "items": {
+            "$ref": "#/$defs/CorrectiveSpareDemand"
+          },
+          "title": "Corrective Demands",
+          "type": "array"
+        },
+        "supplier_delivery_shocks": {
+          "items": {
+            "$ref": "#/$defs/SupplierDeliveryShock"
+          },
+          "title": "Supplier Delivery Shocks",
+          "type": "array"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "source_note"
+      ],
+      "title": "SpareUncertaintyScenario",
+      "type": "object"
+    },
+    "SupplierDeliveryShock": {
+      "additionalProperties": false,
+      "properties": {
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "order_day_index": {
+          "minimum": 0,
+          "title": "Order Day Index",
+          "type": "integer"
+        },
+        "outcome": {
+          "default": "on_time",
+          "enum": [
+            "on_time",
+            "delayed",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "delay_days": {
+          "default": 0,
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Delay Days",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplier_id",
+        "order_day_index",
+        "source_note"
+      ],
+      "title": "SupplierDeliveryShock",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "horizon_days": {
+      "exclusiveMinimum": 0,
+      "maximum": 3650,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "annual_discount_rate": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Annual Discount Rate",
+      "type": "number"
+    },
+    "maintenance_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PreventiveMaintenancePlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "planned_part_requirements": {
+      "items": {
+        "$ref": "#/$defs/MaintenancePartRequirement"
+      },
+      "title": "Planned Part Requirements",
+      "type": "array"
+    },
+    "inventories": {
+      "items": {
+        "$ref": "#/$defs/SparePartInventory"
+      },
+      "minItems": 1,
+      "title": "Inventories",
+      "type": "array"
+    },
+    "regular_supplier_options": {
+      "items": {
+        "$ref": "#/$defs/SparePartSupplierOption"
+      },
+      "title": "Regular Supplier Options",
+      "type": "array"
+    },
+    "emergency_supplier_options": {
+      "items": {
+        "$ref": "#/$defs/EmergencySpareSupplierOption"
+      },
+      "title": "Emergency Supplier Options",
+      "type": "array"
+    },
+    "uncertainty_scenarios": {
+      "items": {
+        "$ref": "#/$defs/SpareUncertaintyScenario"
+      },
+      "minItems": 1,
+      "title": "Uncertainty Scenarios",
+      "type": "array"
+    },
+    "planned_part_shortage_penalty_per_unit_toman": {
+      "default": 250000.0,
+      "ge": 0,
+      "title": "Planned Part Shortage Penalty Per Unit Toman",
+      "type": "number"
+    },
+    "corrective_part_shortage_penalty_per_unit_toman": {
+      "default": 500000.0,
+      "ge": 0,
+      "title": "Corrective Part Shortage Penalty Per Unit Toman",
+      "type": "number"
+    },
+    "safety_stock_shortfall_penalty_per_unit_toman": {
+      "default": 25000.0,
+      "ge": 0,
+      "title": "Safety Stock Shortfall Penalty Per Unit Toman",
+      "type": "number"
+    },
+    "risk_aversion_lambda": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Risk Aversion Lambda",
+      "type": "number"
+    },
+    "cvar_confidence_level": {
+      "default": 0.9,
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Cvar Confidence Level",
+      "type": "number"
+    },
+    "time_limit_seconds": {
+      "default": 30.0,
+      "gt": 0,
+      "title": "Time Limit Seconds",
+      "type": "number"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "mixed"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "horizon_days",
+    "inventories",
+    "uncertainty_scenarios",
+    "data_provenance",
+    "data_provenance_note"
+  ],
+  "title": "StochasticSparePlanningScenario",
+  "type": "object"
+}

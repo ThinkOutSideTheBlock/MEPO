@@ -1,0 +1,300 @@
+{
+  "$defs": {
+    "StochasticEmergencyOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "supplier_id": {
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "part_id": {
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "order_day_index": {
+          "minimum": 0,
+          "title": "Order Day Index",
+          "type": "integer"
+        },
+        "arrival_day_index": {
+          "minimum": 0,
+          "title": "Arrival Day Index",
+          "type": "integer"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "unit_cost_toman": {
+          "ge": 0,
+          "title": "Unit Cost Toman",
+          "type": "number"
+        },
+        "fixed_order_cost_toman": {
+          "ge": 0,
+          "title": "Fixed Order Cost Toman",
+          "type": "number"
+        },
+        "total_cost_npv_toman": {
+          "ge": 0,
+          "title": "Total Cost Npv Toman",
+          "type": "number"
+        },
+        "source_note": {
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "supplier_id",
+        "part_id",
+        "location_id",
+        "order_day_index",
+        "arrival_day_index",
+        "quantity_units",
+        "unit_cost_toman",
+        "fixed_order_cost_toman",
+        "total_cost_npv_toman",
+        "source_note"
+      ],
+      "title": "StochasticEmergencyOrder",
+      "type": "object"
+    },
+    "StochasticInventoryDay": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "part_id": {
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "opening_units": {
+          "minimum": 0,
+          "title": "Opening Units",
+          "type": "integer"
+        },
+        "regular_receipts_units": {
+          "minimum": 0,
+          "title": "Regular Receipts Units",
+          "type": "integer"
+        },
+        "emergency_receipts_units": {
+          "minimum": 0,
+          "title": "Emergency Receipts Units",
+          "type": "integer"
+        },
+        "planned_demand_units": {
+          "minimum": 0,
+          "title": "Planned Demand Units",
+          "type": "integer"
+        },
+        "planned_unmet_units": {
+          "minimum": 0,
+          "title": "Planned Unmet Units",
+          "type": "integer"
+        },
+        "corrective_demand_units": {
+          "minimum": 0,
+          "title": "Corrective Demand Units",
+          "type": "integer"
+        },
+        "corrective_unmet_units": {
+          "minimum": 0,
+          "title": "Corrective Unmet Units",
+          "type": "integer"
+        },
+        "closing_units": {
+          "minimum": 0,
+          "title": "Closing Units",
+          "type": "integer"
+        },
+        "safety_stock_units": {
+          "minimum": 0,
+          "title": "Safety Stock Units",
+          "type": "integer"
+        },
+        "safety_stock_shortfall_units": {
+          "minimum": 0,
+          "title": "Safety Stock Shortfall Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "part_id",
+        "location_id",
+        "day_index",
+        "opening_units",
+        "regular_receipts_units",
+        "emergency_receipts_units",
+        "planned_demand_units",
+        "planned_unmet_units",
+        "corrective_demand_units",
+        "corrective_unmet_units",
+        "closing_units",
+        "safety_stock_units",
+        "safety_stock_shortfall_units"
+      ],
+      "title": "StochasticInventoryDay",
+      "type": "object"
+    },
+    "StochasticUnmetSpareDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "part_id": {
+          "title": "Part Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "demand_type": {
+          "enum": [
+            "planned_maintenance",
+            "corrective"
+          ],
+          "title": "Demand Type",
+          "type": "string"
+        },
+        "demand_units": {
+          "exclusiveMinimum": 0,
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "shortage_cost_npv_toman": {
+          "ge": 0,
+          "title": "Shortage Cost Npv Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "part_id",
+        "location_id",
+        "day_index",
+        "demand_type",
+        "demand_units",
+        "unmet_units",
+        "shortage_cost_npv_toman"
+      ],
+      "title": "StochasticUnmetSpareDemand",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability",
+      "type": "number"
+    },
+    "recourse_cost_npv_toman": {
+      "ge": 0,
+      "title": "Recourse Cost Npv Toman",
+      "type": "number"
+    },
+    "emergency_procurement_cost_npv_toman": {
+      "ge": 0,
+      "title": "Emergency Procurement Cost Npv Toman",
+      "type": "number"
+    },
+    "inventory_holding_cost_npv_toman": {
+      "ge": 0,
+      "title": "Inventory Holding Cost Npv Toman",
+      "type": "number"
+    },
+    "planned_shortage_cost_npv_toman": {
+      "ge": 0,
+      "title": "Planned Shortage Cost Npv Toman",
+      "type": "number"
+    },
+    "corrective_shortage_cost_npv_toman": {
+      "ge": 0,
+      "title": "Corrective Shortage Cost Npv Toman",
+      "type": "number"
+    },
+    "safety_stock_shortfall_cost_npv_toman": {
+      "ge": 0,
+      "title": "Safety Stock Shortfall Cost Npv Toman",
+      "type": "number"
+    },
+    "emergency_orders": {
+      "items": {
+        "$ref": "#/$defs/StochasticEmergencyOrder"
+      },
+      "title": "Emergency Orders",
+      "type": "array"
+    },
+    "inventory_projection": {
+      "items": {
+        "$ref": "#/$defs/StochasticInventoryDay"
+      },
+      "title": "Inventory Projection",
+      "type": "array"
+    },
+    "unmet_spare_demands": {
+      "items": {
+        "$ref": "#/$defs/StochasticUnmetSpareDemand"
+      },
+      "title": "Unmet Spare Demands",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "probability",
+    "recourse_cost_npv_toman",
+    "emergency_procurement_cost_npv_toman",
+    "inventory_holding_cost_npv_toman",
+    "planned_shortage_cost_npv_toman",
+    "corrective_shortage_cost_npv_toman",
+    "safety_stock_shortfall_cost_npv_toman",
+    "emergency_orders",
+    "inventory_projection",
+    "unmet_spare_demands"
+  ],
+  "title": "StochasticSpareScenarioResult",
+  "type": "object"
+}

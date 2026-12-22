@@ -1,15 +1,15 @@
-# MEPO 0.21 — Data, Schema and Analyst Template Pack
+# MEPO 0.23 — Data, Schema and Analyst Template Pack
 
-This pack preserves the MEPO data contracts through 0.21 and adds preventive-maintenance analyst templates and simulation schemas.
+This pack preserves MEPO data contracts through 0.23 and adds stochastic spare-parts scenario templates and schemas.
 
 ## Included content
 
-## Version 0.21 inventory
+## Version 0.23 inventory
 
-- 57 CSV templates and 11 JSON input/metadata templates across the repository's data-template catalogue.
-- 123 JSON Schemas across estimation, simulation, routing, integrated operations, economics, condition assessment and spare-aware maintenance.
-- Versioned technical, team handoff, acceptance and test documents through MEPO 0.22.
-- Synthetic examples and reproducible outputs for estimation, integrated operations, reliability, preventive maintenance, condition assessment and spare-aware planning.
+- 61 CSV templates and 12 JSON input/metadata templates across the repository's data-template catalogue.
+- 134 JSON Schemas across estimation, simulation, routing, integrated operations, economics, condition assessment and stochastic spare recourse.
+- Versioned technical, team handoff, acceptance and test documents through MEPO 0.23.
+- Synthetic examples and reproducible outputs for estimation, integrated operations, reliability, preventive maintenance, condition assessment, deterministic spare-aware planning and stochastic spare recourse.
 
 
 - `data/templates/` — current templates across estimation, portfolio, sourcing, rebalancing, simulation, vehicle routing and integrated operations.
@@ -75,3 +75,15 @@ python -m examples.economics.run_condition_and_spares_demo
 ```
 
 All demo measurements, hazard parameters, supplier quotes, lead times and stock quantities are synthetic fixtures, not operating evidence.
+
+
+## MEPO 0.23 — Two-stage stochastic spare-parts recourse
+
+The new `data/templates/stochastic_spares/` folder contains: scenario probability rows, scenario-specific corrective spare demand, regular supplier delivery shocks, emergency supplier options, and a complete JSON planning scenario template. Reuse the 0.22 spare inventory, regular supplier, maintenance part-requirement and fixed preventive-maintenance plan contracts.
+
+Regular supplier orders are first-stage and common across all scenarios. Scenario-specific emergency orders and shortage/inventory outcomes are recourse. Missing delivery shocks mean nominal on-time delivery. A failed regular order remains paid and produces no receipt. Emergency suppliers are assumed dependable; no inter-depot spare transfers or scenario-specific maintenance rescheduling are included. The model assumes the complete scenario is revealed before recourse and is not a multistage non-anticipative policy.
+
+Run `python -m examples.economics.run_stochastic_spares_demo` for a clearly synthetic fixture. For an analyst JSON scenario use `python -m examples.economics.run_stochastic_spare_planner --scenario path/to/scenario.json --output-dir outputs/stochastic_spares`. See `docs/MEPO_0.23_STOCHASTIC_SPARE_RECOURSE.md` and `docs/MEPO_0.23_TEAM_DATA_HANDOFF_FA.md`.
+
+
+New 0.23 scenario templates are in `data/templates/stochastic_spares/`: uncertainty scenarios, corrective spare demand, regular supplier delivery shocks, emergency supplier options and a complete JSON scenario skeleton. Reuse the 0.22 inventory, regular supplier and maintenance part-requirement templates. First-stage regular purchase decisions are common across scenarios; emergency orders and shortage outcomes are scenario-specific. The two-stage perfect-information assumptions and limitations are documented in `docs/MEPO_0.23_STOCHASTIC_SPARE_RECOURSE.md`.

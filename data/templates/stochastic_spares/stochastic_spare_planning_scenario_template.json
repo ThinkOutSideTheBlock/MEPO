@@ -1,0 +1,27 @@
+{
+  "scenario_id": "REPLACE_WITH_UNIQUE_SCENARIO_ID",
+  "horizon_days": 7,
+  "annual_discount_rate": 0.0,
+  "maintenance_plan": null,
+  "planned_part_requirements": [],
+  "inventories": [],
+  "regular_supplier_options": [],
+  "emergency_supplier_options": [],
+  "uncertainty_scenarios": [
+    {
+      "scenario_id": "BASE_CASE",
+      "probability": 1.0,
+      "corrective_demands": [],
+      "supplier_delivery_shocks": [],
+      "source_note": "Document the evidence supporting the scenario and probability."
+    }
+  ],
+  "planned_part_shortage_penalty_per_unit_toman": 250000.0,
+  "corrective_part_shortage_penalty_per_unit_toman": 500000.0,
+  "safety_stock_shortfall_penalty_per_unit_toman": 25000.0,
+  "risk_aversion_lambda": 0.0,
+  "cvar_confidence_level": 0.9,
+  "time_limit_seconds": 30.0,
+  "data_provenance": "synthetic",
+  "data_provenance_note": "Replace this note with source, observation window, and assumptions."
+}

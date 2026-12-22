@@ -1,0 +1,37 @@
+{
+  "termination_status": "optimal",
+  "objective_total_system_cost_npv_toman": 542593.7986495183,
+  "first_stage_regular_procurement_cost_npv_toman": 205000.0,
+  "expected_recourse_cost_npv_toman": 184142.07199064633,
+  "cvar_recourse_cost_npv_toman": 613806.9066354878,
+  "first_stage_regular_orders": [
+    {
+      "supplier_id": "REGULAR-SUPPLIER-A",
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "order_day_index": 0,
+      "nominal_arrival_day_index": 1,
+      "quantity_units": 2,
+      "unit_cost_toman": 100000.0,
+      "fixed_order_cost_toman": 5000.0,
+      "total_cost_npv_toman": 205000.0,
+      "source_note": "Synthetic regular supplier option."
+    }
+  ],
+  "scenario_recourse": [
+    {
+      "scenario_id": "NORMAL-DELIVERY",
+      "probability": 0.7,
+      "recourse_cost_npv_toman": 0.0,
+      "emergency_order_units": 0,
+      "unmet_spare_units": 0
+    },
+    {
+      "scenario_id": "REGULAR-SUPPLIER-DELAY",
+      "probability": 0.3,
+      "recourse_cost_npv_toman": 613806.9066354878,
+      "emergency_order_units": 2,
+      "unmet_spare_units": 0
+    }
+  ]
+}

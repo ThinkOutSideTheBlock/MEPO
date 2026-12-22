@@ -1,0 +1,3 @@
+scenario_id,probability,recourse_cost_npv_toman,emergency_procurement_cost_npv_toman,inventory_holding_cost_npv_toman,planned_shortage_cost_npv_toman,corrective_shortage_cost_npv_toman,safety_stock_shortfall_cost_npv_toman
+NORMAL-DELIVERY,0.7,0.0,0.0,0.0,0.0,0.0,0.0
+REGULAR-SUPPLIER-DELAY,0.3,613806.9066354878,609810.6307753442,3996.2758601435853,0.0,0.0,0.0

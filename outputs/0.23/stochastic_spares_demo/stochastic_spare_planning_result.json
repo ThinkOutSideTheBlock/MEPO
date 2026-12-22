@@ -1,0 +1,213 @@
+{
+  "model_name": "two_stage_stochastic_spare_parts_planning_milp",
+  "model_version": "0.23.0",
+  "scenario_id": "MEPO-0.23-SYNTHETIC-DEMO",
+  "horizon_days": 3,
+  "termination_status": "optimal",
+  "objective_total_system_cost_npv_toman": 542593.7986495183,
+  "fixed_preventive_plan_cost_npv_toman": 0.0,
+  "first_stage_regular_procurement_cost_npv_toman": 205000.0,
+  "expected_recourse_cost_npv_toman": 184142.07199064633,
+  "cvar_recourse_cost_npv_toman": 613806.9066354878,
+  "risk_aversion_lambda": 0.25,
+  "cvar_confidence_level": 0.8,
+  "first_stage_regular_orders": [
+    {
+      "supplier_id": "REGULAR-SUPPLIER-A",
+      "part_id": "OXY-FILTER",
+      "location_id": "AHVAZ-DEPOT",
+      "order_day_index": 0,
+      "nominal_arrival_day_index": 1,
+      "quantity_units": 2,
+      "unit_cost_toman": 100000.0,
+      "fixed_order_cost_toman": 5000.0,
+      "total_cost_npv_toman": 205000.0,
+      "source_note": "Synthetic regular supplier option."
+    }
+  ],
+  "scenario_results": [
+    {
+      "scenario_id": "NORMAL-DELIVERY",
+      "probability": 0.7,
+      "recourse_cost_npv_toman": 0.0,
+      "emergency_procurement_cost_npv_toman": 0.0,
+      "inventory_holding_cost_npv_toman": 0.0,
+      "planned_shortage_cost_npv_toman": 0.0,
+      "corrective_shortage_cost_npv_toman": 0.0,
+      "safety_stock_shortfall_cost_npv_toman": 0.0,
+      "emergency_orders": [],
+      "inventory_projection": [
+        {
+          "scenario_id": "NORMAL-DELIVERY",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 0,
+          "opening_units": 0,
+          "regular_receipts_units": 0,
+          "emergency_receipts_units": 0,
+          "planned_demand_units": 0,
+          "planned_unmet_units": 0,
+          "corrective_demand_units": 0,
+          "corrective_unmet_units": 0,
+          "closing_units": 0,
+          "safety_stock_units": 0,
+          "safety_stock_shortfall_units": 0
+        },
+        {
+          "scenario_id": "NORMAL-DELIVERY",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 1,
+          "opening_units": 0,
+          "regular_receipts_units": 2,
+          "emergency_receipts_units": 0,
+          "planned_demand_units": 0,
+          "planned_unmet_units": 0,
+          "corrective_demand_units": 2,
+          "corrective_unmet_units": 0,
+          "closing_units": 0,
+          "safety_stock_units": 0,
+          "safety_stock_shortfall_units": 0
+        },
+        {
+          "scenario_id": "NORMAL-DELIVERY",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 2,
+          "opening_units": 0,
+          "regular_receipts_units": 0,
+          "emergency_receipts_units": 0,
+          "planned_demand_units": 0,
+          "planned_unmet_units": 0,
+          "corrective_demand_units": 0,
+          "corrective_unmet_units": 0,
+          "closing_units": 0,
+          "safety_stock_units": 0,
+          "safety_stock_shortfall_units": 0
+        }
+      ],
+      "unmet_spare_demands": []
+    },
+    {
+      "scenario_id": "REGULAR-SUPPLIER-DELAY",
+      "probability": 0.3,
+      "recourse_cost_npv_toman": 613806.9066354878,
+      "emergency_procurement_cost_npv_toman": 609810.6307753442,
+      "inventory_holding_cost_npv_toman": 3996.2758601435853,
+      "planned_shortage_cost_npv_toman": 0.0,
+      "corrective_shortage_cost_npv_toman": 0.0,
+      "safety_stock_shortfall_cost_npv_toman": 0.0,
+      "emergency_orders": [
+        {
+          "scenario_id": "REGULAR-SUPPLIER-DELAY",
+          "supplier_id": "EXPEDITED-SUPPLIER-B",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "order_day_index": 1,
+          "arrival_day_index": 1,
+          "quantity_units": 2,
+          "unit_cost_toman": 300000.0,
+          "fixed_order_cost_toman": 10000.0,
+          "total_cost_npv_toman": 609810.6307753442,
+          "source_note": "Synthetic emergency supplier option; assumed dependable."
+        }
+      ],
+      "inventory_projection": [
+        {
+          "scenario_id": "REGULAR-SUPPLIER-DELAY",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 0,
+          "opening_units": 0,
+          "regular_receipts_units": 0,
+          "emergency_receipts_units": 0,
+          "planned_demand_units": 0,
+          "planned_unmet_units": 0,
+          "corrective_demand_units": 0,
+          "corrective_unmet_units": 0,
+          "closing_units": 0,
+          "safety_stock_units": 0,
+          "safety_stock_shortfall_units": 0
+        },
+        {
+          "scenario_id": "REGULAR-SUPPLIER-DELAY",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 1,
+          "opening_units": 0,
+          "regular_receipts_units": 0,
+          "emergency_receipts_units": 2,
+          "planned_demand_units": 0,
+          "planned_unmet_units": 0,
+          "corrective_demand_units": 2,
+          "corrective_unmet_units": 0,
+          "closing_units": 0,
+          "safety_stock_units": 0,
+          "safety_stock_shortfall_units": 0
+        },
+        {
+          "scenario_id": "REGULAR-SUPPLIER-DELAY",
+          "part_id": "OXY-FILTER",
+          "location_id": "AHVAZ-DEPOT",
+          "day_index": 2,
+          "opening_units": 0,
+          "regular_receipts_units": 2,
+          "emergency_receipts_units": 0,
+          "planned_demand_units": 0,
+          "planned_unmet_units": 0,
+          "corrective_demand_units": 0,
+          "corrective_unmet_units": 0,
+          "closing_units": 2,
+          "safety_stock_units": 0,
+          "safety_stock_shortfall_units": 0
+        }
+      ],
+      "unmet_spare_demands": []
+    }
+  ],
+  "mip_gap": 0.0,
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "data_provenance": "synthetic",
+  "data_provenance_note": "All prices, probabilities, quantities and delivery shocks are synthetic software fixtures.",
+  "input_hash": "7de0eb57f31ca97a8f30e65facccb60413ec60800a4260d00a6f1618c7431849",
+  "limitations": [
+    "Two-stage recourse assumes the complete uncertainty scenario is revealed before any recourse decision; daily within-scenario non-anticipativity is not enforced.",
+    "Emergency supplier delivery is assumed dependable at its declared lead time; no emergency-supplier disruption or partial fill is modeled.",
+    "Regular orders are paid in full even when the scenario records a failed delivery; refunds, claims and cancellation are not modeled.",
+    "Spare parts cannot be transferred between locations in this release.",
+    "The preventive-maintenance plan is fixed first-stage; maintenance rescheduling after scenario revelation is not optimized.",
+    "Scenario probabilities and corrective demand/delivery shocks are analyst inputs, not automatically estimated market probabilities."
+  ],
+  "run_metadata": {
+    "model_name": "two_stage_stochastic_spare_parts_planning_milp",
+    "model_version": "0.23.0",
+    "optimality_scope": "optimal over the declared first-stage order variables and scenario-recourse inventory/expedite variables",
+    "assumptions": [
+      "First-stage regular spare orders are shared across all uncertainty scenarios.",
+      "A missing supplier shock means the regular supplier delivers on its nominal lead time.",
+      "Delayed deliveries add the declared integer number of days; failed deliveries generate no receipts within the planning horizon.",
+      "Scenario recourse decisions may use full scenario information (two-stage perfect-information recourse).",
+      "Emergency suppliers are available at declared cost and lead time, subject to shared daily supplier capacity.",
+      "Maintenance part demand is fixed from the selected preventive-maintenance plan and is consumed on the scheduled day.",
+      "Unmet planned/corrective spare demand is represented explicitly and incurs separate penalties.",
+      "Inventory quantities and order quantities are integer; receipts arrive at the start of the arrival day."
+    ],
+    "limitations": [
+      "Two-stage recourse assumes the complete uncertainty scenario is revealed before any recourse decision; daily within-scenario non-anticipativity is not enforced.",
+      "Emergency supplier delivery is assumed dependable at its declared lead time; no emergency-supplier disruption or partial fill is modeled.",
+      "Regular orders are paid in full even when the scenario records a failed delivery; refunds, claims and cancellation are not modeled.",
+      "Spare parts cannot be transferred between locations in this release.",
+      "The preventive-maintenance plan is fixed first-stage; maintenance rescheduling after scenario revelation is not optimized.",
+      "Scenario probabilities and corrective demand/delivery shocks are analyst inputs, not automatically estimated market probabilities."
+    ],
+    "input_contract_version": "0.23.0",
+    "input_hash": "7de0eb57f31ca97a8f30e65facccb60413ec60800a4260d00a6f1618c7431849",
+    "config_hash": "55ac83d2ad496869eee4683972f794c022d16cbecc80c42ff73d1e0dbb7a0546",
+    "solver_name": "scipy.optimize.milp",
+    "solver_version": null,
+    "termination_status": "optimal",
+    "solver_gap": 0.0,
+    "time_limit_seconds": 30.0,
+    "random_seed": null
+  }
+}

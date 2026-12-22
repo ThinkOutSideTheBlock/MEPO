@@ -1,0 +1,7 @@
+scenario_id,part_id,location_id,day_index,opening_units,regular_receipts_units,emergency_receipts_units,planned_demand_units,planned_unmet_units,corrective_demand_units,corrective_unmet_units,closing_units,safety_stock_units,safety_stock_shortfall_units
+NORMAL-DELIVERY,OXY-FILTER,AHVAZ-DEPOT,0,0,0,0,0,0,0,0,0,0,0
+NORMAL-DELIVERY,OXY-FILTER,AHVAZ-DEPOT,1,0,2,0,0,0,2,0,0,0,0
+NORMAL-DELIVERY,OXY-FILTER,AHVAZ-DEPOT,2,0,0,0,0,0,0,0,0,0,0
+REGULAR-SUPPLIER-DELAY,OXY-FILTER,AHVAZ-DEPOT,0,0,0,0,0,0,0,0,0,0,0
+REGULAR-SUPPLIER-DELAY,OXY-FILTER,AHVAZ-DEPOT,1,0,0,2,0,0,2,0,0,0,0
+REGULAR-SUPPLIER-DELAY,OXY-FILTER,AHVAZ-DEPOT,2,0,2,0,0,0,0,0,2,0,0

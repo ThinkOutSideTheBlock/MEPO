@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "supplier_id": {
+      "minLength": 1,
+      "title": "Supplier Id",
+      "type": "string"
+    },
+    "order_day_index": {
+      "minimum": 0,
+      "title": "Order Day Index",
+      "type": "integer"
+    },
+    "outcome": {
+      "default": "on_time",
+      "enum": [
+        "on_time",
+        "delayed",
+        "failed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "delay_days": {
+      "default": 0,
+      "maximum": 3650,
+      "minimum": 0,
+      "title": "Delay Days",
+      "type": "integer"
+    },
+    "source_note": {
+      "minLength": 1,
+      "title": "Source Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "supplier_id",
+    "order_day_index",
+    "source_note"
+  ],
+  "title": "SupplierDeliveryShock",
+  "type": "object"
+}
