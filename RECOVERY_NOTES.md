@@ -19,9 +19,17 @@ Versions `0.1`, `0.1-F`, `0.1-G`, and `0.2` were available as ZIP release snapsh
 
 The Library item named `MEPO-0.18.0.zip` was not a valid ZIP archive and was not used. The 0.18.0 source checkpoint is available in the connected Git line as tag `v0.18.0`.
 
-## Authorship and chronology
+## Source metadata and chronology
 
-Original author and committer metadata is preserved rather than rewritten to make the commits appear to have been authored by someone else. The recovered older line records `MEPO Research`; the detached 0.15–0.24 line records `OpenAI`. This is the provenance present in the recovered Git objects, not a claim about a different individual author. Future development commits should be made under the maintainer's own configured Git identity.
+The source bundles originally carried different author/committer identities: the older line recorded `MEPO Research`, and the detached 0.15–0.24 line recorded `OpenAI`. Those identities were observed in the source Git objects before this export was normalized. The code snapshots, commit messages, parent sequence from the recovered 0.3.1 baseline onward, and original commit timestamps were retained; commit IDs necessarily changed during recovery and identity normalization.
+
+## GitHub identity normalization (owner export)
+
+For this owner-maintained export, all reachable commit **author** and **committer** fields were normalized to the authenticated GitHub login `ThinkOutSideTheBlock` with the ID-based no-reply address `100282270+ThinkOutSideTheBlock@users.noreply.github.com`. The login and numeric account ID were returned by the connected GitHub account. The no-reply address follows GitHub's documented ID-based format; the owner must confirm that this exact address appears under GitHub Settings → Emails before pushing.
+
+This is an explicit post-recovery metadata rewrite. It preserves commit trees, parent relationships, messages and original author/committer dates; commit IDs necessarily change. It does **not** prove that the account holder personally typed every line or that the code was developed without AI assistance. The original uploaded 0.24 bundle remains a separate source artifact outside this normalized export. The former detached archive ref is intentionally excluded so that the pushed release line has one consistent account identity.
+
+The old-to-new commit mapping is stored in `recovery/identity-rewrite-map.tsv`.
 
 ## Integrity and scope
 
