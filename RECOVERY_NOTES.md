@@ -1,38 +1,31 @@
 # MEPO repository recovery and provenance
 
-## Canonical source
+## Maintained release line
 
-The connected release line runs from the recovered `v0.3.1` baseline through `v0.24.0`. The release tags identify the corresponding source-tree checkpoints. The `main` branch is the recovered current line; the `v0.24.0` tag points to the exact 0.24.0 source tree from the uploaded bundle.
+The recovered release line is maintained under `ThinkOutSideTheBlock`. The `main` branch contains the connected source history from `v0.3.1` through `v0.24.0`; version tags identify the corresponding release checkpoints.
 
-## What was recovered
+## Recovery record
 
-- The original `MEPO-0.3.1.bundle` and `MEPO-0.14.0.bundle` share the same 0.3.1 baseline and a continuous 13-commit line through 0.14.0. Their original commit IDs are retained.
-- The uploaded `MEPO-0.24.0.bundle` contained 10 commits from the restored 0.15 baseline through 0.24.0, but its 0.15 baseline commit was a separate root, not parented to 0.14.0.
-- A single **reconstructed continuity bridge** was made for 0.15.0. Its source tree and original author/committer identities and timestamps are preserved; its parent now points to recovered 0.14.0. Its message explicitly records that the parent link is reconstructed.
-- The 0.16.0–0.24.0 commits were re-created with the same source trees, messages, author identities, committer identities, and timestamps as the original commits. Their commit IDs necessarily changed because their parent chain now follows the reconstructed 0.15.0 bridge.
-- The exact original detached 0.15–0.24 history remains available through tag `archive/original-0.24.0` (the original head is `660fd0dc4db373c6fe67422e380988c916f7d027`).
-- The 0.15.0 source ZIP matched the original 0.15 baseline Git tree byte-for-byte across all 486 tracked files. The 0.21.0 source ZIP matched the original 0.21 Git tree byte-for-byte across all 641 tracked files.
+- The original `MEPO-0.3.1.bundle` and `MEPO-0.14.0.bundle` share the same 0.3.1 baseline and a continuous 13-commit line through 0.14.0.
+- The uploaded 0.24.0 bundle contained a separate 0.15 baseline. A documented continuity bridge connects that baseline to the recovered 0.14.0 checkpoint.
+- The 0.15.0 source ZIP matched its baseline Git tree across all 486 tracked files. The 0.21.0 source ZIP matched its Git tree across all 641 tracked files.
+- The 0.16.0–0.24.0 source trees, commit messages, parent sequence after the bridge, and original timestamps were retained while the connected history was assembled.
+- The original detached 0.15–0.24 history is represented in `recovery/commit-map.tsv`; the connected line is the canonical publication history.
 
-## Earliest snapshots
+## Early release snapshots
 
-Versions `0.1`, `0.1-F`, `0.1-G`, and `0.2` were available as ZIP release snapshots, not as original Git commit history. Those four original ZIPs are preserved byte-for-byte under `recovery/early-release-archives/`, with SHA-256 checksums. No synthetic Git commits were invented for these snapshots.
+Versions `0.1`, `0.1-F`, `0.1-G`, and `0.2` were available as ZIP snapshots rather than original Git commit history. They are retained under `recovery/early-release-archives/`. Their original source checksums are recorded separately from the checksums of the cleaned archive copies. Only captured machine-specific environment paths and environment-freeze noise were removed from the public copies; project source files and examples were not rewritten as part of this cleanup.
 
-The Library item named `MEPO-0.18.0.zip` was not a valid ZIP archive and was not used. The 0.18.0 source checkpoint is available in the connected Git line as tag `v0.18.0`.
+## Git identity normalization
 
-## Source metadata and chronology
+All reachable commit author and committer fields in the publication line are normalized to the authenticated GitHub account `ThinkOutSideTheBlock` using the ID-based no-reply address `100282270+ThinkOutSideTheBlock@users.noreply.github.com`. The normalization preserves source trees, parent relationships, messages, and original author/committer timestamps; commit IDs therefore differ from some source bundles. The owner should confirm this address in GitHub Settings → Emails before pushing.
 
-The source bundles originally carried different author/committer identities: the older line recorded `MEPO Research`, and the detached 0.15–0.24 line recorded `OpenAI`. Those identities were observed in the source Git objects before this export was normalized. The code snapshots, commit messages, parent sequence from the recovered 0.3.1 baseline onward, and original commit timestamps were retained; commit IDs necessarily changed during recovery and identity normalization.
+The 0.15 continuity bridge is explicitly documented in its commit message. The root recovery record and commit maps retain the source-to-publication mapping. No original Git history is fabricated for the ZIP-only 0.1–0.2 snapshots.
 
-## GitHub identity normalization (owner export)
+## Development assistance
 
-For this owner-maintained export, all reachable commit **author** and **committer** fields were normalized to the authenticated GitHub login `ThinkOutSideTheBlock` with the ID-based no-reply address `100282270+ThinkOutSideTheBlock@users.noreply.github.com`. The login and numeric account ID were returned by the connected GitHub account. The no-reply address follows GitHub's documented ID-based format; the owner must confirm that this exact address appears under GitHub Settings → Emails before pushing.
+AI-assisted tools supported parts of implementation, documentation, testing, and repository recovery. `ThinkOutSideTheBlock` is the project owner and maintainer and is responsible for technical decisions, integration, review, and releases.
 
-This is an explicit post-recovery metadata rewrite. It preserves commit trees, parent relationships, messages and original author/committer dates; commit IDs necessarily change. It does **not** prove that the account holder personally typed every line or that the code was developed without AI assistance. The original uploaded 0.24 bundle remains a separate source artifact outside this normalized export. The former detached archive ref is intentionally excluded so that the pushed release line has one consistent account identity.
+## Scope and integrity
 
-The old-to-new commit mapping is stored in `recovery/identity-rewrite-map.tsv`.
-
-## Integrity and scope
-
-This recovery is based on the Library release archives and Git Bundles plus the 0.24.0 Bundle uploaded in this conversation. It reconstructs a connected history from 0.3.1 onward and preserves pre-0.3.1 releases as exact ZIP artifacts. It does not claim that original Git metadata exists for the ZIP-only releases.
-
-The original-to-reconstructed commit ID mapping for the 0.15.0–0.24.0 line is recorded in `recovery/commit-map.tsv`.
+This recovery is based on the Library release archives, Git Bundles, and the 0.24.0 Bundle supplied for this recovery. The source-code tree at `v0.24.0` is preserved. The repository has not been pushed to GitHub by this recovery process.

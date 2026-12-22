@@ -1,7 +1,7 @@
 # MEPO — Medical Equipment Marketplace Optimization Framework
 
 **Project type:** modular analytical research kernel / decision laboratory.
-**Current development baseline:** 0.24.0 (feature branch; not merged).
+**Current development baseline:** 0.24.0 (`main`, recovered release line).
 **Not:** a marketplace product, booking backend, payment system, supplier portal, or live dispatch application.
 
 ## In one sentence
@@ -292,3 +292,8 @@ For rolling-horizon replanning, committed purchase orders from the previous hori
 Run the synthetic demo with `python -m examples.economics.run_multistage_spares_demo`, or solve an analyst-prepared JSON tree with `python -m examples.economics.run_multistage_spare_planner --scenario path/to/scenario.json --output-dir outputs/0.24/multistage_spares`. Four CSV templates under `data/templates/multistage_spares/` support scenario preparation and audit, but the CLI currently reads the complete JSON scenario directly.
 
 **Scope boundary:** this is a finite analyst-authored scenario-tree policy optimizer. It does not connect to a live ERP or issue purchase orders. Daily rolling-horizon use requires external inventory/open-order reconciliation and a newly rooted tree. Emergency suppliers are assumed dependable; fixed preventive-maintenance timing is retained; inter-location spare transfers and automatic scenario/probability generation are not modelled. Synthetic fixtures validate software behaviour only. See `docs/MEPO_0.24_MULTISTAGE_STOCHASTIC_SPARES.md`, `docs/MEPO_0.24_TEAM_DATA_HANDOFF_FA.md`, and `docs/MEPO_0.24_TEST_RESULTS.md`.
+
+
+## Ownership and development
+
+**Project owner and maintainer:** `ThinkOutSideTheBlock`. AI-assisted tools supported parts of implementation, documentation, testing, and repository recovery. The project maintainer is responsible for technical decisions, integration, review, and releases.

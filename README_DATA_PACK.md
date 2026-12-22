@@ -97,3 +97,8 @@ The JSON scenario is the executable input. The four CSV templates support scenar
 For daily replanning, include previously committed orders in `initial_open_orders`. Pending regular orders remain exposed to a shock at their nominal receipt node; known delayed orders carry the revised expected-arrival date; failed orders produce no receipt. Their historical purchase cost is sunk and is not charged again. Reconcile already received orders into current on-hand stock instead of leaving them open. `open_orders_carried_forward.csv` and node inventory pipeline projections support the reconciliation.
 
 The model is a finite analyst-authored tree, not a live purchasing system. Probabilities and events are not learned automatically; emergency suppliers are assumed dependable; maintenance timing is fixed; and there is no inter-location part transfer or ERP execution. See `docs/MEPO_0.24_MULTISTAGE_STOCHASTIC_SPARES.md`, `docs/MEPO_0.24_TEAM_DATA_HANDOFF_FA.md`, and `docs/MEPO_0.24_TEST_RESULTS.md`. All released 0.24 examples remain synthetic software-validation fixtures.
+
+
+## Ownership and development
+
+**Pack maintainer:** `ThinkOutSideTheBlock`. AI-assisted tools supported parts of implementation, documentation, testing, and repository recovery; the maintainer is responsible for review and release decisions.

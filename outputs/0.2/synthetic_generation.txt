@@ -1,1 +1,1 @@
-Wrote synthetic dataset to /mnt/data/MEPO_0.2/data/synthetic
+Wrote synthetic dataset to data/synthetic
