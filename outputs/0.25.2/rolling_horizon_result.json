@@ -1,0 +1,777 @@
+{
+  "comparison_id": "SYNTHETIC-ROLLING-HORIZON-0.25.2-001",
+  "previous_snapshot_id": "SYNTHETIC-PAIR-2026-12-22-001",
+  "current_snapshot_id": "SYNTHETIC-PAIR-2026-12-23-001",
+  "previous_cutoff_at": "2026-12-22T09:00:00Z",
+  "current_cutoff_at": "2026-12-23T09:00:00Z",
+  "previous_input_hash": "e6189e9ceaab08e6a678fdd37226141fb739520ea918e764ef5c89f69b47725f",
+  "current_input_hash": "47ae00ad14861e4709744b23b439805ac514403abe5f7811b7522c08d2908e69",
+  "input_hash": "45e3e0cb9c180d8fa76e635e324cacbe77dab28ac0c4b2347da1bca1c5d26140",
+  "state_changes": [
+    {
+      "entity_type": "asset",
+      "entity_key": "OXY-004",
+      "change_type": "modified",
+      "severity": "warning",
+      "material": true,
+      "changed_fields": [
+        {
+          "field_name": "available_for_new_rental",
+          "previous_value": true,
+          "current_value": false
+        },
+        {
+          "field_name": "blocked_reasons",
+          "previous_value": [],
+          "current_value": [
+            "confirmed_rental_overlaps_as_of"
+          ]
+        },
+        {
+          "field_name": "current_reservation_ids",
+          "previous_value": [],
+          "current_value": [
+            "RENT-002"
+          ]
+        },
+        {
+          "field_name": "effective_status",
+          "previous_value": "available",
+          "current_value": "reserved"
+        },
+        {
+          "field_name": "future_reservation_ids",
+          "previous_value": [
+            "RENT-002"
+          ],
+          "current_value": []
+        },
+        {
+          "field_name": "next_reservation_at",
+          "previous_value": "2026-12-23T09:00:00Z",
+          "current_value": null
+        }
+      ],
+      "note": "Material reconciled fields changed between source snapshots."
+    },
+    {
+      "entity_type": "goods_receipt",
+      "entity_key": "GR-100-A",
+      "change_type": "added",
+      "severity": "info",
+      "material": true,
+      "changed_fields": [
+        {
+          "field_name": "accepted_units",
+          "previous_value": null,
+          "current_value": 5
+        },
+        {
+          "field_name": "inspection_hold_units",
+          "previous_value": null,
+          "current_value": 1
+        },
+        {
+          "field_name": "posted_to_inventory_units",
+          "previous_value": null,
+          "current_value": 5
+        },
+        {
+          "field_name": "receipt_id",
+          "previous_value": null,
+          "current_value": "GR-100-A"
+        },
+        {
+          "field_name": "received_at",
+          "previous_value": null,
+          "current_value": "2026-12-22T15:00:00Z"
+        },
+        {
+          "field_name": "received_units",
+          "previous_value": null,
+          "current_value": 6
+        },
+        {
+          "field_name": "rejected_units",
+          "previous_value": null,
+          "current_value": 0
+        },
+        {
+          "field_name": "shipment_id",
+          "previous_value": null,
+          "current_value": "SHIP-100-A"
+        },
+        {
+          "field_name": "source_note",
+          "previous_value": null,
+          "current_value": "Synthetic partial goods receipt."
+        }
+      ],
+      "note": "Entity appears in the current reconciled snapshot; no cause is inferred."
+    },
+    {
+      "entity_type": "inventory_position",
+      "entity_key": "[\"spare_part\",\"OXY-FILTER\",\"DEPOT-A\"]",
+      "change_type": "modified",
+      "severity": "warning",
+      "material": true,
+      "changed_fields": [
+        {
+          "field_name": "available_to_allocate_units",
+          "previous_value": 2,
+          "current_value": 7
+        },
+        {
+          "field_name": "book_on_hand_units",
+          "previous_value": 7,
+          "current_value": 12
+        },
+        {
+          "field_name": "physical_count_units",
+          "previous_value": 7,
+          "current_value": 12
+        },
+        {
+          "field_name": "serviceable_units",
+          "previous_value": 5,
+          "current_value": 10
+        }
+      ],
+      "note": "Material reconciled fields changed between source snapshots."
+    },
+    {
+      "entity_type": "purchase_order_line",
+      "entity_key": "PO-100-01",
+      "change_type": "modified",
+      "severity": "warning",
+      "material": true,
+      "changed_fields": [
+        {
+          "field_name": "accepted_units",
+          "previous_value": 0,
+          "current_value": 5
+        },
+        {
+          "field_name": "expected_delivery_at",
+          "previous_value": "2026-12-22T10:00:00Z",
+          "current_value": "2026-12-24T10:00:00Z"
+        },
+        {
+          "field_name": "in_transit_units",
+          "previous_value": 10,
+          "current_value": 4
+        },
+        {
+          "field_name": "inspection_hold_units",
+          "previous_value": 0,
+          "current_value": 1
+        },
+        {
+          "field_name": "is_delayed",
+          "previous_value": false,
+          "current_value": true
+        },
+        {
+          "field_name": "posted_to_inventory_units",
+          "previous_value": 0,
+          "current_value": 5
+        },
+        {
+          "field_name": "procurement_status",
+          "previous_value": "partially_fulfilled",
+          "current_value": "delayed"
+        },
+        {
+          "field_name": "received_units",
+          "previous_value": 0,
+          "current_value": 6
+        }
+      ],
+      "note": "Material reconciled fields changed between source snapshots."
+    },
+    {
+      "entity_type": "purchase_order_line",
+      "entity_key": "PO-101-01",
+      "change_type": "modified",
+      "severity": "warning",
+      "material": true,
+      "changed_fields": [
+        {
+          "field_name": "expected_delivery_at",
+          "previous_value": "2026-12-22T10:00:00Z",
+          "current_value": "2026-12-24T10:00:00Z"
+        },
+        {
+          "field_name": "is_delayed",
+          "previous_value": false,
+          "current_value": true
+        },
+        {
+          "field_name": "procurement_status",
+          "previous_value": "pending",
+          "current_value": "delayed"
+        }
+      ],
+      "note": "Material reconciled fields changed between source snapshots."
+    },
+    {
+      "entity_type": "shipment",
+      "entity_key": "SHIP-100-A",
+      "change_type": "modified",
+      "severity": "warning",
+      "material": true,
+      "changed_fields": [
+        {
+          "field_name": "expected_arrival_at",
+          "previous_value": "2026-12-22T10:00:00Z",
+          "current_value": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "note": "Material reconciled fields changed between source snapshots."
+    }
+  ],
+  "recommendation_duplicates": [
+    {
+      "fingerprint": "44b24bb497d584559d3831ca153bb87c9c4ea15a6aaa42128e2f744efaf512c1",
+      "match_type": "duplicate_across_runs",
+      "previous_recommendation_ids": [
+        "REC-FILTER-OLD"
+      ],
+      "current_recommendation_ids": [
+        "REC-FILTER-NEW"
+      ],
+      "message": "An active recommendation reappears in the current run under a different recommendation ID."
+    }
+  ],
+  "source_freshness": [
+    {
+      "snapshot_role": "previous",
+      "source_name": "operational_state",
+      "snapshot_id": "SYNTHETIC-OPS-2026-12-22T09:00:00Z",
+      "source_as_of": "2026-12-22T09:00:00Z",
+      "cutoff_at": "2026-12-22T09:00:00Z",
+      "age_hours": 0.0,
+      "threshold_hours": 24.0,
+      "is_stale": false
+    },
+    {
+      "snapshot_role": "previous",
+      "source_name": "inventory_procurement",
+      "snapshot_id": "SYNTHETIC-INVENTORY-2026-12-22T09:00:00Z",
+      "source_as_of": "2026-12-22T09:00:00Z",
+      "cutoff_at": "2026-12-22T09:00:00Z",
+      "age_hours": 0.0,
+      "threshold_hours": 24.0,
+      "is_stale": false
+    },
+    {
+      "snapshot_role": "current",
+      "source_name": "operational_state",
+      "snapshot_id": "SYNTHETIC-OPS-2026-12-23T09:00:00Z",
+      "source_as_of": "2026-12-23T09:00:00Z",
+      "cutoff_at": "2026-12-23T09:00:00Z",
+      "age_hours": 0.0,
+      "threshold_hours": 24.0,
+      "is_stale": false
+    },
+    {
+      "snapshot_role": "current",
+      "source_name": "inventory_procurement",
+      "snapshot_id": "SYNTHETIC-INVENTORY-2026-12-23T09:00:00Z",
+      "source_as_of": "2026-12-23T09:00:00Z",
+      "cutoff_at": "2026-12-23T09:00:00Z",
+      "age_hours": 0.0,
+      "threshold_hours": 24.0,
+      "is_stale": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "duplicate_across_runs",
+      "entity_type": "recommendation",
+      "entity_id": "REC-FILTER-NEW",
+      "message": "An active recommendation reappears in the current run under a different recommendation ID."
+    },
+    {
+      "severity": "warning",
+      "code": "confirmed_rental_overlaps_as_of",
+      "entity_type": "rental",
+      "entity_id": "RENT-002",
+      "message": "A confirmed rental overlaps as_of but is not marked active; manual status reconciliation is required."
+    }
+  ],
+  "re_rooted_planning_input": {
+    "cutoff_at": "2026-12-23T09:00:00Z",
+    "readiness_status": "degraded",
+    "readiness_reasons": [
+      {
+        "severity": "warning",
+        "code": "confirmed_rental_overlaps_as_of",
+        "entity_type": "rental",
+        "entity_id": "RENT-002",
+        "message": "A confirmed rental overlaps as_of but is not marked active; manual status reconciliation is required."
+      }
+    ],
+    "source_snapshot_ids": {
+      "composite": "SYNTHETIC-PAIR-2026-12-23-001",
+      "operational_state": "SYNTHETIC-OPS-2026-12-23T09:00:00Z",
+      "inventory_procurement": "SYNTHETIC-INVENTORY-2026-12-23T09:00:00Z"
+    },
+    "source_as_of": {
+      "operational_state": "2026-12-23T09:00:00Z",
+      "inventory_procurement": "2026-12-23T09:00:00Z"
+    },
+    "source_age_hours": {
+      "operational_state": 0.0,
+      "inventory_procurement": 0.0
+    },
+    "source_input_hashes": {
+      "operational_state": "17c96d751dbf1f1dc53e43d645ca113a6725c184a62ea74f0e3186914e207b53",
+      "inventory_procurement": "464bf274f68cbd2ee75fd9ee922381266d2aa50ae2bb8c5a225a6224b0ca443b",
+      "inventory_config": "498fb6d61de7cb6f23c94765ef98c823ed32eb2fe929826d96fa08f3e50dc03f"
+    },
+    "platform_owned_asset_states": [
+      {
+        "asset_id": "OXY-001",
+        "equipment_category": "oxygen_concentrator",
+        "supply_channel": "platform_owned",
+        "owner_id": null,
+        "zone_id": "ZONE-A",
+        "effective_status": "available",
+        "available_for_new_rental": true,
+        "marketplace_exposed": true,
+        "active_listing_ids": [
+          "LIST-001-A",
+          "LIST-001-B"
+        ],
+        "active_rental_ids": [],
+        "current_reservation_ids": [],
+        "future_reservation_ids": [],
+        "open_service_case_ids": [],
+        "contractor_ids": [],
+        "next_reservation_at": null,
+        "state_age_hours": 24.333333,
+        "blocked_reasons": []
+      },
+      {
+        "asset_id": "OXY-003",
+        "equipment_category": "oxygen_concentrator",
+        "supply_channel": "platform_owned",
+        "owner_id": null,
+        "zone_id": "ZONE-B",
+        "effective_status": "rented",
+        "available_for_new_rental": false,
+        "marketplace_exposed": true,
+        "active_listing_ids": [
+          "LIST-003"
+        ],
+        "active_rental_ids": [
+          "RENT-001"
+        ],
+        "current_reservation_ids": [],
+        "future_reservation_ids": [],
+        "open_service_case_ids": [],
+        "contractor_ids": [],
+        "next_reservation_at": null,
+        "state_age_hours": 24.25,
+        "blocked_reasons": [
+          "active_rental"
+        ]
+      },
+      {
+        "asset_id": "OXY-004",
+        "equipment_category": "oxygen_concentrator",
+        "supply_channel": "platform_owned",
+        "owner_id": null,
+        "zone_id": "ZONE-B",
+        "effective_status": "reserved",
+        "available_for_new_rental": false,
+        "marketplace_exposed": true,
+        "active_listing_ids": [
+          "LIST-004"
+        ],
+        "active_rental_ids": [],
+        "current_reservation_ids": [
+          "RENT-002"
+        ],
+        "future_reservation_ids": [],
+        "open_service_case_ids": [],
+        "contractor_ids": [],
+        "next_reservation_at": null,
+        "state_age_hours": 24.166667,
+        "blocked_reasons": [
+          "confirmed_rental_overlaps_as_of"
+        ]
+      },
+      {
+        "asset_id": "OXY-005",
+        "equipment_category": "oxygen_concentrator",
+        "supply_channel": "platform_owned",
+        "owner_id": null,
+        "zone_id": "ZONE-C",
+        "effective_status": "available",
+        "available_for_new_rental": true,
+        "marketplace_exposed": true,
+        "active_listing_ids": [
+          "LIST-005"
+        ],
+        "active_rental_ids": [],
+        "current_reservation_ids": [],
+        "future_reservation_ids": [],
+        "open_service_case_ids": [],
+        "contractor_ids": [],
+        "next_reservation_at": null,
+        "state_age_hours": 53.0,
+        "blocked_reasons": []
+      }
+    ],
+    "independent_owner_asset_states": [
+      {
+        "asset_id": "OXY-002",
+        "equipment_category": "oxygen_concentrator",
+        "supply_channel": "independent_owner",
+        "owner_id": "OWNER-17",
+        "zone_id": "ZONE-A",
+        "effective_status": "external_service",
+        "available_for_new_rental": false,
+        "marketplace_exposed": true,
+        "active_listing_ids": [
+          "LIST-002"
+        ],
+        "active_rental_ids": [],
+        "current_reservation_ids": [],
+        "future_reservation_ids": [],
+        "open_service_case_ids": [
+          "SERVICE-002"
+        ],
+        "contractor_ids": [
+          "CONTRACTOR-04"
+        ],
+        "next_reservation_at": null,
+        "state_age_hours": 24.5,
+        "blocked_reasons": [
+          "asset_in_outsourced_service_process"
+        ]
+      }
+    ],
+    "other_supply_channel_asset_states": [],
+    "inventory_positions": [
+      {
+        "item_id": "OXY-CONCENTRATOR-MODEL-A",
+        "item_type": "equipment_stock",
+        "location_id": "DEPOT-A",
+        "book_on_hand_units": 2,
+        "physical_count_units": 2,
+        "stock_variance_units": 0,
+        "serviceable_units": 2,
+        "quarantined_units": 0,
+        "damaged_units": 0,
+        "inspection_hold_units": 0,
+        "active_reserved_units": 0,
+        "available_to_allocate_units": 2,
+        "over_reserved_units": 0
+      },
+      {
+        "item_id": "OXY-FILTER",
+        "item_type": "spare_part",
+        "location_id": "DEPOT-A",
+        "book_on_hand_units": 12,
+        "physical_count_units": 12,
+        "stock_variance_units": 0,
+        "serviceable_units": 10,
+        "quarantined_units": 1,
+        "damaged_units": 1,
+        "inspection_hold_units": 0,
+        "active_reserved_units": 3,
+        "available_to_allocate_units": 7,
+        "over_reserved_units": 0
+      }
+    ],
+    "spare_part_positions": [
+      {
+        "item_id": "OXY-FILTER",
+        "item_type": "spare_part",
+        "location_id": "DEPOT-A",
+        "book_on_hand_units": 12,
+        "physical_count_units": 12,
+        "stock_variance_units": 0,
+        "serviceable_units": 10,
+        "quarantined_units": 1,
+        "damaged_units": 1,
+        "inspection_hold_units": 0,
+        "active_reserved_units": 3,
+        "available_to_allocate_units": 7,
+        "over_reserved_units": 0
+      }
+    ],
+    "equipment_stock_positions": [
+      {
+        "item_id": "OXY-CONCENTRATOR-MODEL-A",
+        "item_type": "equipment_stock",
+        "location_id": "DEPOT-A",
+        "book_on_hand_units": 2,
+        "physical_count_units": 2,
+        "stock_variance_units": 0,
+        "serviceable_units": 2,
+        "quarantined_units": 0,
+        "damaged_units": 0,
+        "inspection_hold_units": 0,
+        "active_reserved_units": 0,
+        "available_to_allocate_units": 2,
+        "over_reserved_units": 0
+      }
+    ],
+    "purchase_order_line_states": [
+      {
+        "purchase_order_id": "PO-100",
+        "po_line_id": "PO-100-01",
+        "supplier_id": "SUPPLIER-A",
+        "item_id": "OXY-FILTER",
+        "item_type": "spare_part",
+        "destination_location_id": "DEPOT-A",
+        "ordered_units": 20,
+        "cancelled_units": 2,
+        "supplier_failed_units": 0,
+        "shipped_units": 10,
+        "received_units": 6,
+        "accepted_units": 5,
+        "rejected_units": 0,
+        "inspection_hold_units": 1,
+        "posted_to_inventory_units": 5,
+        "accepted_not_posted_units": 0,
+        "lost_units": 0,
+        "returned_units": 0,
+        "open_to_ship_units": 8,
+        "in_transit_units": 4,
+        "over_shipped_units": 0,
+        "over_received_units": 0,
+        "procurement_status": "delayed",
+        "nominal_delivery_at": "2026-12-22T10:00:00Z",
+        "expected_delivery_at": "2026-12-24T10:00:00Z",
+        "is_delayed": true,
+        "is_overdue": false
+      },
+      {
+        "purchase_order_id": "PO-101",
+        "po_line_id": "PO-101-01",
+        "supplier_id": "SUPPLIER-B",
+        "item_id": "OXY-CONCENTRATOR-MODEL-A",
+        "item_type": "equipment_stock",
+        "destination_location_id": "DEPOT-A",
+        "ordered_units": 3,
+        "cancelled_units": 0,
+        "supplier_failed_units": 0,
+        "shipped_units": 0,
+        "received_units": 0,
+        "accepted_units": 0,
+        "rejected_units": 0,
+        "inspection_hold_units": 0,
+        "posted_to_inventory_units": 0,
+        "accepted_not_posted_units": 0,
+        "lost_units": 0,
+        "returned_units": 0,
+        "open_to_ship_units": 3,
+        "in_transit_units": 0,
+        "over_shipped_units": 0,
+        "over_received_units": 0,
+        "procurement_status": "delayed",
+        "nominal_delivery_at": "2026-12-22T10:00:00Z",
+        "expected_delivery_at": "2026-12-24T10:00:00Z",
+        "is_delayed": true,
+        "is_overdue": false
+      }
+    ],
+    "open_purchase_order_balances": [
+      {
+        "purchase_order_id": "PO-100",
+        "po_line_id": "PO-100-01",
+        "supplier_id": "SUPPLIER-A",
+        "item_id": "OXY-FILTER",
+        "item_type": "spare_part",
+        "destination_location_id": "DEPOT-A",
+        "open_to_ship_units": 8,
+        "nominal_delivery_at": "2026-12-22T10:00:00Z",
+        "expected_delivery_at": "2026-12-24T10:00:00Z",
+        "is_delayed": true,
+        "is_overdue": false,
+        "procurement_status": "delayed"
+      },
+      {
+        "purchase_order_id": "PO-101",
+        "po_line_id": "PO-101-01",
+        "supplier_id": "SUPPLIER-B",
+        "item_id": "OXY-CONCENTRATOR-MODEL-A",
+        "item_type": "equipment_stock",
+        "destination_location_id": "DEPOT-A",
+        "open_to_ship_units": 3,
+        "nominal_delivery_at": "2026-12-22T10:00:00Z",
+        "expected_delivery_at": "2026-12-24T10:00:00Z",
+        "is_delayed": true,
+        "is_overdue": false,
+        "procurement_status": "delayed"
+      }
+    ],
+    "shipment_pipeline": [
+      {
+        "shipment_id": "SHIP-100-A",
+        "po_line_id": "PO-100-01",
+        "shipped_units": 10,
+        "received_units": 6,
+        "lost_units": 0,
+        "returned_units": 0,
+        "in_transit_units": 4,
+        "shipped_at": "2026-12-20T10:00:00Z",
+        "expected_arrival_at": "2026-12-24T10:00:00Z"
+      }
+    ],
+    "receipt_pipeline": [
+      {
+        "receipt_id": "GR-100-A",
+        "shipment_id": "SHIP-100-A",
+        "received_at": "2026-12-22T15:00:00Z",
+        "accepted_units": 5,
+        "posted_to_inventory_units": 5,
+        "accepted_not_posted_units": 0,
+        "inspection_hold_units": 1
+      }
+    ],
+    "operational_source_diagnostics": [
+      {
+        "severity": "warning",
+        "code": "confirmed_rental_overlaps_as_of",
+        "entity_type": "rental",
+        "entity_id": "RENT-002",
+        "message": "A confirmed rental overlaps as_of but is not marked active; manual status reconciliation is required."
+      }
+    ],
+    "inventory_source_diagnostics": [
+      {
+        "severity": "warning",
+        "code": "delayed_purchase_order",
+        "entity_type": "purchase_order_line",
+        "entity_id": "PO-100-01",
+        "message": "The expected delivery date is later than the nominal delivery date for the unshipped balance."
+      },
+      {
+        "severity": "warning",
+        "code": "delayed_purchase_order",
+        "entity_type": "purchase_order_line",
+        "entity_id": "PO-101-01",
+        "message": "The expected delivery date is later than the nominal delivery date for the unshipped balance."
+      }
+    ],
+    "legacy_spare_planner_compatibility": {
+      "target_model": "MultistageSparePlanningScenario (MEPO 0.24)",
+      "status": "blocked",
+      "automatic_conversion_performed": false,
+      "issues": [
+        {
+          "scope": "global",
+          "entity_id": "scenario",
+          "code": "scenario_tree_not_in_snapshot",
+          "message": "The snapshot pair does not contain the multistage planner's scenario tree or conditional probabilities."
+        },
+        {
+          "scope": "global",
+          "entity_id": "supplier_options",
+          "code": "supplier_economics_not_in_snapshot",
+          "message": "Regular/emergency supplier costs, lead-time distributions, minimums, capacities and fixed costs require a separate sourced planning input."
+        },
+        {
+          "scope": "global",
+          "entity_id": "demand",
+          "code": "maintenance_and_corrective_demand_not_in_snapshot",
+          "message": "The snapshot pair does not provide preventive-maintenance requirements or scenario-indexed corrective demand."
+        },
+        {
+          "scope": "inventory_position",
+          "entity_id": "spare_part:OXY-FILTER:DEPOT-A",
+          "code": "safety_stock_policy_missing",
+          "message": "0.25.1 inventory reconciliation does not carry the spare planner's required safety_stock_units."
+        },
+        {
+          "scope": "inventory_position",
+          "entity_id": "spare_part:OXY-FILTER:DEPOT-A",
+          "code": "holding_cost_missing",
+          "message": "0.25.1 inventory reconciliation does not carry holding_cost_per_unit_day_toman."
+        },
+        {
+          "scope": "inventory_position",
+          "entity_id": "spare_part:OXY-FILTER:DEPOT-A",
+          "code": "reservations_not_representable_in_legacy_planner",
+          "message": "The 0.24 spare inventory contract has no reserved-stock field; mapping serviceable stock directly would overstate allocatable stock."
+        },
+        {
+          "scope": "purchase_order_line",
+          "entity_id": "PO-100-01",
+          "code": "order_type_missing",
+          "message": "The 0.25.1 purchase-order contract does not distinguish regular from emergency orders, but the 0.24 open-order contract requires order_type."
+        },
+        {
+          "scope": "purchase_order_line",
+          "entity_id": "PO-100-01",
+          "code": "multi_stage_arrival_cohorts_not_representable",
+          "message": "Partial dispatch, multiple shipment ETAs, partial receipts, inspection holds or accepted-not-posted quantities cannot be safely collapsed into the legacy planner's single quantity/single arrival day."
+        },
+        {
+          "scope": "purchase_order_line",
+          "entity_id": "PO-101-01",
+          "code": "non_spare_item_not_supported",
+          "message": "The legacy multistage spare planner models spare parts, not equipment_stock purchase-order lines."
+        },
+        {
+          "scope": "purchase_order_line",
+          "entity_id": "PO-101-01",
+          "code": "order_type_missing",
+          "message": "The 0.25.1 purchase-order contract does not distinguish regular from emergency orders, but the 0.24 open-order contract requires order_type."
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "This increment compares declared snapshots; it is not a live synchronization service.",
+    "The current snapshot is authoritative for re-rooted state; previous quantities are used only for change detection.",
+    "A record missing from the current snapshot is reported as missing; it is not inferred to be closed, deleted, retired, received, or completed.",
+    "Independent-owner assets remain separate from platform-owned inventory and procurement.",
+    "Shipment pipeline, unshipped PO balances, received-but-unposted units, and inspection holds remain separate and are never added to on-hand stock.",
+    "Shipment and goods-receipt event records are diffed independently; their absence is not interpreted as a completed or closed event.",
+    "Recommendation matching is a duplicate-detection aid; it does not generate, approve, reject, suppress, or execute recommendations.",
+    "No booking, payment, stock adjustment, purchase order, dispatch, contractor assignment, or repair action is executed.",
+    "The 0.24 multistage spare planner is not automatically populated because its inventory, supplier, demand, order-type, reservation, and arrival-cohort contracts are not fully represented by 0.25.1 snapshots."
+  ],
+  "run_metadata": {
+    "model_name": "rolling_horizon_state_diff_and_rerooting",
+    "model_version": "0.25.2",
+    "optimality_scope": "Deterministic comparison of two declared operational/inventory snapshots and construction of a current-state planning input; no operational action is executed.",
+    "assumptions": [
+      "Each physical asset is reconciled independently by the operational-state reconciler.",
+      "Platform inventory positions and procurement lines are reconciled independently by the inventory/procurement reconciler.",
+      "The current composite snapshot is authoritative for re-rooted quantities; previous quantities are used only for comparison.",
+      "Asset state_age_hours changes caused solely by elapsed time are excluded from material state diffs.",
+      "Shipment and goods-receipt records are diffed by their stable event IDs, including ETA and receipt-disposition changes.",
+      "Recommendation fingerprints include action, target, item, location, supplier, quantity, planning window and policy-context hash.",
+      "All current recommendation records in one comparison belong to one originating run."
+    ],
+    "limitations": [
+      "This increment compares declared snapshots; it is not a live synchronization service.",
+      "The current snapshot is authoritative for re-rooted state; previous quantities are used only for change detection.",
+      "A record missing from the current snapshot is reported as missing; it is not inferred to be closed, deleted, retired, received, or completed.",
+      "Independent-owner assets remain separate from platform-owned inventory and procurement.",
+      "Shipment pipeline, unshipped PO balances, received-but-unposted units, and inspection holds remain separate and are never added to on-hand stock.",
+      "Shipment and goods-receipt event records are diffed independently; their absence is not interpreted as a completed or closed event.",
+      "Recommendation matching is a duplicate-detection aid; it does not generate, approve, reject, suppress, or execute recommendations.",
+      "No booking, payment, stock adjustment, purchase order, dispatch, contractor assignment, or repair action is executed.",
+      "The 0.24 multistage spare planner is not automatically populated because its inventory, supplier, demand, order-type, reservation, and arrival-cohort contracts are not fully represented by 0.25.1 snapshots."
+    ],
+    "input_contract_version": "0.25.2",
+    "input_hash": "45e3e0cb9c180d8fa76e635e324cacbe77dab28ac0c4b2347da1bca1c5d26140",
+    "config_hash": "d72adaf0b7108dca39dfbae466afec97f2455957e333e0ef29dd992a66acb694",
+    "solver_name": null,
+    "solver_version": null,
+    "termination_status": "completed",
+    "solver_gap": null,
+    "time_limit_seconds": null,
+    "random_seed": null
+  }
+}

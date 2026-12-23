@@ -1,0 +1,1054 @@
+{
+  "$defs": {
+    "AssetSnapshotRecord": {
+      "additionalProperties": false,
+      "description": "One physical asset; multiple marketplace listings may reference it.",
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "supply_channel": {
+          "enum": [
+            "platform_owned",
+            "independent_owner"
+          ],
+          "title": "Supply Channel",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone Id"
+        },
+        "operational_condition": {
+          "enum": [
+            "serviceable",
+            "failed",
+            "retired",
+            "unknown"
+          ],
+          "title": "Operational Condition",
+          "type": "string"
+        },
+        "state_updated_at": {
+          "format": "date-time",
+          "title": "State Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "equipment_category",
+        "supply_channel",
+        "operational_condition",
+        "state_updated_at"
+      ],
+      "title": "AssetSnapshotRecord",
+      "type": "object"
+    },
+    "GoodsReceiptRecord": {
+      "additionalProperties": false,
+      "description": "One receipt event; quantities are partitioned by disposition.",
+      "properties": {
+        "receipt_id": {
+          "minLength": 1,
+          "title": "Receipt Id",
+          "type": "string"
+        },
+        "shipment_id": {
+          "minLength": 1,
+          "title": "Shipment Id",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "received_units": {
+          "exclusiveMinimum": 0,
+          "title": "Received Units",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "rejected_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Rejected Units",
+          "type": "integer"
+        },
+        "inspection_hold_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Inspection Hold Units",
+          "type": "integer"
+        },
+        "posted_to_inventory_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Posted To Inventory Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "receipt_id",
+        "shipment_id",
+        "received_at",
+        "received_units",
+        "source_note"
+      ],
+      "title": "GoodsReceiptRecord",
+      "type": "object"
+    },
+    "InventoryBalanceRecord": {
+      "additionalProperties": false,
+      "description": "One item/SKU balance at one warehouse location.\n\n``equipment_stock`` is equipment procured by the platform but not yet\nregistered as an operational physical asset. Registered serialized assets\nremain exclusively in the asset operational-state domain (0.25.0).",
+      "properties": {
+        "item_id": {
+          "minLength": 1,
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "book_on_hand_units": {
+          "minimum": 0,
+          "title": "Book On Hand Units",
+          "type": "integer"
+        },
+        "serviceable_units": {
+          "minimum": 0,
+          "title": "Serviceable Units",
+          "type": "integer"
+        },
+        "quarantined_units": {
+          "minimum": 0,
+          "title": "Quarantined Units",
+          "type": "integer"
+        },
+        "damaged_units": {
+          "minimum": 0,
+          "title": "Damaged Units",
+          "type": "integer"
+        },
+        "inspection_hold_units": {
+          "minimum": 0,
+          "title": "Inspection Hold Units",
+          "type": "integer"
+        },
+        "counted_at": {
+          "format": "date-time",
+          "title": "Counted At",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "item_type",
+        "location_id",
+        "book_on_hand_units",
+        "serviceable_units",
+        "quarantined_units",
+        "damaged_units",
+        "inspection_hold_units",
+        "counted_at",
+        "source_note"
+      ],
+      "title": "InventoryBalanceRecord",
+      "type": "object"
+    },
+    "InventoryProcurementSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "inventory_balances": {
+          "items": {
+            "$ref": "#/$defs/InventoryBalanceRecord"
+          },
+          "minItems": 1,
+          "title": "Inventory Balances",
+          "type": "array"
+        },
+        "reservations": {
+          "items": {
+            "$ref": "#/$defs/StockReservationRecord"
+          },
+          "title": "Reservations",
+          "type": "array"
+        },
+        "purchase_order_lines": {
+          "items": {
+            "$ref": "#/$defs/PurchaseOrderLineRecord"
+          },
+          "title": "Purchase Order Lines",
+          "type": "array"
+        },
+        "shipments": {
+          "items": {
+            "$ref": "#/$defs/ShipmentRecord"
+          },
+          "title": "Shipments",
+          "type": "array"
+        },
+        "goods_receipts": {
+          "items": {
+            "$ref": "#/$defs/GoodsReceiptRecord"
+          },
+          "title": "Goods Receipts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "as_of",
+        "inventory_balances"
+      ],
+      "title": "InventoryProcurementSnapshot",
+      "type": "object"
+    },
+    "InventoryReconciliationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "count_variance_tolerance_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Count Variance Tolerance Units",
+          "type": "integer"
+        },
+        "overdue_grace_hours": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Overdue Grace Hours",
+          "type": "number"
+        }
+      },
+      "title": "InventoryReconciliationConfig",
+      "type": "object"
+    },
+    "ListingSnapshotRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "is_active": {
+          "title": "Is Active",
+          "type": "boolean"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        }
+      },
+      "required": [
+        "listing_id",
+        "asset_id",
+        "is_active"
+      ],
+      "title": "ListingSnapshotRecord",
+      "type": "object"
+    },
+    "OperationalStateSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/AssetSnapshotRecord"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/$defs/ListingSnapshotRecord"
+          },
+          "title": "Listings",
+          "type": "array"
+        },
+        "rentals": {
+          "items": {
+            "$ref": "#/$defs/RentalSnapshotRecord"
+          },
+          "title": "Rentals",
+          "type": "array"
+        },
+        "outsourced_repair_cases": {
+          "items": {
+            "$ref": "#/$defs/OutsourcedRepairCaseSnapshot"
+          },
+          "title": "Outsourced Repair Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "as_of",
+        "assets"
+      ],
+      "title": "OperationalStateSnapshot",
+      "type": "object"
+    },
+    "OutsourcedRepairCaseSnapshot": {
+      "additionalProperties": false,
+      "description": "Externally controlled repair service state observed by the platform.",
+      "properties": {
+        "service_case_id": {
+          "minLength": 1,
+          "title": "Service Case Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "contractor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contractor Id"
+        },
+        "status": {
+          "enum": [
+            "requested",
+            "accepted",
+            "collection_scheduled",
+            "in_transit_to_contractor",
+            "at_contractor",
+            "repair_in_progress",
+            "repair_completed",
+            "in_transit_to_platform",
+            "returned_pending_release",
+            "released",
+            "cancelled",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "opened_at": {
+          "format": "date-time",
+          "title": "Opened At",
+          "type": "string"
+        },
+        "last_updated_at": {
+          "format": "date-time",
+          "title": "Last Updated At",
+          "type": "string"
+        },
+        "accepted_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted At"
+        },
+        "collected_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collected At"
+        },
+        "repair_started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Started At"
+        },
+        "repair_completed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Completed At"
+        },
+        "returned_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Returned At"
+        },
+        "released_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released At"
+        },
+        "quoted_cost_toman": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Cost Toman"
+        },
+        "actual_cost_toman": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Cost Toman"
+        }
+      },
+      "required": [
+        "service_case_id",
+        "asset_id",
+        "status",
+        "opened_at",
+        "last_updated_at"
+      ],
+      "title": "OutsourcedRepairCaseSnapshot",
+      "type": "object"
+    },
+    "PurchaseOrderLineRecord": {
+      "additionalProperties": false,
+      "description": "Current cumulative state of one platform-controlled PO line.\n\n``cancelled_units`` and ``failed_units`` apply only to quantities not\ndispatched. Dispatched quantities are represented by ShipmentRecord rows.\nExpected delivery dates describe the still-undispatched balance; shipments\ncarry their own expected-arrival dates.",
+      "properties": {
+        "purchase_order_id": {
+          "minLength": 1,
+          "title": "Purchase Order Id",
+          "type": "string"
+        },
+        "po_line_id": {
+          "minLength": 1,
+          "title": "Po Line Id",
+          "type": "string"
+        },
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "item_id": {
+          "minLength": 1,
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "destination_location_id": {
+          "minLength": 1,
+          "title": "Destination Location Id",
+          "type": "string"
+        },
+        "ordered_units": {
+          "exclusiveMinimum": 0,
+          "title": "Ordered Units",
+          "type": "integer"
+        },
+        "cancelled_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cancelled Units",
+          "type": "integer"
+        },
+        "failed_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Failed Units",
+          "type": "integer"
+        },
+        "ordered_at": {
+          "format": "date-time",
+          "title": "Ordered At",
+          "type": "string"
+        },
+        "nominal_delivery_at": {
+          "format": "date-time",
+          "title": "Nominal Delivery At",
+          "type": "string"
+        },
+        "expected_delivery_at": {
+          "format": "date-time",
+          "title": "Expected Delivery At",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "purchase_order_id",
+        "po_line_id",
+        "supplier_id",
+        "item_id",
+        "item_type",
+        "destination_location_id",
+        "ordered_units",
+        "ordered_at",
+        "nominal_delivery_at",
+        "expected_delivery_at",
+        "source_note"
+      ],
+      "title": "PurchaseOrderLineRecord",
+      "type": "object"
+    },
+    "RecommendationRecord": {
+      "additionalProperties": false,
+      "description": "A recommendation supplied by an external planning or decision model.\n\nThe registry observes lifecycle and duplicate candidates. It does not\ngenerate, approve, reject, or execute recommendations.",
+      "properties": {
+        "recommendation_id": {
+          "minLength": 1,
+          "title": "Recommendation Id",
+          "type": "string"
+        },
+        "originating_run_id": {
+          "minLength": 1,
+          "title": "Originating Run Id",
+          "type": "string"
+        },
+        "action_type": {
+          "minLength": 1,
+          "title": "Action Type",
+          "type": "string"
+        },
+        "target_entity_type": {
+          "minLength": 1,
+          "title": "Target Entity Type",
+          "type": "string"
+        },
+        "target_entity_id": {
+          "minLength": 1,
+          "title": "Target Entity Id",
+          "type": "string"
+        },
+        "item_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Type"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "supplier_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supplier Id"
+        },
+        "quantity_units": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Units"
+        },
+        "planning_window_start_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Window Start At"
+        },
+        "planning_window_end_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Window End At"
+        },
+        "policy_context_hash": {
+          "minLength": 1,
+          "title": "Policy Context Hash",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "executed",
+            "rejected",
+            "superseded",
+            "expired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recommendation_id",
+        "originating_run_id",
+        "action_type",
+        "target_entity_type",
+        "target_entity_id",
+        "policy_context_hash",
+        "status",
+        "source_note"
+      ],
+      "title": "RecommendationRecord",
+      "type": "object"
+    },
+    "RentalSnapshotRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "rental_id": {
+          "minLength": 1,
+          "title": "Rental Id",
+          "type": "string"
+        },
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending_confirmation",
+            "confirmed",
+            "active",
+            "completed",
+            "cancelled",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        },
+        "ends_at": {
+          "format": "date-time",
+          "title": "Ends At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rental_id",
+        "listing_id",
+        "asset_id",
+        "status",
+        "starts_at",
+        "ends_at"
+      ],
+      "title": "RentalSnapshotRecord",
+      "type": "object"
+    },
+    "RollingHorizonSnapshot": {
+      "additionalProperties": false,
+      "description": "One composite point-in-time input, retaining each source's own as_of.\n\n``cutoff_at`` is the intended planning cut-off. The asset and inventory\nsource snapshots may have different as_of timestamps, but neither may be\nlater than the cutoff. Their ages are retained and optionally checked.",
+      "properties": {
+        "snapshot_id": {
+          "minLength": 1,
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "cutoff_at": {
+          "format": "date-time",
+          "title": "Cutoff At",
+          "type": "string"
+        },
+        "operational_state_snapshot": {
+          "$ref": "#/$defs/OperationalStateSnapshot"
+        },
+        "inventory_procurement_snapshot": {
+          "$ref": "#/$defs/InventoryProcurementSnapshot"
+        },
+        "max_asset_state_age_hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Asset State Age Hours"
+        },
+        "max_component_age_hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Component Age Hours"
+        },
+        "inventory_reconciliation_config": {
+          "$ref": "#/$defs/InventoryReconciliationConfig"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "cutoff_at",
+        "operational_state_snapshot",
+        "inventory_procurement_snapshot"
+      ],
+      "title": "RollingHorizonSnapshot",
+      "type": "object"
+    },
+    "ShipmentRecord": {
+      "additionalProperties": false,
+      "description": "A dispatched shipment against one PO line.",
+      "properties": {
+        "shipment_id": {
+          "minLength": 1,
+          "title": "Shipment Id",
+          "type": "string"
+        },
+        "po_line_id": {
+          "minLength": 1,
+          "title": "Po Line Id",
+          "type": "string"
+        },
+        "shipped_units": {
+          "exclusiveMinimum": 0,
+          "title": "Shipped Units",
+          "type": "integer"
+        },
+        "lost_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Lost Units",
+          "type": "integer"
+        },
+        "returned_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Returned Units",
+          "type": "integer"
+        },
+        "shipped_at": {
+          "format": "date-time",
+          "title": "Shipped At",
+          "type": "string"
+        },
+        "expected_arrival_at": {
+          "format": "date-time",
+          "title": "Expected Arrival At",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shipment_id",
+        "po_line_id",
+        "shipped_units",
+        "shipped_at",
+        "expected_arrival_at",
+        "source_note"
+      ],
+      "title": "ShipmentRecord",
+      "type": "object"
+    },
+    "StockReservationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "reservation_id": {
+          "minLength": 1,
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "item_id": {
+          "minLength": 1,
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "released",
+            "fulfilled",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reservation_id",
+        "item_id",
+        "item_type",
+        "location_id",
+        "quantity_units",
+        "status",
+        "source_note"
+      ],
+      "title": "StockReservationRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "comparison_id": {
+      "minLength": 1,
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "previous": {
+      "$ref": "#/$defs/RollingHorizonSnapshot"
+    },
+    "current": {
+      "$ref": "#/$defs/RollingHorizonSnapshot"
+    },
+    "previous_recommendations": {
+      "items": {
+        "$ref": "#/$defs/RecommendationRecord"
+      },
+      "title": "Previous Recommendations",
+      "type": "array"
+    },
+    "current_recommendations": {
+      "items": {
+        "$ref": "#/$defs/RecommendationRecord"
+      },
+      "title": "Current Recommendations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "comparison_id",
+    "previous",
+    "current"
+  ],
+  "title": "RollingHorizonStateDiffInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

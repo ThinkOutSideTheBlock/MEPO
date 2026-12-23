@@ -1,0 +1,493 @@
+{
+  "comparison_id": "SYNTHETIC-ROLLING-HORIZON-0.25.2-001",
+  "previous": {
+    "snapshot_id": "SYNTHETIC-PAIR-2026-12-22-001",
+    "cutoff_at": "2026-12-22T09:00:00Z",
+    "operational_state_snapshot": {
+      "snapshot_id": "SYNTHETIC-OPS-2026-12-22T09:00:00Z",
+      "as_of": "2026-12-22T09:00:00Z",
+      "assets": [
+        {
+          "asset_id": "OXY-001",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-A",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-22T08:40:00Z"
+        },
+        {
+          "asset_id": "OXY-002",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "independent_owner",
+          "owner_id": "OWNER-17",
+          "zone_id": "ZONE-A",
+          "operational_condition": "failed",
+          "state_updated_at": "2026-12-22T08:30:00Z"
+        },
+        {
+          "asset_id": "OXY-003",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-B",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-22T08:45:00Z"
+        },
+        {
+          "asset_id": "OXY-004",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-B",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-22T08:50:00Z"
+        },
+        {
+          "asset_id": "OXY-005",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-C",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-21T04:00:00Z"
+        }
+      ],
+      "listings": [
+        {
+          "listing_id": "LIST-001-A",
+          "asset_id": "OXY-001",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-001-B",
+          "asset_id": "OXY-001",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-002",
+          "asset_id": "OXY-002",
+          "is_active": true,
+          "owner_id": "OWNER-17"
+        },
+        {
+          "listing_id": "LIST-003",
+          "asset_id": "OXY-003",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-004",
+          "asset_id": "OXY-004",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-005",
+          "asset_id": "OXY-005",
+          "is_active": true,
+          "owner_id": null
+        }
+      ],
+      "rentals": [
+        {
+          "rental_id": "RENT-001",
+          "listing_id": "LIST-003",
+          "asset_id": "OXY-003",
+          "status": "active",
+          "starts_at": "2026-12-22T07:00:00Z",
+          "ends_at": "2026-12-24T07:00:00Z"
+        },
+        {
+          "rental_id": "RENT-002",
+          "listing_id": "LIST-004",
+          "asset_id": "OXY-004",
+          "status": "confirmed",
+          "starts_at": "2026-12-23T09:00:00Z",
+          "ends_at": "2026-12-25T09:00:00Z"
+        }
+      ],
+      "outsourced_repair_cases": [
+        {
+          "service_case_id": "SERVICE-002",
+          "asset_id": "OXY-002",
+          "contractor_id": "CONTRACTOR-04",
+          "status": "at_contractor",
+          "opened_at": "2026-12-21T08:00:00Z",
+          "last_updated_at": "2026-12-22T08:30:00Z",
+          "accepted_at": "2026-12-21T09:00:00Z",
+          "collected_at": "2026-12-21T12:00:00Z",
+          "quoted_cost_toman": 1250000
+        }
+      ]
+    },
+    "inventory_procurement_snapshot": {
+      "snapshot_id": "SYNTHETIC-INVENTORY-2026-12-22T09:00:00Z",
+      "as_of": "2026-12-22T09:00:00Z",
+      "inventory_balances": [
+        {
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "location_id": "DEPOT-A",
+          "book_on_hand_units": 7,
+          "serviceable_units": 5,
+          "quarantined_units": 1,
+          "damaged_units": 1,
+          "inspection_hold_units": 0,
+          "counted_at": "2026-12-22T08:30:00Z",
+          "source_note": "Synthetic pre-receipt warehouse balance; not observed inventory."
+        },
+        {
+          "item_id": "OXY-CONCENTRATOR-MODEL-A",
+          "item_type": "equipment_stock",
+          "location_id": "DEPOT-A",
+          "book_on_hand_units": 2,
+          "serviceable_units": 2,
+          "quarantined_units": 0,
+          "damaged_units": 0,
+          "inspection_hold_units": 0,
+          "counted_at": "2026-12-22T08:30:00Z",
+          "source_note": "Synthetic unregistered equipment stock; not an operational asset."
+        }
+      ],
+      "reservations": [
+        {
+          "reservation_id": "RES-001",
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "location_id": "DEPOT-A",
+          "quantity_units": 3,
+          "status": "active",
+          "source_note": "Synthetic active reservation."
+        },
+        {
+          "reservation_id": "RES-002",
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "location_id": "DEPOT-A",
+          "quantity_units": 2,
+          "status": "released",
+          "source_note": "Synthetic released reservation; excluded from reserved balance."
+        }
+      ],
+      "purchase_order_lines": [
+        {
+          "purchase_order_id": "PO-100",
+          "po_line_id": "PO-100-01",
+          "supplier_id": "SUPPLIER-A",
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "destination_location_id": "DEPOT-A",
+          "ordered_units": 20,
+          "cancelled_units": 2,
+          "failed_units": 0,
+          "ordered_at": "2026-12-18T10:00:00Z",
+          "nominal_delivery_at": "2026-12-22T10:00:00Z",
+          "expected_delivery_at": "2026-12-22T10:00:00Z",
+          "source_note": "Synthetic delayed purchase order line."
+        },
+        {
+          "purchase_order_id": "PO-101",
+          "po_line_id": "PO-101-01",
+          "supplier_id": "SUPPLIER-B",
+          "item_id": "OXY-CONCENTRATOR-MODEL-A",
+          "item_type": "equipment_stock",
+          "destination_location_id": "DEPOT-A",
+          "ordered_units": 3,
+          "cancelled_units": 0,
+          "failed_units": 0,
+          "ordered_at": "2026-12-19T10:00:00Z",
+          "nominal_delivery_at": "2026-12-22T10:00:00Z",
+          "expected_delivery_at": "2026-12-22T10:00:00Z",
+          "source_note": "Synthetic delayed equipment stock order."
+        }
+      ],
+      "shipments": [
+        {
+          "shipment_id": "SHIP-100-A",
+          "po_line_id": "PO-100-01",
+          "shipped_units": 10,
+          "lost_units": 0,
+          "returned_units": 0,
+          "shipped_at": "2026-12-20T10:00:00Z",
+          "expected_arrival_at": "2026-12-22T10:00:00Z",
+          "source_note": "Synthetic partial shipment."
+        }
+      ],
+      "goods_receipts": []
+    },
+    "max_component_age_hours": 24.0
+  },
+  "current": {
+    "snapshot_id": "SYNTHETIC-PAIR-2026-12-23-001",
+    "cutoff_at": "2026-12-23T09:00:00Z",
+    "operational_state_snapshot": {
+      "snapshot_id": "SYNTHETIC-OPS-2026-12-23T09:00:00Z",
+      "as_of": "2026-12-23T09:00:00Z",
+      "assets": [
+        {
+          "asset_id": "OXY-001",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-A",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-22T08:40:00Z"
+        },
+        {
+          "asset_id": "OXY-002",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "independent_owner",
+          "owner_id": "OWNER-17",
+          "zone_id": "ZONE-A",
+          "operational_condition": "failed",
+          "state_updated_at": "2026-12-22T08:30:00Z"
+        },
+        {
+          "asset_id": "OXY-003",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-B",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-22T08:45:00Z"
+        },
+        {
+          "asset_id": "OXY-004",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-B",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-22T08:50:00Z"
+        },
+        {
+          "asset_id": "OXY-005",
+          "equipment_category": "oxygen_concentrator",
+          "supply_channel": "platform_owned",
+          "owner_id": null,
+          "zone_id": "ZONE-C",
+          "operational_condition": "serviceable",
+          "state_updated_at": "2026-12-21T04:00:00Z"
+        }
+      ],
+      "listings": [
+        {
+          "listing_id": "LIST-001-A",
+          "asset_id": "OXY-001",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-001-B",
+          "asset_id": "OXY-001",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-002",
+          "asset_id": "OXY-002",
+          "is_active": true,
+          "owner_id": "OWNER-17"
+        },
+        {
+          "listing_id": "LIST-003",
+          "asset_id": "OXY-003",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-004",
+          "asset_id": "OXY-004",
+          "is_active": true,
+          "owner_id": null
+        },
+        {
+          "listing_id": "LIST-005",
+          "asset_id": "OXY-005",
+          "is_active": true,
+          "owner_id": null
+        }
+      ],
+      "rentals": [
+        {
+          "rental_id": "RENT-001",
+          "listing_id": "LIST-003",
+          "asset_id": "OXY-003",
+          "status": "active",
+          "starts_at": "2026-12-22T07:00:00Z",
+          "ends_at": "2026-12-24T07:00:00Z"
+        },
+        {
+          "rental_id": "RENT-002",
+          "listing_id": "LIST-004",
+          "asset_id": "OXY-004",
+          "status": "confirmed",
+          "starts_at": "2026-12-23T09:00:00Z",
+          "ends_at": "2026-12-25T09:00:00Z"
+        }
+      ],
+      "outsourced_repair_cases": [
+        {
+          "service_case_id": "SERVICE-002",
+          "asset_id": "OXY-002",
+          "contractor_id": "CONTRACTOR-04",
+          "status": "at_contractor",
+          "opened_at": "2026-12-21T08:00:00Z",
+          "last_updated_at": "2026-12-22T08:30:00Z",
+          "accepted_at": "2026-12-21T09:00:00Z",
+          "collected_at": "2026-12-21T12:00:00Z",
+          "quoted_cost_toman": 1250000
+        }
+      ]
+    },
+    "inventory_procurement_snapshot": {
+      "snapshot_id": "SYNTHETIC-INVENTORY-2026-12-23T09:00:00Z",
+      "as_of": "2026-12-23T09:00:00Z",
+      "inventory_balances": [
+        {
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "location_id": "DEPOT-A",
+          "book_on_hand_units": 12,
+          "serviceable_units": 10,
+          "quarantined_units": 1,
+          "damaged_units": 1,
+          "inspection_hold_units": 0,
+          "counted_at": "2026-12-23T08:30:00Z",
+          "source_note": "Synthetic warehouse count; not observed inventory."
+        },
+        {
+          "item_id": "OXY-CONCENTRATOR-MODEL-A",
+          "item_type": "equipment_stock",
+          "location_id": "DEPOT-A",
+          "book_on_hand_units": 2,
+          "serviceable_units": 2,
+          "quarantined_units": 0,
+          "damaged_units": 0,
+          "inspection_hold_units": 0,
+          "counted_at": "2026-12-23T08:30:00Z",
+          "source_note": "Synthetic unregistered equipment stock; not an operational asset."
+        }
+      ],
+      "reservations": [
+        {
+          "reservation_id": "RES-001",
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "location_id": "DEPOT-A",
+          "quantity_units": 3,
+          "status": "active",
+          "source_note": "Synthetic active reservation."
+        },
+        {
+          "reservation_id": "RES-002",
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "location_id": "DEPOT-A",
+          "quantity_units": 2,
+          "status": "released",
+          "source_note": "Synthetic released reservation; excluded from reserved balance."
+        }
+      ],
+      "purchase_order_lines": [
+        {
+          "purchase_order_id": "PO-100",
+          "po_line_id": "PO-100-01",
+          "supplier_id": "SUPPLIER-A",
+          "item_id": "OXY-FILTER",
+          "item_type": "spare_part",
+          "destination_location_id": "DEPOT-A",
+          "ordered_units": 20,
+          "cancelled_units": 2,
+          "failed_units": 0,
+          "ordered_at": "2026-12-18T10:00:00Z",
+          "nominal_delivery_at": "2026-12-22T10:00:00Z",
+          "expected_delivery_at": "2026-12-24T10:00:00Z",
+          "source_note": "Synthetic delayed purchase order line."
+        },
+        {
+          "purchase_order_id": "PO-101",
+          "po_line_id": "PO-101-01",
+          "supplier_id": "SUPPLIER-B",
+          "item_id": "OXY-CONCENTRATOR-MODEL-A",
+          "item_type": "equipment_stock",
+          "destination_location_id": "DEPOT-A",
+          "ordered_units": 3,
+          "cancelled_units": 0,
+          "failed_units": 0,
+          "ordered_at": "2026-12-19T10:00:00Z",
+          "nominal_delivery_at": "2026-12-22T10:00:00Z",
+          "expected_delivery_at": "2026-12-24T10:00:00Z",
+          "source_note": "Synthetic delayed equipment stock order."
+        }
+      ],
+      "shipments": [
+        {
+          "shipment_id": "SHIP-100-A",
+          "po_line_id": "PO-100-01",
+          "shipped_units": 10,
+          "lost_units": 0,
+          "returned_units": 0,
+          "shipped_at": "2026-12-20T10:00:00Z",
+          "expected_arrival_at": "2026-12-24T10:00:00Z",
+          "source_note": "Synthetic partial shipment."
+        }
+      ],
+      "goods_receipts": [
+        {
+          "receipt_id": "GR-100-A",
+          "shipment_id": "SHIP-100-A",
+          "received_at": "2026-12-22T15:00:00Z",
+          "received_units": 6,
+          "accepted_units": 5,
+          "rejected_units": 0,
+          "inspection_hold_units": 1,
+          "posted_to_inventory_units": 5,
+          "source_note": "Synthetic partial goods receipt."
+        }
+      ]
+    },
+    "max_component_age_hours": 24.0
+  },
+  "previous_recommendations": [
+    {
+      "recommendation_id": "REC-FILTER-OLD",
+      "originating_run_id": "RUN-0.25.1-OLD",
+      "action_type": "purchase_spare_part",
+      "target_entity_type": "inventory_item",
+      "target_entity_id": "OXY-FILTER",
+      "item_type": "spare_part",
+      "item_id": "OXY-FILTER",
+      "location_id": "DEPOT-A",
+      "supplier_id": "SUPPLIER-A",
+      "quantity_units": 10,
+      "planning_window_start_at": "2026-12-24T00:00:00Z",
+      "planning_window_end_at": "2026-12-28T00:00:00Z",
+      "policy_context_hash": "synthetic-policy-context-v1",
+      "status": "proposed",
+      "source_note": "Synthetic previous-run proposal."
+    }
+  ],
+  "current_recommendations": [
+    {
+      "recommendation_id": "REC-FILTER-NEW",
+      "originating_run_id": "RUN-0.25.2-NEW",
+      "action_type": "purchase_spare_part",
+      "target_entity_type": "inventory_item",
+      "target_entity_id": "OXY-FILTER",
+      "item_type": "spare_part",
+      "item_id": "OXY-FILTER",
+      "location_id": "DEPOT-A",
+      "supplier_id": "SUPPLIER-A",
+      "quantity_units": 10,
+      "planning_window_start_at": "2026-12-24T00:00:00Z",
+      "planning_window_end_at": "2026-12-28T00:00:00Z",
+      "policy_context_hash": "synthetic-policy-context-v1",
+      "status": "proposed",
+      "source_note": "Synthetic current-run proposal used to demonstrate duplicate detection."
+    }
+  ]
+}

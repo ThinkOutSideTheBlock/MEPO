@@ -6,7 +6,7 @@ The roadmap prioritizes decisions the platform actually controls. Outsourced rep
 
 - **0.25.0 — Asset operational state:** reconcile one state per physical asset from asset, listing, rental, and outsourced-repair snapshots. This increment is implemented and verified.
 - **0.25.1 — Inventory and order pipeline:** reconcile warehouse stock, equipment/spare-part balances where the platform owns procurement, and pending/delayed/failed open purchase orders. Carry in-transit receipts forward without double-counting sunk purchase costs.
-- **0.25.2 — Rolling-horizon state diff:** compare consecutive reconciled snapshots, report material state changes, detect duplicate recommendations, and produce a re-rooted planning input. Execute no PO, booking, or dispatch action.
+- **0.25.2 — Rolling-horizon state diff:** compare consecutive reconciled snapshots, report material state changes, detect duplicate recommendations, and produce a re-rooted planning input. Execute no PO, booking, or dispatch action. This increment is implemented and verified.
 
 ## 0.26 — Empirical Outsourced-Service Calibration
 
