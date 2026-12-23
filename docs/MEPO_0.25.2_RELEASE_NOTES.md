@@ -2,7 +2,7 @@
 
 **Release date:** 2026-12-23
 **Package version:** 0.25.2
-**Status:** Release candidate prepared; not yet tagged or published.
+**Status:** Tagged as `v0.25.2` and pushed to `origin` on 2026-12-23. No GitHub Release page has been created.
 
 ## Summary
 
@@ -56,5 +56,6 @@ semantics must be supplied or mapped by a future validated adapter.
 
 ## Release status
 
-The package version and release documentation have been prepared locally.
-A Git commit, tag, push, and published release have not been created.
+Package version 0.25.2 was merged into main in commit `93b8534`.
+The feature commit is `804739a`. Annotated tag `v0.25.2` was pushed
+to origin. No separate GitHub Release page or pull request was created.
