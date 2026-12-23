@@ -28,11 +28,17 @@ Given limited capital, demand across equipment categories and geographic areas, 
 
 The long-run ambition is to maximize the platform's risk-adjusted economic value while respecting capital, capacity, service, quality, and safety constraints. Platform profit, supplier economics, customer outcomes, and total marketplace welfare must be reported separately; they must not be collapsed into one metric without an explicit normative choice.
 
-## What is being solved now (MEPO 0.6.0)
+## What is being solved now (MEPO 0.25.0)
 
-The 0.3.1 portfolio model is a deterministic, multi-segment asset portfolio planning problem. It chooses the number of new platform-owned assets to purchase at time zero and the aggregate fulfilment quantities for demand cohorts whose channel (owned or third-party) is already specified. It maximizes pre-tax, unlevered, nominal management cash-flow NPV before working capital over a fixed horizon, conditional on supplied demand, prices, costs, and third-party capacity. The 0.4.0 estimation layer adds descriptive demand and rental-duration estimators. The 0.5.0 layer adds an observational multinomial-logit model of actual listing exposures with an explicit no-purchase alternative. The 0.6.0 layer adds descriptive response/acceptance estimates for actual owner offers and fulfillment reliability conditional on owner acceptance.
+The repository now includes portfolio economics, descriptive estimators, stochastic sourcing, rental simulation, multi-zone logistics and fleet models, asset lifecycle economics, reliability estimation, and spare-parts research modules. Version 0.25 adds snapshot-based reconciliation of physical assets, listings, rental commitments, and outsourced-repair service cases. The reconciler reports one operational state per physical asset and surfaces conflicts rather than silently resolving them.
 
-The choice estimator is not causal. The 0.6 supplier estimator is also descriptive: it does not identify how owner behaviour changes when commission, incentives, or platform selection policy changes, and its confidence intervals are not owner-cluster robust.
+Repair work is outsourced. MEPO records contractor milestones, service duration, quote/actual cost, and release evidence as external observations; it does not assign technicians, schedule repair work, or optimize contractor queues. An asset remains unavailable while in external service or awaiting verified release. A closed repair case does not imply a serviceable condition.
+
+The 0.5 listing-choice estimator and 0.6 supplier estimator remain descriptive, not causal. They do not identify how owner behaviour changes under commission, incentive, or platform selection policies.
+
+## Current repair-service boundary
+
+Earlier preventive-maintenance and spare-parts modules remain in the repository as research artefacts. Technician/team scheduling and repair execution are not part of the current core operating path. Spare-parts optimization belongs in the core only when the platform has explicit procurement authority; otherwise parts availability and delays are external service observations. See [ADR-0002](../decisions/ADR-0002-outsourced-repair-boundary.md).
 
 ## What MEPO should solve when complete
 

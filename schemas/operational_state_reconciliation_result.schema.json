@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "AssetOperationalState": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "supply_channel": {
+          "enum": [
+            "platform_owned",
+            "independent_owner"
+          ],
+          "title": "Supply Channel",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner Id"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Zone Id"
+        },
+        "effective_status": {
+          "enum": [
+            "available",
+            "reserved",
+            "rented",
+            "failed",
+            "external_service",
+            "awaiting_release",
+            "retired",
+            "unknown",
+            "data_conflict"
+          ],
+          "title": "Effective Status",
+          "type": "string"
+        },
+        "available_for_new_rental": {
+          "title": "Available For New Rental",
+          "type": "boolean"
+        },
+        "marketplace_exposed": {
+          "title": "Marketplace Exposed",
+          "type": "boolean"
+        },
+        "active_listing_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active Listing Ids",
+          "type": "array"
+        },
+        "active_rental_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Active Rental Ids",
+          "type": "array"
+        },
+        "current_reservation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Current Reservation Ids",
+          "type": "array"
+        },
+        "future_reservation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Future Reservation Ids",
+          "type": "array"
+        },
+        "open_service_case_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Service Case Ids",
+          "type": "array"
+        },
+        "contractor_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contractor Ids",
+          "type": "array"
+        },
+        "next_reservation_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Reservation At"
+        },
+        "state_age_hours": {
+          "title": "State Age Hours",
+          "type": "number"
+        },
+        "blocked_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocked Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "equipment_category",
+        "supply_channel",
+        "owner_id",
+        "zone_id",
+        "effective_status",
+        "available_for_new_rental",
+        "marketplace_exposed",
+        "active_listing_ids",
+        "active_rental_ids",
+        "current_reservation_ids",
+        "future_reservation_ids",
+        "open_service_case_ids",
+        "contractor_ids",
+        "next_reservation_at",
+        "state_age_hours",
+        "blocked_reasons"
+      ],
+      "title": "AssetOperationalState",
+      "type": "object"
+    },
+    "ReconciliationDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "entity_type": {
+          "enum": [
+            "asset",
+            "listing",
+            "rental",
+            "service_case",
+            "snapshot"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "entity_type",
+        "entity_id",
+        "message"
+      ],
+      "title": "ReconciliationDiagnostic",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "input_hash": {
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "max_asset_state_age_hours": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Max Asset State Age Hours"
+    },
+    "asset_count": {
+      "title": "Asset Count",
+      "type": "integer"
+    },
+    "status_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Status Counts",
+      "type": "object"
+    },
+    "available_asset_count": {
+      "title": "Available Asset Count",
+      "type": "integer"
+    },
+    "marketplace_exposed_asset_count": {
+      "title": "Marketplace Exposed Asset Count",
+      "type": "integer"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetOperationalState"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/ReconciliationDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "as_of",
+    "input_hash",
+    "max_asset_state_age_hours",
+    "asset_count",
+    "status_counts",
+    "available_asset_count",
+    "marketplace_exposed_asset_count",
+    "assets",
+    "diagnostics",
+    "limitations"
+  ],
+  "title": "OperationalStateReconciliationResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinkoutsidetheblock.github.io/MEPO/schemas/operational_state_reconciliation_result.schema.json"
+}

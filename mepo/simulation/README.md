@@ -48,7 +48,7 @@ python -m examples.simulation.calibrate_from_history \
 
 Apply to an existing config with `--config-input` and `--config-output`; use `--require-duration-profiles` only when every simulated category/zone/channel must have an observed KM profile. A non-converged temporal estimate is refused by default; `--allow-nonconverged-temporal` explicitly accepts it and is recorded in the config provenance note.
 
-See `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md` and `docs/MEPO_0.11_TEAM_DATA_HANDOFF_FA.md`.
+See `docs/MEPO_0.11_EMPIRICAL_SIMULATION_CALIBRATION.md`.
 
 ## Geographic transfer inputs (0.12)
 
@@ -56,7 +56,7 @@ The optional CSV inputs are `transfer_lanes_template.csv`, `asset_initial_locati
 
 The aggregate multi-zone MILP is separate. It plans interchangeable units for one equipment category per solve and does not assign physical IDs or route vehicles. Its scenario JSON lives under `data/templates/rebalancing/` and is run by `examples.operations.run_geographic_rebalancing`.
 
-Historical actual transfers belong in `data/templates/estimation/asset_transfer_events_template.csv`. They are observations, while lanes and scheduled transfers are analyst-prepared scenario assumptions. See `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md` and the Persian handoff.
+Historical actual transfers belong in `data/templates/estimation/asset_transfer_events_template.csv`. They are observations, while lanes and scheduled transfers are analyst-prepared scenario assumptions. See `docs/MEPO_0.12_GEOGRAPHIC_REBALANCING.md`.
 
 
 ## Asset-level vehicle routing (0.13)

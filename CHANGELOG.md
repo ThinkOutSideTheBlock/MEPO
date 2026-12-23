@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.25.0 — Asset Operational State Reconciliation
+
+- Added strict snapshot contracts for physical assets, marketplace listings, rental commitments, and externally observed outsourced-repair service cases.
+- Added one-state-per-physical-asset reconciliation, preserving the distinction between physical assets and multiple listings.
+- Added explicit states for available, reserved, rented, failed, external service, awaiting release, retired, unknown, and data conflict.
+- Added strict timestamp, ownership, uniqueness, and referential-integrity validation.
+- Added conflict diagnostics for overlapping rentals and outsourced service, duplicate commitments, stale asset condition, and failed/retired asset commitments.
+- Added an optional asset-state freshness threshold; no freshness rule is silently assumed.
+- Added a JSON CLI, synthetic fixture, input/output JSON Schemas, tests, and an outsourced-repair architecture decision record.
+- Removed non-English localization assets from the current source tree; technical documentation is maintained in English.
+- Repair scheduling, technician assignment, and contractor queue optimization are outside the core operating boundary.
+
 ## 0.24.0 — Multistage Stochastic Spare Parts and Non-Anticipative Recourse
 
 - Added a finite scenario-tree MILP in which each information node has a single shared decision-variable set; parent orders/inventory are inherited by all descendants, enforcing non-anticipativity by construction.
@@ -8,7 +20,7 @@
 - Added root-level open-PO carry-forward (`pending`, known `delayed`, `failed`) for rolling-horizon replans; pre-horizon purchase costs remain sunk and are not double-counted.
 - Added optional path-wise CVaR over full discounted path cost, including the fixed preventive-maintenance plan cost when supplied. CVaR remains diagnostic when risk aversion is zero.
 - Added rolling-horizon operating protocol: each day reconcile current inventory/open orders/events and solve a newly rooted remaining-horizon tree. Live ERP connectivity and PO execution remain out of scope.
-- Added strict Pydantic contracts, JSON CLI, CSV exports, synthetic branch-specific disruption demo, nine JSON Schemas, four CSV review templates, JSON scenario template, Persian team guide, technical specification, acceptance criteria and tests.
+- Added strict Pydantic contracts, JSON CLI, CSV exports, synthetic branch-specific disruption demo, nine JSON Schemas, four CSV review templates, JSON scenario template, analyst guide, technical specification, acceptance criteria and tests.
 - Limitations: finite analyst-authored tree; emergency supplier assumed dependable; fixed preventive-maintenance schedule; no cross-location spare transfers, partial supplier fills, live inventory integration, or automated replan orchestration.
 - Synthetic outputs validate software behavior only and are not evidence of real supplier reliability or economic performance.
 
@@ -39,7 +51,7 @@
 - Generated deterministic, non-overlapping within-day task windows by sequentially packing selected tasks from each team's shift start; crew capacity is shared across equipment categories.
 - Added a validated adapter from the optimizer plan to simulation maintenance windows. The event simulator reserves an idle asset during the planned window, records missed windows if the asset is rented or transferring, charges the declared cost bearer, and applies the post-maintenance failure-rate multiplier only after successful completion.
 - Preserved Listing choice and physical-asset identity; maintenance never substitutes another Listing or asset for the customer.
-- Added strict CSV/JSON scenario assembly, CLI planner, schedule export, 7 new JSON Schemas, Persian data handoff, synthetic end-to-end demo and regression tests.
+- Added strict CSV/JSON scenario assembly, CLI planner, schedule export, 7 new JSON Schemas, data handoff, synthetic end-to-end demo and regression tests.
 - Limitations are explicit: constant-rate Poisson failures, one preventive task per asset per horizon, day-level expected-exposure approximation, pooled team-hours rather than technician routing/parts inventory, and no automatic rescheduling when a planned window is missed.
 - Synthetic examples validate software behavior only; maintenance-effectiveness multipliers, repair costs, exposure hours and opportunity costs require evidence or analyst assumptions.
 
@@ -62,7 +74,7 @@
 - Added monthly descriptive demand-arrival rates with exact Poisson confidence intervals and explicit segment-month observed exposure days; zero-coverage months are reported as not observed rather than zero demand.
 - Added Kaplan-Meier rental-duration estimates with right-censored active rentals and restricted mean duration.
 - Added reproducible synthetic estimator data/demo and a real-data batch validation CLI.
-- Added team-facing Persian/English data collection handoff, 16 CSV templates, JSON Schemas and observation-metadata template.
+- Added team-facing versioned data collection handoff, 16 CSV templates, JSON Schemas and observation-metadata template.
 - Added explicit financial `transaction_role` semantics to distinguish cash movements from settlement allocations and accounting recognition entries.
 - Required full segment-month coverage rows, including zero-request months, to prevent missing exports being read as zero demand.
 - Added competing-event handling for lost/written-off rentals, common supported RMST horizons, and provenance consistency checks.
@@ -82,7 +94,7 @@
 - Added a descriptive estimator for response rate, acceptance conditional on response, accepted-offer rate, unit acceptance, response latency, full fulfillment, owner-attributable failures and unit fulfillment.
 - Added exact Clopper–Pearson intervals, overall/owner/offer-context/category-location/owner-segment summaries, input/config hashes and explicit inference warnings.
 - Excluded uncontacted owners, pending/unknown offers, platform withdrawals and pre-response customer cancellations from response denominators; excluded post-acceptance customer/platform cancellations from owner reliability.
-- Added a supplier-offer CSV template, 4 JSON Schemas, Persian/English handoff documentation, reusable real-data CLI, deterministic 1,200-row synthetic fixture and 9 new tests.
+- Added a supplier-offer CSV template, 4 JSON Schemas, versioned handoff documentation, reusable real-data CLI, deterministic 1,200-row synthetic fixture and 9 new tests.
 - Updated estimation package/repository version to 0.6.0.
 - Synthetic supplier rates remain software-validation outputs, not marketplace evidence; causal commission/incentive response and owner-clustered inference remain out of scope.
 
@@ -92,7 +104,7 @@
 - Added joint demand / third-party net-capacity uncertainty states with explicit probabilities, cross-segment/day capacities, and strict coverage validation.
 - Preserved listing-based choice: each demand cohort remains in its selected owned or third-party channel; no substitution is permitted.
 - Added expected NPV, weighted CVaR of NPV shortfall, risk-adjusted objective, no-purchase baseline, state outcomes, cohort allocations, and scenario/day capacity balances.
-- Added deterministic synthetic 21-day, three-state demonstration, 8 JSON Schemas, 5 input templates, Persian team handoff, mathematical specification, acceptance criteria, and schema export script.
+- Added deterministic synthetic 21-day, three-state demonstration, 8 JSON Schemas, 5 input templates, team handoff, mathematical specification, acceptance criteria, and schema export script.
 - Added independent enumeration, deterministic one-state equivalence, CVaR-risk, infeasibility, non-substitution, schema, and adversarial input tests.
 - Scenario probabilities and joint-state dependence remain analyst-supplied; no automatic probabilistic calibration from 0.4–0.6 is claimed.
 - Synthetic demonstration figures are software-validation outputs only, not market estimates or purchase recommendations.
@@ -104,7 +116,7 @@
 - Added an optional system-level chance constraint for aggregate fulfilment service; the implementation uses the conservative sum of state upper probability bounds over failure states and explicitly reports this conservatism.
 - Kept CVaR under nominal probabilities and documented that the expected-NPV component, not CVaR, is distributionally robust in this release.
 - Added a three-policy comparison: deterministic reference-state purchase policy evaluated across all states, nominal stochastic optimization, and interval-distributionally robust optimization.
-- Added fixed-first-stage purchase evaluation, robust probability reconstruction, extra JSON Schema fields, CSV assembly support, synthetic demonstration, Persian team handoff and acceptance criteria.
+- Added fixed-first-stage purchase evaluation, robust probability reconstruction, extra JSON Schema fields, CSV assembly support, synthetic demonstration, team handoff and acceptance criteria.
 - Added independent enumeration, interval-simplex probability, robust chance-boundary, schema and fixed-policy tests. Synthetic output remains software-validation evidence only.
 
 
@@ -117,7 +129,7 @@
 - Added end-of-horizon accounting for unresolved selected requests, accepted suppliers pending delivery and active/censored rentals so they are not misclassified as failures.
 - Added common-random-number policy comparisons using stable segment arrival streams and request-specific random marks.
 - Added per-replication KPIs, empirical quantiles, per-Listing utilization/contribution, input SHA-256, event trace (one replication only), JSON CLI, synthetic three-policy demo and simulation JSON Schemas.
-- Added analyst-facing simulation parameter templates and Persian calibration guidance linking 0.4 demand, 0.5 choice, 0.6 supplier, duration, and asset-service evidence.
+- Added analyst-facing simulation parameter templates and calibration guidance linking 0.4 demand, 0.5 choice, 0.6 supplier, duration, and asset-service evidence.
 - Documented limitations: stationary Poisson arrivals, listing-level pools, lognormal rental duration assumption, exogenous delivery delays, no live systems, and no purchase-capex/working-capital/tax/refund model.
 - All demo inputs and outputs are synthetic software-validation fixtures, not observed market evidence or operating recommendations.
 
@@ -130,7 +142,7 @@
 - Added non-homogeneous Poisson arrivals with normalized 24-hour and 7-day multiplier profiles and an explicit calendar start weekday.
 - Added per-physical-asset utilization/delivery reports, explicit provided-versus-synthetic ID provenance, unique-asset utilization, owner shared-capacity utilization, and hourly/weekday arrival-profile summaries. Short horizons now include exact weekday occurrence counts so an unobserved weekday is not misread as zero demand.
 - Extended policy comparison validation to require identical temporal arrival profiles and calendar anchors when common random numbers are enabled.
-- Extended CSV assembly to preserve JSON-encoded physical asset IDs, owner shared-capacity inputs, simulation CLI outputs (including temporal observation counts), JSON Schemas, Persian calibration guidance and adversarial tests.
+- Extended CSV assembly to preserve JSON-encoded physical asset IDs, owner shared-capacity inputs, simulation CLI outputs (including temporal observation counts), JSON Schemas, calibration guidance and adversarial tests.
 - All time profiles, asset IDs and owner capacity limits in the synthetic demo are illustrative software fixtures, not observed market calibration.
 
 
@@ -141,7 +153,7 @@
 - Added event-mass inverse sampling for empirical KM curves; residual survival mass is held unresolved through the simulation horizon without tail extrapolation. Prevented double-counting observed rental extensions.
 - Added provenance-aware calibration bundles and a CLI that builds profiles from de-identified request, coverage and rental-episode CSVs, records source SHA-256 fingerprints and row counts, and optionally applies them to a simulation config.
 - Extended simulation segments with category, fixed service-zone, IANA timezone and explicit simulation-date anchors; extended templates, ingestion, schemas and CSV round-trip tests.
-- Added Persian/English hourly coverage notes, team handoff, mathematical specification, acceptance criteria and synthetic integration fixtures.
+- Added versioned hourly coverage notes, team handoff, mathematical specification, acceptance criteria and synthetic integration fixtures.
 - Documented that temporal shape is not identified for zero-request groups, KM assumes non-informative censoring, competing terminal events are excluded, and cross-zone transfers, travel, DST simulation, seasonal and burst effects remain outside scope.
 - Synthetic calibration and simulation outputs are software-validation fixtures, not observed market evidence.
 
@@ -165,7 +177,7 @@
 - Added paired pickup/delivery route tasks using the existing homogeneous-fleet VRPTW solver, with vehicle capacity, shift, same-vehicle pairing and lane minimum travel time enforced.
 - Added optional complete static directed road-time/distance matrix support to the route solver; Euclidean distance remains an explicitly labelled approximation when the matrix is absent.
 - Added a direct `simulation_schedule` projection with separate pickup lock, vehicle departure and service-complete arrival timestamps. The event simulator reserves the device from pickup-service start, blocks new rentals during loading, marks it in transit after departure, and releases it after destination unloading.
-- Added strict CSV assembly, source hash provenance, 7 new vehicle-routing JSON Schemas plus the updated scheduled-transfer Schema, analyst templates, Persian/English handoff documents and a synthetic two-zone demonstration.
+- Added strict CSV assembly, source hash provenance, 7 new vehicle-routing JSON Schemas plus the updated scheduled-transfer Schema, analyst templates, versioned handoff documents and a synthetic two-zone demonstration.
 - Kept aggregate lane transfer costs and vehicle route costs separate to avoid accidental double-counting.
 - Explicitly bounded the adapter to one category, 24-hour planning periods, a homogeneous fleet, one daily route batch per vehicle, and at most nine physical transfers per batch; larger batches remain explicitly unrouted.
 - Added regression tests for physical asset selection, inventory reconciliation, authorization, availability, directed travel matrices, route timing, cross-period asset state, pickup reservation, schedule projection and CSV ingestion. All toy data are synthetic software-validation fixtures, not real travel, cost or business evidence.
@@ -181,7 +193,7 @@
 - Added `initial_occupied_until_period` to represent existing rentals crossing the planning-horizon boundary; busy assets remain in the physical registry but cannot serve new demand or move before their first-free period.
 - Added a mandatory per-asset `platform_net_contribution_per_rental_toman` input to distinguish owned-asset rental receipts/direct variable cost from third-party retained commission/direct platform cost. The objective credits fulfilled-rental contribution separately from purchase and logistics costs and allows a negative net objective value. Terminal balances preserve rental occupation extending beyond the horizon.
 - Added simulation-schedule projection compatible with `ScheduledAssetTransfer`, objective cost reconciliation, purchase decisions, asset moves, demand outcomes and period asset balances.
-- Added Persian analyst handoff, mathematical specification, acceptance criteria, 12 JSON Schemas, synthetic two-zone purchase-versus-transfer fixture and independent small-instance enumeration checks.
+- Added analyst handoff, mathematical specification, acceptance criteria, 12 JSON Schemas, synthetic two-zone purchase-versus-transfer fixture and independent small-instance enumeration checks.
 - Kept the model bounded to one category, up to seven daily periods, one depot, homogeneous fleet, static travel, no same-period transfer service, deterministic whole-period rental duration and at most eight authorized asset×lane movement options.
 - Synthetic examples are software-validation fixtures only, not market observations or buying recommendations.
 
@@ -201,7 +213,7 @@
 - Added explicit vehicle category compatibility through `supported_equipment_categories`.
 - Added normalized load-unit, optional kg and m³ payload capacities to the paired-pickup/delivery route DP, with cumulative feasibility checked after every stop.
 - Added strict CSV support for category-tagged demand, category-specific opening inventory and JSON-encoded vehicle compatibility. Preserved legacy single-category inputs and historical CSV projection compatibility.
-- Added multi-category synthetic fixture, route-load reports, 12 refreshed JSON Schemas, Persian team handoff, mathematical specification, acceptance criteria and regression tests for shared fleet, category compatibility, inventory reconciliation, payload dimensions and legacy compatibility.
+- Added multi-category synthetic fixture, route-load reports, 12 refreshed JSON Schemas, team handoff, mathematical specification, acceptance criteria and regression tests for shared fleet, category compatibility, inventory reconciliation, payload dimensions and legacy compatibility.
 - Scope remains bounded to at most seven 24-hour periods, one depot, static travel, at most one route per vehicle-period, bounded route subsets and deterministic whole-period service. No 3D packing, driver scheduling, live dispatch or market-calibrated claims are made.
 - Synthetic outputs are software-validation fixtures only, not observed demand, fleet capability, market estimates or purchase recommendations.
 
@@ -225,7 +237,7 @@
 - Added full-life lifecycle NPV, equivalent monthly/daily ownership cost, separate straight-line management depreciation and stable calculation fingerprints.
 - Added optional `asset_lifecycle_profiles.csv` ingestion and lifecycle mode in the integrated purchase/operations MILP. Candidate acquisition plus installation is enforced by the capital budget; equivalent daily ownership cost is allocated over remaining 24-hour planning periods.
 - Kept actual capex separate from the operational objective and depreciation outside the objective to avoid double counting. Legacy capex mode remains unchanged when no lifecycle profile file is provided.
-- Added standalone lifecycle valuation CLI, integrated report outputs, JSON Schemas, synthetic example, Persian handoff and acceptance criteria.
+- Added standalone lifecycle valuation CLI, integrated report outputs, JSON Schemas, synthetic example, team handoff and acceptance criteria.
 - Existing owned-asset profiles are valuation-only; repair/downtime expected values remain analyst inputs, not estimated event distributions.
 
 
@@ -238,7 +250,7 @@
 - Added an explicit continue/repair/replace discounted-cost comparison with action costs, month-one planned downtime, expected repair cost/downtime, horizon-end disposal and residual values, plus an optional expected-availability floor.
 - Added a helper to build the continue baseline from an empirical reliability estimate using either the point rate or the upper confidence bound; missing MTTR requires an explicit analyst override.
 - Post-repair and replacement reliability are analyst-supplied scenario assumptions; the model does not infer causal repair effectiveness from observational before/after data.
-- Added reliability estimation and maintenance decision CLIs, a synthetic end-to-end demo, 9 JSON Schemas, templates, Persian/English handoff and acceptance documentation.
+- Added reliability estimation and maintenance decision CLIs, a synthetic end-to-end demo, 9 JSON Schemas, templates, versioned handoff and acceptance documentation.
 - The reliability layer is not yet connected to stochastic in-rental interruptions in the event simulator or to physical asset availability constraints in the integrated operations MILP.
 - Synthetic outputs are software-validation fixtures only, not measured asset reliability, maintenance recommendations or procurement evidence.
 
@@ -250,6 +262,6 @@
 - Added response delay, repair duration, post-repair check, service-interruption and repair-cost attribution for platform and third-party owners.
 - Kept the selected customer Listing/physical asset fixed during failure; no silent substitution, refunds or compensation are assumed. Repairs that outlast rental return extend asset and third-party owner-capacity unavailability.
 - Added an adapter from 0.19 per-asset reliability estimates to 0.20 simulator policies, defaulting to the upper Poisson confidence bound and requiring explicit repair cost/bearer/owner inputs and MTTR override when needed. Mixed provenance is not labelled fully observed.
-- Added JSON and CSV reliability-policy ingestion to the simulation assembler, a typed analyst-economics input contract, JSON Schemas, templates, Persian handoff and a synthetic paired-baseline/event-trace demonstration.
+- Added JSON and CSV reliability-policy ingestion to the simulation assembler, a typed analyst-economics input contract, JSON Schemas, templates, team handoff and a synthetic paired-baseline/event-trace demonstration.
 - Added tests for recurrent failures, repair-in-progress horizon censoring, cost-bearer separation, post-return capacity blocks, determinism, legacy no-policy behavior, estimator CSV/JSON integration and schema round trips.
 - Synthetic examples remain software-validation fixtures only; the constant hazard, no-idle-failure, repair response/duration and cost assumptions do not establish real equipment reliability or operating economics.

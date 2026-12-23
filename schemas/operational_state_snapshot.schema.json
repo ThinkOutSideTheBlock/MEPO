@@ -1,0 +1,385 @@
+{
+  "$defs": {
+    "AssetSnapshotRecord": {
+      "additionalProperties": false,
+      "description": "One physical asset; multiple marketplace listings may reference it.",
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "supply_channel": {
+          "enum": [
+            "platform_owned",
+            "independent_owner"
+          ],
+          "title": "Supply Channel",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone Id"
+        },
+        "operational_condition": {
+          "enum": [
+            "serviceable",
+            "failed",
+            "retired",
+            "unknown"
+          ],
+          "title": "Operational Condition",
+          "type": "string"
+        },
+        "state_updated_at": {
+          "format": "date-time",
+          "title": "State Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "equipment_category",
+        "supply_channel",
+        "operational_condition",
+        "state_updated_at"
+      ],
+      "title": "AssetSnapshotRecord",
+      "type": "object"
+    },
+    "ListingSnapshotRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "is_active": {
+          "title": "Is Active",
+          "type": "boolean"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        }
+      },
+      "required": [
+        "listing_id",
+        "asset_id",
+        "is_active"
+      ],
+      "title": "ListingSnapshotRecord",
+      "type": "object"
+    },
+    "OutsourcedRepairCaseSnapshot": {
+      "additionalProperties": false,
+      "description": "Externally controlled repair service state observed by the platform.",
+      "properties": {
+        "service_case_id": {
+          "minLength": 1,
+          "title": "Service Case Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "contractor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contractor Id"
+        },
+        "status": {
+          "enum": [
+            "requested",
+            "accepted",
+            "collection_scheduled",
+            "in_transit_to_contractor",
+            "at_contractor",
+            "repair_in_progress",
+            "repair_completed",
+            "in_transit_to_platform",
+            "returned_pending_release",
+            "released",
+            "cancelled",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "opened_at": {
+          "format": "date-time",
+          "title": "Opened At",
+          "type": "string"
+        },
+        "last_updated_at": {
+          "format": "date-time",
+          "title": "Last Updated At",
+          "type": "string"
+        },
+        "accepted_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted At"
+        },
+        "collected_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collected At"
+        },
+        "repair_started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Started At"
+        },
+        "repair_completed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Completed At"
+        },
+        "returned_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Returned At"
+        },
+        "released_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released At"
+        },
+        "quoted_cost_toman": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Cost Toman"
+        },
+        "actual_cost_toman": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Cost Toman"
+        }
+      },
+      "required": [
+        "service_case_id",
+        "asset_id",
+        "status",
+        "opened_at",
+        "last_updated_at"
+      ],
+      "title": "OutsourcedRepairCaseSnapshot",
+      "type": "object"
+    },
+    "RentalSnapshotRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "rental_id": {
+          "minLength": 1,
+          "title": "Rental Id",
+          "type": "string"
+        },
+        "listing_id": {
+          "minLength": 1,
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending_confirmation",
+            "confirmed",
+            "active",
+            "completed",
+            "cancelled",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        },
+        "ends_at": {
+          "format": "date-time",
+          "title": "Ends At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rental_id",
+        "listing_id",
+        "asset_id",
+        "status",
+        "starts_at",
+        "ends_at"
+      ],
+      "title": "RentalSnapshotRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetSnapshotRecord"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "listings": {
+      "items": {
+        "$ref": "#/$defs/ListingSnapshotRecord"
+      },
+      "title": "Listings",
+      "type": "array"
+    },
+    "rentals": {
+      "items": {
+        "$ref": "#/$defs/RentalSnapshotRecord"
+      },
+      "title": "Rentals",
+      "type": "array"
+    },
+    "outsourced_repair_cases": {
+      "items": {
+        "$ref": "#/$defs/OutsourcedRepairCaseSnapshot"
+      },
+      "title": "Outsourced Repair Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "as_of",
+    "assets"
+  ],
+  "title": "OperationalStateSnapshot",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinkoutsidetheblock.github.io/MEPO/schemas/operational_state_snapshot.schema.json"
+}

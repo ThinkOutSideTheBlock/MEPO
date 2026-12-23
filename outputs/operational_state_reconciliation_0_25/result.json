@@ -1,0 +1,154 @@
+{
+  "snapshot_id": "SYNTHETIC-OPS-2026-12-22T09:00:00Z",
+  "as_of": "2026-12-22T09:00:00Z",
+  "input_hash": "3b6f04f2f2b6d4e6379e87a74eda3c497c67252be974f46d75a00b4961d9340f",
+  "max_asset_state_age_hours": 24.0,
+  "asset_count": 5,
+  "status_counts": {
+    "available": 2,
+    "external_service": 1,
+    "rented": 1,
+    "unknown": 1
+  },
+  "available_asset_count": 2,
+  "marketplace_exposed_asset_count": 5,
+  "assets": [
+    {
+      "asset_id": "OXY-001",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-A",
+      "effective_status": "available",
+      "available_for_new_rental": true,
+      "marketplace_exposed": true,
+      "active_listing_ids": [
+        "LIST-001-A",
+        "LIST-001-B"
+      ],
+      "active_rental_ids": [],
+      "current_reservation_ids": [],
+      "future_reservation_ids": [],
+      "open_service_case_ids": [],
+      "contractor_ids": [],
+      "next_reservation_at": null,
+      "state_age_hours": 0.333333,
+      "blocked_reasons": []
+    },
+    {
+      "asset_id": "OXY-002",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "independent_owner",
+      "owner_id": "OWNER-17",
+      "zone_id": "ZONE-A",
+      "effective_status": "external_service",
+      "available_for_new_rental": false,
+      "marketplace_exposed": true,
+      "active_listing_ids": [
+        "LIST-002"
+      ],
+      "active_rental_ids": [],
+      "current_reservation_ids": [],
+      "future_reservation_ids": [],
+      "open_service_case_ids": [
+        "SERVICE-002"
+      ],
+      "contractor_ids": [
+        "CONTRACTOR-04"
+      ],
+      "next_reservation_at": null,
+      "state_age_hours": 0.5,
+      "blocked_reasons": [
+        "asset_in_outsourced_service_process"
+      ]
+    },
+    {
+      "asset_id": "OXY-003",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-B",
+      "effective_status": "rented",
+      "available_for_new_rental": false,
+      "marketplace_exposed": true,
+      "active_listing_ids": [
+        "LIST-003"
+      ],
+      "active_rental_ids": [
+        "RENT-001"
+      ],
+      "current_reservation_ids": [],
+      "future_reservation_ids": [],
+      "open_service_case_ids": [],
+      "contractor_ids": [],
+      "next_reservation_at": null,
+      "state_age_hours": 0.25,
+      "blocked_reasons": [
+        "active_rental"
+      ]
+    },
+    {
+      "asset_id": "OXY-004",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-B",
+      "effective_status": "available",
+      "available_for_new_rental": true,
+      "marketplace_exposed": true,
+      "active_listing_ids": [
+        "LIST-004"
+      ],
+      "active_rental_ids": [],
+      "current_reservation_ids": [],
+      "future_reservation_ids": [
+        "RENT-002"
+      ],
+      "open_service_case_ids": [],
+      "contractor_ids": [],
+      "next_reservation_at": "2026-12-23T09:00:00Z",
+      "state_age_hours": 0.166667,
+      "blocked_reasons": []
+    },
+    {
+      "asset_id": "OXY-005",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-C",
+      "effective_status": "unknown",
+      "available_for_new_rental": false,
+      "marketplace_exposed": true,
+      "active_listing_ids": [
+        "LIST-005"
+      ],
+      "active_rental_ids": [],
+      "current_reservation_ids": [],
+      "future_reservation_ids": [],
+      "open_service_case_ids": [],
+      "contractor_ids": [],
+      "next_reservation_at": null,
+      "state_age_hours": 29.0,
+      "blocked_reasons": [
+        "asset_state_unknown_or_stale"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "stale_asset_state",
+      "entity_type": "asset",
+      "entity_id": "OXY-005",
+      "message": "Asset state is 29.00 hours old, exceeding the declared threshold."
+    }
+  ],
+  "limitations": [
+    "This is a snapshot reconciler, not a live ERP or marketplace integration.",
+    "Outsourced repair milestones and costs are observed inputs; MEPO does not assign contractors or schedule repair work.",
+    "A returned device remains unavailable until an explicit returned_pending_release state is cleared by an externally verified release update.",
+    "Future confirmed rentals are reported but do not change current as_of availability; a planning model must apply their time intervals.",
+    "Multiple listings referencing one asset do not multiply physical inventory.",
+    "The reconciler does not infer a serviceable condition from a closed repair case."
+  ]
+}
