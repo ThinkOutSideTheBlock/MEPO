@@ -1,0 +1,405 @@
+{
+  "$defs": {
+    "GoodsReceiptRecord": {
+      "additionalProperties": false,
+      "description": "One receipt event; quantities are partitioned by disposition.",
+      "properties": {
+        "receipt_id": {
+          "minLength": 1,
+          "title": "Receipt Id",
+          "type": "string"
+        },
+        "shipment_id": {
+          "minLength": 1,
+          "title": "Shipment Id",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "received_units": {
+          "exclusiveMinimum": 0,
+          "title": "Received Units",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "rejected_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Rejected Units",
+          "type": "integer"
+        },
+        "inspection_hold_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Inspection Hold Units",
+          "type": "integer"
+        },
+        "posted_to_inventory_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Posted To Inventory Units",
+          "type": "integer"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "receipt_id",
+        "shipment_id",
+        "received_at",
+        "received_units",
+        "source_note"
+      ],
+      "title": "GoodsReceiptRecord",
+      "type": "object"
+    },
+    "InventoryBalanceRecord": {
+      "additionalProperties": false,
+      "description": "One item/SKU balance at one warehouse location.\n\n``equipment_stock`` is equipment procured by the platform but not yet\nregistered as an operational physical asset. Registered serialized assets\nremain exclusively in the asset operational-state domain (0.25.0).",
+      "properties": {
+        "item_id": {
+          "minLength": 1,
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "book_on_hand_units": {
+          "minimum": 0,
+          "title": "Book On Hand Units",
+          "type": "integer"
+        },
+        "serviceable_units": {
+          "minimum": 0,
+          "title": "Serviceable Units",
+          "type": "integer"
+        },
+        "quarantined_units": {
+          "minimum": 0,
+          "title": "Quarantined Units",
+          "type": "integer"
+        },
+        "damaged_units": {
+          "minimum": 0,
+          "title": "Damaged Units",
+          "type": "integer"
+        },
+        "inspection_hold_units": {
+          "minimum": 0,
+          "title": "Inspection Hold Units",
+          "type": "integer"
+        },
+        "counted_at": {
+          "format": "date-time",
+          "title": "Counted At",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "item_type",
+        "location_id",
+        "book_on_hand_units",
+        "serviceable_units",
+        "quarantined_units",
+        "damaged_units",
+        "inspection_hold_units",
+        "counted_at",
+        "source_note"
+      ],
+      "title": "InventoryBalanceRecord",
+      "type": "object"
+    },
+    "PurchaseOrderLineRecord": {
+      "additionalProperties": false,
+      "description": "Current cumulative state of one platform-controlled PO line.\n\n``cancelled_units`` and ``failed_units`` apply only to quantities not\ndispatched. Dispatched quantities are represented by ShipmentRecord rows.\nExpected delivery dates describe the still-undispatched balance; shipments\ncarry their own expected-arrival dates.",
+      "properties": {
+        "purchase_order_id": {
+          "minLength": 1,
+          "title": "Purchase Order Id",
+          "type": "string"
+        },
+        "po_line_id": {
+          "minLength": 1,
+          "title": "Po Line Id",
+          "type": "string"
+        },
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "item_id": {
+          "minLength": 1,
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "destination_location_id": {
+          "minLength": 1,
+          "title": "Destination Location Id",
+          "type": "string"
+        },
+        "ordered_units": {
+          "exclusiveMinimum": 0,
+          "title": "Ordered Units",
+          "type": "integer"
+        },
+        "cancelled_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cancelled Units",
+          "type": "integer"
+        },
+        "failed_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Failed Units",
+          "type": "integer"
+        },
+        "ordered_at": {
+          "format": "date-time",
+          "title": "Ordered At",
+          "type": "string"
+        },
+        "nominal_delivery_at": {
+          "format": "date-time",
+          "title": "Nominal Delivery At",
+          "type": "string"
+        },
+        "expected_delivery_at": {
+          "format": "date-time",
+          "title": "Expected Delivery At",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "purchase_order_id",
+        "po_line_id",
+        "supplier_id",
+        "item_id",
+        "item_type",
+        "destination_location_id",
+        "ordered_units",
+        "ordered_at",
+        "nominal_delivery_at",
+        "expected_delivery_at",
+        "source_note"
+      ],
+      "title": "PurchaseOrderLineRecord",
+      "type": "object"
+    },
+    "ShipmentRecord": {
+      "additionalProperties": false,
+      "description": "A dispatched shipment against one PO line.",
+      "properties": {
+        "shipment_id": {
+          "minLength": 1,
+          "title": "Shipment Id",
+          "type": "string"
+        },
+        "po_line_id": {
+          "minLength": 1,
+          "title": "Po Line Id",
+          "type": "string"
+        },
+        "shipped_units": {
+          "exclusiveMinimum": 0,
+          "title": "Shipped Units",
+          "type": "integer"
+        },
+        "lost_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Lost Units",
+          "type": "integer"
+        },
+        "returned_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Returned Units",
+          "type": "integer"
+        },
+        "shipped_at": {
+          "format": "date-time",
+          "title": "Shipped At",
+          "type": "string"
+        },
+        "expected_arrival_at": {
+          "format": "date-time",
+          "title": "Expected Arrival At",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shipment_id",
+        "po_line_id",
+        "shipped_units",
+        "shipped_at",
+        "expected_arrival_at",
+        "source_note"
+      ],
+      "title": "ShipmentRecord",
+      "type": "object"
+    },
+    "StockReservationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "reservation_id": {
+          "minLength": 1,
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "item_id": {
+          "minLength": 1,
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "quantity_units": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity Units",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "released",
+            "fulfilled",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source_note": {
+          "minLength": 1,
+          "title": "Source Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reservation_id",
+        "item_id",
+        "item_type",
+        "location_id",
+        "quantity_units",
+        "status",
+        "source_note"
+      ],
+      "title": "StockReservationRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "inventory_balances": {
+      "items": {
+        "$ref": "#/$defs/InventoryBalanceRecord"
+      },
+      "minItems": 1,
+      "title": "Inventory Balances",
+      "type": "array"
+    },
+    "reservations": {
+      "items": {
+        "$ref": "#/$defs/StockReservationRecord"
+      },
+      "title": "Reservations",
+      "type": "array"
+    },
+    "purchase_order_lines": {
+      "items": {
+        "$ref": "#/$defs/PurchaseOrderLineRecord"
+      },
+      "title": "Purchase Order Lines",
+      "type": "array"
+    },
+    "shipments": {
+      "items": {
+        "$ref": "#/$defs/ShipmentRecord"
+      },
+      "title": "Shipments",
+      "type": "array"
+    },
+    "goods_receipts": {
+      "items": {
+        "$ref": "#/$defs/GoodsReceiptRecord"
+      },
+      "title": "Goods Receipts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "as_of",
+    "inventory_balances"
+  ],
+  "title": "InventoryProcurementSnapshot",
+  "type": "object"
+}

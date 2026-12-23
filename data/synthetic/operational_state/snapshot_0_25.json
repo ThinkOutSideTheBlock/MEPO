@@ -1,0 +1,90 @@
+{
+  "snapshot_id": "SYNTHETIC-OPS-2026-12-22T09:00:00Z",
+  "as_of": "2026-12-22T09:00:00Z",
+  "assets": [
+    {
+      "asset_id": "OXY-001",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-A",
+      "operational_condition": "serviceable",
+      "state_updated_at": "2026-12-22T08:40:00Z"
+    },
+    {
+      "asset_id": "OXY-002",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "independent_owner",
+      "owner_id": "OWNER-17",
+      "zone_id": "ZONE-A",
+      "operational_condition": "failed",
+      "state_updated_at": "2026-12-22T08:30:00Z"
+    },
+    {
+      "asset_id": "OXY-003",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-B",
+      "operational_condition": "serviceable",
+      "state_updated_at": "2026-12-22T08:45:00Z"
+    },
+    {
+      "asset_id": "OXY-004",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-B",
+      "operational_condition": "serviceable",
+      "state_updated_at": "2026-12-22T08:50:00Z"
+    },
+    {
+      "asset_id": "OXY-005",
+      "equipment_category": "oxygen_concentrator",
+      "supply_channel": "platform_owned",
+      "owner_id": null,
+      "zone_id": "ZONE-C",
+      "operational_condition": "serviceable",
+      "state_updated_at": "2026-12-21T04:00:00Z"
+    }
+  ],
+  "listings": [
+    {"listing_id": "LIST-001-A", "asset_id": "OXY-001", "is_active": true, "owner_id": null},
+    {"listing_id": "LIST-001-B", "asset_id": "OXY-001", "is_active": true, "owner_id": null},
+    {"listing_id": "LIST-002", "asset_id": "OXY-002", "is_active": true, "owner_id": "OWNER-17"},
+    {"listing_id": "LIST-003", "asset_id": "OXY-003", "is_active": true, "owner_id": null},
+    {"listing_id": "LIST-004", "asset_id": "OXY-004", "is_active": true, "owner_id": null},
+    {"listing_id": "LIST-005", "asset_id": "OXY-005", "is_active": true, "owner_id": null}
+  ],
+  "rentals": [
+    {
+      "rental_id": "RENT-001",
+      "listing_id": "LIST-003",
+      "asset_id": "OXY-003",
+      "status": "active",
+      "starts_at": "2026-12-22T07:00:00Z",
+      "ends_at": "2026-12-24T07:00:00Z"
+    },
+    {
+      "rental_id": "RENT-002",
+      "listing_id": "LIST-004",
+      "asset_id": "OXY-004",
+      "status": "confirmed",
+      "starts_at": "2026-12-23T09:00:00Z",
+      "ends_at": "2026-12-25T09:00:00Z"
+    }
+  ],
+  "outsourced_repair_cases": [
+    {
+      "service_case_id": "SERVICE-002",
+      "asset_id": "OXY-002",
+      "contractor_id": "CONTRACTOR-04",
+      "status": "at_contractor",
+      "opened_at": "2026-12-21T08:00:00Z",
+      "last_updated_at": "2026-12-22T08:30:00Z",
+      "accepted_at": "2026-12-21T09:00:00Z",
+      "collected_at": "2026-12-21T12:00:00Z",
+      "quoted_cost_toman": 1250000
+    }
+  ]
+}

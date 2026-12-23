@@ -6,7 +6,7 @@ MEPO/
 │   ├── core/                 # shared contracts, result metadata, utilities
 │   ├── schemas/              # canonical input/output contracts
 │   ├── economics/            # pricing, finance, lifecycle, portfolio models
-│   ├── operations/           # inventory, routing, scheduling, maintenance
+│   ├── operations/           # inventory, state reconciliation, routing, scheduling
 │   ├── estimation/            # demand, duration, choice, supplier response (future)
 │   ├── game_theory/           # participation, incentives, market design (future)
 │   ├── stochastic/            # stochastic/robust models (future)

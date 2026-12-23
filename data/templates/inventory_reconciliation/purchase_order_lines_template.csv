@@ -1,0 +1,1 @@
+purchase_order_id,po_line_id,supplier_id,item_id,item_type,destination_location_id,ordered_units,cancelled_units,failed_units,ordered_at,nominal_delivery_at,expected_delivery_at,source_note

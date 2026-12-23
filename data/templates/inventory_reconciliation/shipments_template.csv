@@ -1,0 +1,1 @@
+shipment_id,po_line_id,shipped_units,lost_units,returned_units,shipped_at,expected_arrival_at,source_note

@@ -143,7 +143,7 @@ The estimator is observational, assumes IIA and common coefficients across segme
 
 `mepo.estimation.supplier.estimate_supplier_reliability` summarises actual offer events sent to independent owners. It separates response/acceptance from post-acceptance fulfillment, computes response, acceptance, full-fulfillment, owner-attributable failure and unit-level rates, reports response latency, and produces exact binomial intervals for event-level rates. It excludes still-pending/unknown/pre-response-cancelled/withdrawn opportunities from response denominators; post-acceptance customer/platform cancellations and unresolved fulfillment are excluded from owner reliability.
 
-The sampling frame is offers actually sent, not all owners or all active listings. Offer targeting is endogenous to platform selection. Repeated offers to the same owner are not cluster-adjusted in the exact intervals. The module does not estimate causal commission/incentive response, strategic participation, or dynamic capacity. Synthetic records are a software fixture only. See `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, `docs/MEPO_0.6_ACCEPTANCE_CRITERIA.md`, and the Persian team handoff `docs/MEPO_0.6_TEAM_DATA_HANDOFF_FA.md`.
+The sampling frame is offers actually sent, not all owners or all active listings. Offer targeting is endogenous to platform selection. Repeated offers to the same owner are not cluster-adjusted in the exact intervals. The module does not estimate causal commission/incentive response, strategic participation, or dynamic capacity. Synthetic records are a software fixture only. See `docs/MEPO_0.6_SUPPLIER_RELIABILITY.md`, `docs/MEPO_0.6_ACCEPTANCE_CRITERIA.md`,.
 
 ## 9. Roadmap
 

@@ -1,0 +1,1 @@
+receipt_id,shipment_id,received_at,received_units,accepted_units,rejected_units,inspection_hold_units,posted_to_inventory_units,source_note

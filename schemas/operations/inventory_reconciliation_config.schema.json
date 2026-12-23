@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "count_variance_tolerance_units": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Count Variance Tolerance Units",
+      "type": "integer"
+    },
+    "overdue_grace_hours": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Overdue Grace Hours",
+      "type": "number"
+    }
+  },
+  "title": "InventoryReconciliationConfig",
+  "type": "object"
+}
