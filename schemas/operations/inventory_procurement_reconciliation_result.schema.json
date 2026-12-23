@@ -1,0 +1,374 @@
+{
+  "$defs": {
+    "InventoryPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "book_on_hand_units": {
+          "title": "Book On Hand Units",
+          "type": "integer"
+        },
+        "physical_count_units": {
+          "title": "Physical Count Units",
+          "type": "integer"
+        },
+        "stock_variance_units": {
+          "title": "Stock Variance Units",
+          "type": "integer"
+        },
+        "serviceable_units": {
+          "title": "Serviceable Units",
+          "type": "integer"
+        },
+        "quarantined_units": {
+          "title": "Quarantined Units",
+          "type": "integer"
+        },
+        "damaged_units": {
+          "title": "Damaged Units",
+          "type": "integer"
+        },
+        "inspection_hold_units": {
+          "title": "Inspection Hold Units",
+          "type": "integer"
+        },
+        "active_reserved_units": {
+          "title": "Active Reserved Units",
+          "type": "integer"
+        },
+        "available_to_allocate_units": {
+          "title": "Available To Allocate Units",
+          "type": "integer"
+        },
+        "over_reserved_units": {
+          "title": "Over Reserved Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item_id",
+        "item_type",
+        "location_id",
+        "book_on_hand_units",
+        "physical_count_units",
+        "stock_variance_units",
+        "serviceable_units",
+        "quarantined_units",
+        "damaged_units",
+        "inspection_hold_units",
+        "active_reserved_units",
+        "available_to_allocate_units",
+        "over_reserved_units"
+      ],
+      "title": "InventoryPosition",
+      "type": "object"
+    },
+    "InventoryProcurementDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "entity_type": {
+          "enum": [
+            "inventory",
+            "reservation",
+            "purchase_order_line",
+            "shipment",
+            "goods_receipt",
+            "snapshot"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "entity_type",
+        "entity_id",
+        "message"
+      ],
+      "title": "InventoryProcurementDiagnostic",
+      "type": "object"
+    },
+    "PurchaseOrderLineState": {
+      "additionalProperties": false,
+      "properties": {
+        "purchase_order_id": {
+          "title": "Purchase Order Id",
+          "type": "string"
+        },
+        "po_line_id": {
+          "title": "Po Line Id",
+          "type": "string"
+        },
+        "supplier_id": {
+          "title": "Supplier Id",
+          "type": "string"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "spare_part",
+            "equipment_stock"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "destination_location_id": {
+          "title": "Destination Location Id",
+          "type": "string"
+        },
+        "ordered_units": {
+          "title": "Ordered Units",
+          "type": "integer"
+        },
+        "cancelled_units": {
+          "title": "Cancelled Units",
+          "type": "integer"
+        },
+        "supplier_failed_units": {
+          "title": "Supplier Failed Units",
+          "type": "integer"
+        },
+        "shipped_units": {
+          "title": "Shipped Units",
+          "type": "integer"
+        },
+        "received_units": {
+          "title": "Received Units",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "rejected_units": {
+          "title": "Rejected Units",
+          "type": "integer"
+        },
+        "inspection_hold_units": {
+          "title": "Inspection Hold Units",
+          "type": "integer"
+        },
+        "posted_to_inventory_units": {
+          "title": "Posted To Inventory Units",
+          "type": "integer"
+        },
+        "accepted_not_posted_units": {
+          "title": "Accepted Not Posted Units",
+          "type": "integer"
+        },
+        "lost_units": {
+          "title": "Lost Units",
+          "type": "integer"
+        },
+        "returned_units": {
+          "title": "Returned Units",
+          "type": "integer"
+        },
+        "open_to_ship_units": {
+          "title": "Open To Ship Units",
+          "type": "integer"
+        },
+        "in_transit_units": {
+          "title": "In Transit Units",
+          "type": "integer"
+        },
+        "over_shipped_units": {
+          "title": "Over Shipped Units",
+          "type": "integer"
+        },
+        "over_received_units": {
+          "title": "Over Received Units",
+          "type": "integer"
+        },
+        "procurement_status": {
+          "enum": [
+            "pending",
+            "delayed",
+            "failed",
+            "cancelled",
+            "partially_fulfilled",
+            "in_transit",
+            "pending_inspection",
+            "completed",
+            "data_conflict"
+          ],
+          "title": "Procurement Status",
+          "type": "string"
+        },
+        "nominal_delivery_at": {
+          "format": "date-time",
+          "title": "Nominal Delivery At",
+          "type": "string"
+        },
+        "expected_delivery_at": {
+          "format": "date-time",
+          "title": "Expected Delivery At",
+          "type": "string"
+        },
+        "is_delayed": {
+          "title": "Is Delayed",
+          "type": "boolean"
+        },
+        "is_overdue": {
+          "title": "Is Overdue",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "purchase_order_id",
+        "po_line_id",
+        "supplier_id",
+        "item_id",
+        "item_type",
+        "destination_location_id",
+        "ordered_units",
+        "cancelled_units",
+        "supplier_failed_units",
+        "shipped_units",
+        "received_units",
+        "accepted_units",
+        "rejected_units",
+        "inspection_hold_units",
+        "posted_to_inventory_units",
+        "accepted_not_posted_units",
+        "lost_units",
+        "returned_units",
+        "open_to_ship_units",
+        "in_transit_units",
+        "over_shipped_units",
+        "over_received_units",
+        "procurement_status",
+        "nominal_delivery_at",
+        "expected_delivery_at",
+        "is_delayed",
+        "is_overdue"
+      ],
+      "title": "PurchaseOrderLineState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "input_hash": {
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "config_hash": {
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "inventory_item_count": {
+      "title": "Inventory Item Count",
+      "type": "integer"
+    },
+    "purchase_order_line_count": {
+      "title": "Purchase Order Line Count",
+      "type": "integer"
+    },
+    "summary_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Summary Counts",
+      "type": "object"
+    },
+    "inventory_positions": {
+      "items": {
+        "$ref": "#/$defs/InventoryPosition"
+      },
+      "title": "Inventory Positions",
+      "type": "array"
+    },
+    "purchase_order_line_states": {
+      "items": {
+        "$ref": "#/$defs/PurchaseOrderLineState"
+      },
+      "title": "Purchase Order Line States",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/InventoryProcurementDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "as_of",
+    "input_hash",
+    "config_hash",
+    "inventory_item_count",
+    "purchase_order_line_count",
+    "summary_counts",
+    "inventory_positions",
+    "purchase_order_line_states",
+    "diagnostics",
+    "limitations",
+    "run_metadata"
+  ],
+  "title": "InventoryProcurementReconciliationResult",
+  "type": "object"
+}

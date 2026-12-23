@@ -1,0 +1,107 @@
+{
+  "snapshot_id": "SYNTHETIC-INVENTORY-0.25.1-001",
+  "as_of": "2026-12-23T09:00:00Z",
+  "inventory_balances": [
+    {
+      "item_id": "OXY-FILTER",
+      "item_type": "spare_part",
+      "location_id": "DEPOT-A",
+      "book_on_hand_units": 12,
+      "serviceable_units": 10,
+      "quarantined_units": 1,
+      "damaged_units": 1,
+      "inspection_hold_units": 0,
+      "counted_at": "2026-12-23T08:30:00Z",
+      "source_note": "Synthetic warehouse count; not observed inventory."
+    },
+    {
+      "item_id": "OXY-CONCENTRATOR-MODEL-A",
+      "item_type": "equipment_stock",
+      "location_id": "DEPOT-A",
+      "book_on_hand_units": 2,
+      "serviceable_units": 2,
+      "quarantined_units": 0,
+      "damaged_units": 0,
+      "inspection_hold_units": 0,
+      "counted_at": "2026-12-23T08:30:00Z",
+      "source_note": "Synthetic unregistered equipment stock; not an operational asset."
+    }
+  ],
+  "reservations": [
+    {
+      "reservation_id": "RES-001",
+      "item_id": "OXY-FILTER",
+      "item_type": "spare_part",
+      "location_id": "DEPOT-A",
+      "quantity_units": 3,
+      "status": "active",
+      "source_note": "Synthetic active reservation."
+    },
+    {
+      "reservation_id": "RES-002",
+      "item_id": "OXY-FILTER",
+      "item_type": "spare_part",
+      "location_id": "DEPOT-A",
+      "quantity_units": 2,
+      "status": "released",
+      "source_note": "Synthetic released reservation; excluded from reserved balance."
+    }
+  ],
+  "purchase_order_lines": [
+    {
+      "purchase_order_id": "PO-100",
+      "po_line_id": "PO-100-01",
+      "supplier_id": "SUPPLIER-A",
+      "item_id": "OXY-FILTER",
+      "item_type": "spare_part",
+      "destination_location_id": "DEPOT-A",
+      "ordered_units": 20,
+      "cancelled_units": 2,
+      "failed_units": 0,
+      "ordered_at": "2026-12-18T10:00:00Z",
+      "nominal_delivery_at": "2026-12-22T10:00:00Z",
+      "expected_delivery_at": "2026-12-24T10:00:00Z",
+      "source_note": "Synthetic delayed purchase order line."
+    },
+    {
+      "purchase_order_id": "PO-101",
+      "po_line_id": "PO-101-01",
+      "supplier_id": "SUPPLIER-B",
+      "item_id": "OXY-CONCENTRATOR-MODEL-A",
+      "item_type": "equipment_stock",
+      "destination_location_id": "DEPOT-A",
+      "ordered_units": 3,
+      "cancelled_units": 0,
+      "failed_units": 0,
+      "ordered_at": "2026-12-19T10:00:00Z",
+      "nominal_delivery_at": "2026-12-22T10:00:00Z",
+      "expected_delivery_at": "2026-12-24T10:00:00Z",
+      "source_note": "Synthetic delayed equipment stock order."
+    }
+  ],
+  "shipments": [
+    {
+      "shipment_id": "SHIP-100-A",
+      "po_line_id": "PO-100-01",
+      "shipped_units": 10,
+      "lost_units": 0,
+      "returned_units": 0,
+      "shipped_at": "2026-12-20T10:00:00Z",
+      "expected_arrival_at": "2026-12-24T10:00:00Z",
+      "source_note": "Synthetic partial shipment."
+    }
+  ],
+  "goods_receipts": [
+    {
+      "receipt_id": "GR-100-A",
+      "shipment_id": "SHIP-100-A",
+      "received_at": "2026-12-22T15:00:00Z",
+      "received_units": 6,
+      "accepted_units": 5,
+      "rejected_units": 0,
+      "inspection_hold_units": 1,
+      "posted_to_inventory_units": 5,
+      "source_note": "Synthetic partial goods receipt."
+    }
+  ]
+}
