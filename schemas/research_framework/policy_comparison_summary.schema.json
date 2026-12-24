@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "scenario_count": {
+      "minimum": 1,
+      "title": "Scenario Count",
+      "type": "integer"
+    },
+    "feasible_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Feasible Probability",
+      "type": "number"
+    },
+    "expected_platform_npv_toman": {
+      "title": "Expected Platform Npv Toman",
+      "type": "number"
+    },
+    "lower_tail_var_npv_toman": {
+      "title": "Lower Tail Var Npv Toman",
+      "type": "number"
+    },
+    "lower_tail_cvar_npv_toman": {
+      "title": "Lower Tail Cvar Npv Toman",
+      "type": "number"
+    },
+    "expected_unserved_demand_units": {
+      "ge": 0,
+      "title": "Expected Unserved Demand Units",
+      "type": "number"
+    },
+    "expected_commitment_shortfall_units": {
+      "ge": 0,
+      "title": "Expected Commitment Shortfall Units",
+      "type": "number"
+    },
+    "expected_service_level_shortfall_cost_toman": {
+      "ge": 0,
+      "title": "Expected Service Level Shortfall Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "policy_id",
+    "scenario_count",
+    "feasible_probability",
+    "expected_platform_npv_toman",
+    "lower_tail_var_npv_toman",
+    "lower_tail_cvar_npv_toman",
+    "expected_unserved_demand_units",
+    "expected_commitment_shortfall_units",
+    "expected_service_level_shortfall_cost_toman"
+  ],
+  "title": "PolicyComparisonSummary",
+  "type": "object"
+}

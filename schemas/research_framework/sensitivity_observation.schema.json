@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "parameter_name": {
+      "minLength": 1,
+      "title": "Parameter Name",
+      "type": "string"
+    },
+    "parameter_value": {
+      "title": "Parameter Value",
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "infeasible",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "objective_value_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Objective Value Toman"
+    },
+    "scenario_reference": {
+      "minLength": 1,
+      "title": "Scenario Reference",
+      "type": "string"
+    },
+    "is_base_case": {
+      "default": false,
+      "title": "Is Base Case",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "parameter_name",
+    "parameter_value",
+    "status",
+    "scenario_reference"
+  ],
+  "title": "SensitivityObservation",
+  "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "observation_id": {
+      "minLength": 1,
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "target_period_start": {
+      "format": "date",
+      "title": "Target Period Start",
+      "type": "string"
+    },
+    "target_period_end_exclusive": {
+      "format": "date",
+      "title": "Target Period End Exclusive",
+      "type": "string"
+    },
+    "training_end_at": {
+      "format": "date-time",
+      "title": "Training End At",
+      "type": "string"
+    },
+    "prediction_issued_at": {
+      "format": "date-time",
+      "title": "Prediction Issued At",
+      "type": "string"
+    },
+    "predicted_value": {
+      "title": "Predicted Value",
+      "type": "number"
+    },
+    "actual_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Value"
+    },
+    "baseline_predicted_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Baseline Predicted Value"
+    },
+    "sample_weight": {
+      "default": 1.0,
+      "gt": 0,
+      "title": "Sample Weight",
+      "type": "number"
+    }
+  },
+  "required": [
+    "observation_id",
+    "model_id",
+    "segment_id",
+    "target_period_start",
+    "target_period_end_exclusive",
+    "training_end_at",
+    "prediction_issued_at",
+    "predicted_value"
+  ],
+  "title": "BacktestObservation",
+  "type": "object"
+}

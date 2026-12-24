@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "parameter_name": {
+      "title": "Parameter Name",
+      "type": "string"
+    },
+    "scenario_count": {
+      "minimum": 1,
+      "title": "Scenario Count",
+      "type": "integer"
+    },
+    "feasible_scenario_count": {
+      "minimum": 0,
+      "title": "Feasible Scenario Count",
+      "type": "integer"
+    },
+    "failed_scenario_count": {
+      "minimum": 0,
+      "title": "Failed Scenario Count",
+      "type": "integer"
+    },
+    "base_case_objective_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Base Case Objective Toman"
+    },
+    "minimum_objective_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Minimum Objective Toman"
+    },
+    "maximum_objective_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Maximum Objective Toman"
+    },
+    "objective_range_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Range Toman"
+    },
+    "interpretation": {
+      "title": "Interpretation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "parameter_name",
+    "scenario_count",
+    "feasible_scenario_count",
+    "failed_scenario_count",
+    "base_case_objective_toman",
+    "minimum_objective_toman",
+    "maximum_objective_toman",
+    "objective_range_toman",
+    "interpretation"
+  ],
+  "title": "SensitivitySummary",
+  "type": "object"
+}

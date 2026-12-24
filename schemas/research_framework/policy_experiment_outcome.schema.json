@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "minLength": 1,
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "scenario_probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Scenario Probability",
+      "type": "number"
+    },
+    "feasible": {
+      "title": "Feasible",
+      "type": "boolean"
+    },
+    "platform_npv_toman": {
+      "title": "Platform Npv Toman",
+      "type": "number"
+    },
+    "unserved_demand_units": {
+      "minimum": 0,
+      "title": "Unserved Demand Units",
+      "type": "integer"
+    },
+    "commitment_shortfall_units": {
+      "minimum": 0,
+      "title": "Commitment Shortfall Units",
+      "type": "integer"
+    },
+    "service_level_shortfall_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Service Level Shortfall Cost Toman",
+      "type": "number"
+    },
+    "run_reference": {
+      "minLength": 1,
+      "title": "Run Reference",
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_id",
+    "scenario_id",
+    "scenario_probability",
+    "feasible",
+    "platform_npv_toman",
+    "unserved_demand_units",
+    "commitment_shortfall_units",
+    "run_reference"
+  ],
+  "title": "PolicyExperimentOutcome",
+  "type": "object"
+}

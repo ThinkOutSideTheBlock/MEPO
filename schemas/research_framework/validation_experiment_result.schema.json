@@ -1,0 +1,389 @@
+{
+  "$defs": {
+    "BacktestMetricSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "segment"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segment Id"
+        },
+        "sample_count": {
+          "minimum": 0,
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "missing_actual_count": {
+          "minimum": 0,
+          "title": "Missing Actual Count",
+          "type": "integer"
+        },
+        "zero_actual_count": {
+          "minimum": 0,
+          "title": "Zero Actual Count",
+          "type": "integer"
+        },
+        "mae": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mae"
+        },
+        "rmse": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rmse"
+        },
+        "wape": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wape"
+        },
+        "mape_nonzero_actuals": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mape Nonzero Actuals"
+        },
+        "mean_bias": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Bias"
+        },
+        "baseline_sample_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Baseline Sample Count",
+          "type": "integer"
+        },
+        "baseline_mae": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Mae"
+        },
+        "baseline_rmse": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Rmse"
+        },
+        "mae_improvement_vs_baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mae Improvement Vs Baseline"
+        }
+      },
+      "required": [
+        "scope",
+        "sample_count",
+        "missing_actual_count",
+        "zero_actual_count"
+      ],
+      "title": "BacktestMetricSummary",
+      "type": "object"
+    },
+    "PolicyComparisonSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "scenario_count": {
+          "minimum": 1,
+          "title": "Scenario Count",
+          "type": "integer"
+        },
+        "feasible_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Feasible Probability",
+          "type": "number"
+        },
+        "expected_platform_npv_toman": {
+          "title": "Expected Platform Npv Toman",
+          "type": "number"
+        },
+        "lower_tail_var_npv_toman": {
+          "title": "Lower Tail Var Npv Toman",
+          "type": "number"
+        },
+        "lower_tail_cvar_npv_toman": {
+          "title": "Lower Tail Cvar Npv Toman",
+          "type": "number"
+        },
+        "expected_unserved_demand_units": {
+          "ge": 0,
+          "title": "Expected Unserved Demand Units",
+          "type": "number"
+        },
+        "expected_commitment_shortfall_units": {
+          "ge": 0,
+          "title": "Expected Commitment Shortfall Units",
+          "type": "number"
+        },
+        "expected_service_level_shortfall_cost_toman": {
+          "ge": 0,
+          "title": "Expected Service Level Shortfall Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "policy_id",
+        "scenario_count",
+        "feasible_probability",
+        "expected_platform_npv_toman",
+        "lower_tail_var_npv_toman",
+        "lower_tail_cvar_npv_toman",
+        "expected_unserved_demand_units",
+        "expected_commitment_shortfall_units",
+        "expected_service_level_shortfall_cost_toman"
+      ],
+      "title": "PolicyComparisonSummary",
+      "type": "object"
+    },
+    "SensitivitySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "parameter_name": {
+          "title": "Parameter Name",
+          "type": "string"
+        },
+        "scenario_count": {
+          "minimum": 1,
+          "title": "Scenario Count",
+          "type": "integer"
+        },
+        "feasible_scenario_count": {
+          "minimum": 0,
+          "title": "Feasible Scenario Count",
+          "type": "integer"
+        },
+        "failed_scenario_count": {
+          "minimum": 0,
+          "title": "Failed Scenario Count",
+          "type": "integer"
+        },
+        "base_case_objective_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Base Case Objective Toman"
+        },
+        "minimum_objective_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum Objective Toman"
+        },
+        "maximum_objective_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum Objective Toman"
+        },
+        "objective_range_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Range Toman"
+        },
+        "interpretation": {
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parameter_name",
+        "scenario_count",
+        "feasible_scenario_count",
+        "failed_scenario_count",
+        "base_case_objective_toman",
+        "minimum_objective_toman",
+        "maximum_objective_toman",
+        "objective_range_toman",
+        "interpretation"
+      ],
+      "title": "SensitivitySummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "experiment_id": {
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "evidence_status": {
+      "enum": [
+        "synthetic_software_evidence_only",
+        "insufficient_observed_evidence",
+        "out_of_sample_evaluated",
+        "diagnostic_only"
+      ],
+      "title": "Evidence Status",
+      "type": "string"
+    },
+    "backtest_summaries": {
+      "items": {
+        "$ref": "#/$defs/BacktestMetricSummary"
+      },
+      "title": "Backtest Summaries",
+      "type": "array"
+    },
+    "policy_comparisons": {
+      "items": {
+        "$ref": "#/$defs/PolicyComparisonSummary"
+      },
+      "title": "Policy Comparisons",
+      "type": "array"
+    },
+    "sensitivity_summaries": {
+      "items": {
+        "$ref": "#/$defs/SensitivitySummary"
+      },
+      "title": "Sensitivity Summaries",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "failure_diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failure Diagnostics",
+      "type": "array"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "data_provenance",
+    "evidence_status",
+    "backtest_summaries",
+    "policy_comparisons",
+    "sensitivity_summaries",
+    "input_sha256",
+    "run_metadata"
+  ],
+  "title": "ValidationExperimentReport",
+  "type": "object"
+}

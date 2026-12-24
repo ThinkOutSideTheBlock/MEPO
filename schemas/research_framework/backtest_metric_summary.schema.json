@@ -1,0 +1,156 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "enum": [
+        "overall",
+        "segment"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "segment_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Segment Id"
+    },
+    "sample_count": {
+      "minimum": 0,
+      "title": "Sample Count",
+      "type": "integer"
+    },
+    "missing_actual_count": {
+      "minimum": 0,
+      "title": "Missing Actual Count",
+      "type": "integer"
+    },
+    "zero_actual_count": {
+      "minimum": 0,
+      "title": "Zero Actual Count",
+      "type": "integer"
+    },
+    "mae": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mae"
+    },
+    "rmse": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rmse"
+    },
+    "wape": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wape"
+    },
+    "mape_nonzero_actuals": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mape Nonzero Actuals"
+    },
+    "mean_bias": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mean Bias"
+    },
+    "baseline_sample_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Baseline Sample Count",
+      "type": "integer"
+    },
+    "baseline_mae": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Baseline Mae"
+    },
+    "baseline_rmse": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Baseline Rmse"
+    },
+    "mae_improvement_vs_baseline": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mae Improvement Vs Baseline"
+    }
+  },
+  "required": [
+    "scope",
+    "sample_count",
+    "missing_actual_count",
+    "zero_actual_count"
+  ],
+  "title": "BacktestMetricSummary",
+  "type": "object"
+}

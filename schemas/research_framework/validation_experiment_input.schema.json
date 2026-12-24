@@ -1,0 +1,269 @@
+{
+  "$defs": {
+    "BacktestObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "minLength": 1,
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "target_period_start": {
+          "format": "date",
+          "title": "Target Period Start",
+          "type": "string"
+        },
+        "target_period_end_exclusive": {
+          "format": "date",
+          "title": "Target Period End Exclusive",
+          "type": "string"
+        },
+        "training_end_at": {
+          "format": "date-time",
+          "title": "Training End At",
+          "type": "string"
+        },
+        "prediction_issued_at": {
+          "format": "date-time",
+          "title": "Prediction Issued At",
+          "type": "string"
+        },
+        "predicted_value": {
+          "title": "Predicted Value",
+          "type": "number"
+        },
+        "actual_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Value"
+        },
+        "baseline_predicted_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Predicted Value"
+        },
+        "sample_weight": {
+          "default": 1.0,
+          "gt": 0,
+          "title": "Sample Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "observation_id",
+        "model_id",
+        "segment_id",
+        "target_period_start",
+        "target_period_end_exclusive",
+        "training_end_at",
+        "prediction_issued_at",
+        "predicted_value"
+      ],
+      "title": "BacktestObservation",
+      "type": "object"
+    },
+    "PolicyExperimentOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "scenario_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Scenario Probability",
+          "type": "number"
+        },
+        "feasible": {
+          "title": "Feasible",
+          "type": "boolean"
+        },
+        "platform_npv_toman": {
+          "title": "Platform Npv Toman",
+          "type": "number"
+        },
+        "unserved_demand_units": {
+          "minimum": 0,
+          "title": "Unserved Demand Units",
+          "type": "integer"
+        },
+        "commitment_shortfall_units": {
+          "minimum": 0,
+          "title": "Commitment Shortfall Units",
+          "type": "integer"
+        },
+        "service_level_shortfall_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Service Level Shortfall Cost Toman",
+          "type": "number"
+        },
+        "run_reference": {
+          "minLength": 1,
+          "title": "Run Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_id",
+        "scenario_id",
+        "scenario_probability",
+        "feasible",
+        "platform_npv_toman",
+        "unserved_demand_units",
+        "commitment_shortfall_units",
+        "run_reference"
+      ],
+      "title": "PolicyExperimentOutcome",
+      "type": "object"
+    },
+    "SensitivityObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "parameter_name": {
+          "minLength": 1,
+          "title": "Parameter Name",
+          "type": "string"
+        },
+        "parameter_value": {
+          "title": "Parameter Value",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "optimal",
+            "feasible_limit",
+            "infeasible",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "objective_value_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objective Value Toman"
+        },
+        "scenario_reference": {
+          "minLength": 1,
+          "title": "Scenario Reference",
+          "type": "string"
+        },
+        "is_base_case": {
+          "default": false,
+          "title": "Is Base Case",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "parameter_name",
+        "parameter_value",
+        "status",
+        "scenario_reference"
+      ],
+      "title": "SensitivityObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "experiment_id": {
+      "minLength": 1,
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "backtest_observations": {
+      "items": {
+        "$ref": "#/$defs/BacktestObservation"
+      },
+      "title": "Backtest Observations",
+      "type": "array"
+    },
+    "policy_outcomes": {
+      "items": {
+        "$ref": "#/$defs/PolicyExperimentOutcome"
+      },
+      "title": "Policy Outcomes",
+      "type": "array"
+    },
+    "sensitivity_observations": {
+      "items": {
+        "$ref": "#/$defs/SensitivityObservation"
+      },
+      "title": "Sensitivity Observations",
+      "type": "array"
+    },
+    "minimum_group_sample_size": {
+      "default": 30,
+      "minimum": 1,
+      "title": "Minimum Group Sample Size",
+      "type": "integer"
+    },
+    "downside_confidence_level": {
+      "default": 0.95,
+      "ge": 0,
+      "le": 1,
+      "title": "Downside Confidence Level",
+      "type": "number"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "data_provenance",
+    "data_provenance_note"
+  ],
+  "title": "ValidationExperimentInput",
+  "type": "object"
+}
