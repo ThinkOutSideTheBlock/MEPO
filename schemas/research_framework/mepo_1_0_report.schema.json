@@ -1,0 +1,4946 @@
+{
+  "$defs": {
+    "AalenJohansenStep": {
+      "additionalProperties": false,
+      "description": "One event-time step in a two-outcome Aalen-Johansen estimator.",
+      "properties": {
+        "duration_hours": {
+          "ge": 0,
+          "title": "Duration Hours",
+          "type": "number"
+        },
+        "at_risk": {
+          "minimum": 1,
+          "title": "At Risk",
+          "type": "integer"
+        },
+        "completed_events": {
+          "minimum": 0,
+          "title": "Completed Events",
+          "type": "integer"
+        },
+        "competing_events": {
+          "minimum": 0,
+          "title": "Competing Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "completion_cumulative_incidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Completion Cumulative Incidence",
+          "type": "number"
+        },
+        "competing_cumulative_incidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Competing Cumulative Incidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_hours",
+        "at_risk",
+        "completed_events",
+        "competing_events",
+        "right_censored",
+        "completion_cumulative_incidence",
+        "competing_cumulative_incidence"
+      ],
+      "title": "AalenJohansenStep",
+      "type": "object"
+    },
+    "AssetLifecycleValuation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "useful_life_months": {
+          "title": "Useful Life Months",
+          "type": "integer"
+        },
+        "acquisition_cost_toman": {
+          "ge": 0,
+          "title": "Acquisition Cost Toman",
+          "type": "number"
+        },
+        "installation_commissioning_cost_toman": {
+          "ge": 0,
+          "title": "Installation Commissioning Cost Toman",
+          "type": "number"
+        },
+        "initial_capex_toman": {
+          "ge": 0,
+          "title": "Initial Capex Toman",
+          "type": "number"
+        },
+        "planned_maintenance_pv_toman": {
+          "ge": 0,
+          "title": "Planned Maintenance Pv Toman",
+          "type": "number"
+        },
+        "expected_repair_pv_toman": {
+          "ge": 0,
+          "title": "Expected Repair Pv Toman",
+          "type": "number"
+        },
+        "insurance_pv_toman": {
+          "ge": 0,
+          "title": "Insurance Pv Toman",
+          "type": "number"
+        },
+        "downtime_pv_toman": {
+          "ge": 0,
+          "title": "Downtime Pv Toman",
+          "type": "number"
+        },
+        "disposal_cost_pv_toman": {
+          "ge": 0,
+          "title": "Disposal Cost Pv Toman",
+          "type": "number"
+        },
+        "residual_value_pv_toman": {
+          "ge": 0,
+          "title": "Residual Value Pv Toman",
+          "type": "number"
+        },
+        "net_terminal_cost_pv_toman": {
+          "title": "Net Terminal Cost Pv Toman",
+          "type": "number"
+        },
+        "lifecycle_npv_cost_toman": {
+          "title": "Lifecycle Npv Cost Toman",
+          "type": "number"
+        },
+        "equivalent_monthly_ownership_cost_toman": {
+          "title": "Equivalent Monthly Ownership Cost Toman",
+          "type": "number"
+        },
+        "equivalent_daily_ownership_cost_toman": {
+          "title": "Equivalent Daily Ownership Cost Toman",
+          "type": "number"
+        },
+        "straight_line_economic_depreciation_per_month_toman": {
+          "ge": 0,
+          "title": "Straight Line Economic Depreciation Per Month Toman",
+          "type": "number"
+        },
+        "annual_discount_rate": {
+          "ge": 0,
+          "le": 1,
+          "title": "Annual Discount Rate",
+          "type": "number"
+        },
+        "monthly_discount_rate": {
+          "ge": 0,
+          "title": "Monthly Discount Rate",
+          "type": "number"
+        },
+        "calculation_hash": {
+          "title": "Calculation Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "useful_life_months",
+        "acquisition_cost_toman",
+        "installation_commissioning_cost_toman",
+        "initial_capex_toman",
+        "planned_maintenance_pv_toman",
+        "expected_repair_pv_toman",
+        "insurance_pv_toman",
+        "downtime_pv_toman",
+        "disposal_cost_pv_toman",
+        "residual_value_pv_toman",
+        "net_terminal_cost_pv_toman",
+        "lifecycle_npv_cost_toman",
+        "equivalent_monthly_ownership_cost_toman",
+        "equivalent_daily_ownership_cost_toman",
+        "straight_line_economic_depreciation_per_month_toman",
+        "annual_discount_rate",
+        "monthly_discount_rate",
+        "calculation_hash"
+      ],
+      "title": "AssetLifecycleValuation",
+      "type": "object"
+    },
+    "AssetPortfolioPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "optimal",
+            "feasible_limit",
+            "infeasible",
+            "time_limit_no_incumbent",
+            "solver_error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "objective_unit": {
+          "const": "discounted_toman_npv",
+          "default": "discounted_toman_npv",
+          "title": "Objective Unit",
+          "type": "string"
+        },
+        "objective_npv_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Npv Toman"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Gap"
+        },
+        "segment_decisions": {
+          "items": {
+            "$ref": "#/$defs/SegmentPortfolioDecision"
+          },
+          "title": "Segment Decisions",
+          "type": "array"
+        },
+        "cohort_allocations": {
+          "items": {
+            "$ref": "#/$defs/CohortPortfolioAllocation"
+          },
+          "title": "Cohort Allocations",
+          "type": "array"
+        },
+        "day_balances": {
+          "items": {
+            "$ref": "#/$defs/PortfolioDayBalance"
+          },
+          "title": "Day Balances",
+          "type": "array"
+        },
+        "cashflow_events": {
+          "items": {
+            "$ref": "#/$defs/PortfolioCashflowEvent"
+          },
+          "title": "Cashflow Events",
+          "type": "array"
+        },
+        "financial_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortfolioFinancialSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Status"
+        },
+        "baseline_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Message"
+        },
+        "data_provenance": {
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "run_metadata": {
+          "$ref": "#/$defs/ModelRunMetadata"
+        }
+      },
+      "required": [
+        "status",
+        "message",
+        "objective_npv_toman",
+        "solver_gap",
+        "segment_decisions",
+        "cohort_allocations",
+        "day_balances",
+        "cashflow_events",
+        "financial_summary",
+        "baseline_status",
+        "baseline_message",
+        "data_provenance",
+        "data_provenance_note",
+        "run_metadata"
+      ],
+      "title": "AssetPortfolioPlan",
+      "type": "object"
+    },
+    "BacktestMetricSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "segment"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segment Id"
+        },
+        "sample_count": {
+          "minimum": 0,
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "missing_actual_count": {
+          "minimum": 0,
+          "title": "Missing Actual Count",
+          "type": "integer"
+        },
+        "zero_actual_count": {
+          "minimum": 0,
+          "title": "Zero Actual Count",
+          "type": "integer"
+        },
+        "mae": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mae"
+        },
+        "rmse": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rmse"
+        },
+        "wape": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wape"
+        },
+        "mape_nonzero_actuals": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mape Nonzero Actuals"
+        },
+        "mean_bias": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Bias"
+        },
+        "baseline_sample_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Baseline Sample Count",
+          "type": "integer"
+        },
+        "baseline_mae": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Mae"
+        },
+        "baseline_rmse": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Rmse"
+        },
+        "mae_improvement_vs_baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mae Improvement Vs Baseline"
+        }
+      },
+      "required": [
+        "scope",
+        "sample_count",
+        "missing_actual_count",
+        "zero_actual_count"
+      ],
+      "title": "BacktestMetricSummary",
+      "type": "object"
+    },
+    "ChoiceAlternativeProbability": {
+      "additionalProperties": false,
+      "properties": {
+        "choice_set_id": {
+          "title": "Choice Set Id",
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        },
+        "alternative_type": {
+          "enum": [
+            "listing",
+            "no_purchase"
+          ],
+          "title": "Alternative Type",
+          "type": "string"
+        },
+        "listing_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Listing Id"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "enum": [
+                "owned_listing",
+                "third_party_listing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "observed_chosen": {
+          "title": "Observed Chosen",
+          "type": "boolean"
+        },
+        "predicted_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Probability",
+          "type": "number"
+        },
+        "decision_resolution": {
+          "enum": [
+            "selected",
+            "no_purchase"
+          ],
+          "title": "Decision Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice_set_id",
+        "alternative_type",
+        "equipment_category",
+        "location_id",
+        "observed_chosen",
+        "predicted_probability",
+        "decision_resolution"
+      ],
+      "title": "ChoiceAlternativeProbability",
+      "type": "object"
+    },
+    "ChoiceCoefficientEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "coefficient": {
+          "title": "Coefficient",
+          "type": "number"
+        },
+        "standard_error": {
+          "ge": 0,
+          "title": "Standard Error",
+          "type": "number"
+        },
+        "z_statistic": {
+          "title": "Z Statistic",
+          "type": "number"
+        },
+        "p_value": {
+          "ge": 0,
+          "le": 1,
+          "title": "P Value",
+          "type": "number"
+        },
+        "odds_ratio": {
+          "gt": 0,
+          "title": "Odds Ratio",
+          "type": "number"
+        },
+        "odds_ratio_ci_95_low": {
+          "gt": 0,
+          "title": "Odds Ratio Ci 95 Low",
+          "type": "number"
+        },
+        "odds_ratio_ci_95_high": {
+          "gt": 0,
+          "title": "Odds Ratio Ci 95 High",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "label",
+        "unit",
+        "coefficient",
+        "standard_error",
+        "z_statistic",
+        "p_value",
+        "odds_ratio",
+        "odds_ratio_ci_95_low",
+        "odds_ratio_ci_95_high"
+      ],
+      "title": "ChoiceCoefficientEstimate",
+      "type": "object"
+    },
+    "ChoiceEstimationOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/ChoiceFitReport"
+        },
+        "probabilities": {
+          "items": {
+            "$ref": "#/$defs/ChoiceAlternativeProbability"
+          },
+          "title": "Probabilities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report",
+        "probabilities"
+      ],
+      "title": "ChoiceEstimationOutput",
+      "type": "object"
+    },
+    "ChoiceFitReport": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "pooled_multinomial_logit_listing_choice_with_no_purchase",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.5.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "data_provenance": {
+          "default": "unspecified",
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed",
+            "unspecified"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "default": "Provenance must be supplied by the experiment owner.",
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "independence_unit": {
+          "default": "choice_set_id",
+          "title": "Independence Unit",
+          "type": "string"
+        },
+        "choice_sets_received": {
+          "minimum": 1,
+          "title": "Choice Sets Received",
+          "type": "integer"
+        },
+        "choice_sets_used": {
+          "minimum": 1,
+          "title": "Choice Sets Used",
+          "type": "integer"
+        },
+        "pending_choice_sets_excluded": {
+          "minimum": 0,
+          "title": "Pending Choice Sets Excluded",
+          "type": "integer"
+        },
+        "unknown_choice_sets_excluded": {
+          "minimum": 0,
+          "title": "Unknown Choice Sets Excluded",
+          "type": "integer"
+        },
+        "listing_alternatives_used": {
+          "minimum": 1,
+          "title": "Listing Alternatives Used",
+          "type": "integer"
+        },
+        "selected_listing_count": {
+          "minimum": 1,
+          "title": "Selected Listing Count",
+          "type": "integer"
+        },
+        "no_purchase_count": {
+          "minimum": 1,
+          "title": "No Purchase Count",
+          "type": "integer"
+        },
+        "mean_displayed_alternatives": {
+          "gt": 0,
+          "title": "Mean Displayed Alternatives",
+          "type": "number"
+        },
+        "features_used": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features Used",
+          "type": "array"
+        },
+        "features_dropped": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features Dropped",
+          "type": "array"
+        },
+        "coefficients": {
+          "items": {
+            "$ref": "#/$defs/ChoiceCoefficientEstimate"
+          },
+          "title": "Coefficients",
+          "type": "array"
+        },
+        "log_likelihood": {
+          "title": "Log Likelihood",
+          "type": "number"
+        },
+        "null_log_likelihood": {
+          "title": "Null Log Likelihood",
+          "type": "number"
+        },
+        "mcfadden_pseudo_r_squared": {
+          "title": "Mcfadden Pseudo R Squared",
+          "type": "number"
+        },
+        "aic": {
+          "title": "Aic",
+          "type": "number"
+        },
+        "bic": {
+          "title": "Bic",
+          "type": "number"
+        },
+        "optimizer_converged": {
+          "title": "Optimizer Converged",
+          "type": "boolean"
+        },
+        "optimizer_message": {
+          "title": "Optimizer Message",
+          "type": "string"
+        },
+        "optimizer_iterations": {
+          "minimum": 0,
+          "title": "Optimizer Iterations",
+          "type": "integer"
+        },
+        "overall_shares": {
+          "$ref": "#/$defs/ChoiceShareSummary"
+        },
+        "segment_shares": {
+          "items": {
+            "$ref": "#/$defs/ChoiceShareSummary"
+          },
+          "title": "Segment Shares",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_data_sha256",
+        "config_sha256",
+        "choice_sets_received",
+        "choice_sets_used",
+        "pending_choice_sets_excluded",
+        "unknown_choice_sets_excluded",
+        "listing_alternatives_used",
+        "selected_listing_count",
+        "no_purchase_count",
+        "mean_displayed_alternatives",
+        "features_used",
+        "coefficients",
+        "log_likelihood",
+        "null_log_likelihood",
+        "mcfadden_pseudo_r_squared",
+        "aic",
+        "bic",
+        "optimizer_converged",
+        "optimizer_message",
+        "optimizer_iterations",
+        "overall_shares"
+      ],
+      "title": "ChoiceFitReport",
+      "type": "object"
+    },
+    "ChoiceShareSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "equipment_category_location"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "choice_sets": {
+          "minimum": 1,
+          "title": "Choice Sets",
+          "type": "integer"
+        },
+        "observed_owned_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed Owned Share",
+          "type": "number"
+        },
+        "observed_third_party_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed Third Party Share",
+          "type": "number"
+        },
+        "observed_no_purchase_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed No Purchase Share",
+          "type": "number"
+        },
+        "predicted_owned_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Owned Share",
+          "type": "number"
+        },
+        "predicted_third_party_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Third Party Share",
+          "type": "number"
+        },
+        "predicted_no_purchase_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted No Purchase Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scope",
+        "choice_sets",
+        "observed_owned_share",
+        "observed_third_party_share",
+        "observed_no_purchase_share",
+        "predicted_owned_share",
+        "predicted_third_party_share",
+        "predicted_no_purchase_share"
+      ],
+      "title": "ChoiceShareSummary",
+      "type": "object"
+    },
+    "CohortPortfolioAllocation": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort_id": {
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "demand_units": {
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "start_day": {
+          "title": "Start Day",
+          "type": "integer"
+        },
+        "return_day_exclusive": {
+          "title": "Return Day Exclusive",
+          "type": "integer"
+        },
+        "asset_release_day_exclusive": {
+          "title": "Asset Release Day Exclusive",
+          "type": "integer"
+        },
+        "rental_amount_per_unit_toman": {
+          "ge": 0,
+          "title": "Rental Amount Per Unit Toman",
+          "type": "number"
+        },
+        "platform_contribution_per_unit_toman": {
+          "title": "Platform Contribution Per Unit Toman",
+          "type": "number"
+        },
+        "undiscounted_platform_contribution_toman": {
+          "title": "Undiscounted Platform Contribution Toman",
+          "type": "number"
+        },
+        "discounted_platform_contribution_toman": {
+          "title": "Discounted Platform Contribution Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cohort_id",
+        "segment_id",
+        "channel",
+        "demand_units",
+        "accepted_units",
+        "unmet_units",
+        "start_day",
+        "return_day_exclusive",
+        "asset_release_day_exclusive",
+        "rental_amount_per_unit_toman",
+        "platform_contribution_per_unit_toman",
+        "undiscounted_platform_contribution_toman",
+        "discounted_platform_contribution_toman"
+      ],
+      "title": "CohortPortfolioAllocation",
+      "type": "object"
+    },
+    "FinancialScenarioStakeholderResult": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "party": {
+          "enum": [
+            "platform",
+            "independent_owner",
+            "customer",
+            "external_provider",
+            "capital_provider",
+            "government"
+          ],
+          "title": "Party",
+          "type": "string"
+        },
+        "nominal_net_cashflow_toman": {
+          "title": "Nominal Net Cashflow Toman",
+          "type": "number"
+        },
+        "discounted_npv_toman": {
+          "title": "Discounted Npv Toman",
+          "type": "number"
+        },
+        "maximum_cumulative_funding_need_toman": {
+          "ge": 0,
+          "title": "Maximum Cumulative Funding Need Toman",
+          "type": "number"
+        },
+        "cash_movement_count": {
+          "minimum": 0,
+          "title": "Cash Movement Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "party",
+        "nominal_net_cashflow_toman",
+        "discounted_npv_toman",
+        "maximum_cumulative_funding_need_toman",
+        "cash_movement_count"
+      ],
+      "title": "FinancialScenarioStakeholderResult",
+      "type": "object"
+    },
+    "FinancialStakeholderRiskSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "enum": [
+            "platform",
+            "independent_owner",
+            "customer",
+            "external_provider",
+            "capital_provider",
+            "government"
+          ],
+          "title": "Party",
+          "type": "string"
+        },
+        "expected_npv_toman": {
+          "title": "Expected Npv Toman",
+          "type": "number"
+        },
+        "lower_tail_var_toman": {
+          "title": "Lower Tail Var Toman",
+          "type": "number"
+        },
+        "lower_tail_cvar_toman": {
+          "title": "Lower Tail Cvar Toman",
+          "type": "number"
+        },
+        "expected_funding_need_toman": {
+          "ge": 0,
+          "title": "Expected Funding Need Toman",
+          "type": "number"
+        },
+        "worst_case_funding_need_toman": {
+          "ge": 0,
+          "title": "Worst Case Funding Need Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "party",
+        "expected_npv_toman",
+        "lower_tail_var_toman",
+        "lower_tail_cvar_toman",
+        "expected_funding_need_toman",
+        "worst_case_funding_need_toman"
+      ],
+      "title": "FinancialStakeholderRiskSummary",
+      "type": "object"
+    },
+    "IntegratedAssetBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Zone Id"
+        },
+        "present_in_zone": {
+          "title": "Present In Zone",
+          "type": "boolean"
+        },
+        "available_for_new_rental": {
+          "title": "Available For New Rental",
+          "type": "boolean"
+        },
+        "occupied_by_rental": {
+          "title": "Occupied By Rental",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "period",
+        "zone_id",
+        "present_in_zone",
+        "available_for_new_rental",
+        "occupied_by_rental"
+      ],
+      "title": "IntegratedAssetBalance",
+      "type": "object"
+    },
+    "IntegratedAssetMove": {
+      "additionalProperties": false,
+      "properties": {
+        "transfer_id": {
+          "title": "Transfer Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "lane_id": {
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "vehicle_id": {
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "trip_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Trip Number",
+          "type": "integer"
+        },
+        "asset_lock_time_hours": {
+          "ge": 0,
+          "title": "Asset Lock Time Hours",
+          "type": "number"
+        },
+        "departure_time_hours": {
+          "ge": 0,
+          "title": "Departure Time Hours",
+          "type": "number"
+        },
+        "planned_arrival_time_hours": {
+          "ge": 0,
+          "title": "Planned Arrival Time Hours",
+          "type": "number"
+        },
+        "non_vehicle_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Non Vehicle Transfer Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "asset_id",
+        "equipment_category",
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "period",
+        "vehicle_id",
+        "asset_lock_time_hours",
+        "departure_time_hours",
+        "planned_arrival_time_hours",
+        "non_vehicle_transfer_cost_toman"
+      ],
+      "title": "IntegratedAssetMove",
+      "type": "object"
+    },
+    "IntegratedDemandOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "served_units": {
+          "title": "Served Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "zone_id",
+        "period",
+        "demand_units",
+        "served_units",
+        "unmet_units",
+        "unmet_penalty_toman"
+      ],
+      "title": "IntegratedDemandOutcome",
+      "type": "object"
+    },
+    "IntegratedOperationsPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "optimal",
+            "feasible_limit",
+            "infeasible",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "equipment_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Equipment Categories",
+          "type": "array"
+        },
+        "objective_cost_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Cost Toman"
+        },
+        "platform_service_contribution_toman": {
+          "title": "Platform Service Contribution Toman",
+          "type": "number"
+        },
+        "purchase_cost_toman": {
+          "ge": 0,
+          "title": "Purchase Cost Toman",
+          "type": "number"
+        },
+        "purchase_capex_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Purchase Capex Toman",
+          "type": "number"
+        },
+        "lifecycle_ownership_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Lifecycle Ownership Cost Toman",
+          "type": "number"
+        },
+        "economic_depreciation_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Economic Depreciation Toman",
+          "type": "number"
+        },
+        "lifecycle_mode": {
+          "default": "legacy_capex",
+          "enum": [
+            "legacy_capex",
+            "equivalent_daily_ownership_cost"
+          ],
+          "title": "Lifecycle Mode",
+          "type": "string"
+        },
+        "lifecycle_valuations": {
+          "items": {
+            "$ref": "#/$defs/AssetLifecycleValuation"
+          },
+          "title": "Lifecycle Valuations",
+          "type": "array"
+        },
+        "vehicle_route_cost_toman": {
+          "ge": 0,
+          "title": "Vehicle Route Cost Toman",
+          "type": "number"
+        },
+        "non_vehicle_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Non Vehicle Transfer Cost Toman",
+          "type": "number"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        },
+        "purchased_asset_count": {
+          "title": "Purchased Asset Count",
+          "type": "integer"
+        },
+        "moved_asset_count": {
+          "title": "Moved Asset Count",
+          "type": "integer"
+        },
+        "total_served_units": {
+          "title": "Total Served Units",
+          "type": "integer"
+        },
+        "total_unmet_units": {
+          "title": "Total Unmet Units",
+          "type": "integer"
+        },
+        "route_columns_generated": {
+          "title": "Route Columns Generated",
+          "type": "integer"
+        },
+        "purchase_decisions": {
+          "items": {
+            "$ref": "#/$defs/IntegratedPurchaseDecision"
+          },
+          "title": "Purchase Decisions",
+          "type": "array"
+        },
+        "route_selections": {
+          "items": {
+            "$ref": "#/$defs/IntegratedRouteSelection"
+          },
+          "title": "Route Selections",
+          "type": "array"
+        },
+        "asset_moves": {
+          "items": {
+            "$ref": "#/$defs/IntegratedAssetMove"
+          },
+          "title": "Asset Moves",
+          "type": "array"
+        },
+        "demand_outcomes": {
+          "items": {
+            "$ref": "#/$defs/IntegratedDemandOutcome"
+          },
+          "title": "Demand Outcomes",
+          "type": "array"
+        },
+        "asset_balances": {
+          "items": {
+            "$ref": "#/$defs/IntegratedAssetBalance"
+          },
+          "title": "Asset Balances",
+          "type": "array"
+        },
+        "simulation_schedule": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Simulation Schedule",
+          "type": "array"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Gap"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "message",
+        "scenario_id",
+        "equipment_category",
+        "objective_cost_toman",
+        "platform_service_contribution_toman",
+        "purchase_cost_toman",
+        "vehicle_route_cost_toman",
+        "non_vehicle_transfer_cost_toman",
+        "unmet_penalty_toman",
+        "purchased_asset_count",
+        "moved_asset_count",
+        "total_served_units",
+        "total_unmet_units",
+        "route_columns_generated",
+        "purchase_decisions",
+        "route_selections",
+        "asset_moves",
+        "demand_outcomes",
+        "asset_balances",
+        "simulation_schedule",
+        "solver_gap",
+        "run_metadata"
+      ],
+      "title": "IntegratedOperationsPlan",
+      "type": "object"
+    },
+    "IntegratedPurchaseDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "home_zone_id": {
+          "title": "Home Zone Id",
+          "type": "string"
+        },
+        "available_from_period": {
+          "title": "Available From Period",
+          "type": "integer"
+        },
+        "purchase_cost_toman": {
+          "ge": 0,
+          "title": "Purchase Cost Toman",
+          "type": "number"
+        },
+        "installation_commissioning_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Installation Commissioning Cost Toman",
+          "type": "number"
+        },
+        "total_capex_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Capex Toman"
+        },
+        "lifecycle_npv_cost_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifecycle Npv Cost Toman"
+        },
+        "equivalent_daily_ownership_cost_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equivalent Daily Ownership Cost Toman"
+        }
+      },
+      "required": [
+        "asset_id",
+        "home_zone_id",
+        "available_from_period",
+        "purchase_cost_toman"
+      ],
+      "title": "IntegratedPurchaseDecision",
+      "type": "object"
+    },
+    "IntegratedRouteSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "route_column_id": {
+          "title": "Route Column Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "vehicle_id": {
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "moved_asset_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Moved Asset Ids",
+          "type": "array"
+        },
+        "equipment_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Equipment Categories",
+          "type": "array"
+        },
+        "route_cost_toman": {
+          "ge": 0,
+          "title": "Route Cost Toman",
+          "type": "number"
+        },
+        "stops": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stops",
+          "type": "array"
+        },
+        "trip_count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Trip Count",
+          "type": "integer"
+        },
+        "trips": {
+          "items": {
+            "$ref": "#/$defs/IntegratedTripSelection"
+          },
+          "title": "Trips",
+          "type": "array"
+        }
+      },
+      "required": [
+        "route_column_id",
+        "period",
+        "vehicle_id",
+        "moved_asset_ids",
+        "route_cost_toman",
+        "stops"
+      ],
+      "title": "IntegratedRouteSelection",
+      "type": "object"
+    },
+    "IntegratedTripSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "trip_number": {
+          "minimum": 1,
+          "title": "Trip Number",
+          "type": "integer"
+        },
+        "departure_min": {
+          "ge": 0,
+          "title": "Departure Min",
+          "type": "number"
+        },
+        "return_min": {
+          "ge": 0,
+          "title": "Return Min",
+          "type": "number"
+        },
+        "elapsed_min": {
+          "ge": 0,
+          "title": "Elapsed Min",
+          "type": "number"
+        },
+        "total_distance_km": {
+          "ge": 0,
+          "title": "Total Distance Km",
+          "type": "number"
+        },
+        "stops": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stops",
+          "type": "array"
+        }
+      },
+      "required": [
+        "trip_number",
+        "departure_min",
+        "return_min",
+        "elapsed_min",
+        "total_distance_km",
+        "stops"
+      ],
+      "title": "IntegratedTripSelection",
+      "type": "object"
+    },
+    "MEPOPhaseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "enum": [
+            "0.26",
+            "0.27",
+            "0.28",
+            "0.29",
+            "0.30",
+            "0.31",
+            "legacy_portfolio"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "input_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Hash"
+        },
+        "output_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Hash"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "phase",
+        "name",
+        "status"
+      ],
+      "title": "MEPOPhaseEvidence",
+      "type": "object"
+    },
+    "MarketplaceEconomicsReport": {
+      "additionalProperties": false,
+      "properties": {
+        "report_name": {
+          "default": "descriptive_marketplace_economics_and_participant_outcomes",
+          "title": "Report Name",
+          "type": "string"
+        },
+        "report_version": {
+          "default": "0.29.0",
+          "title": "Report Version",
+          "type": "string"
+        },
+        "dataset_id": {
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "transaction_count": {
+          "minimum": 1,
+          "title": "Transaction Count",
+          "type": "integer"
+        },
+        "overall_by_channel": {
+          "items": {
+            "$ref": "#/$defs/MarketplaceSegmentSummary"
+          },
+          "title": "Overall By Channel",
+          "type": "array"
+        },
+        "segment_summaries": {
+          "items": {
+            "$ref": "#/$defs/MarketplaceSegmentSummary"
+          },
+          "title": "Segment Summaries",
+          "type": "array"
+        },
+        "choice_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChoiceEstimationOutput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owner_offer_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SupplierEstimationOutput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "data_provenance",
+        "transaction_count",
+        "overall_by_channel",
+        "segment_summaries",
+        "input_data_sha256",
+        "run_metadata"
+      ],
+      "title": "MarketplaceEconomicsReport",
+      "type": "object"
+    },
+    "MarketplaceSegmentSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segment Id"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "enum": [
+                "owned_listing",
+                "third_party_listing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "transaction_count": {
+          "minimum": 1,
+          "title": "Transaction Count",
+          "type": "integer"
+        },
+        "equipment_rental_gmv_toman": {
+          "ge": 0,
+          "title": "Equipment Rental Gmv Toman",
+          "type": "number"
+        },
+        "platform_rental_revenue_toman": {
+          "ge": 0,
+          "title": "Platform Rental Revenue Toman",
+          "type": "number"
+        },
+        "platform_commission_revenue_toman": {
+          "ge": 0,
+          "title": "Platform Commission Revenue Toman",
+          "type": "number"
+        },
+        "theoretical_owner_remittance_toman": {
+          "ge": 0,
+          "title": "Theoretical Owner Remittance Toman",
+          "type": "number"
+        },
+        "observed_owner_remittance_toman": {
+          "ge": 0,
+          "title": "Observed Owner Remittance Toman",
+          "type": "number"
+        },
+        "owner_cash_margin_observed_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner Cash Margin Observed Toman"
+        },
+        "customer_cash_paid_toman": {
+          "ge": 0,
+          "title": "Customer Cash Paid Toman",
+          "type": "number"
+        },
+        "customer_surplus_proxy_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Customer Surplus Proxy Toman"
+        },
+        "owner_participation_surplus_proxy_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner Participation Surplus Proxy Toman"
+        },
+        "joint_observed_surplus_proxy_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Joint Observed Surplus Proxy Toman"
+        },
+        "platform_delivery_fee_reported_revenue_toman": {
+          "ge": 0,
+          "title": "Platform Delivery Fee Reported Revenue Toman",
+          "type": "number"
+        },
+        "platform_delivery_pass_through_variance_toman": {
+          "title": "Platform Delivery Pass Through Variance Toman",
+          "type": "number"
+        },
+        "refunds_without_payer_attribution_toman": {
+          "ge": 0,
+          "title": "Refunds Without Payer Attribution Toman",
+          "type": "number"
+        },
+        "platform_operating_cost_toman": {
+          "ge": 0,
+          "title": "Platform Operating Cost Toman",
+          "type": "number"
+        },
+        "platform_management_contribution_toman": {
+          "title": "Platform Management Contribution Toman",
+          "type": "number"
+        },
+        "customer_value_observation_count": {
+          "minimum": 0,
+          "title": "Customer Value Observation Count",
+          "type": "integer"
+        },
+        "owner_remittance_observation_count": {
+          "minimum": 0,
+          "title": "Owner Remittance Observation Count",
+          "type": "integer"
+        },
+        "owner_cost_observation_count": {
+          "minimum": 0,
+          "title": "Owner Cost Observation Count",
+          "type": "integer"
+        },
+        "owner_reservation_value_observation_count": {
+          "minimum": 0,
+          "title": "Owner Reservation Value Observation Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "transaction_count",
+        "equipment_rental_gmv_toman",
+        "platform_rental_revenue_toman",
+        "platform_commission_revenue_toman",
+        "theoretical_owner_remittance_toman",
+        "observed_owner_remittance_toman",
+        "owner_cash_margin_observed_toman",
+        "customer_cash_paid_toman",
+        "customer_surplus_proxy_toman",
+        "owner_participation_surplus_proxy_toman",
+        "joint_observed_surplus_proxy_toman",
+        "platform_delivery_fee_reported_revenue_toman",
+        "platform_delivery_pass_through_variance_toman",
+        "refunds_without_payer_attribution_toman",
+        "platform_operating_cost_toman",
+        "platform_management_contribution_toman",
+        "customer_value_observation_count",
+        "owner_remittance_observation_count",
+        "owner_cost_observation_count",
+        "owner_reservation_value_observation_count"
+      ],
+      "title": "MarketplaceSegmentSummary",
+      "type": "object"
+    },
+    "ModelRunMetadata": {
+      "additionalProperties": true,
+      "properties": {
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.2.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "optimality_scope": {
+          "minLength": 1,
+          "title": "Optimality Scope",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "input_contract_version": {
+          "default": "0.2.0",
+          "title": "Input Contract Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "config_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "solver_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Name"
+        },
+        "solver_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Version"
+        },
+        "termination_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Termination Status"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Gap"
+        },
+        "time_limit_seconds": {
+          "anyOf": [
+            {
+              "gt": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Limit Seconds"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Random Seed"
+        }
+      },
+      "required": [
+        "model_name",
+        "optimality_scope",
+        "input_hash",
+        "config_hash"
+      ],
+      "title": "ModelRunMetadata",
+      "type": "object"
+    },
+    "MultiLocationRiskReport": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "scenario_count": {
+          "minimum": 1,
+          "title": "Scenario Count",
+          "type": "integer"
+        },
+        "probability_mass": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability Mass",
+          "type": "number"
+        },
+        "probability_mass_feasible": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability Mass Feasible",
+          "type": "number"
+        },
+        "expected_objective_cost_conditional_feasible_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Objective Cost Conditional Feasible Toman"
+        },
+        "expected_served_units": {
+          "ge": 0,
+          "title": "Expected Served Units",
+          "type": "number"
+        },
+        "expected_unmet_units": {
+          "ge": 0,
+          "title": "Expected Unmet Units",
+          "type": "number"
+        },
+        "worst_case_unmet_units": {
+          "minimum": 0,
+          "title": "Worst Case Unmet Units",
+          "type": "integer"
+        },
+        "scenario_results": {
+          "items": {
+            "$ref": "#/$defs/MultiLocationScenarioResult"
+          },
+          "title": "Scenario Results",
+          "type": "array"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "data_provenance",
+        "data_provenance_note",
+        "scenario_count",
+        "probability_mass",
+        "probability_mass_feasible",
+        "expected_objective_cost_conditional_feasible_toman",
+        "expected_served_units",
+        "expected_unmet_units",
+        "worst_case_unmet_units",
+        "scenario_results",
+        "input_sha256",
+        "run_metadata"
+      ],
+      "title": "MultiLocationRiskReport",
+      "type": "object"
+    },
+    "MultiLocationScenarioResult": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "objective_cost_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Cost Toman"
+        },
+        "served_units": {
+          "minimum": 0,
+          "title": "Served Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "minimum": 0,
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "purchased_asset_count": {
+          "minimum": 0,
+          "title": "Purchased Asset Count",
+          "type": "integer"
+        },
+        "moved_asset_count": {
+          "minimum": 0,
+          "title": "Moved Asset Count",
+          "type": "integer"
+        },
+        "asset_return_availability": {
+          "items": {
+            "$ref": "#/$defs/ServiceReturnAvailability"
+          },
+          "title": "Asset Return Availability",
+          "type": "array"
+        },
+        "plan": {
+          "$ref": "#/$defs/IntegratedOperationsPlan"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "status",
+        "objective_cost_toman",
+        "served_units",
+        "unmet_units",
+        "purchased_asset_count",
+        "moved_asset_count",
+        "asset_return_availability",
+        "plan"
+      ],
+      "title": "MultiLocationScenarioResult",
+      "type": "object"
+    },
+    "OutsourcedServiceCalibrationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "descriptive_outsourced_service_calibration",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.26.0-dev",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "dataset_id": {
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "source_system": {
+          "title": "Source System",
+          "type": "string"
+        },
+        "coverage_notes": {
+          "title": "Coverage Notes",
+          "type": "string"
+        },
+        "observation_start": {
+          "title": "Observation Start",
+          "type": "string"
+        },
+        "observation_end_exclusive_at": {
+          "title": "Observation End Exclusive At",
+          "type": "string"
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "minimum_group_count": {
+          "minimum": 1,
+          "title": "Minimum Group Count",
+          "type": "integer"
+        },
+        "case_count": {
+          "minimum": 1,
+          "title": "Case Count",
+          "type": "integer"
+        },
+        "accepted_response_cases": {
+          "minimum": 0,
+          "title": "Accepted Response Cases",
+          "type": "integer"
+        },
+        "rejected_response_cases": {
+          "minimum": 0,
+          "title": "Rejected Response Cases",
+          "type": "integer"
+        },
+        "no_response_cases": {
+          "minimum": 0,
+          "title": "No Response Cases",
+          "type": "integer"
+        },
+        "released_cases": {
+          "minimum": 0,
+          "title": "Released Cases",
+          "type": "integer"
+        },
+        "terminal_cases": {
+          "minimum": 0,
+          "title": "Terminal Cases",
+          "type": "integer"
+        },
+        "stage_estimates": {
+          "items": {
+            "$ref": "#/$defs/OutsourcedServiceStageEstimate"
+          },
+          "title": "Stage Estimates",
+          "type": "array"
+        },
+        "sla_summaries": {
+          "items": {
+            "$ref": "#/$defs/OutsourcedServiceSLASummary"
+          },
+          "title": "Sla Summaries",
+          "type": "array"
+        },
+        "cost_data_quality": {
+          "$ref": "#/$defs/OutsourcedServiceCostDataQuality"
+        },
+        "cost_distributions": {
+          "items": {
+            "$ref": "#/$defs/OutsourcedServiceCostDistribution"
+          },
+          "title": "Cost Distributions",
+          "type": "array"
+        },
+        "rework_summary": {
+          "$ref": "#/$defs/OutsourcedServiceReworkSummary"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "data_provenance",
+        "source_system",
+        "coverage_notes",
+        "observation_start",
+        "observation_end_exclusive_at",
+        "input_data_sha256",
+        "config_sha256",
+        "minimum_group_count",
+        "case_count",
+        "accepted_response_cases",
+        "rejected_response_cases",
+        "no_response_cases",
+        "released_cases",
+        "terminal_cases",
+        "stage_estimates",
+        "sla_summaries",
+        "cost_data_quality",
+        "cost_distributions",
+        "rework_summary"
+      ],
+      "title": "OutsourcedServiceCalibrationReport",
+      "type": "object"
+    },
+    "OutsourcedServiceCostDataQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "linked_cost_event_count": {
+          "minimum": 0,
+          "title": "Linked Cost Event Count",
+          "type": "integer"
+        },
+        "unlinked_cost_event_count": {
+          "minimum": 0,
+          "title": "Unlinked Cost Event Count",
+          "type": "integer"
+        },
+        "included_actual_cost_record_count": {
+          "minimum": 0,
+          "title": "Included Actual Cost Record Count",
+          "type": "integer"
+        },
+        "excluded_estimate_record_count": {
+          "minimum": 0,
+          "title": "Excluded Estimate Record Count",
+          "type": "integer"
+        },
+        "excluded_missing_transaction_id_count": {
+          "minimum": 0,
+          "title": "Excluded Missing Transaction Id Count",
+          "type": "integer"
+        },
+        "excluded_duplicate_transaction_record_count": {
+          "minimum": 0,
+          "title": "Excluded Duplicate Transaction Record Count",
+          "type": "integer"
+        },
+        "duplicate_transaction_id_count": {
+          "minimum": 0,
+          "title": "Duplicate Transaction Id Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "linked_cost_event_count",
+        "unlinked_cost_event_count",
+        "included_actual_cost_record_count",
+        "excluded_estimate_record_count",
+        "excluded_missing_transaction_id_count",
+        "excluded_duplicate_transaction_record_count",
+        "duplicate_transaction_id_count"
+      ],
+      "title": "OutsourcedServiceCostDataQuality",
+      "type": "object"
+    },
+    "OutsourcedServiceCostDistribution": {
+      "additionalProperties": false,
+      "description": "Distribution of observed eligible actual cost totals across cases.",
+      "properties": {
+        "group_dimension": {
+          "enum": [
+            "overall",
+            "channel",
+            "contractor_id",
+            "equipment_category",
+            "model_name",
+            "location_id",
+            "event_type",
+            "payer"
+          ],
+          "title": "Group Dimension",
+          "type": "string"
+        },
+        "group_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Value"
+        },
+        "cost_event_count": {
+          "minimum": 1,
+          "title": "Cost Event Count",
+          "type": "integer"
+        },
+        "cases_with_eligible_cost": {
+          "minimum": 1,
+          "title": "Cases With Eligible Cost",
+          "type": "integer"
+        },
+        "total_actual_cost_toman": {
+          "ge": 0,
+          "title": "Total Actual Cost Toman",
+          "type": "number"
+        },
+        "mean_case_cost_toman": {
+          "ge": 0,
+          "title": "Mean Case Cost Toman",
+          "type": "number"
+        },
+        "median_case_cost_toman": {
+          "ge": 0,
+          "title": "Median Case Cost Toman",
+          "type": "number"
+        },
+        "p90_case_cost_toman": {
+          "ge": 0,
+          "title": "P90 Case Cost Toman",
+          "type": "number"
+        },
+        "minimum_case_cost_toman": {
+          "ge": 0,
+          "title": "Minimum Case Cost Toman",
+          "type": "number"
+        },
+        "maximum_case_cost_toman": {
+          "ge": 0,
+          "title": "Maximum Case Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "group_dimension",
+        "cost_event_count",
+        "cases_with_eligible_cost",
+        "total_actual_cost_toman",
+        "mean_case_cost_toman",
+        "median_case_cost_toman",
+        "p90_case_cost_toman",
+        "minimum_case_cost_toman",
+        "maximum_case_cost_toman"
+      ],
+      "title": "OutsourcedServiceCostDistribution",
+      "type": "object"
+    },
+    "OutsourcedServiceReworkSummary": {
+      "additionalProperties": false,
+      "description": "Counts of explicitly linked rework cases, not an exposure-adjusted rate.",
+      "properties": {
+        "cases_with_rework_link": {
+          "minimum": 0,
+          "title": "Cases With Rework Link",
+          "type": "integer"
+        },
+        "unique_predecessor_cases": {
+          "minimum": 0,
+          "title": "Unique Predecessor Cases",
+          "type": "integer"
+        },
+        "workmanship_rework_cases": {
+          "minimum": 0,
+          "title": "Workmanship Rework Cases",
+          "type": "integer"
+        },
+        "incomplete_repair_rework_cases": {
+          "minimum": 0,
+          "title": "Incomplete Repair Rework Cases",
+          "type": "integer"
+        },
+        "repeat_failure_cases": {
+          "minimum": 0,
+          "title": "Repeat Failure Cases",
+          "type": "integer"
+        },
+        "other_or_unknown_rework_cases": {
+          "minimum": 0,
+          "title": "Other Or Unknown Rework Cases",
+          "type": "integer"
+        },
+        "confirmed_rework_cases": {
+          "minimum": 0,
+          "title": "Confirmed Rework Cases",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cases_with_rework_link",
+        "unique_predecessor_cases",
+        "workmanship_rework_cases",
+        "incomplete_repair_rework_cases",
+        "repeat_failure_cases",
+        "other_or_unknown_rework_cases",
+        "confirmed_rework_cases"
+      ],
+      "title": "OutsourcedServiceReworkSummary",
+      "type": "object"
+    },
+    "OutsourcedServiceSLASummary": {
+      "additionalProperties": false,
+      "description": "Deadline performance, keeping unresolved and terminated cases separate.",
+      "properties": {
+        "measure": {
+          "enum": [
+            "response",
+            "contractor_turnaround"
+          ],
+          "title": "Measure",
+          "type": "string"
+        },
+        "group_dimension": {
+          "enum": [
+            "overall",
+            "channel",
+            "contractor_id",
+            "equipment_category",
+            "model_name",
+            "location_id"
+          ],
+          "title": "Group Dimension",
+          "type": "string"
+        },
+        "group_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Value"
+        },
+        "cases_with_deadline": {
+          "minimum": 1,
+          "title": "Cases With Deadline",
+          "type": "integer"
+        },
+        "observed_outcomes": {
+          "minimum": 0,
+          "title": "Observed Outcomes",
+          "type": "integer"
+        },
+        "met_deadline": {
+          "minimum": 0,
+          "title": "Met Deadline",
+          "type": "integer"
+        },
+        "breached_deadline": {
+          "minimum": 0,
+          "title": "Breached Deadline",
+          "type": "integer"
+        },
+        "pending_overdue_at_cutoff": {
+          "minimum": 0,
+          "title": "Pending Overdue At Cutoff",
+          "type": "integer"
+        },
+        "pending_not_yet_due_at_cutoff": {
+          "minimum": 0,
+          "title": "Pending Not Yet Due At Cutoff",
+          "type": "integer"
+        },
+        "terminated_before_completion": {
+          "minimum": 0,
+          "title": "Terminated Before Completion",
+          "type": "integer"
+        },
+        "observed_on_time_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed On Time Rate"
+        }
+      },
+      "required": [
+        "measure",
+        "group_dimension",
+        "cases_with_deadline",
+        "observed_outcomes",
+        "met_deadline",
+        "breached_deadline",
+        "pending_overdue_at_cutoff",
+        "pending_not_yet_due_at_cutoff",
+        "terminated_before_completion",
+        "observed_on_time_rate"
+      ],
+      "title": "OutsourcedServiceSLASummary",
+      "type": "object"
+    },
+    "OutsourcedServiceStageEstimate": {
+      "additionalProperties": false,
+      "description": "Completion incidence and time quantiles for one stage and one group.",
+      "properties": {
+        "stage": {
+          "enum": [
+            "response_delay",
+            "handover_delay",
+            "outbound_transit",
+            "contractor_queue",
+            "repair_duration",
+            "contractor_post_repair_delay",
+            "return_transit",
+            "release_delay",
+            "contractor_turnaround",
+            "end_to_end_unavailability"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "group_dimension": {
+          "enum": [
+            "overall",
+            "channel",
+            "contractor_id",
+            "equipment_category",
+            "model_name",
+            "location_id"
+          ],
+          "title": "Group Dimension",
+          "type": "string"
+        },
+        "group_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Value"
+        },
+        "observations_entered": {
+          "minimum": 1,
+          "title": "Observations Entered",
+          "type": "integer"
+        },
+        "completed_events": {
+          "minimum": 0,
+          "title": "Completed Events",
+          "type": "integer"
+        },
+        "competing_events": {
+          "minimum": 0,
+          "title": "Competing Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "completion_cif_at_max_observed_follow_up": {
+          "ge": 0,
+          "le": 1,
+          "title": "Completion Cif At Max Observed Follow Up",
+          "type": "number"
+        },
+        "competing_cif_at_max_observed_follow_up": {
+          "ge": 0,
+          "le": 1,
+          "title": "Competing Cif At Max Observed Follow Up",
+          "type": "number"
+        },
+        "completion_cif_p50_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completion Cif P50 Hours"
+        },
+        "completion_cif_p90_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completion Cif P90 Hours"
+        },
+        "estimator": {
+          "default": "aalen_johansen_with_right_censoring",
+          "title": "Estimator",
+          "type": "string"
+        },
+        "cumulative_incidence_curve": {
+          "items": {
+            "$ref": "#/$defs/AalenJohansenStep"
+          },
+          "title": "Cumulative Incidence Curve",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "group_dimension",
+        "observations_entered",
+        "completed_events",
+        "competing_events",
+        "right_censored",
+        "completion_cif_at_max_observed_follow_up",
+        "competing_cif_at_max_observed_follow_up",
+        "completion_cif_p50_hours",
+        "completion_cif_p90_hours",
+        "cumulative_incidence_curve"
+      ],
+      "title": "OutsourcedServiceStageEstimate",
+      "type": "object"
+    },
+    "PolicyComparisonSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "scenario_count": {
+          "minimum": 1,
+          "title": "Scenario Count",
+          "type": "integer"
+        },
+        "feasible_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Feasible Probability",
+          "type": "number"
+        },
+        "expected_platform_npv_toman": {
+          "title": "Expected Platform Npv Toman",
+          "type": "number"
+        },
+        "lower_tail_var_npv_toman": {
+          "title": "Lower Tail Var Npv Toman",
+          "type": "number"
+        },
+        "lower_tail_cvar_npv_toman": {
+          "title": "Lower Tail Cvar Npv Toman",
+          "type": "number"
+        },
+        "expected_unserved_demand_units": {
+          "ge": 0,
+          "title": "Expected Unserved Demand Units",
+          "type": "number"
+        },
+        "expected_commitment_shortfall_units": {
+          "ge": 0,
+          "title": "Expected Commitment Shortfall Units",
+          "type": "number"
+        },
+        "expected_service_level_shortfall_cost_toman": {
+          "ge": 0,
+          "title": "Expected Service Level Shortfall Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "policy_id",
+        "scenario_count",
+        "feasible_probability",
+        "expected_platform_npv_toman",
+        "lower_tail_var_npv_toman",
+        "lower_tail_cvar_npv_toman",
+        "expected_unserved_demand_units",
+        "expected_commitment_shortfall_units",
+        "expected_service_level_shortfall_cost_toman"
+      ],
+      "title": "PolicyComparisonSummary",
+      "type": "object"
+    },
+    "PortfolioCashflowEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "day_index": {
+          "minimum": 0,
+          "title": "Day Index",
+          "type": "integer"
+        },
+        "timing": {
+          "enum": [
+            "time_zero",
+            "day_start",
+            "horizon_end"
+          ],
+          "title": "Timing",
+          "type": "string"
+        },
+        "owned_rental_revenue_toman": {
+          "title": "Owned Rental Revenue Toman",
+          "type": "number"
+        },
+        "third_party_commission_revenue_toman": {
+          "title": "Third Party Commission Revenue Toman",
+          "type": "number"
+        },
+        "third_party_rental_cash_collected_toman": {
+          "title": "Third Party Rental Cash Collected Toman",
+          "type": "number"
+        },
+        "third_party_supplier_remittance_toman": {
+          "title": "Third Party Supplier Remittance Toman",
+          "type": "number"
+        },
+        "delivery_fee_cash_collected_toman": {
+          "title": "Delivery Fee Cash Collected Toman",
+          "type": "number"
+        },
+        "logistics_cost_toman": {
+          "title": "Logistics Cost Toman",
+          "type": "number"
+        },
+        "payment_processor_cost_toman": {
+          "title": "Payment Processor Cost Toman",
+          "type": "number"
+        },
+        "owned_service_cost_toman": {
+          "title": "Owned Service Cost Toman",
+          "type": "number"
+        },
+        "third_party_service_cost_toman": {
+          "title": "Third Party Service Cost Toman",
+          "type": "number"
+        },
+        "expected_risk_cost_toman": {
+          "title": "Expected Risk Cost Toman",
+          "type": "number"
+        },
+        "existing_owned_fixed_cost_toman": {
+          "title": "Existing Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "new_owned_fixed_cost_toman": {
+          "title": "New Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "acquisition_capex_toman": {
+          "title": "Acquisition Capex Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_toman": {
+          "title": "Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "net_cash_flow_toman": {
+          "title": "Net Cash Flow Toman",
+          "type": "number"
+        },
+        "discount_factor": {
+          "gt": 0,
+          "title": "Discount Factor",
+          "type": "number"
+        },
+        "discounted_net_cash_flow_toman": {
+          "title": "Discounted Net Cash Flow Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "event_id",
+        "day_index",
+        "timing",
+        "owned_rental_revenue_toman",
+        "third_party_commission_revenue_toman",
+        "third_party_rental_cash_collected_toman",
+        "third_party_supplier_remittance_toman",
+        "delivery_fee_cash_collected_toman",
+        "logistics_cost_toman",
+        "payment_processor_cost_toman",
+        "owned_service_cost_toman",
+        "third_party_service_cost_toman",
+        "expected_risk_cost_toman",
+        "existing_owned_fixed_cost_toman",
+        "new_owned_fixed_cost_toman",
+        "acquisition_capex_toman",
+        "terminal_residual_value_toman",
+        "net_cash_flow_toman",
+        "discount_factor",
+        "discounted_net_cash_flow_toman"
+      ],
+      "title": "PortfolioCashflowEvent",
+      "type": "object"
+    },
+    "PortfolioDayBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "title": "Day",
+          "type": "integer"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "owned_fleet_units": {
+          "title": "Owned Fleet Units",
+          "type": "integer"
+        },
+        "maintenance_unavailable_units": {
+          "title": "Maintenance Unavailable Units",
+          "type": "integer"
+        },
+        "usable_owned_capacity": {
+          "title": "Usable Owned Capacity",
+          "type": "integer"
+        },
+        "active_owned_rentals": {
+          "title": "Active Owned Rentals",
+          "type": "integer"
+        },
+        "owned_idle_capacity": {
+          "title": "Owned Idle Capacity",
+          "type": "integer"
+        },
+        "third_party_capacity": {
+          "title": "Third Party Capacity",
+          "type": "integer"
+        },
+        "active_third_party_rentals": {
+          "title": "Active Third Party Rentals",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "day",
+        "segment_id",
+        "owned_fleet_units",
+        "maintenance_unavailable_units",
+        "usable_owned_capacity",
+        "active_owned_rentals",
+        "owned_idle_capacity",
+        "third_party_capacity",
+        "active_third_party_rentals"
+      ],
+      "title": "PortfolioDayBalance",
+      "type": "object"
+    },
+    "PortfolioFinancialSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "owned_rental_revenue_toman": {
+          "title": "Owned Rental Revenue Toman",
+          "type": "number"
+        },
+        "third_party_rental_gmv_toman": {
+          "title": "Third Party Rental Gmv Toman",
+          "type": "number"
+        },
+        "third_party_commission_revenue_toman": {
+          "title": "Third Party Commission Revenue Toman",
+          "type": "number"
+        },
+        "third_party_supplier_remittance_toman": {
+          "title": "Third Party Supplier Remittance Toman",
+          "type": "number"
+        },
+        "delivery_fee_cash_collected_toman": {
+          "title": "Delivery Fee Cash Collected Toman",
+          "type": "number"
+        },
+        "logistics_cost_toman": {
+          "title": "Logistics Cost Toman",
+          "type": "number"
+        },
+        "payment_processor_cost_toman": {
+          "title": "Payment Processor Cost Toman",
+          "type": "number"
+        },
+        "owned_service_cost_toman": {
+          "title": "Owned Service Cost Toman",
+          "type": "number"
+        },
+        "third_party_service_cost_toman": {
+          "title": "Third Party Service Cost Toman",
+          "type": "number"
+        },
+        "expected_risk_cost_toman": {
+          "title": "Expected Risk Cost Toman",
+          "type": "number"
+        },
+        "existing_owned_fixed_cost_toman": {
+          "title": "Existing Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "new_owned_fixed_cost_toman": {
+          "title": "New Owned Fixed Cost Toman",
+          "type": "number"
+        },
+        "acquisition_capex_toman": {
+          "title": "Acquisition Capex Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_toman": {
+          "title": "Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "undiscounted_rental_transaction_contribution_before_fixed_asset_costs_and_capex_toman": {
+          "title": "Undiscounted Rental Transaction Contribution Before Fixed Asset Costs And Capex Toman",
+          "type": "number"
+        },
+        "optimized_npv_toman": {
+          "title": "Optimized Npv Toman",
+          "type": "number"
+        },
+        "baseline_npv_no_new_purchase_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Npv No New Purchase Toman"
+        },
+        "incremental_npv_from_new_purchases_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incremental Npv From New Purchases Toman"
+        },
+        "delivery_fee_treatment": {
+          "enum": [
+            "gross_principal",
+            "net_pass_through"
+          ],
+          "title": "Delivery Fee Treatment",
+          "type": "string"
+        },
+        "delivery_fee_reported_revenue_toman": {
+          "title": "Delivery Fee Reported Revenue Toman",
+          "type": "number"
+        },
+        "delivery_fee_net_pass_through_result_toman": {
+          "title": "Delivery Fee Net Pass Through Result Toman",
+          "type": "number"
+        },
+        "contribution_measure": {
+          "const": "management_cash_contribution_not_external_revenue_recognition",
+          "default": "management_cash_contribution_not_external_revenue_recognition",
+          "title": "Contribution Measure",
+          "type": "string"
+        },
+        "npv_basis": {
+          "const": "pre_tax_unlevered_nominal_cashflow_before_working_capital",
+          "default": "pre_tax_unlevered_nominal_cashflow_before_working_capital",
+          "title": "Npv Basis",
+          "type": "string"
+        },
+        "cashflow_timing_convention": {
+          "const": "transaction_cashflows_at_cohort_start_capex_at_time_zero_daily_carry_at_day_start_residual_at_horizon_end",
+          "default": "transaction_cashflows_at_cohort_start_capex_at_time_zero_daily_carry_at_day_start_residual_at_horizon_end",
+          "title": "Cashflow Timing Convention",
+          "type": "string"
+        },
+        "comparison_scope": {
+          "const": "conditional_on_supplied_prices_costs_demand_and_supply_capacity",
+          "default": "conditional_on_supplied_prices_costs_demand_and_supply_capacity",
+          "title": "Comparison Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "owned_rental_revenue_toman",
+        "third_party_rental_gmv_toman",
+        "third_party_commission_revenue_toman",
+        "third_party_supplier_remittance_toman",
+        "delivery_fee_cash_collected_toman",
+        "logistics_cost_toman",
+        "payment_processor_cost_toman",
+        "owned_service_cost_toman",
+        "third_party_service_cost_toman",
+        "expected_risk_cost_toman",
+        "existing_owned_fixed_cost_toman",
+        "new_owned_fixed_cost_toman",
+        "acquisition_capex_toman",
+        "terminal_residual_value_toman",
+        "undiscounted_rental_transaction_contribution_before_fixed_asset_costs_and_capex_toman",
+        "optimized_npv_toman",
+        "baseline_npv_no_new_purchase_toman",
+        "incremental_npv_from_new_purchases_toman",
+        "delivery_fee_treatment",
+        "delivery_fee_reported_revenue_toman",
+        "delivery_fee_net_pass_through_result_toman"
+      ],
+      "title": "PortfolioFinancialSummary",
+      "type": "object"
+    },
+    "RiskAwareCapacityPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "optimal",
+            "feasible_limit",
+            "infeasible",
+            "time_limit_no_incumbent",
+            "solver_error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "objective_cost_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Cost Toman"
+        },
+        "expected_service_loss_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Service Loss Toman"
+        },
+        "expected_discounted_service_loss_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Discounted Service Loss Toman"
+        },
+        "expected_contribution_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Contribution Toman"
+        },
+        "expected_discounted_contribution_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Discounted Contribution Toman"
+        },
+        "total_purchase_capex_toman": {
+          "ge": 0,
+          "title": "Total Purchase Capex Toman",
+          "type": "number"
+        },
+        "discounted_purchase_capex_toman": {
+          "ge": 0,
+          "title": "Discounted Purchase Capex Toman",
+          "type": "number"
+        },
+        "total_fixed_owned_cost_toman": {
+          "ge": 0,
+          "title": "Total Fixed Owned Cost Toman",
+          "type": "number"
+        },
+        "discounted_fixed_owned_cost_toman": {
+          "ge": 0,
+          "title": "Discounted Fixed Owned Cost Toman",
+          "type": "number"
+        },
+        "estimated_terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Estimated Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "discounted_terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Discounted Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "expected_owned_fulfilled_units": {
+          "ge": 0,
+          "title": "Expected Owned Fulfilled Units",
+          "type": "number"
+        },
+        "expected_owned_unmet_units": {
+          "ge": 0,
+          "title": "Expected Owned Unmet Units",
+          "type": "number"
+        },
+        "expected_commitment_shortfall_units": {
+          "ge": 0,
+          "title": "Expected Commitment Shortfall Units",
+          "type": "number"
+        },
+        "expected_third_party_unmet_units": {
+          "ge": 0,
+          "title": "Expected Third Party Unmet Units",
+          "type": "number"
+        },
+        "discounted_service_loss_var_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Discounted Service Loss Var Toman"
+        },
+        "discounted_service_loss_cvar_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Discounted Service Loss Cvar Toman"
+        },
+        "cvar_confidence_level": {
+          "ge": 0,
+          "le": 1,
+          "title": "Cvar Confidence Level",
+          "type": "number"
+        },
+        "risk_aversion_weight": {
+          "ge": 0,
+          "title": "Risk Aversion Weight",
+          "type": "number"
+        },
+        "purchase_decisions": {
+          "items": {
+            "$ref": "#/$defs/RiskCapacityPurchaseDecision"
+          },
+          "title": "Purchase Decisions",
+          "type": "array"
+        },
+        "scenario_outcomes": {
+          "items": {
+            "$ref": "#/$defs/RiskCapacityScenarioOutcome"
+          },
+          "title": "Scenario Outcomes",
+          "type": "array"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Gap"
+        },
+        "input_sha256": {
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "calibration_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibration References",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "message",
+        "scenario_id",
+        "objective_cost_toman",
+        "expected_service_loss_toman",
+        "expected_discounted_service_loss_toman",
+        "expected_contribution_toman",
+        "expected_discounted_contribution_toman",
+        "total_purchase_capex_toman",
+        "discounted_purchase_capex_toman",
+        "total_fixed_owned_cost_toman",
+        "discounted_fixed_owned_cost_toman",
+        "estimated_terminal_residual_value_toman",
+        "discounted_terminal_residual_value_toman",
+        "expected_owned_fulfilled_units",
+        "expected_owned_unmet_units",
+        "expected_commitment_shortfall_units",
+        "expected_third_party_unmet_units",
+        "discounted_service_loss_var_toman",
+        "discounted_service_loss_cvar_toman",
+        "cvar_confidence_level",
+        "risk_aversion_weight",
+        "purchase_decisions",
+        "scenario_outcomes",
+        "solver_gap",
+        "input_sha256",
+        "config_sha256",
+        "data_provenance",
+        "data_provenance_note",
+        "calibration_references",
+        "assumptions",
+        "limitations",
+        "run_metadata"
+      ],
+      "title": "RiskAwareCapacityPlan",
+      "type": "object"
+    },
+    "RiskCapacityPurchaseDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "order_period": {
+          "minimum": 1,
+          "title": "Order Period",
+          "type": "integer"
+        },
+        "arrival_period": {
+          "minimum": 1,
+          "title": "Arrival Period",
+          "type": "integer"
+        },
+        "units": {
+          "minimum": 0,
+          "title": "Units",
+          "type": "integer"
+        },
+        "capex_toman": {
+          "ge": 0,
+          "title": "Capex Toman",
+          "type": "number"
+        },
+        "discounted_capex_toman": {
+          "ge": 0,
+          "title": "Discounted Capex Toman",
+          "type": "number"
+        },
+        "estimated_fixed_cost_toman": {
+          "ge": 0,
+          "title": "Estimated Fixed Cost Toman",
+          "type": "number"
+        },
+        "discounted_fixed_cost_toman": {
+          "ge": 0,
+          "title": "Discounted Fixed Cost Toman",
+          "type": "number"
+        },
+        "estimated_terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Estimated Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "discounted_terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Discounted Terminal Residual Value Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "order_period",
+        "arrival_period",
+        "units",
+        "capex_toman",
+        "discounted_capex_toman",
+        "estimated_fixed_cost_toman",
+        "discounted_fixed_cost_toman",
+        "estimated_terminal_residual_value_toman",
+        "discounted_terminal_residual_value_toman"
+      ],
+      "title": "RiskCapacityPurchaseDecision",
+      "type": "object"
+    },
+    "RiskCapacityScenarioOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "expected_demand_units": {
+          "minimum": 0,
+          "title": "Expected Demand Units",
+          "type": "integer"
+        },
+        "owned_fulfilled_units": {
+          "minimum": 0,
+          "title": "Owned Fulfilled Units",
+          "type": "integer"
+        },
+        "owned_unmet_units": {
+          "minimum": 0,
+          "title": "Owned Unmet Units",
+          "type": "integer"
+        },
+        "committed_units": {
+          "minimum": 0,
+          "title": "Committed Units",
+          "type": "integer"
+        },
+        "committed_units_served": {
+          "minimum": 0,
+          "title": "Committed Units Served",
+          "type": "integer"
+        },
+        "commitment_shortfall_units": {
+          "minimum": 0,
+          "title": "Commitment Shortfall Units",
+          "type": "integer"
+        },
+        "third_party_demand_units": {
+          "minimum": 0,
+          "title": "Third Party Demand Units",
+          "type": "integer"
+        },
+        "third_party_capacity_units": {
+          "minimum": 0,
+          "title": "Third Party Capacity Units",
+          "type": "integer"
+        },
+        "third_party_unmet_units": {
+          "minimum": 0,
+          "title": "Third Party Unmet Units",
+          "type": "integer"
+        },
+        "service_loss_toman": {
+          "ge": 0,
+          "title": "Service Loss Toman",
+          "type": "number"
+        },
+        "discounted_service_loss_toman": {
+          "ge": 0,
+          "title": "Discounted Service Loss Toman",
+          "type": "number"
+        },
+        "realized_contribution_toman": {
+          "ge": 0,
+          "title": "Realized Contribution Toman",
+          "type": "number"
+        },
+        "discounted_contribution_toman": {
+          "ge": 0,
+          "title": "Discounted Contribution Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "expected_demand_units",
+        "owned_fulfilled_units",
+        "owned_unmet_units",
+        "committed_units",
+        "committed_units_served",
+        "commitment_shortfall_units",
+        "third_party_demand_units",
+        "third_party_capacity_units",
+        "third_party_unmet_units",
+        "service_loss_toman",
+        "discounted_service_loss_toman",
+        "realized_contribution_toman",
+        "discounted_contribution_toman"
+      ],
+      "title": "RiskCapacityScenarioOutcome",
+      "type": "object"
+    },
+    "SegmentPortfolioDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "initial_owned_units": {
+          "title": "Initial Owned Units",
+          "type": "integer"
+        },
+        "recommended_new_purchase_units": {
+          "title": "Recommended New Purchase Units",
+          "type": "integer"
+        },
+        "owned_units_available_after_procurement": {
+          "title": "Owned Units Available After Procurement",
+          "type": "integer"
+        },
+        "purchase_lead_days": {
+          "title": "Purchase Lead Days",
+          "type": "integer"
+        },
+        "acquisition_capex_toman": {
+          "ge": 0,
+          "title": "Acquisition Capex Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "fulfilled_owned_rental_units": {
+          "title": "Fulfilled Owned Rental Units",
+          "type": "integer"
+        },
+        "fulfilled_third_party_rental_units": {
+          "title": "Fulfilled Third Party Rental Units",
+          "type": "integer"
+        },
+        "unserved_owned_listing_demand_units": {
+          "title": "Unserved Owned Listing Demand Units",
+          "type": "integer"
+        },
+        "unserved_third_party_listing_demand_units": {
+          "title": "Unserved Third Party Listing Demand Units",
+          "type": "integer"
+        },
+        "optimized_segment_npv_toman": {
+          "title": "Optimized Segment Npv Toman",
+          "type": "number"
+        },
+        "baseline_segment_npv_no_purchase_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Segment Npv No Purchase Toman"
+        },
+        "incremental_npv_due_to_purchase_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incremental Npv Due To Purchase Toman"
+        }
+      },
+      "required": [
+        "segment_id",
+        "initial_owned_units",
+        "recommended_new_purchase_units",
+        "owned_units_available_after_procurement",
+        "purchase_lead_days",
+        "acquisition_capex_toman",
+        "terminal_residual_value_toman",
+        "fulfilled_owned_rental_units",
+        "fulfilled_third_party_rental_units",
+        "unserved_owned_listing_demand_units",
+        "unserved_third_party_listing_demand_units",
+        "optimized_segment_npv_toman"
+      ],
+      "title": "SegmentPortfolioDecision",
+      "type": "object"
+    },
+    "SensitivitySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "parameter_name": {
+          "title": "Parameter Name",
+          "type": "string"
+        },
+        "scenario_count": {
+          "minimum": 1,
+          "title": "Scenario Count",
+          "type": "integer"
+        },
+        "feasible_scenario_count": {
+          "minimum": 0,
+          "title": "Feasible Scenario Count",
+          "type": "integer"
+        },
+        "failed_scenario_count": {
+          "minimum": 0,
+          "title": "Failed Scenario Count",
+          "type": "integer"
+        },
+        "base_case_objective_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Base Case Objective Toman"
+        },
+        "minimum_objective_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum Objective Toman"
+        },
+        "maximum_objective_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum Objective Toman"
+        },
+        "objective_range_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Range Toman"
+        },
+        "interpretation": {
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parameter_name",
+        "scenario_count",
+        "feasible_scenario_count",
+        "failed_scenario_count",
+        "base_case_objective_toman",
+        "minimum_objective_toman",
+        "maximum_objective_toman",
+        "objective_range_toman",
+        "interpretation"
+      ],
+      "title": "SensitivitySummary",
+      "type": "object"
+    },
+    "ServiceReturnAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "available_from_period": {
+          "minimum": 1,
+          "title": "Available From Period",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "asset_id",
+        "available_from_period"
+      ],
+      "title": "ServiceReturnAvailability",
+      "type": "object"
+    },
+    "SupplierEstimationOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/SupplierReliabilityReport"
+        },
+        "summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Summaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report",
+        "summaries"
+      ],
+      "title": "SupplierEstimationOutput",
+      "type": "object"
+    },
+    "SupplierReliabilityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "descriptive_supplier_offer_response_and_fulfillment_reliability",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.6.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "data_provenance": {
+          "default": "unspecified",
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed",
+            "unspecified"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "default": "Provenance must be supplied by the experiment owner.",
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "independence_unit": {
+          "default": "offer_id",
+          "title": "Independence Unit",
+          "type": "string"
+        },
+        "confidence_level": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "offer_count_received": {
+          "minimum": 1,
+          "title": "Offer Count Received",
+          "type": "integer"
+        },
+        "overall": {
+          "$ref": "#/$defs/SupplierReliabilitySummary"
+        },
+        "owner_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Owner Summaries",
+          "type": "array"
+        },
+        "category_location_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Category Location Summaries",
+          "type": "array"
+        },
+        "offer_context_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Offer Context Summaries",
+          "type": "array"
+        },
+        "owner_segment_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Owner Segment Summaries",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_data_sha256",
+        "config_sha256",
+        "confidence_level",
+        "offer_count_received",
+        "overall"
+      ],
+      "title": "SupplierReliabilityReport",
+      "type": "object"
+    },
+    "SupplierReliabilitySummary": {
+      "additionalProperties": false,
+      "description": "One descriptive reliability summary for an overall or grouped segment.",
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "owner",
+            "offer_context",
+            "equipment_category_location",
+            "owner_equipment_category_location"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "offer_context": {
+          "anyOf": [
+            {
+              "enum": [
+                "customer_selected_listing",
+                "customer_request_shortlist",
+                "operational_recovery",
+                "capacity_probe"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offer Context"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "offer_count_received": {
+          "minimum": 1,
+          "title": "Offer Count Received",
+          "type": "integer"
+        },
+        "response_eligible_offer_count": {
+          "minimum": 0,
+          "title": "Response Eligible Offer Count",
+          "type": "integer"
+        },
+        "response_observed_offer_count": {
+          "minimum": 0,
+          "title": "Response Observed Offer Count",
+          "type": "integer"
+        },
+        "accepted_offer_count": {
+          "minimum": 0,
+          "title": "Accepted Offer Count",
+          "type": "integer"
+        },
+        "rejected_offer_count": {
+          "minimum": 0,
+          "title": "Rejected Offer Count",
+          "type": "integer"
+        },
+        "no_response_expired_offer_count": {
+          "minimum": 0,
+          "title": "No Response Expired Offer Count",
+          "type": "integer"
+        },
+        "pending_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Pending Offer Count Excluded",
+          "type": "integer"
+        },
+        "unknown_response_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Unknown Response Offer Count Excluded",
+          "type": "integer"
+        },
+        "withdrawn_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Withdrawn Offer Count Excluded",
+          "type": "integer"
+        },
+        "customer_cancelled_before_response_count_excluded": {
+          "minimum": 0,
+          "title": "Customer Cancelled Before Response Count Excluded",
+          "type": "integer"
+        },
+        "response_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate"
+        },
+        "response_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate Ci Low"
+        },
+        "response_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate Ci High"
+        },
+        "acceptance_given_response_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Rate"
+        },
+        "acceptance_given_response_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Ci Low"
+        },
+        "acceptance_given_response_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Ci High"
+        },
+        "accepted_offer_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate"
+        },
+        "accepted_offer_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate Ci Low"
+        },
+        "accepted_offer_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate Ci High"
+        },
+        "requested_units_in_eligible_offers": {
+          "minimum": 0,
+          "title": "Requested Units In Eligible Offers",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "minimum": 0,
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "unit_acceptance_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Acceptance Rate"
+        },
+        "response_latency_mean_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency Mean Hours"
+        },
+        "response_latency_median_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency Median Hours"
+        },
+        "response_latency_p90_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency P90 Hours"
+        },
+        "accepted_fulfillment_resolved_offer_count": {
+          "minimum": 0,
+          "title": "Accepted Fulfillment Resolved Offer Count",
+          "type": "integer"
+        },
+        "fully_fulfilled_offer_count": {
+          "minimum": 0,
+          "title": "Fully Fulfilled Offer Count",
+          "type": "integer"
+        },
+        "partially_fulfilled_offer_count": {
+          "minimum": 0,
+          "title": "Partially Fulfilled Offer Count",
+          "type": "integer"
+        },
+        "owner_cancelled_offer_count": {
+          "minimum": 0,
+          "title": "Owner Cancelled Offer Count",
+          "type": "integer"
+        },
+        "owner_no_show_offer_count": {
+          "minimum": 0,
+          "title": "Owner No Show Offer Count",
+          "type": "integer"
+        },
+        "owner_unable_to_fulfill_offer_count": {
+          "minimum": 0,
+          "title": "Owner Unable To Fulfill Offer Count",
+          "type": "integer"
+        },
+        "customer_cancelled_after_acceptance_count_excluded": {
+          "minimum": 0,
+          "title": "Customer Cancelled After Acceptance Count Excluded",
+          "type": "integer"
+        },
+        "platform_cancelled_after_acceptance_count_excluded": {
+          "minimum": 0,
+          "title": "Platform Cancelled After Acceptance Count Excluded",
+          "type": "integer"
+        },
+        "pending_fulfillment_count_excluded": {
+          "minimum": 0,
+          "title": "Pending Fulfillment Count Excluded",
+          "type": "integer"
+        },
+        "unknown_fulfillment_count_excluded": {
+          "minimum": 0,
+          "title": "Unknown Fulfillment Count Excluded",
+          "type": "integer"
+        },
+        "full_fulfillment_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate"
+        },
+        "full_fulfillment_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate Ci Low"
+        },
+        "full_fulfillment_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate Ci High"
+        },
+        "owner_attributable_failure_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Rate"
+        },
+        "owner_attributable_failure_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Ci Low"
+        },
+        "owner_attributable_failure_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Ci High"
+        },
+        "accepted_units_in_resolved_fulfillment": {
+          "minimum": 0,
+          "title": "Accepted Units In Resolved Fulfillment",
+          "type": "integer"
+        },
+        "fulfilled_units": {
+          "minimum": 0,
+          "title": "Fulfilled Units",
+          "type": "integer"
+        },
+        "unit_fulfillment_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Fulfillment Rate"
+        }
+      },
+      "required": [
+        "scope",
+        "offer_count_received",
+        "response_eligible_offer_count",
+        "response_observed_offer_count",
+        "accepted_offer_count",
+        "rejected_offer_count",
+        "no_response_expired_offer_count",
+        "pending_offer_count_excluded",
+        "unknown_response_offer_count_excluded",
+        "withdrawn_offer_count_excluded",
+        "customer_cancelled_before_response_count_excluded",
+        "requested_units_in_eligible_offers",
+        "accepted_units",
+        "accepted_fulfillment_resolved_offer_count",
+        "fully_fulfilled_offer_count",
+        "partially_fulfilled_offer_count",
+        "owner_cancelled_offer_count",
+        "owner_no_show_offer_count",
+        "owner_unable_to_fulfill_offer_count",
+        "customer_cancelled_after_acceptance_count_excluded",
+        "platform_cancelled_after_acceptance_count_excluded",
+        "pending_fulfillment_count_excluded",
+        "unknown_fulfillment_count_excluded",
+        "accepted_units_in_resolved_fulfillment",
+        "fulfilled_units"
+      ],
+      "title": "SupplierReliabilitySummary",
+      "type": "object"
+    },
+    "UnifiedFinancialPlanReport": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "scenario_count": {
+          "minimum": 1,
+          "title": "Scenario Count",
+          "type": "integer"
+        },
+        "total_event_count": {
+          "minimum": 0,
+          "title": "Total Event Count",
+          "type": "integer"
+        },
+        "cash_movement_count": {
+          "minimum": 0,
+          "title": "Cash Movement Count",
+          "type": "integer"
+        },
+        "excluded_settlement_allocation_count": {
+          "minimum": 0,
+          "title": "Excluded Settlement Allocation Count",
+          "type": "integer"
+        },
+        "excluded_non_cash_accrual_count": {
+          "minimum": 0,
+          "title": "Excluded Non Cash Accrual Count",
+          "type": "integer"
+        },
+        "duplicate_transaction_id_count": {
+          "minimum": 0,
+          "title": "Duplicate Transaction Id Count",
+          "type": "integer"
+        },
+        "stakeholder_summaries": {
+          "items": {
+            "$ref": "#/$defs/FinancialStakeholderRiskSummary"
+          },
+          "title": "Stakeholder Summaries",
+          "type": "array"
+        },
+        "scenario_stakeholder_results": {
+          "items": {
+            "$ref": "#/$defs/FinancialScenarioStakeholderResult"
+          },
+          "title": "Scenario Stakeholder Results",
+          "type": "array"
+        },
+        "platform_expected_npv_toman": {
+          "title": "Platform Expected Npv Toman",
+          "type": "number"
+        },
+        "platform_lower_tail_var_toman": {
+          "title": "Platform Lower Tail Var Toman",
+          "type": "number"
+        },
+        "platform_lower_tail_cvar_toman": {
+          "title": "Platform Lower Tail Cvar Toman",
+          "type": "number"
+        },
+        "platform_expected_working_capital_need_toman": {
+          "ge": 0,
+          "title": "Platform Expected Working Capital Need Toman",
+          "type": "number"
+        },
+        "platform_worst_case_working_capital_need_toman": {
+          "ge": 0,
+          "title": "Platform Worst Case Working Capital Need Toman",
+          "type": "number"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "plan_id",
+        "scenario_count",
+        "total_event_count",
+        "cash_movement_count",
+        "excluded_settlement_allocation_count",
+        "excluded_non_cash_accrual_count",
+        "duplicate_transaction_id_count",
+        "stakeholder_summaries",
+        "scenario_stakeholder_results",
+        "platform_expected_npv_toman",
+        "platform_lower_tail_var_toman",
+        "platform_lower_tail_cvar_toman",
+        "platform_expected_working_capital_need_toman",
+        "platform_worst_case_working_capital_need_toman",
+        "input_sha256",
+        "data_provenance",
+        "run_metadata"
+      ],
+      "title": "UnifiedFinancialPlanReport",
+      "type": "object"
+    },
+    "ValidationExperimentReport": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "evidence_status": {
+          "enum": [
+            "synthetic_software_evidence_only",
+            "insufficient_observed_evidence",
+            "out_of_sample_evaluated",
+            "diagnostic_only"
+          ],
+          "title": "Evidence Status",
+          "type": "string"
+        },
+        "backtest_summaries": {
+          "items": {
+            "$ref": "#/$defs/BacktestMetricSummary"
+          },
+          "title": "Backtest Summaries",
+          "type": "array"
+        },
+        "policy_comparisons": {
+          "items": {
+            "$ref": "#/$defs/PolicyComparisonSummary"
+          },
+          "title": "Policy Comparisons",
+          "type": "array"
+        },
+        "sensitivity_summaries": {
+          "items": {
+            "$ref": "#/$defs/SensitivitySummary"
+          },
+          "title": "Sensitivity Summaries",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "failure_diagnostics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failure Diagnostics",
+          "type": "array"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "data_provenance",
+        "evidence_status",
+        "backtest_summaries",
+        "policy_comparisons",
+        "sensitivity_summaries",
+        "input_sha256",
+        "run_metadata"
+      ],
+      "title": "ValidationExperimentReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "framework_version": {
+      "default": "1.0.0",
+      "title": "Framework Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "package_completeness": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ],
+      "title": "Package Completeness",
+      "type": "string"
+    },
+    "decision_readiness": {
+      "enum": [
+        "synthetic_software_verified",
+        "conditional_research_ready",
+        "not_empirically_validated"
+      ],
+      "title": "Decision Readiness",
+      "type": "string"
+    },
+    "evidence_summary": {
+      "title": "Evidence Summary",
+      "type": "string"
+    },
+    "phase_evidence": {
+      "items": {
+        "$ref": "#/$defs/MEPOPhaseEvidence"
+      },
+      "title": "Phase Evidence",
+      "type": "array"
+    },
+    "integrated_indicators": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Integrated Indicators",
+      "type": "object"
+    },
+    "outsourced_service_calibration": {
+      "$ref": "#/$defs/OutsourcedServiceCalibrationReport"
+    },
+    "risk_aware_capacity_plan": {
+      "$ref": "#/$defs/RiskAwareCapacityPlan"
+    },
+    "multi_location_risk_report": {
+      "$ref": "#/$defs/MultiLocationRiskReport"
+    },
+    "marketplace_economics_report": {
+      "$ref": "#/$defs/MarketplaceEconomicsReport"
+    },
+    "unified_financial_plan": {
+      "$ref": "#/$defs/UnifiedFinancialPlanReport"
+    },
+    "validation_experiment_report": {
+      "$ref": "#/$defs/ValidationExperimentReport"
+    },
+    "legacy_portfolio_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssetPortfolioPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source_hashes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Hashes",
+      "type": "object"
+    },
+    "guardrails": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Guardrails",
+      "type": "array"
+    },
+    "operator_interpretation": {
+      "title": "Operator Interpretation",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report_id",
+    "generated_at",
+    "package_completeness",
+    "decision_readiness",
+    "evidence_summary",
+    "phase_evidence",
+    "integrated_indicators",
+    "outsourced_service_calibration",
+    "risk_aware_capacity_plan",
+    "multi_location_risk_report",
+    "marketplace_economics_report",
+    "unified_financial_plan",
+    "validation_experiment_report",
+    "source_hashes",
+    "guardrails",
+    "operator_interpretation",
+    "warnings",
+    "limitations"
+  ],
+  "title": "MEPOOnePointZeroReport",
+  "type": "object"
+}
