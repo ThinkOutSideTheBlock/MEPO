@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "period": {
+      "minimum": 1,
+      "title": "Period",
+      "type": "integer"
+    },
+    "owned_demand_units": {
+      "minimum": 0,
+      "title": "Owned Demand Units",
+      "type": "integer"
+    },
+    "committed_rental_units": {
+      "minimum": 0,
+      "title": "Committed Rental Units",
+      "type": "integer"
+    },
+    "third_party_demand_units": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Third Party Demand Units",
+      "type": "integer"
+    },
+    "third_party_capacity_units": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Third Party Capacity Units",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "segment_id",
+    "period",
+    "owned_demand_units",
+    "committed_rental_units"
+  ],
+  "title": "RiskCapacityPeriodDemand",
+  "type": "object"
+}

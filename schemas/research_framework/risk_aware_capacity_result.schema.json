@@ -1,0 +1,447 @@
+{
+  "$defs": {
+    "RiskCapacityPurchaseDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "order_period": {
+          "minimum": 1,
+          "title": "Order Period",
+          "type": "integer"
+        },
+        "arrival_period": {
+          "minimum": 1,
+          "title": "Arrival Period",
+          "type": "integer"
+        },
+        "units": {
+          "minimum": 0,
+          "title": "Units",
+          "type": "integer"
+        },
+        "capex_toman": {
+          "ge": 0,
+          "title": "Capex Toman",
+          "type": "number"
+        },
+        "discounted_capex_toman": {
+          "ge": 0,
+          "title": "Discounted Capex Toman",
+          "type": "number"
+        },
+        "estimated_fixed_cost_toman": {
+          "ge": 0,
+          "title": "Estimated Fixed Cost Toman",
+          "type": "number"
+        },
+        "discounted_fixed_cost_toman": {
+          "ge": 0,
+          "title": "Discounted Fixed Cost Toman",
+          "type": "number"
+        },
+        "estimated_terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Estimated Terminal Residual Value Toman",
+          "type": "number"
+        },
+        "discounted_terminal_residual_value_toman": {
+          "ge": 0,
+          "title": "Discounted Terminal Residual Value Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "order_period",
+        "arrival_period",
+        "units",
+        "capex_toman",
+        "discounted_capex_toman",
+        "estimated_fixed_cost_toman",
+        "discounted_fixed_cost_toman",
+        "estimated_terminal_residual_value_toman",
+        "discounted_terminal_residual_value_toman"
+      ],
+      "title": "RiskCapacityPurchaseDecision",
+      "type": "object"
+    },
+    "RiskCapacityScenarioOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "expected_demand_units": {
+          "minimum": 0,
+          "title": "Expected Demand Units",
+          "type": "integer"
+        },
+        "owned_fulfilled_units": {
+          "minimum": 0,
+          "title": "Owned Fulfilled Units",
+          "type": "integer"
+        },
+        "owned_unmet_units": {
+          "minimum": 0,
+          "title": "Owned Unmet Units",
+          "type": "integer"
+        },
+        "committed_units": {
+          "minimum": 0,
+          "title": "Committed Units",
+          "type": "integer"
+        },
+        "committed_units_served": {
+          "minimum": 0,
+          "title": "Committed Units Served",
+          "type": "integer"
+        },
+        "commitment_shortfall_units": {
+          "minimum": 0,
+          "title": "Commitment Shortfall Units",
+          "type": "integer"
+        },
+        "third_party_demand_units": {
+          "minimum": 0,
+          "title": "Third Party Demand Units",
+          "type": "integer"
+        },
+        "third_party_capacity_units": {
+          "minimum": 0,
+          "title": "Third Party Capacity Units",
+          "type": "integer"
+        },
+        "third_party_unmet_units": {
+          "minimum": 0,
+          "title": "Third Party Unmet Units",
+          "type": "integer"
+        },
+        "service_loss_toman": {
+          "ge": 0,
+          "title": "Service Loss Toman",
+          "type": "number"
+        },
+        "discounted_service_loss_toman": {
+          "ge": 0,
+          "title": "Discounted Service Loss Toman",
+          "type": "number"
+        },
+        "realized_contribution_toman": {
+          "ge": 0,
+          "title": "Realized Contribution Toman",
+          "type": "number"
+        },
+        "discounted_contribution_toman": {
+          "ge": 0,
+          "title": "Discounted Contribution Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "expected_demand_units",
+        "owned_fulfilled_units",
+        "owned_unmet_units",
+        "committed_units",
+        "committed_units_served",
+        "commitment_shortfall_units",
+        "third_party_demand_units",
+        "third_party_capacity_units",
+        "third_party_unmet_units",
+        "service_loss_toman",
+        "discounted_service_loss_toman",
+        "realized_contribution_toman",
+        "discounted_contribution_toman"
+      ],
+      "title": "RiskCapacityScenarioOutcome",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "optimal",
+        "feasible_limit",
+        "infeasible",
+        "time_limit_no_incumbent",
+        "solver_error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "objective_cost_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Cost Toman"
+    },
+    "expected_service_loss_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Service Loss Toman"
+    },
+    "expected_discounted_service_loss_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Discounted Service Loss Toman"
+    },
+    "expected_contribution_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Contribution Toman"
+    },
+    "expected_discounted_contribution_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Discounted Contribution Toman"
+    },
+    "total_purchase_capex_toman": {
+      "ge": 0,
+      "title": "Total Purchase Capex Toman",
+      "type": "number"
+    },
+    "discounted_purchase_capex_toman": {
+      "ge": 0,
+      "title": "Discounted Purchase Capex Toman",
+      "type": "number"
+    },
+    "total_fixed_owned_cost_toman": {
+      "ge": 0,
+      "title": "Total Fixed Owned Cost Toman",
+      "type": "number"
+    },
+    "discounted_fixed_owned_cost_toman": {
+      "ge": 0,
+      "title": "Discounted Fixed Owned Cost Toman",
+      "type": "number"
+    },
+    "estimated_terminal_residual_value_toman": {
+      "ge": 0,
+      "title": "Estimated Terminal Residual Value Toman",
+      "type": "number"
+    },
+    "discounted_terminal_residual_value_toman": {
+      "ge": 0,
+      "title": "Discounted Terminal Residual Value Toman",
+      "type": "number"
+    },
+    "expected_owned_fulfilled_units": {
+      "ge": 0,
+      "title": "Expected Owned Fulfilled Units",
+      "type": "number"
+    },
+    "expected_owned_unmet_units": {
+      "ge": 0,
+      "title": "Expected Owned Unmet Units",
+      "type": "number"
+    },
+    "expected_commitment_shortfall_units": {
+      "ge": 0,
+      "title": "Expected Commitment Shortfall Units",
+      "type": "number"
+    },
+    "expected_third_party_unmet_units": {
+      "ge": 0,
+      "title": "Expected Third Party Unmet Units",
+      "type": "number"
+    },
+    "discounted_service_loss_var_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Discounted Service Loss Var Toman"
+    },
+    "discounted_service_loss_cvar_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Discounted Service Loss Cvar Toman"
+    },
+    "cvar_confidence_level": {
+      "ge": 0,
+      "le": 1,
+      "title": "Cvar Confidence Level",
+      "type": "number"
+    },
+    "risk_aversion_weight": {
+      "ge": 0,
+      "title": "Risk Aversion Weight",
+      "type": "number"
+    },
+    "purchase_decisions": {
+      "items": {
+        "$ref": "#/$defs/RiskCapacityPurchaseDecision"
+      },
+      "title": "Purchase Decisions",
+      "type": "array"
+    },
+    "scenario_outcomes": {
+      "items": {
+        "$ref": "#/$defs/RiskCapacityScenarioOutcome"
+      },
+      "title": "Scenario Outcomes",
+      "type": "array"
+    },
+    "solver_gap": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Solver Gap"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "config_sha256": {
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "calibration_references": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Calibration References",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "scenario_id",
+    "objective_cost_toman",
+    "expected_service_loss_toman",
+    "expected_discounted_service_loss_toman",
+    "expected_contribution_toman",
+    "expected_discounted_contribution_toman",
+    "total_purchase_capex_toman",
+    "discounted_purchase_capex_toman",
+    "total_fixed_owned_cost_toman",
+    "discounted_fixed_owned_cost_toman",
+    "estimated_terminal_residual_value_toman",
+    "discounted_terminal_residual_value_toman",
+    "expected_owned_fulfilled_units",
+    "expected_owned_unmet_units",
+    "expected_commitment_shortfall_units",
+    "expected_third_party_unmet_units",
+    "discounted_service_loss_var_toman",
+    "discounted_service_loss_cvar_toman",
+    "cvar_confidence_level",
+    "risk_aversion_weight",
+    "purchase_decisions",
+    "scenario_outcomes",
+    "solver_gap",
+    "input_sha256",
+    "config_sha256",
+    "data_provenance",
+    "data_provenance_note",
+    "calibration_references",
+    "assumptions",
+    "limitations",
+    "run_metadata"
+  ],
+  "title": "RiskAwareCapacityPlan",
+  "type": "object"
+}

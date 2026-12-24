@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "initial_owned_units": {
+      "minimum": 0,
+      "title": "Initial Owned Units",
+      "type": "integer"
+    },
+    "existing_retirements_by_period": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Existing Retirements By Period",
+      "type": "array"
+    },
+    "max_purchase_units_per_order": {
+      "minimum": 0,
+      "title": "Max Purchase Units Per Order",
+      "type": "integer"
+    },
+    "purchase_lead_periods": {
+      "minimum": 0,
+      "title": "Purchase Lead Periods",
+      "type": "integer"
+    },
+    "useful_life_periods": {
+      "exclusiveMinimum": 0,
+      "title": "Useful Life Periods",
+      "type": "integer"
+    },
+    "acquisition_cost_per_unit_toman": {
+      "ge": 0,
+      "title": "Acquisition Cost Per Unit Toman",
+      "type": "number"
+    },
+    "terminal_residual_value_per_unit_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Terminal Residual Value Per Unit Toman",
+      "type": "number"
+    },
+    "fixed_owned_cost_per_unit_period_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Fixed Owned Cost Per Unit Period Toman",
+      "type": "number"
+    },
+    "platform_contribution_per_fulfilled_unit_toman": {
+      "ge": 0,
+      "title": "Platform Contribution Per Fulfilled Unit Toman",
+      "type": "number"
+    },
+    "unmet_demand_penalty_per_unit_toman": {
+      "gt": 0,
+      "title": "Unmet Demand Penalty Per Unit Toman",
+      "type": "number"
+    },
+    "commitment_shortfall_penalty_per_unit_toman": {
+      "gt": 0,
+      "title": "Commitment Shortfall Penalty Per Unit Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "segment_id",
+    "equipment_category",
+    "location_id",
+    "initial_owned_units",
+    "existing_retirements_by_period",
+    "max_purchase_units_per_order",
+    "purchase_lead_periods",
+    "useful_life_periods",
+    "acquisition_cost_per_unit_toman",
+    "platform_contribution_per_fulfilled_unit_toman",
+    "unmet_demand_penalty_per_unit_toman",
+    "commitment_shortfall_penalty_per_unit_toman"
+  ],
+  "title": "RiskCapacitySegment",
+  "type": "object"
+}

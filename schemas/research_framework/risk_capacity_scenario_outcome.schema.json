@@ -1,0 +1,99 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability",
+      "type": "number"
+    },
+    "expected_demand_units": {
+      "minimum": 0,
+      "title": "Expected Demand Units",
+      "type": "integer"
+    },
+    "owned_fulfilled_units": {
+      "minimum": 0,
+      "title": "Owned Fulfilled Units",
+      "type": "integer"
+    },
+    "owned_unmet_units": {
+      "minimum": 0,
+      "title": "Owned Unmet Units",
+      "type": "integer"
+    },
+    "committed_units": {
+      "minimum": 0,
+      "title": "Committed Units",
+      "type": "integer"
+    },
+    "committed_units_served": {
+      "minimum": 0,
+      "title": "Committed Units Served",
+      "type": "integer"
+    },
+    "commitment_shortfall_units": {
+      "minimum": 0,
+      "title": "Commitment Shortfall Units",
+      "type": "integer"
+    },
+    "third_party_demand_units": {
+      "minimum": 0,
+      "title": "Third Party Demand Units",
+      "type": "integer"
+    },
+    "third_party_capacity_units": {
+      "minimum": 0,
+      "title": "Third Party Capacity Units",
+      "type": "integer"
+    },
+    "third_party_unmet_units": {
+      "minimum": 0,
+      "title": "Third Party Unmet Units",
+      "type": "integer"
+    },
+    "service_loss_toman": {
+      "ge": 0,
+      "title": "Service Loss Toman",
+      "type": "number"
+    },
+    "discounted_service_loss_toman": {
+      "ge": 0,
+      "title": "Discounted Service Loss Toman",
+      "type": "number"
+    },
+    "realized_contribution_toman": {
+      "ge": 0,
+      "title": "Realized Contribution Toman",
+      "type": "number"
+    },
+    "discounted_contribution_toman": {
+      "ge": 0,
+      "title": "Discounted Contribution Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "probability",
+    "expected_demand_units",
+    "owned_fulfilled_units",
+    "owned_unmet_units",
+    "committed_units",
+    "committed_units_served",
+    "commitment_shortfall_units",
+    "third_party_demand_units",
+    "third_party_capacity_units",
+    "third_party_unmet_units",
+    "service_loss_toman",
+    "discounted_service_loss_toman",
+    "realized_contribution_toman",
+    "discounted_contribution_toman"
+  ],
+  "title": "RiskCapacityScenarioOutcome",
+  "type": "object"
+}

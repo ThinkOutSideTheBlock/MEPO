@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "RiskCapacityPeriodDemand": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "owned_demand_units": {
+          "minimum": 0,
+          "title": "Owned Demand Units",
+          "type": "integer"
+        },
+        "committed_rental_units": {
+          "minimum": 0,
+          "title": "Committed Rental Units",
+          "type": "integer"
+        },
+        "third_party_demand_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Third Party Demand Units",
+          "type": "integer"
+        },
+        "third_party_capacity_units": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Third Party Capacity Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "segment_id",
+        "period",
+        "owned_demand_units",
+        "committed_rental_units"
+      ],
+      "title": "RiskCapacityPeriodDemand",
+      "type": "object"
+    },
+    "RiskCapacityPeriodState": {
+      "additionalProperties": false,
+      "description": "Exogenous service state for the initial owned fleet in a segment-period.\n\nThese unavailable-unit counts apply to the pre-horizon fleet. Newly\npurchased units are assumed available during the declared useful life;\nmodel that risk explicitly in a later scenario contract if required.",
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "period": {
+          "minimum": 1,
+          "title": "Period",
+          "type": "integer"
+        },
+        "failed_owned_units": {
+          "minimum": 0,
+          "title": "Failed Owned Units",
+          "type": "integer"
+        },
+        "outsourced_service_unavailable_units": {
+          "minimum": 0,
+          "title": "Outsourced Service Unavailable Units",
+          "type": "integer"
+        },
+        "demand_multiplier": {
+          "default": 1.0,
+          "gt": 0,
+          "title": "Demand Multiplier",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "period",
+        "failed_owned_units",
+        "outsourced_service_unavailable_units"
+      ],
+      "title": "RiskCapacityPeriodState",
+      "type": "object"
+    },
+    "RiskCapacitySegment": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "initial_owned_units": {
+          "minimum": 0,
+          "title": "Initial Owned Units",
+          "type": "integer"
+        },
+        "existing_retirements_by_period": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Existing Retirements By Period",
+          "type": "array"
+        },
+        "max_purchase_units_per_order": {
+          "minimum": 0,
+          "title": "Max Purchase Units Per Order",
+          "type": "integer"
+        },
+        "purchase_lead_periods": {
+          "minimum": 0,
+          "title": "Purchase Lead Periods",
+          "type": "integer"
+        },
+        "useful_life_periods": {
+          "exclusiveMinimum": 0,
+          "title": "Useful Life Periods",
+          "type": "integer"
+        },
+        "acquisition_cost_per_unit_toman": {
+          "ge": 0,
+          "title": "Acquisition Cost Per Unit Toman",
+          "type": "number"
+        },
+        "terminal_residual_value_per_unit_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Terminal Residual Value Per Unit Toman",
+          "type": "number"
+        },
+        "fixed_owned_cost_per_unit_period_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Fixed Owned Cost Per Unit Period Toman",
+          "type": "number"
+        },
+        "platform_contribution_per_fulfilled_unit_toman": {
+          "ge": 0,
+          "title": "Platform Contribution Per Fulfilled Unit Toman",
+          "type": "number"
+        },
+        "unmet_demand_penalty_per_unit_toman": {
+          "gt": 0,
+          "title": "Unmet Demand Penalty Per Unit Toman",
+          "type": "number"
+        },
+        "commitment_shortfall_penalty_per_unit_toman": {
+          "gt": 0,
+          "title": "Commitment Shortfall Penalty Per Unit Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "segment_id",
+        "equipment_category",
+        "location_id",
+        "initial_owned_units",
+        "existing_retirements_by_period",
+        "max_purchase_units_per_order",
+        "purchase_lead_periods",
+        "useful_life_periods",
+        "acquisition_cost_per_unit_toman",
+        "platform_contribution_per_fulfilled_unit_toman",
+        "unmet_demand_penalty_per_unit_toman",
+        "commitment_shortfall_penalty_per_unit_toman"
+      ],
+      "title": "RiskCapacitySegment",
+      "type": "object"
+    },
+    "RiskCapacityUncertaintyScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "gt": 0,
+          "title": "Probability",
+          "type": "number"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/$defs/RiskCapacityPeriodState"
+          },
+          "title": "States",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "states"
+      ],
+      "title": "RiskCapacityUncertaintyScenario",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "horizon_periods": {
+      "exclusiveMinimum": 0,
+      "maximum": 365,
+      "title": "Horizon Periods",
+      "type": "integer"
+    },
+    "capital_budget_toman": {
+      "ge": 0,
+      "title": "Capital Budget Toman",
+      "type": "number"
+    },
+    "annual_discount_rate": {
+      "default": 0.0,
+      "ge": 0,
+      "le": 1,
+      "title": "Annual Discount Rate",
+      "type": "number"
+    },
+    "periods_per_year": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Periods Per Year",
+      "type": "integer"
+    },
+    "cvar_confidence_level": {
+      "default": 0.95,
+      "ge": 0,
+      "le": 1,
+      "title": "Cvar Confidence Level",
+      "type": "number"
+    },
+    "risk_aversion_weight": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Risk Aversion Weight",
+      "type": "number"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "data_provenance_note": {
+      "minLength": 1,
+      "title": "Data Provenance Note",
+      "type": "string"
+    },
+    "service_calibration_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Service Calibration Reference"
+    },
+    "reliability_calibration_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reliability Calibration Reference"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/RiskCapacitySegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "period_demand": {
+      "items": {
+        "$ref": "#/$defs/RiskCapacityPeriodDemand"
+      },
+      "title": "Period Demand",
+      "type": "array"
+    },
+    "uncertainty_scenarios": {
+      "items": {
+        "$ref": "#/$defs/RiskCapacityUncertaintyScenario"
+      },
+      "title": "Uncertainty Scenarios",
+      "type": "array"
+    },
+    "solver_time_limit_seconds": {
+      "default": 60.0,
+      "gt": 0,
+      "title": "Solver Time Limit Seconds",
+      "type": "number"
+    },
+    "solver_relative_gap": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Solver Relative Gap",
+      "type": "number"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "horizon_periods",
+    "capital_budget_toman",
+    "data_provenance",
+    "data_provenance_note",
+    "segments",
+    "period_demand",
+    "uncertainty_scenarios"
+  ],
+  "title": "RiskAwareCapacityScenario",
+  "type": "object"
+}

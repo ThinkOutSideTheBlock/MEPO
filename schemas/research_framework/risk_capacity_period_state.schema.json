@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "description": "Exogenous service state for the initial owned fleet in a segment-period.\n\nThese unavailable-unit counts apply to the pre-horizon fleet. Newly\npurchased units are assumed available during the declared useful life;\nmodel that risk explicitly in a later scenario contract if required.",
+  "properties": {
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "period": {
+      "minimum": 1,
+      "title": "Period",
+      "type": "integer"
+    },
+    "failed_owned_units": {
+      "minimum": 0,
+      "title": "Failed Owned Units",
+      "type": "integer"
+    },
+    "outsourced_service_unavailable_units": {
+      "minimum": 0,
+      "title": "Outsourced Service Unavailable Units",
+      "type": "integer"
+    },
+    "demand_multiplier": {
+      "default": 1.0,
+      "gt": 0,
+      "title": "Demand Multiplier",
+      "type": "number"
+    }
+  },
+  "required": [
+    "segment_id",
+    "period",
+    "failed_owned_units",
+    "outsourced_service_unavailable_units"
+  ],
+  "title": "RiskCapacityPeriodState",
+  "type": "object"
+}

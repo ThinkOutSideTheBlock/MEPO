@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "segment_id": {
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "order_period": {
+      "minimum": 1,
+      "title": "Order Period",
+      "type": "integer"
+    },
+    "arrival_period": {
+      "minimum": 1,
+      "title": "Arrival Period",
+      "type": "integer"
+    },
+    "units": {
+      "minimum": 0,
+      "title": "Units",
+      "type": "integer"
+    },
+    "capex_toman": {
+      "ge": 0,
+      "title": "Capex Toman",
+      "type": "number"
+    },
+    "discounted_capex_toman": {
+      "ge": 0,
+      "title": "Discounted Capex Toman",
+      "type": "number"
+    },
+    "estimated_fixed_cost_toman": {
+      "ge": 0,
+      "title": "Estimated Fixed Cost Toman",
+      "type": "number"
+    },
+    "discounted_fixed_cost_toman": {
+      "ge": 0,
+      "title": "Discounted Fixed Cost Toman",
+      "type": "number"
+    },
+    "estimated_terminal_residual_value_toman": {
+      "ge": 0,
+      "title": "Estimated Terminal Residual Value Toman",
+      "type": "number"
+    },
+    "discounted_terminal_residual_value_toman": {
+      "ge": 0,
+      "title": "Discounted Terminal Residual Value Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "segment_id",
+    "order_period",
+    "arrival_period",
+    "units",
+    "capex_toman",
+    "discounted_capex_toman",
+    "estimated_fixed_cost_toman",
+    "discounted_fixed_cost_toman",
+    "estimated_terminal_residual_value_toman",
+    "discounted_terminal_residual_value_toman"
+  ],
+  "title": "RiskCapacityPurchaseDecision",
+  "type": "object"
+}
