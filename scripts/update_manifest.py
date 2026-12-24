@@ -14,7 +14,7 @@ def main() -> None:
         if not path.is_file() or path.name == "MANIFEST.sha256":
             continue
         relative = path.relative_to(ROOT)
-        if any(part in EXCLUDED_DIRS for part in relative.parts):
+        if any(part in EXCLUDED_DIRS or part.endswith(".egg-info") for part in relative.parts):
             continue
         if path.suffix in {".pyc", ".pyo"}:
             continue

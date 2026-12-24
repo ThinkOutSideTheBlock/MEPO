@@ -2,8 +2,8 @@
 
 **MEPO** is a modular analytical research kernel and decision laboratory for a listing-based medical-equipment rental marketplace. It combines empirical estimation, economic evaluation, mathematical optimization, and discrete-event simulation to support decisions about owned equipment, independent-owner capacity, inventory, and logistics.
 
-**Current development target:** `0.25.0` — Asset Operational State Reconciliation
-**Last validated release:** `0.24.0`
+**Current framework version:** `1.0.0` — Integrated Decision Research Framework
+**Last empirical validation status:** Not established by the bundled synthetic fixtures; see the evidence boundary below.
 **Repository owner:** [ThinkOutSideTheBlock](https://github.com/ThinkOutSideTheBlock)
 
 MEPO is not a customer-facing marketplace, booking backend, payment service, supplier portal, ERP, live dispatch application, or clinical system.
@@ -32,6 +32,13 @@ See [Project Mission](docs/governance/PROJECT_MISSION.md) and [ADR-0002: Outsour
 | Lifecycle and reliability | Asset lifecycle economics, repairable-asset reliability estimates, and decision analysis with analyst-supplied assumptions. |
 | Spare-parts research | Deterministic, two-stage, and multistage scenario-tree spare-parts planning. These are analytical modules; procurement and repair execution remain external. |
 | Operational state (0.25) | Reconciles asset, listing, rental, and outsourced-repair snapshots; detects conflicts; reports current availability without controlling contractors. |
+| Outsourced-service calibration (0.26) | Estimates stage-specific service timing with censoring and competing risks, separates SLA clocks, and links canonical actual costs. |
+| Risk-aware capacity (0.27) | Optimizes platform-owned purchase/replacement and fulfillment under scenario risk; contractor state is exogenous. |
+| Multi-location service-risk operations (0.28) | Evaluates the existing positioning/transfer/fleet optimizer under external service-return availability scenarios. |
+| Marketplace economics (0.29) | Separates 1P revenue, 3P commission/remittance, platform cost, customer cash outcomes and qualified value proxies. |
+| Unified financial planning (0.30) | Reports stakeholder cash NPV, lower-tail risk and working-capital funding need with explicit transfer basis. |
+| Validation and experiments (0.31) | Provides leakage-checked holdout metrics, baseline comparisons, policy scenarios, sensitivity ranges and diagnostics. |
+| Integrated research framework (1.0) | Composes phase reports with hashes, evidence status, guardrails and limitations; it is not a monolithic global optimizer. |
 
 ## MEPO 0.25 — Asset Operational State Reconciliation
 
@@ -57,6 +64,39 @@ Input and output contracts are published in:
 
 The full specification is in `docs/MEPO_0.25_OPERATIONAL_STATE_RECONCILIATION.md`.
 
+
+## MEPO 1.0 — Integrated Decision Research Framework
+
+The 1.0 release composes the research increments from 0.26 through 1.0. The complete technical and acceptance notes are in:
+
+- `docs/research/MEPO_0.26_TO_1.0_ARCHITECTURE.md`
+- `docs/research/MEPO_1.0_ACCEPTANCE_CRITERIA.md`
+- `docs/research/MEPO_1.0.0_RELEASE_VERIFICATION.md`
+
+Run the complete deterministic synthetic integration example:
+
+```bash
+python -m examples.research.run_mepo_1_0_synthetic_demo
+```
+
+It writes `outputs/1.0/mepo_1_0_integrated_report.json` and `.md`. The expected readiness is `synthetic_software_verified`: the demonstration validates software interfaces and mechanics only. It does not establish real contractor reliability, market economics, causal policy effects, or empirical decision validity.
+
+The new outsourced-service data templates are under `data/templates/outsourced_service/`. To regenerate the phase schemas:
+
+```bash
+python scripts/export_outsourced_service_schemas.py
+python scripts/export_research_framework_schemas.py
+```
+
+To run the synthetic 0.26 service-calibration path before the integrated demo:
+
+```bash
+python -m examples.estimation.generate_synthetic_outsourced_service_data
+python -m examples.estimation.run_outsourced_service_calibration --minimum-group-count 10
+```
+
+Scenario recourse in phases 0.27 and 0.28 is conditional on realized scenario information; it is not a nonanticipative multi-stage operating policy. The 0.27 discount rate uses `periods_per_year` (default one, meaning annual planning periods); service shocks apply to the initial fleet and do not model failures of newly purchased units. The 0.28 adapter inherits the existing solver's 24-hour period requirement. No live booking, payment, procurement, dispatch, warehouse mutation, contractor scheduling, or repair execution is included.
+
 ## Installation and tests
 
 Python `3.11` or newer is required.
@@ -69,10 +109,23 @@ python -m pip install -c constraints.txt -e '.[test]'
 python -m pytest -q
 ```
 
-Run the 0.25 module tests only:
+Run the complete 1.0 release verification workflow (schema exports, synthetic examples, phase tests, compilation, hygiene and full repository test suite):
 
 ```bash
-python -m pytest -q tests/test_operational_state_reconciliation.py
+bash scripts/verify_mepo_1_0.sh
+```
+
+For a quick, focused regression pass on the new 0.26–1.0 increments:
+
+```bash
+python -m pytest -q \
+  tests/test_outsourced_service_estimation.py \
+  tests/test_risk_aware_capacity.py \
+  tests/test_multilocation_risk.py \
+  tests/test_marketplace_economics.py \
+  tests/test_unified_finance.py \
+  tests/test_validation_experiments.py \
+  tests/test_mepo_1_0_framework.py
 ```
 
 ## Repository structure

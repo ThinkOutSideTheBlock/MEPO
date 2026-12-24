@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0 — Integrated Decision Research Framework
+
+- Completed the roadmap increments 0.26–1.0 as separately validated analytical modules and an evidence-aware composition report.
+- Added empirical outsourced-service timeline contracts, canonical cost-event links, stage-specific Aalen–Johansen cumulative incidence with right censoring/competing events, SLA reporting, explicit rework counts, and conservative actual-cost eligibility (0.26).
+- Added multi-period platform-owned capacity purchase/replacement MILP with shared first-stage purchases, scenario recourse, service-state shocks, commitment priority and optional CVaR; third-party capacity remains external (0.27).
+- Added a multi-location adapter that evaluates the existing integrated positioning/transfer/fleet solver under exogenous asset service-return availability scenarios (0.28).
+- Added separate 1P/3P marketplace economics, owner remittance and margin, customer cash outcomes, and qualified non-causal surplus proxies (0.29).
+- Added stakeholder cash-transfer planning with NPV, lower-tail VaR/CVaR and cumulative funding-need reporting; settlement allocation and accrual rows are excluded from cash NPV (0.30).
+- Added chronological holdout metrics, comparable-baseline comparisons, policy scenario comparisons, sensitivity summaries and failure diagnostics (0.31).
+- Added the MEPO 1.0 integrated evidence package with phase hashes, readiness classification, guardrails and limitations.
+- Added synthetic fixture generation, command-line demos, templates, JSON Schemas, acceptance documentation and phase-level tests.
+- **Evidence boundary:** the bundled examples are synthetic software evidence only. This release does not claim real-market empirical validation, contractor performance validation, causal policy identification, or strategic equilibrium.
+- Conditional scenario solutions in 0.27/0.28 use perfect information; they are not nonanticipative multi-stage operating policies.
+- Contractor capacity, technician assignment, repair queues, repair execution, live booking/payment/procurement/dispatch and warehouse mutation remain outside scope.
+
+
 ## 0.25.0 — Asset Operational State Reconciliation
 
 - Added strict snapshot contracts for physical assets, marketplace listings, rental commitments, and externally observed outsourced-repair service cases.
