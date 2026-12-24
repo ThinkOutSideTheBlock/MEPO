@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "party": {
+      "enum": [
+        "platform",
+        "independent_owner",
+        "customer",
+        "external_provider",
+        "capital_provider",
+        "government"
+      ],
+      "title": "Party",
+      "type": "string"
+    },
+    "expected_npv_toman": {
+      "title": "Expected Npv Toman",
+      "type": "number"
+    },
+    "lower_tail_var_toman": {
+      "title": "Lower Tail Var Toman",
+      "type": "number"
+    },
+    "lower_tail_cvar_toman": {
+      "title": "Lower Tail Cvar Toman",
+      "type": "number"
+    },
+    "expected_funding_need_toman": {
+      "ge": 0,
+      "title": "Expected Funding Need Toman",
+      "type": "number"
+    },
+    "worst_case_funding_need_toman": {
+      "ge": 0,
+      "title": "Worst Case Funding Need Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "party",
+    "expected_npv_toman",
+    "lower_tail_var_toman",
+    "lower_tail_cvar_toman",
+    "expected_funding_need_toman",
+    "worst_case_funding_need_toman"
+  ],
+  "title": "FinancialStakeholderRiskSummary",
+  "type": "object"
+}

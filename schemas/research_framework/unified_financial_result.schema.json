@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "FinancialScenarioStakeholderResult": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "party": {
+          "enum": [
+            "platform",
+            "independent_owner",
+            "customer",
+            "external_provider",
+            "capital_provider",
+            "government"
+          ],
+          "title": "Party",
+          "type": "string"
+        },
+        "nominal_net_cashflow_toman": {
+          "title": "Nominal Net Cashflow Toman",
+          "type": "number"
+        },
+        "discounted_npv_toman": {
+          "title": "Discounted Npv Toman",
+          "type": "number"
+        },
+        "maximum_cumulative_funding_need_toman": {
+          "ge": 0,
+          "title": "Maximum Cumulative Funding Need Toman",
+          "type": "number"
+        },
+        "cash_movement_count": {
+          "minimum": 0,
+          "title": "Cash Movement Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "probability",
+        "party",
+        "nominal_net_cashflow_toman",
+        "discounted_npv_toman",
+        "maximum_cumulative_funding_need_toman",
+        "cash_movement_count"
+      ],
+      "title": "FinancialScenarioStakeholderResult",
+      "type": "object"
+    },
+    "FinancialStakeholderRiskSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "enum": [
+            "platform",
+            "independent_owner",
+            "customer",
+            "external_provider",
+            "capital_provider",
+            "government"
+          ],
+          "title": "Party",
+          "type": "string"
+        },
+        "expected_npv_toman": {
+          "title": "Expected Npv Toman",
+          "type": "number"
+        },
+        "lower_tail_var_toman": {
+          "title": "Lower Tail Var Toman",
+          "type": "number"
+        },
+        "lower_tail_cvar_toman": {
+          "title": "Lower Tail Cvar Toman",
+          "type": "number"
+        },
+        "expected_funding_need_toman": {
+          "ge": 0,
+          "title": "Expected Funding Need Toman",
+          "type": "number"
+        },
+        "worst_case_funding_need_toman": {
+          "ge": 0,
+          "title": "Worst Case Funding Need Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "party",
+        "expected_npv_toman",
+        "lower_tail_var_toman",
+        "lower_tail_cvar_toman",
+        "expected_funding_need_toman",
+        "worst_case_funding_need_toman"
+      ],
+      "title": "FinancialStakeholderRiskSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "scenario_count": {
+      "minimum": 1,
+      "title": "Scenario Count",
+      "type": "integer"
+    },
+    "total_event_count": {
+      "minimum": 0,
+      "title": "Total Event Count",
+      "type": "integer"
+    },
+    "cash_movement_count": {
+      "minimum": 0,
+      "title": "Cash Movement Count",
+      "type": "integer"
+    },
+    "excluded_settlement_allocation_count": {
+      "minimum": 0,
+      "title": "Excluded Settlement Allocation Count",
+      "type": "integer"
+    },
+    "excluded_non_cash_accrual_count": {
+      "minimum": 0,
+      "title": "Excluded Non Cash Accrual Count",
+      "type": "integer"
+    },
+    "duplicate_transaction_id_count": {
+      "minimum": 0,
+      "title": "Duplicate Transaction Id Count",
+      "type": "integer"
+    },
+    "stakeholder_summaries": {
+      "items": {
+        "$ref": "#/$defs/FinancialStakeholderRiskSummary"
+      },
+      "title": "Stakeholder Summaries",
+      "type": "array"
+    },
+    "scenario_stakeholder_results": {
+      "items": {
+        "$ref": "#/$defs/FinancialScenarioStakeholderResult"
+      },
+      "title": "Scenario Stakeholder Results",
+      "type": "array"
+    },
+    "platform_expected_npv_toman": {
+      "title": "Platform Expected Npv Toman",
+      "type": "number"
+    },
+    "platform_lower_tail_var_toman": {
+      "title": "Platform Lower Tail Var Toman",
+      "type": "number"
+    },
+    "platform_lower_tail_cvar_toman": {
+      "title": "Platform Lower Tail Cvar Toman",
+      "type": "number"
+    },
+    "platform_expected_working_capital_need_toman": {
+      "ge": 0,
+      "title": "Platform Expected Working Capital Need Toman",
+      "type": "number"
+    },
+    "platform_worst_case_working_capital_need_toman": {
+      "ge": 0,
+      "title": "Platform Worst Case Working Capital Need Toman",
+      "type": "number"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "plan_id",
+    "scenario_count",
+    "total_event_count",
+    "cash_movement_count",
+    "excluded_settlement_allocation_count",
+    "excluded_non_cash_accrual_count",
+    "duplicate_transaction_id_count",
+    "stakeholder_summaries",
+    "scenario_stakeholder_results",
+    "platform_expected_npv_toman",
+    "platform_lower_tail_var_toman",
+    "platform_lower_tail_cvar_toman",
+    "platform_expected_working_capital_need_toman",
+    "platform_worst_case_working_capital_need_toman",
+    "input_sha256",
+    "data_provenance",
+    "run_metadata"
+  ],
+  "title": "UnifiedFinancialPlanReport",
+  "type": "object"
+}

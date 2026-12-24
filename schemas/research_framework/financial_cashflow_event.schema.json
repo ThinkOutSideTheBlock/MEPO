@@ -1,0 +1,128 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "event_date": {
+      "format": "date",
+      "title": "Event Date",
+      "type": "string"
+    },
+    "from_party": {
+      "enum": [
+        "platform",
+        "independent_owner",
+        "customer",
+        "external_provider",
+        "capital_provider",
+        "government"
+      ],
+      "title": "From Party",
+      "type": "string"
+    },
+    "to_party": {
+      "enum": [
+        "platform",
+        "independent_owner",
+        "customer",
+        "external_provider",
+        "capital_provider",
+        "government"
+      ],
+      "title": "To Party",
+      "type": "string"
+    },
+    "amount_toman": {
+      "ge": 0,
+      "title": "Amount Toman",
+      "type": "number"
+    },
+    "category": {
+      "enum": [
+        "customer_rental_payment",
+        "platform_commission_retention",
+        "owner_remittance",
+        "delivery_fee",
+        "logistics",
+        "outsourced_service",
+        "asset_capex",
+        "asset_resale",
+        "maintenance",
+        "insurance",
+        "payment_processing",
+        "refund",
+        "working_capital",
+        "tax",
+        "financing",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "event_basis": {
+      "default": "cash_movement",
+      "enum": [
+        "cash_movement",
+        "settlement_allocation",
+        "accrual_non_cash"
+      ],
+      "title": "Event Basis",
+      "type": "string"
+    },
+    "source_model": {
+      "minLength": 1,
+      "title": "Source Model",
+      "type": "string"
+    },
+    "source_reference": {
+      "minLength": 1,
+      "title": "Source Reference",
+      "type": "string"
+    },
+    "transaction_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transaction Id"
+    },
+    "payer_attribution_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Payer Attribution Note"
+    }
+  },
+  "required": [
+    "event_id",
+    "scenario_id",
+    "event_date",
+    "from_party",
+    "to_party",
+    "amount_toman",
+    "category",
+    "source_model",
+    "source_reference"
+  ],
+  "title": "FinancialCashflowEvent",
+  "type": "object"
+}

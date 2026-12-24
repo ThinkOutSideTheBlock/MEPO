@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability",
+      "type": "number"
+    },
+    "party": {
+      "enum": [
+        "platform",
+        "independent_owner",
+        "customer",
+        "external_provider",
+        "capital_provider",
+        "government"
+      ],
+      "title": "Party",
+      "type": "string"
+    },
+    "nominal_net_cashflow_toman": {
+      "title": "Nominal Net Cashflow Toman",
+      "type": "number"
+    },
+    "discounted_npv_toman": {
+      "title": "Discounted Npv Toman",
+      "type": "number"
+    },
+    "maximum_cumulative_funding_need_toman": {
+      "ge": 0,
+      "title": "Maximum Cumulative Funding Need Toman",
+      "type": "number"
+    },
+    "cash_movement_count": {
+      "minimum": 0,
+      "title": "Cash Movement Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "probability",
+    "party",
+    "nominal_net_cashflow_toman",
+    "discounted_npv_toman",
+    "maximum_cumulative_funding_need_toman",
+    "cash_movement_count"
+  ],
+  "title": "FinancialScenarioStakeholderResult",
+  "type": "object"
+}
