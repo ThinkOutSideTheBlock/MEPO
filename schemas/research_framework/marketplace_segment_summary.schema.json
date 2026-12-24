@@ -1,0 +1,179 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "segment_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Segment Id"
+    },
+    "channel": {
+      "anyOf": [
+        {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel"
+    },
+    "transaction_count": {
+      "minimum": 1,
+      "title": "Transaction Count",
+      "type": "integer"
+    },
+    "equipment_rental_gmv_toman": {
+      "ge": 0,
+      "title": "Equipment Rental Gmv Toman",
+      "type": "number"
+    },
+    "platform_rental_revenue_toman": {
+      "ge": 0,
+      "title": "Platform Rental Revenue Toman",
+      "type": "number"
+    },
+    "platform_commission_revenue_toman": {
+      "ge": 0,
+      "title": "Platform Commission Revenue Toman",
+      "type": "number"
+    },
+    "theoretical_owner_remittance_toman": {
+      "ge": 0,
+      "title": "Theoretical Owner Remittance Toman",
+      "type": "number"
+    },
+    "observed_owner_remittance_toman": {
+      "ge": 0,
+      "title": "Observed Owner Remittance Toman",
+      "type": "number"
+    },
+    "owner_cash_margin_observed_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Owner Cash Margin Observed Toman"
+    },
+    "customer_cash_paid_toman": {
+      "ge": 0,
+      "title": "Customer Cash Paid Toman",
+      "type": "number"
+    },
+    "customer_surplus_proxy_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Customer Surplus Proxy Toman"
+    },
+    "owner_participation_surplus_proxy_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Owner Participation Surplus Proxy Toman"
+    },
+    "joint_observed_surplus_proxy_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Joint Observed Surplus Proxy Toman"
+    },
+    "platform_delivery_fee_reported_revenue_toman": {
+      "ge": 0,
+      "title": "Platform Delivery Fee Reported Revenue Toman",
+      "type": "number"
+    },
+    "platform_delivery_pass_through_variance_toman": {
+      "title": "Platform Delivery Pass Through Variance Toman",
+      "type": "number"
+    },
+    "refunds_without_payer_attribution_toman": {
+      "ge": 0,
+      "title": "Refunds Without Payer Attribution Toman",
+      "type": "number"
+    },
+    "platform_operating_cost_toman": {
+      "ge": 0,
+      "title": "Platform Operating Cost Toman",
+      "type": "number"
+    },
+    "platform_management_contribution_toman": {
+      "title": "Platform Management Contribution Toman",
+      "type": "number"
+    },
+    "customer_value_observation_count": {
+      "minimum": 0,
+      "title": "Customer Value Observation Count",
+      "type": "integer"
+    },
+    "owner_remittance_observation_count": {
+      "minimum": 0,
+      "title": "Owner Remittance Observation Count",
+      "type": "integer"
+    },
+    "owner_cost_observation_count": {
+      "minimum": 0,
+      "title": "Owner Cost Observation Count",
+      "type": "integer"
+    },
+    "owner_reservation_value_observation_count": {
+      "minimum": 0,
+      "title": "Owner Reservation Value Observation Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "transaction_count",
+    "equipment_rental_gmv_toman",
+    "platform_rental_revenue_toman",
+    "platform_commission_revenue_toman",
+    "theoretical_owner_remittance_toman",
+    "observed_owner_remittance_toman",
+    "owner_cash_margin_observed_toman",
+    "customer_cash_paid_toman",
+    "customer_surplus_proxy_toman",
+    "owner_participation_surplus_proxy_toman",
+    "joint_observed_surplus_proxy_toman",
+    "platform_delivery_fee_reported_revenue_toman",
+    "platform_delivery_pass_through_variance_toman",
+    "refunds_without_payer_attribution_toman",
+    "platform_operating_cost_toman",
+    "platform_management_contribution_toman",
+    "customer_value_observation_count",
+    "owner_remittance_observation_count",
+    "owner_cost_observation_count",
+    "owner_reservation_value_observation_count"
+  ],
+  "title": "MarketplaceSegmentSummary",
+  "type": "object"
+}

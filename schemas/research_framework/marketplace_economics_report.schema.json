@@ -1,0 +1,1359 @@
+{
+  "$defs": {
+    "ChoiceAlternativeProbability": {
+      "additionalProperties": false,
+      "properties": {
+        "choice_set_id": {
+          "title": "Choice Set Id",
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        },
+        "alternative_type": {
+          "enum": [
+            "listing",
+            "no_purchase"
+          ],
+          "title": "Alternative Type",
+          "type": "string"
+        },
+        "listing_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Listing Id"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "enum": [
+                "owned_listing",
+                "third_party_listing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "observed_chosen": {
+          "title": "Observed Chosen",
+          "type": "boolean"
+        },
+        "predicted_probability": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Probability",
+          "type": "number"
+        },
+        "decision_resolution": {
+          "enum": [
+            "selected",
+            "no_purchase"
+          ],
+          "title": "Decision Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice_set_id",
+        "alternative_type",
+        "equipment_category",
+        "location_id",
+        "observed_chosen",
+        "predicted_probability",
+        "decision_resolution"
+      ],
+      "title": "ChoiceAlternativeProbability",
+      "type": "object"
+    },
+    "ChoiceCoefficientEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "coefficient": {
+          "title": "Coefficient",
+          "type": "number"
+        },
+        "standard_error": {
+          "ge": 0,
+          "title": "Standard Error",
+          "type": "number"
+        },
+        "z_statistic": {
+          "title": "Z Statistic",
+          "type": "number"
+        },
+        "p_value": {
+          "ge": 0,
+          "le": 1,
+          "title": "P Value",
+          "type": "number"
+        },
+        "odds_ratio": {
+          "gt": 0,
+          "title": "Odds Ratio",
+          "type": "number"
+        },
+        "odds_ratio_ci_95_low": {
+          "gt": 0,
+          "title": "Odds Ratio Ci 95 Low",
+          "type": "number"
+        },
+        "odds_ratio_ci_95_high": {
+          "gt": 0,
+          "title": "Odds Ratio Ci 95 High",
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature",
+        "label",
+        "unit",
+        "coefficient",
+        "standard_error",
+        "z_statistic",
+        "p_value",
+        "odds_ratio",
+        "odds_ratio_ci_95_low",
+        "odds_ratio_ci_95_high"
+      ],
+      "title": "ChoiceCoefficientEstimate",
+      "type": "object"
+    },
+    "ChoiceEstimationOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/ChoiceFitReport"
+        },
+        "probabilities": {
+          "items": {
+            "$ref": "#/$defs/ChoiceAlternativeProbability"
+          },
+          "title": "Probabilities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report",
+        "probabilities"
+      ],
+      "title": "ChoiceEstimationOutput",
+      "type": "object"
+    },
+    "ChoiceFitReport": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "pooled_multinomial_logit_listing_choice_with_no_purchase",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.5.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "data_provenance": {
+          "default": "unspecified",
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed",
+            "unspecified"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "default": "Provenance must be supplied by the experiment owner.",
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "independence_unit": {
+          "default": "choice_set_id",
+          "title": "Independence Unit",
+          "type": "string"
+        },
+        "choice_sets_received": {
+          "minimum": 1,
+          "title": "Choice Sets Received",
+          "type": "integer"
+        },
+        "choice_sets_used": {
+          "minimum": 1,
+          "title": "Choice Sets Used",
+          "type": "integer"
+        },
+        "pending_choice_sets_excluded": {
+          "minimum": 0,
+          "title": "Pending Choice Sets Excluded",
+          "type": "integer"
+        },
+        "unknown_choice_sets_excluded": {
+          "minimum": 0,
+          "title": "Unknown Choice Sets Excluded",
+          "type": "integer"
+        },
+        "listing_alternatives_used": {
+          "minimum": 1,
+          "title": "Listing Alternatives Used",
+          "type": "integer"
+        },
+        "selected_listing_count": {
+          "minimum": 1,
+          "title": "Selected Listing Count",
+          "type": "integer"
+        },
+        "no_purchase_count": {
+          "minimum": 1,
+          "title": "No Purchase Count",
+          "type": "integer"
+        },
+        "mean_displayed_alternatives": {
+          "gt": 0,
+          "title": "Mean Displayed Alternatives",
+          "type": "number"
+        },
+        "features_used": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features Used",
+          "type": "array"
+        },
+        "features_dropped": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features Dropped",
+          "type": "array"
+        },
+        "coefficients": {
+          "items": {
+            "$ref": "#/$defs/ChoiceCoefficientEstimate"
+          },
+          "title": "Coefficients",
+          "type": "array"
+        },
+        "log_likelihood": {
+          "title": "Log Likelihood",
+          "type": "number"
+        },
+        "null_log_likelihood": {
+          "title": "Null Log Likelihood",
+          "type": "number"
+        },
+        "mcfadden_pseudo_r_squared": {
+          "title": "Mcfadden Pseudo R Squared",
+          "type": "number"
+        },
+        "aic": {
+          "title": "Aic",
+          "type": "number"
+        },
+        "bic": {
+          "title": "Bic",
+          "type": "number"
+        },
+        "optimizer_converged": {
+          "title": "Optimizer Converged",
+          "type": "boolean"
+        },
+        "optimizer_message": {
+          "title": "Optimizer Message",
+          "type": "string"
+        },
+        "optimizer_iterations": {
+          "minimum": 0,
+          "title": "Optimizer Iterations",
+          "type": "integer"
+        },
+        "overall_shares": {
+          "$ref": "#/$defs/ChoiceShareSummary"
+        },
+        "segment_shares": {
+          "items": {
+            "$ref": "#/$defs/ChoiceShareSummary"
+          },
+          "title": "Segment Shares",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_data_sha256",
+        "config_sha256",
+        "choice_sets_received",
+        "choice_sets_used",
+        "pending_choice_sets_excluded",
+        "unknown_choice_sets_excluded",
+        "listing_alternatives_used",
+        "selected_listing_count",
+        "no_purchase_count",
+        "mean_displayed_alternatives",
+        "features_used",
+        "coefficients",
+        "log_likelihood",
+        "null_log_likelihood",
+        "mcfadden_pseudo_r_squared",
+        "aic",
+        "bic",
+        "optimizer_converged",
+        "optimizer_message",
+        "optimizer_iterations",
+        "overall_shares"
+      ],
+      "title": "ChoiceFitReport",
+      "type": "object"
+    },
+    "ChoiceShareSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "equipment_category_location"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "choice_sets": {
+          "minimum": 1,
+          "title": "Choice Sets",
+          "type": "integer"
+        },
+        "observed_owned_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed Owned Share",
+          "type": "number"
+        },
+        "observed_third_party_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed Third Party Share",
+          "type": "number"
+        },
+        "observed_no_purchase_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Observed No Purchase Share",
+          "type": "number"
+        },
+        "predicted_owned_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Owned Share",
+          "type": "number"
+        },
+        "predicted_third_party_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted Third Party Share",
+          "type": "number"
+        },
+        "predicted_no_purchase_share": {
+          "ge": 0,
+          "le": 1,
+          "title": "Predicted No Purchase Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scope",
+        "choice_sets",
+        "observed_owned_share",
+        "observed_third_party_share",
+        "observed_no_purchase_share",
+        "predicted_owned_share",
+        "predicted_third_party_share",
+        "predicted_no_purchase_share"
+      ],
+      "title": "ChoiceShareSummary",
+      "type": "object"
+    },
+    "MarketplaceSegmentSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segment Id"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "enum": [
+                "owned_listing",
+                "third_party_listing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "transaction_count": {
+          "minimum": 1,
+          "title": "Transaction Count",
+          "type": "integer"
+        },
+        "equipment_rental_gmv_toman": {
+          "ge": 0,
+          "title": "Equipment Rental Gmv Toman",
+          "type": "number"
+        },
+        "platform_rental_revenue_toman": {
+          "ge": 0,
+          "title": "Platform Rental Revenue Toman",
+          "type": "number"
+        },
+        "platform_commission_revenue_toman": {
+          "ge": 0,
+          "title": "Platform Commission Revenue Toman",
+          "type": "number"
+        },
+        "theoretical_owner_remittance_toman": {
+          "ge": 0,
+          "title": "Theoretical Owner Remittance Toman",
+          "type": "number"
+        },
+        "observed_owner_remittance_toman": {
+          "ge": 0,
+          "title": "Observed Owner Remittance Toman",
+          "type": "number"
+        },
+        "owner_cash_margin_observed_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner Cash Margin Observed Toman"
+        },
+        "customer_cash_paid_toman": {
+          "ge": 0,
+          "title": "Customer Cash Paid Toman",
+          "type": "number"
+        },
+        "customer_surplus_proxy_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Customer Surplus Proxy Toman"
+        },
+        "owner_participation_surplus_proxy_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner Participation Surplus Proxy Toman"
+        },
+        "joint_observed_surplus_proxy_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Joint Observed Surplus Proxy Toman"
+        },
+        "platform_delivery_fee_reported_revenue_toman": {
+          "ge": 0,
+          "title": "Platform Delivery Fee Reported Revenue Toman",
+          "type": "number"
+        },
+        "platform_delivery_pass_through_variance_toman": {
+          "title": "Platform Delivery Pass Through Variance Toman",
+          "type": "number"
+        },
+        "refunds_without_payer_attribution_toman": {
+          "ge": 0,
+          "title": "Refunds Without Payer Attribution Toman",
+          "type": "number"
+        },
+        "platform_operating_cost_toman": {
+          "ge": 0,
+          "title": "Platform Operating Cost Toman",
+          "type": "number"
+        },
+        "platform_management_contribution_toman": {
+          "title": "Platform Management Contribution Toman",
+          "type": "number"
+        },
+        "customer_value_observation_count": {
+          "minimum": 0,
+          "title": "Customer Value Observation Count",
+          "type": "integer"
+        },
+        "owner_remittance_observation_count": {
+          "minimum": 0,
+          "title": "Owner Remittance Observation Count",
+          "type": "integer"
+        },
+        "owner_cost_observation_count": {
+          "minimum": 0,
+          "title": "Owner Cost Observation Count",
+          "type": "integer"
+        },
+        "owner_reservation_value_observation_count": {
+          "minimum": 0,
+          "title": "Owner Reservation Value Observation Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "transaction_count",
+        "equipment_rental_gmv_toman",
+        "platform_rental_revenue_toman",
+        "platform_commission_revenue_toman",
+        "theoretical_owner_remittance_toman",
+        "observed_owner_remittance_toman",
+        "owner_cash_margin_observed_toman",
+        "customer_cash_paid_toman",
+        "customer_surplus_proxy_toman",
+        "owner_participation_surplus_proxy_toman",
+        "joint_observed_surplus_proxy_toman",
+        "platform_delivery_fee_reported_revenue_toman",
+        "platform_delivery_pass_through_variance_toman",
+        "refunds_without_payer_attribution_toman",
+        "platform_operating_cost_toman",
+        "platform_management_contribution_toman",
+        "customer_value_observation_count",
+        "owner_remittance_observation_count",
+        "owner_cost_observation_count",
+        "owner_reservation_value_observation_count"
+      ],
+      "title": "MarketplaceSegmentSummary",
+      "type": "object"
+    },
+    "SupplierEstimationOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/SupplierReliabilityReport"
+        },
+        "summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Summaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report",
+        "summaries"
+      ],
+      "title": "SupplierEstimationOutput",
+      "type": "object"
+    },
+    "SupplierReliabilityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "default": "descriptive_supplier_offer_response_and_fulfillment_reliability",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "default": "0.6.0",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "data_provenance": {
+          "default": "unspecified",
+          "enum": [
+            "synthetic",
+            "observed",
+            "mixed",
+            "unspecified"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "data_provenance_note": {
+          "default": "Provenance must be supplied by the experiment owner.",
+          "title": "Data Provenance Note",
+          "type": "string"
+        },
+        "input_data_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Data Sha256",
+          "type": "string"
+        },
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "independence_unit": {
+          "default": "offer_id",
+          "title": "Independence Unit",
+          "type": "string"
+        },
+        "confidence_level": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "offer_count_received": {
+          "minimum": 1,
+          "title": "Offer Count Received",
+          "type": "integer"
+        },
+        "overall": {
+          "$ref": "#/$defs/SupplierReliabilitySummary"
+        },
+        "owner_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Owner Summaries",
+          "type": "array"
+        },
+        "category_location_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Category Location Summaries",
+          "type": "array"
+        },
+        "offer_context_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Offer Context Summaries",
+          "type": "array"
+        },
+        "owner_segment_summaries": {
+          "items": {
+            "$ref": "#/$defs/SupplierReliabilitySummary"
+          },
+          "title": "Owner Segment Summaries",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_data_sha256",
+        "config_sha256",
+        "confidence_level",
+        "offer_count_received",
+        "overall"
+      ],
+      "title": "SupplierReliabilityReport",
+      "type": "object"
+    },
+    "SupplierReliabilitySummary": {
+      "additionalProperties": false,
+      "description": "One descriptive reliability summary for an overall or grouped segment.",
+      "properties": {
+        "scope": {
+          "enum": [
+            "overall",
+            "owner",
+            "offer_context",
+            "equipment_category_location",
+            "owner_equipment_category_location"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "offer_context": {
+          "anyOf": [
+            {
+              "enum": [
+                "customer_selected_listing",
+                "customer_request_shortlist",
+                "operational_recovery",
+                "capacity_probe"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offer Context"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "offer_count_received": {
+          "minimum": 1,
+          "title": "Offer Count Received",
+          "type": "integer"
+        },
+        "response_eligible_offer_count": {
+          "minimum": 0,
+          "title": "Response Eligible Offer Count",
+          "type": "integer"
+        },
+        "response_observed_offer_count": {
+          "minimum": 0,
+          "title": "Response Observed Offer Count",
+          "type": "integer"
+        },
+        "accepted_offer_count": {
+          "minimum": 0,
+          "title": "Accepted Offer Count",
+          "type": "integer"
+        },
+        "rejected_offer_count": {
+          "minimum": 0,
+          "title": "Rejected Offer Count",
+          "type": "integer"
+        },
+        "no_response_expired_offer_count": {
+          "minimum": 0,
+          "title": "No Response Expired Offer Count",
+          "type": "integer"
+        },
+        "pending_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Pending Offer Count Excluded",
+          "type": "integer"
+        },
+        "unknown_response_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Unknown Response Offer Count Excluded",
+          "type": "integer"
+        },
+        "withdrawn_offer_count_excluded": {
+          "minimum": 0,
+          "title": "Withdrawn Offer Count Excluded",
+          "type": "integer"
+        },
+        "customer_cancelled_before_response_count_excluded": {
+          "minimum": 0,
+          "title": "Customer Cancelled Before Response Count Excluded",
+          "type": "integer"
+        },
+        "response_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate"
+        },
+        "response_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate Ci Low"
+        },
+        "response_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Rate Ci High"
+        },
+        "acceptance_given_response_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Rate"
+        },
+        "acceptance_given_response_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Ci Low"
+        },
+        "acceptance_given_response_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acceptance Given Response Ci High"
+        },
+        "accepted_offer_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate"
+        },
+        "accepted_offer_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate Ci Low"
+        },
+        "accepted_offer_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Offer Rate Ci High"
+        },
+        "requested_units_in_eligible_offers": {
+          "minimum": 0,
+          "title": "Requested Units In Eligible Offers",
+          "type": "integer"
+        },
+        "accepted_units": {
+          "minimum": 0,
+          "title": "Accepted Units",
+          "type": "integer"
+        },
+        "unit_acceptance_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Acceptance Rate"
+        },
+        "response_latency_mean_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency Mean Hours"
+        },
+        "response_latency_median_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency Median Hours"
+        },
+        "response_latency_p90_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Latency P90 Hours"
+        },
+        "accepted_fulfillment_resolved_offer_count": {
+          "minimum": 0,
+          "title": "Accepted Fulfillment Resolved Offer Count",
+          "type": "integer"
+        },
+        "fully_fulfilled_offer_count": {
+          "minimum": 0,
+          "title": "Fully Fulfilled Offer Count",
+          "type": "integer"
+        },
+        "partially_fulfilled_offer_count": {
+          "minimum": 0,
+          "title": "Partially Fulfilled Offer Count",
+          "type": "integer"
+        },
+        "owner_cancelled_offer_count": {
+          "minimum": 0,
+          "title": "Owner Cancelled Offer Count",
+          "type": "integer"
+        },
+        "owner_no_show_offer_count": {
+          "minimum": 0,
+          "title": "Owner No Show Offer Count",
+          "type": "integer"
+        },
+        "owner_unable_to_fulfill_offer_count": {
+          "minimum": 0,
+          "title": "Owner Unable To Fulfill Offer Count",
+          "type": "integer"
+        },
+        "customer_cancelled_after_acceptance_count_excluded": {
+          "minimum": 0,
+          "title": "Customer Cancelled After Acceptance Count Excluded",
+          "type": "integer"
+        },
+        "platform_cancelled_after_acceptance_count_excluded": {
+          "minimum": 0,
+          "title": "Platform Cancelled After Acceptance Count Excluded",
+          "type": "integer"
+        },
+        "pending_fulfillment_count_excluded": {
+          "minimum": 0,
+          "title": "Pending Fulfillment Count Excluded",
+          "type": "integer"
+        },
+        "unknown_fulfillment_count_excluded": {
+          "minimum": 0,
+          "title": "Unknown Fulfillment Count Excluded",
+          "type": "integer"
+        },
+        "full_fulfillment_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate"
+        },
+        "full_fulfillment_rate_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate Ci Low"
+        },
+        "full_fulfillment_rate_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Fulfillment Rate Ci High"
+        },
+        "owner_attributable_failure_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Rate"
+        },
+        "owner_attributable_failure_ci_low": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Ci Low"
+        },
+        "owner_attributable_failure_ci_high": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Attributable Failure Ci High"
+        },
+        "accepted_units_in_resolved_fulfillment": {
+          "minimum": 0,
+          "title": "Accepted Units In Resolved Fulfillment",
+          "type": "integer"
+        },
+        "fulfilled_units": {
+          "minimum": 0,
+          "title": "Fulfilled Units",
+          "type": "integer"
+        },
+        "unit_fulfillment_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Fulfillment Rate"
+        }
+      },
+      "required": [
+        "scope",
+        "offer_count_received",
+        "response_eligible_offer_count",
+        "response_observed_offer_count",
+        "accepted_offer_count",
+        "rejected_offer_count",
+        "no_response_expired_offer_count",
+        "pending_offer_count_excluded",
+        "unknown_response_offer_count_excluded",
+        "withdrawn_offer_count_excluded",
+        "customer_cancelled_before_response_count_excluded",
+        "requested_units_in_eligible_offers",
+        "accepted_units",
+        "accepted_fulfillment_resolved_offer_count",
+        "fully_fulfilled_offer_count",
+        "partially_fulfilled_offer_count",
+        "owner_cancelled_offer_count",
+        "owner_no_show_offer_count",
+        "owner_unable_to_fulfill_offer_count",
+        "customer_cancelled_after_acceptance_count_excluded",
+        "platform_cancelled_after_acceptance_count_excluded",
+        "pending_fulfillment_count_excluded",
+        "unknown_fulfillment_count_excluded",
+        "accepted_units_in_resolved_fulfillment",
+        "fulfilled_units"
+      ],
+      "title": "SupplierReliabilitySummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_name": {
+      "default": "descriptive_marketplace_economics_and_participant_outcomes",
+      "title": "Report Name",
+      "type": "string"
+    },
+    "report_version": {
+      "default": "0.29.0",
+      "title": "Report Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "transaction_count": {
+      "minimum": 1,
+      "title": "Transaction Count",
+      "type": "integer"
+    },
+    "overall_by_channel": {
+      "items": {
+        "$ref": "#/$defs/MarketplaceSegmentSummary"
+      },
+      "title": "Overall By Channel",
+      "type": "array"
+    },
+    "segment_summaries": {
+      "items": {
+        "$ref": "#/$defs/MarketplaceSegmentSummary"
+      },
+      "title": "Segment Summaries",
+      "type": "array"
+    },
+    "choice_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChoiceEstimationOutput"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "owner_offer_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SupplierEstimationOutput"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "input_data_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Data Sha256",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "run_metadata": {
+      "additionalProperties": true,
+      "title": "Run Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "data_provenance",
+    "transaction_count",
+    "overall_by_channel",
+    "segment_summaries",
+    "input_data_sha256",
+    "run_metadata"
+  ],
+  "title": "MarketplaceEconomicsReport",
+  "type": "object"
+}

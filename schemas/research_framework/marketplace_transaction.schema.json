@@ -1,0 +1,179 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "transaction_id": {
+      "minLength": 1,
+      "title": "Transaction Id",
+      "type": "string"
+    },
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "equipment_category": {
+      "minLength": 1,
+      "title": "Equipment Category",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 1,
+      "title": "Location Id",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "owned_listing",
+        "third_party_listing"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "transaction_status": {
+      "enum": [
+        "completed",
+        "partially_refunded",
+        "refunded"
+      ],
+      "title": "Transaction Status",
+      "type": "string"
+    },
+    "equipment_rental_gmv_toman": {
+      "ge": 0,
+      "title": "Equipment Rental Gmv Toman",
+      "type": "number"
+    },
+    "commission_rate": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Commission Rate"
+    },
+    "actual_owner_remittance_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Owner Remittance Toman"
+    },
+    "owner_service_cost_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Service Cost Toman"
+    },
+    "owner_minimum_acceptable_net_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner Minimum Acceptable Net Toman"
+    },
+    "customer_delivery_fee_collected_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Customer Delivery Fee Collected Toman",
+      "type": "number"
+    },
+    "customer_refund_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Customer Refund Toman",
+      "type": "number"
+    },
+    "platform_delivery_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Platform Delivery Cost Toman",
+      "type": "number"
+    },
+    "payment_processing_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Payment Processing Cost Toman",
+      "type": "number"
+    },
+    "platform_service_cost_toman": {
+      "default": 0.0,
+      "ge": 0,
+      "title": "Platform Service Cost Toman",
+      "type": "number"
+    },
+    "customer_stated_value_toman": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Customer Stated Value Toman"
+    },
+    "delivery_fee_treatment": {
+      "enum": [
+        "gross_principal",
+        "net_pass_through"
+      ],
+      "title": "Delivery Fee Treatment",
+      "type": "string"
+    },
+    "source_reference": {
+      "minLength": 1,
+      "title": "Source Reference",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transaction_id",
+    "segment_id",
+    "equipment_category",
+    "location_id",
+    "channel",
+    "transaction_status",
+    "equipment_rental_gmv_toman",
+    "delivery_fee_treatment",
+    "source_reference",
+    "data_provenance"
+  ],
+  "title": "MarketplaceTransactionRecord",
+  "type": "object"
+}

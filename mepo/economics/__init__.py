@@ -131,3 +131,21 @@ __all__ += [
     "MultistageOrderDecision", "MultistageInventoryNodeProjection", "MultistageNodeCost",
     "MultistageLeafCost", "MultistageSparePlanningResult", "solve_multistage_spare_planning",
 ]
+
+
+from .marketplace import (
+    MarketplaceEconomicsReport, MarketplaceSegmentSummary, MarketplaceTransactionRecord,
+    summarize_marketplace_economics,
+)
+from .unified_finance import (
+    FinancialCashflowEvent, FinancialScenarioProbability, FinancialScenarioStakeholderResult,
+    FinancialStakeholderRiskSummary, UnifiedFinancialPlanReport, UnifiedFinancialPlanningInput,
+    build_unified_financial_plan,
+)
+
+__all__ += [
+    "MarketplaceEconomicsReport", "MarketplaceSegmentSummary", "MarketplaceTransactionRecord",
+    "summarize_marketplace_economics", "FinancialCashflowEvent", "FinancialScenarioProbability",
+    "FinancialScenarioStakeholderResult", "FinancialStakeholderRiskSummary",
+    "UnifiedFinancialPlanReport", "UnifiedFinancialPlanningInput", "build_unified_financial_plan",
+]
