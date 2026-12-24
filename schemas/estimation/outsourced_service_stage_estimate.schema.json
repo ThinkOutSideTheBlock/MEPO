@@ -1,0 +1,185 @@
+{
+  "$defs": {
+    "AalenJohansenStep": {
+      "additionalProperties": false,
+      "description": "One event-time step in a two-outcome Aalen-Johansen estimator.",
+      "properties": {
+        "duration_hours": {
+          "ge": 0,
+          "title": "Duration Hours",
+          "type": "number"
+        },
+        "at_risk": {
+          "minimum": 1,
+          "title": "At Risk",
+          "type": "integer"
+        },
+        "completed_events": {
+          "minimum": 0,
+          "title": "Completed Events",
+          "type": "integer"
+        },
+        "competing_events": {
+          "minimum": 0,
+          "title": "Competing Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "completion_cumulative_incidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Completion Cumulative Incidence",
+          "type": "number"
+        },
+        "competing_cumulative_incidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Competing Cumulative Incidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_hours",
+        "at_risk",
+        "completed_events",
+        "competing_events",
+        "right_censored",
+        "completion_cumulative_incidence",
+        "competing_cumulative_incidence"
+      ],
+      "title": "AalenJohansenStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Completion incidence and time quantiles for one stage and one group.",
+  "properties": {
+    "stage": {
+      "enum": [
+        "response_delay",
+        "handover_delay",
+        "outbound_transit",
+        "contractor_queue",
+        "repair_duration",
+        "contractor_post_repair_delay",
+        "return_transit",
+        "release_delay",
+        "contractor_turnaround",
+        "end_to_end_unavailability"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "group_dimension": {
+      "enum": [
+        "overall",
+        "channel",
+        "contractor_id",
+        "equipment_category",
+        "model_name",
+        "location_id"
+      ],
+      "title": "Group Dimension",
+      "type": "string"
+    },
+    "group_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Group Value"
+    },
+    "observations_entered": {
+      "minimum": 1,
+      "title": "Observations Entered",
+      "type": "integer"
+    },
+    "completed_events": {
+      "minimum": 0,
+      "title": "Completed Events",
+      "type": "integer"
+    },
+    "competing_events": {
+      "minimum": 0,
+      "title": "Competing Events",
+      "type": "integer"
+    },
+    "right_censored": {
+      "minimum": 0,
+      "title": "Right Censored",
+      "type": "integer"
+    },
+    "completion_cif_at_max_observed_follow_up": {
+      "ge": 0,
+      "le": 1,
+      "title": "Completion Cif At Max Observed Follow Up",
+      "type": "number"
+    },
+    "competing_cif_at_max_observed_follow_up": {
+      "ge": 0,
+      "le": 1,
+      "title": "Competing Cif At Max Observed Follow Up",
+      "type": "number"
+    },
+    "completion_cif_p50_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Completion Cif P50 Hours"
+    },
+    "completion_cif_p90_hours": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Completion Cif P90 Hours"
+    },
+    "estimator": {
+      "default": "aalen_johansen_with_right_censoring",
+      "title": "Estimator",
+      "type": "string"
+    },
+    "cumulative_incidence_curve": {
+      "items": {
+        "$ref": "#/$defs/AalenJohansenStep"
+      },
+      "title": "Cumulative Incidence Curve",
+      "type": "array"
+    }
+  },
+  "required": [
+    "stage",
+    "group_dimension",
+    "observations_entered",
+    "completed_events",
+    "competing_events",
+    "right_censored",
+    "completion_cif_at_max_observed_follow_up",
+    "competing_cif_at_max_observed_follow_up",
+    "completion_cif_p50_hours",
+    "completion_cif_p90_hours",
+    "cumulative_incidence_curve"
+  ],
+  "title": "OutsourcedServiceStageEstimate",
+  "type": "object"
+}

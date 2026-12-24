@@ -1,0 +1,15 @@
+{
+  "dataset_id": "mepo-0.26-outsourced-service-synthetic-v1",
+  "data_provenance": "synthetic",
+  "source_system": "MEPO deterministic synthetic generator",
+  "extraction_timestamp": "2026-07-01T09:00:00+03:30",
+  "observation_start": "2026-01-01",
+  "observation_end_exclusive": "2026-07-01",
+  "timezone": "Asia/Tehran",
+  "currency": "TOMAN",
+  "coverage_notes": "Synthetic fixtures for software verification only; not provider or market evidence.",
+  "known_missing_periods": [],
+  "transformation_notes": [],
+  "prepared_by_role": "research_fixture_generator",
+  "contains_direct_personal_identifiers": false
+}

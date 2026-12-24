@@ -63,3 +63,24 @@ __all__ = [
 from .results import EstimationRunReport
 
 from .pipeline import load_p0_dataset, run_baseline_estimators
+
+
+from .outsourced_service_contracts import (
+    OutsourcedServiceCaseRecord, OutsourcedServiceCostLinkRecord,
+    OutsourcedServiceObservationDataset,
+)
+from .outsourced_service import (
+    AalenJohansenStep, OutsourcedServiceCalibrationReport,
+    OutsourcedServiceCostDataQuality, OutsourcedServiceCostDistribution,
+    OutsourcedServiceReworkSummary, OutsourcedServiceSLASummary,
+    OutsourcedServiceStageEstimate, estimate_outsourced_service_calibration,
+)
+
+__all__ += [
+    "OutsourcedServiceCaseRecord", "OutsourcedServiceCostLinkRecord",
+    "OutsourcedServiceObservationDataset", "AalenJohansenStep",
+    "OutsourcedServiceCalibrationReport", "OutsourcedServiceCostDataQuality",
+    "OutsourcedServiceCostDistribution", "OutsourcedServiceReworkSummary",
+    "OutsourcedServiceSLASummary", "OutsourcedServiceStageEstimate",
+    "estimate_outsourced_service_calibration",
+]

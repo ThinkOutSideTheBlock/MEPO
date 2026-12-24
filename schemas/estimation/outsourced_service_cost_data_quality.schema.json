@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "linked_cost_event_count": {
+      "minimum": 0,
+      "title": "Linked Cost Event Count",
+      "type": "integer"
+    },
+    "unlinked_cost_event_count": {
+      "minimum": 0,
+      "title": "Unlinked Cost Event Count",
+      "type": "integer"
+    },
+    "included_actual_cost_record_count": {
+      "minimum": 0,
+      "title": "Included Actual Cost Record Count",
+      "type": "integer"
+    },
+    "excluded_estimate_record_count": {
+      "minimum": 0,
+      "title": "Excluded Estimate Record Count",
+      "type": "integer"
+    },
+    "excluded_missing_transaction_id_count": {
+      "minimum": 0,
+      "title": "Excluded Missing Transaction Id Count",
+      "type": "integer"
+    },
+    "excluded_duplicate_transaction_record_count": {
+      "minimum": 0,
+      "title": "Excluded Duplicate Transaction Record Count",
+      "type": "integer"
+    },
+    "duplicate_transaction_id_count": {
+      "minimum": 0,
+      "title": "Duplicate Transaction Id Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "linked_cost_event_count",
+    "unlinked_cost_event_count",
+    "included_actual_cost_record_count",
+    "excluded_estimate_record_count",
+    "excluded_missing_transaction_id_count",
+    "excluded_duplicate_transaction_record_count",
+    "duplicate_transaction_id_count"
+  ],
+  "title": "OutsourcedServiceCostDataQuality",
+  "type": "object"
+}

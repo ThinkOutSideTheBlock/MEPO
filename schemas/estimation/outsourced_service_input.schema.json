@@ -1,0 +1,673 @@
+{
+  "$defs": {
+    "CostEventRecord": {
+      "additionalProperties": false,
+      "description": "One row per observed or explicitly estimated cost/revenue event.",
+      "properties": {
+        "cost_event_id": {
+          "minLength": 1,
+          "title": "Cost Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "delivery",
+            "collection",
+            "cleaning",
+            "inspection",
+            "maintenance",
+            "repair",
+            "insurance",
+            "storage",
+            "payment_fee",
+            "support",
+            "acquisition",
+            "setup",
+            "damage_loss",
+            "other"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "amount_toman": {
+          "ge": 0,
+          "title": "Amount Toman",
+          "type": "number"
+        },
+        "quantity": {
+          "default": 1.0,
+          "gt": 0,
+          "title": "Quantity",
+          "type": "number"
+        },
+        "booking_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Booking Id"
+        },
+        "rental_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rental Id"
+        },
+        "financial_transaction_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Financial Transaction Id"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "listing_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Listing Id"
+        },
+        "equipment_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Category"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "payer": {
+          "enum": [
+            "platform",
+            "independent_owner",
+            "customer",
+            "shared"
+          ],
+          "title": "Payer",
+          "type": "string"
+        },
+        "record_basis": {
+          "enum": [
+            "actual_invoice",
+            "actual_cash_payment",
+            "accounting_record",
+            "estimate"
+          ],
+          "title": "Record Basis",
+          "type": "string"
+        },
+        "source_reference": {
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "cost_event_id",
+        "occurred_at",
+        "event_type",
+        "amount_toman",
+        "payer",
+        "record_basis",
+        "source_reference"
+      ],
+      "title": "CostEventRecord",
+      "type": "object"
+    },
+    "ObservationMetadataRecord": {
+      "additionalProperties": false,
+      "description": "Dataset-level provenance and coverage description.",
+      "properties": {
+        "dataset_id": {
+          "minLength": 1,
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "data_provenance": {
+          "enum": [
+            "observed",
+            "mixed",
+            "synthetic"
+          ],
+          "title": "Data Provenance",
+          "type": "string"
+        },
+        "source_system": {
+          "minLength": 1,
+          "title": "Source System",
+          "type": "string"
+        },
+        "extraction_timestamp": {
+          "format": "date-time",
+          "title": "Extraction Timestamp",
+          "type": "string"
+        },
+        "observation_start": {
+          "format": "date",
+          "title": "Observation Start",
+          "type": "string"
+        },
+        "observation_end_exclusive": {
+          "format": "date",
+          "title": "Observation End Exclusive",
+          "type": "string"
+        },
+        "timezone": {
+          "minLength": 1,
+          "title": "Timezone",
+          "type": "string"
+        },
+        "currency": {
+          "const": "TOMAN",
+          "default": "TOMAN",
+          "title": "Currency",
+          "type": "string"
+        },
+        "coverage_notes": {
+          "minLength": 1,
+          "title": "Coverage Notes",
+          "type": "string"
+        },
+        "known_missing_periods": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Missing Periods",
+          "type": "array"
+        },
+        "transformation_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transformation Notes",
+          "type": "array"
+        },
+        "prepared_by_role": {
+          "minLength": 1,
+          "title": "Prepared By Role",
+          "type": "string"
+        },
+        "contains_direct_personal_identifiers": {
+          "title": "Contains Direct Personal Identifiers",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "data_provenance",
+        "source_system",
+        "extraction_timestamp",
+        "observation_start",
+        "observation_end_exclusive",
+        "timezone",
+        "coverage_notes",
+        "prepared_by_role",
+        "contains_direct_personal_identifiers"
+      ],
+      "title": "ObservationMetadataRecord",
+      "type": "object"
+    },
+    "OutsourcedServiceCaseRecord": {
+      "additionalProperties": false,
+      "description": "One observed outsourced-service case with an explicit event timeline.",
+      "properties": {
+        "service_case_id": {
+          "minLength": 1,
+          "title": "Service Case Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "contractor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contractor Id"
+        },
+        "equipment_category": {
+          "minLength": 1,
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "model_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Name"
+        },
+        "location_id": {
+          "minLength": 1,
+          "title": "Location Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "owned_listing",
+            "third_party_listing"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "source_reference": {
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "responded_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Responded At"
+        },
+        "response_outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "accepted",
+                "rejected"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Outcome"
+        },
+        "collected_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collected At"
+        },
+        "received_by_contractor_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Received By Contractor At"
+        },
+        "repair_started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Started At"
+        },
+        "repair_completed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Completed At"
+        },
+        "dispatched_back_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispatched Back At"
+        },
+        "returned_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Returned At"
+        },
+        "released_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Released At"
+        },
+        "response_sla_due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Sla Due At"
+        },
+        "turnaround_sla_due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turnaround Sla Due At"
+        },
+        "case_terminal_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Terminal At"
+        },
+        "case_terminal_outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "cancelled_by_platform",
+                "cancelled_by_requester",
+                "contractor_withdrew",
+                "asset_lost",
+                "written_off",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case Terminal Outcome"
+        },
+        "rework_of_service_case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rework Of Service Case Id"
+        },
+        "rework_classification": {
+          "anyOf": [
+            {
+              "enum": [
+                "workmanship",
+                "incomplete_repair",
+                "repeat_failure",
+                "other_or_unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rework Classification"
+        },
+        "quoted_cost_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Cost Toman"
+        },
+        "quote_recorded_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Recorded At"
+        }
+      },
+      "required": [
+        "service_case_id",
+        "asset_id",
+        "equipment_category",
+        "location_id",
+        "channel",
+        "source_reference",
+        "requested_at"
+      ],
+      "title": "OutsourcedServiceCaseRecord",
+      "type": "object"
+    },
+    "OutsourcedServiceCostLinkRecord": {
+      "additionalProperties": false,
+      "description": "Explicit link from a canonical cost event to one service case.\n\nCost amounts and accounting provenance remain in CostEventRecord.",
+      "properties": {
+        "service_case_id": {
+          "minLength": 1,
+          "title": "Service Case Id",
+          "type": "string"
+        },
+        "cost_event_id": {
+          "minLength": 1,
+          "title": "Cost Event Id",
+          "type": "string"
+        },
+        "link_basis": {
+          "enum": [
+            "direct_source_reference",
+            "manual_reconciliation"
+          ],
+          "title": "Link Basis",
+          "type": "string"
+        },
+        "link_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Link Note"
+        }
+      },
+      "required": [
+        "service_case_id",
+        "cost_event_id",
+        "link_basis"
+      ],
+      "title": "OutsourcedServiceCostLinkRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Cohort dataset and observation cutoff for one calibration run.",
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/ObservationMetadataRecord"
+    },
+    "observation_end_exclusive_at": {
+      "format": "date-time",
+      "title": "Observation End Exclusive At",
+      "type": "string"
+    },
+    "service_cases": {
+      "items": {
+        "$ref": "#/$defs/OutsourcedServiceCaseRecord"
+      },
+      "title": "Service Cases",
+      "type": "array"
+    },
+    "cost_events": {
+      "items": {
+        "$ref": "#/$defs/CostEventRecord"
+      },
+      "title": "Cost Events",
+      "type": "array"
+    },
+    "cost_links": {
+      "items": {
+        "$ref": "#/$defs/OutsourcedServiceCostLinkRecord"
+      },
+      "title": "Cost Links",
+      "type": "array"
+    }
+  },
+  "required": [
+    "metadata",
+    "observation_end_exclusive_at",
+    "service_cases"
+  ],
+  "title": "OutsourcedServiceObservationDataset",
+  "type": "object"
+}

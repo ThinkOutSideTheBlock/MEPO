@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "description": "One event-time step in a two-outcome Aalen-Johansen estimator.",
+  "properties": {
+    "duration_hours": {
+      "ge": 0,
+      "title": "Duration Hours",
+      "type": "number"
+    },
+    "at_risk": {
+      "minimum": 1,
+      "title": "At Risk",
+      "type": "integer"
+    },
+    "completed_events": {
+      "minimum": 0,
+      "title": "Completed Events",
+      "type": "integer"
+    },
+    "competing_events": {
+      "minimum": 0,
+      "title": "Competing Events",
+      "type": "integer"
+    },
+    "right_censored": {
+      "minimum": 0,
+      "title": "Right Censored",
+      "type": "integer"
+    },
+    "completion_cumulative_incidence": {
+      "ge": 0,
+      "le": 1,
+      "title": "Completion Cumulative Incidence",
+      "type": "number"
+    },
+    "competing_cumulative_incidence": {
+      "ge": 0,
+      "le": 1,
+      "title": "Competing Cumulative Incidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "duration_hours",
+    "at_risk",
+    "completed_events",
+    "competing_events",
+    "right_censored",
+    "completion_cumulative_incidence",
+    "competing_cumulative_incidence"
+  ],
+  "title": "AalenJohansenStep",
+  "type": "object"
+}

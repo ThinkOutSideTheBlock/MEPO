@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "description": "Counts of explicitly linked rework cases, not an exposure-adjusted rate.",
+  "properties": {
+    "cases_with_rework_link": {
+      "minimum": 0,
+      "title": "Cases With Rework Link",
+      "type": "integer"
+    },
+    "unique_predecessor_cases": {
+      "minimum": 0,
+      "title": "Unique Predecessor Cases",
+      "type": "integer"
+    },
+    "workmanship_rework_cases": {
+      "minimum": 0,
+      "title": "Workmanship Rework Cases",
+      "type": "integer"
+    },
+    "incomplete_repair_rework_cases": {
+      "minimum": 0,
+      "title": "Incomplete Repair Rework Cases",
+      "type": "integer"
+    },
+    "repeat_failure_cases": {
+      "minimum": 0,
+      "title": "Repeat Failure Cases",
+      "type": "integer"
+    },
+    "other_or_unknown_rework_cases": {
+      "minimum": 0,
+      "title": "Other Or Unknown Rework Cases",
+      "type": "integer"
+    },
+    "confirmed_rework_cases": {
+      "minimum": 0,
+      "title": "Confirmed Rework Cases",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cases_with_rework_link",
+    "unique_predecessor_cases",
+    "workmanship_rework_cases",
+    "incomplete_repair_rework_cases",
+    "repeat_failure_cases",
+    "other_or_unknown_rework_cases",
+    "confirmed_rework_cases"
+  ],
+  "title": "OutsourcedServiceReworkSummary",
+  "type": "object"
+}

@@ -1,0 +1,2 @@
+SYNTHETIC ONLY. These records validate parsing and estimator mechanics.
+They are not observations of any actual contractor, device, customer or market.

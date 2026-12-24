@@ -1,0 +1,620 @@
+{
+  "$defs": {
+    "AalenJohansenStep": {
+      "additionalProperties": false,
+      "description": "One event-time step in a two-outcome Aalen-Johansen estimator.",
+      "properties": {
+        "duration_hours": {
+          "ge": 0,
+          "title": "Duration Hours",
+          "type": "number"
+        },
+        "at_risk": {
+          "minimum": 1,
+          "title": "At Risk",
+          "type": "integer"
+        },
+        "completed_events": {
+          "minimum": 0,
+          "title": "Completed Events",
+          "type": "integer"
+        },
+        "competing_events": {
+          "minimum": 0,
+          "title": "Competing Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "completion_cumulative_incidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Completion Cumulative Incidence",
+          "type": "number"
+        },
+        "competing_cumulative_incidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Competing Cumulative Incidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_hours",
+        "at_risk",
+        "completed_events",
+        "competing_events",
+        "right_censored",
+        "completion_cumulative_incidence",
+        "competing_cumulative_incidence"
+      ],
+      "title": "AalenJohansenStep",
+      "type": "object"
+    },
+    "OutsourcedServiceCostDataQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "linked_cost_event_count": {
+          "minimum": 0,
+          "title": "Linked Cost Event Count",
+          "type": "integer"
+        },
+        "unlinked_cost_event_count": {
+          "minimum": 0,
+          "title": "Unlinked Cost Event Count",
+          "type": "integer"
+        },
+        "included_actual_cost_record_count": {
+          "minimum": 0,
+          "title": "Included Actual Cost Record Count",
+          "type": "integer"
+        },
+        "excluded_estimate_record_count": {
+          "minimum": 0,
+          "title": "Excluded Estimate Record Count",
+          "type": "integer"
+        },
+        "excluded_missing_transaction_id_count": {
+          "minimum": 0,
+          "title": "Excluded Missing Transaction Id Count",
+          "type": "integer"
+        },
+        "excluded_duplicate_transaction_record_count": {
+          "minimum": 0,
+          "title": "Excluded Duplicate Transaction Record Count",
+          "type": "integer"
+        },
+        "duplicate_transaction_id_count": {
+          "minimum": 0,
+          "title": "Duplicate Transaction Id Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "linked_cost_event_count",
+        "unlinked_cost_event_count",
+        "included_actual_cost_record_count",
+        "excluded_estimate_record_count",
+        "excluded_missing_transaction_id_count",
+        "excluded_duplicate_transaction_record_count",
+        "duplicate_transaction_id_count"
+      ],
+      "title": "OutsourcedServiceCostDataQuality",
+      "type": "object"
+    },
+    "OutsourcedServiceCostDistribution": {
+      "additionalProperties": false,
+      "description": "Distribution of observed eligible actual cost totals across cases.",
+      "properties": {
+        "group_dimension": {
+          "enum": [
+            "overall",
+            "channel",
+            "contractor_id",
+            "equipment_category",
+            "model_name",
+            "location_id",
+            "event_type",
+            "payer"
+          ],
+          "title": "Group Dimension",
+          "type": "string"
+        },
+        "group_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Value"
+        },
+        "cost_event_count": {
+          "minimum": 1,
+          "title": "Cost Event Count",
+          "type": "integer"
+        },
+        "cases_with_eligible_cost": {
+          "minimum": 1,
+          "title": "Cases With Eligible Cost",
+          "type": "integer"
+        },
+        "total_actual_cost_toman": {
+          "ge": 0,
+          "title": "Total Actual Cost Toman",
+          "type": "number"
+        },
+        "mean_case_cost_toman": {
+          "ge": 0,
+          "title": "Mean Case Cost Toman",
+          "type": "number"
+        },
+        "median_case_cost_toman": {
+          "ge": 0,
+          "title": "Median Case Cost Toman",
+          "type": "number"
+        },
+        "p90_case_cost_toman": {
+          "ge": 0,
+          "title": "P90 Case Cost Toman",
+          "type": "number"
+        },
+        "minimum_case_cost_toman": {
+          "ge": 0,
+          "title": "Minimum Case Cost Toman",
+          "type": "number"
+        },
+        "maximum_case_cost_toman": {
+          "ge": 0,
+          "title": "Maximum Case Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "group_dimension",
+        "cost_event_count",
+        "cases_with_eligible_cost",
+        "total_actual_cost_toman",
+        "mean_case_cost_toman",
+        "median_case_cost_toman",
+        "p90_case_cost_toman",
+        "minimum_case_cost_toman",
+        "maximum_case_cost_toman"
+      ],
+      "title": "OutsourcedServiceCostDistribution",
+      "type": "object"
+    },
+    "OutsourcedServiceReworkSummary": {
+      "additionalProperties": false,
+      "description": "Counts of explicitly linked rework cases, not an exposure-adjusted rate.",
+      "properties": {
+        "cases_with_rework_link": {
+          "minimum": 0,
+          "title": "Cases With Rework Link",
+          "type": "integer"
+        },
+        "unique_predecessor_cases": {
+          "minimum": 0,
+          "title": "Unique Predecessor Cases",
+          "type": "integer"
+        },
+        "workmanship_rework_cases": {
+          "minimum": 0,
+          "title": "Workmanship Rework Cases",
+          "type": "integer"
+        },
+        "incomplete_repair_rework_cases": {
+          "minimum": 0,
+          "title": "Incomplete Repair Rework Cases",
+          "type": "integer"
+        },
+        "repeat_failure_cases": {
+          "minimum": 0,
+          "title": "Repeat Failure Cases",
+          "type": "integer"
+        },
+        "other_or_unknown_rework_cases": {
+          "minimum": 0,
+          "title": "Other Or Unknown Rework Cases",
+          "type": "integer"
+        },
+        "confirmed_rework_cases": {
+          "minimum": 0,
+          "title": "Confirmed Rework Cases",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cases_with_rework_link",
+        "unique_predecessor_cases",
+        "workmanship_rework_cases",
+        "incomplete_repair_rework_cases",
+        "repeat_failure_cases",
+        "other_or_unknown_rework_cases",
+        "confirmed_rework_cases"
+      ],
+      "title": "OutsourcedServiceReworkSummary",
+      "type": "object"
+    },
+    "OutsourcedServiceSLASummary": {
+      "additionalProperties": false,
+      "description": "Deadline performance, keeping unresolved and terminated cases separate.",
+      "properties": {
+        "measure": {
+          "enum": [
+            "response",
+            "contractor_turnaround"
+          ],
+          "title": "Measure",
+          "type": "string"
+        },
+        "group_dimension": {
+          "enum": [
+            "overall",
+            "channel",
+            "contractor_id",
+            "equipment_category",
+            "model_name",
+            "location_id"
+          ],
+          "title": "Group Dimension",
+          "type": "string"
+        },
+        "group_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Value"
+        },
+        "cases_with_deadline": {
+          "minimum": 1,
+          "title": "Cases With Deadline",
+          "type": "integer"
+        },
+        "observed_outcomes": {
+          "minimum": 0,
+          "title": "Observed Outcomes",
+          "type": "integer"
+        },
+        "met_deadline": {
+          "minimum": 0,
+          "title": "Met Deadline",
+          "type": "integer"
+        },
+        "breached_deadline": {
+          "minimum": 0,
+          "title": "Breached Deadline",
+          "type": "integer"
+        },
+        "pending_overdue_at_cutoff": {
+          "minimum": 0,
+          "title": "Pending Overdue At Cutoff",
+          "type": "integer"
+        },
+        "pending_not_yet_due_at_cutoff": {
+          "minimum": 0,
+          "title": "Pending Not Yet Due At Cutoff",
+          "type": "integer"
+        },
+        "terminated_before_completion": {
+          "minimum": 0,
+          "title": "Terminated Before Completion",
+          "type": "integer"
+        },
+        "observed_on_time_rate": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed On Time Rate"
+        }
+      },
+      "required": [
+        "measure",
+        "group_dimension",
+        "cases_with_deadline",
+        "observed_outcomes",
+        "met_deadline",
+        "breached_deadline",
+        "pending_overdue_at_cutoff",
+        "pending_not_yet_due_at_cutoff",
+        "terminated_before_completion",
+        "observed_on_time_rate"
+      ],
+      "title": "OutsourcedServiceSLASummary",
+      "type": "object"
+    },
+    "OutsourcedServiceStageEstimate": {
+      "additionalProperties": false,
+      "description": "Completion incidence and time quantiles for one stage and one group.",
+      "properties": {
+        "stage": {
+          "enum": [
+            "response_delay",
+            "handover_delay",
+            "outbound_transit",
+            "contractor_queue",
+            "repair_duration",
+            "contractor_post_repair_delay",
+            "return_transit",
+            "release_delay",
+            "contractor_turnaround",
+            "end_to_end_unavailability"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "group_dimension": {
+          "enum": [
+            "overall",
+            "channel",
+            "contractor_id",
+            "equipment_category",
+            "model_name",
+            "location_id"
+          ],
+          "title": "Group Dimension",
+          "type": "string"
+        },
+        "group_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Value"
+        },
+        "observations_entered": {
+          "minimum": 1,
+          "title": "Observations Entered",
+          "type": "integer"
+        },
+        "completed_events": {
+          "minimum": 0,
+          "title": "Completed Events",
+          "type": "integer"
+        },
+        "competing_events": {
+          "minimum": 0,
+          "title": "Competing Events",
+          "type": "integer"
+        },
+        "right_censored": {
+          "minimum": 0,
+          "title": "Right Censored",
+          "type": "integer"
+        },
+        "completion_cif_at_max_observed_follow_up": {
+          "ge": 0,
+          "le": 1,
+          "title": "Completion Cif At Max Observed Follow Up",
+          "type": "number"
+        },
+        "competing_cif_at_max_observed_follow_up": {
+          "ge": 0,
+          "le": 1,
+          "title": "Competing Cif At Max Observed Follow Up",
+          "type": "number"
+        },
+        "completion_cif_p50_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completion Cif P50 Hours"
+        },
+        "completion_cif_p90_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Completion Cif P90 Hours"
+        },
+        "estimator": {
+          "default": "aalen_johansen_with_right_censoring",
+          "title": "Estimator",
+          "type": "string"
+        },
+        "cumulative_incidence_curve": {
+          "items": {
+            "$ref": "#/$defs/AalenJohansenStep"
+          },
+          "title": "Cumulative Incidence Curve",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "group_dimension",
+        "observations_entered",
+        "completed_events",
+        "competing_events",
+        "right_censored",
+        "completion_cif_at_max_observed_follow_up",
+        "competing_cif_at_max_observed_follow_up",
+        "completion_cif_p50_hours",
+        "completion_cif_p90_hours",
+        "cumulative_incidence_curve"
+      ],
+      "title": "OutsourcedServiceStageEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_name": {
+      "default": "descriptive_outsourced_service_calibration",
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_version": {
+      "default": "0.26.0-dev",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "data_provenance": {
+      "enum": [
+        "observed",
+        "mixed",
+        "synthetic"
+      ],
+      "title": "Data Provenance",
+      "type": "string"
+    },
+    "source_system": {
+      "title": "Source System",
+      "type": "string"
+    },
+    "coverage_notes": {
+      "title": "Coverage Notes",
+      "type": "string"
+    },
+    "observation_start": {
+      "title": "Observation Start",
+      "type": "string"
+    },
+    "observation_end_exclusive_at": {
+      "title": "Observation End Exclusive At",
+      "type": "string"
+    },
+    "input_data_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Data Sha256",
+      "type": "string"
+    },
+    "config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "minimum_group_count": {
+      "minimum": 1,
+      "title": "Minimum Group Count",
+      "type": "integer"
+    },
+    "case_count": {
+      "minimum": 1,
+      "title": "Case Count",
+      "type": "integer"
+    },
+    "accepted_response_cases": {
+      "minimum": 0,
+      "title": "Accepted Response Cases",
+      "type": "integer"
+    },
+    "rejected_response_cases": {
+      "minimum": 0,
+      "title": "Rejected Response Cases",
+      "type": "integer"
+    },
+    "no_response_cases": {
+      "minimum": 0,
+      "title": "No Response Cases",
+      "type": "integer"
+    },
+    "released_cases": {
+      "minimum": 0,
+      "title": "Released Cases",
+      "type": "integer"
+    },
+    "terminal_cases": {
+      "minimum": 0,
+      "title": "Terminal Cases",
+      "type": "integer"
+    },
+    "stage_estimates": {
+      "items": {
+        "$ref": "#/$defs/OutsourcedServiceStageEstimate"
+      },
+      "title": "Stage Estimates",
+      "type": "array"
+    },
+    "sla_summaries": {
+      "items": {
+        "$ref": "#/$defs/OutsourcedServiceSLASummary"
+      },
+      "title": "Sla Summaries",
+      "type": "array"
+    },
+    "cost_data_quality": {
+      "$ref": "#/$defs/OutsourcedServiceCostDataQuality"
+    },
+    "cost_distributions": {
+      "items": {
+        "$ref": "#/$defs/OutsourcedServiceCostDistribution"
+      },
+      "title": "Cost Distributions",
+      "type": "array"
+    },
+    "rework_summary": {
+      "$ref": "#/$defs/OutsourcedServiceReworkSummary"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "data_provenance",
+    "source_system",
+    "coverage_notes",
+    "observation_start",
+    "observation_end_exclusive_at",
+    "input_data_sha256",
+    "config_sha256",
+    "minimum_group_count",
+    "case_count",
+    "accepted_response_cases",
+    "rejected_response_cases",
+    "no_response_cases",
+    "released_cases",
+    "terminal_cases",
+    "stage_estimates",
+    "sla_summaries",
+    "cost_data_quality",
+    "cost_distributions",
+    "rework_summary"
+  ],
+  "title": "OutsourcedServiceCalibrationReport",
+  "type": "object"
+}

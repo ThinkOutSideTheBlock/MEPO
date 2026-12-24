@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "description": "Explicit link from a canonical cost event to one service case.\n\nCost amounts and accounting provenance remain in CostEventRecord.",
+  "properties": {
+    "service_case_id": {
+      "minLength": 1,
+      "title": "Service Case Id",
+      "type": "string"
+    },
+    "cost_event_id": {
+      "minLength": 1,
+      "title": "Cost Event Id",
+      "type": "string"
+    },
+    "link_basis": {
+      "enum": [
+        "direct_source_reference",
+        "manual_reconciliation"
+      ],
+      "title": "Link Basis",
+      "type": "string"
+    },
+    "link_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Link Note"
+    }
+  },
+  "required": [
+    "service_case_id",
+    "cost_event_id",
+    "link_basis"
+  ],
+  "title": "OutsourcedServiceCostLinkRecord",
+  "type": "object"
+}

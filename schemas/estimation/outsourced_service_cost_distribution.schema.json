@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "description": "Distribution of observed eligible actual cost totals across cases.",
+  "properties": {
+    "group_dimension": {
+      "enum": [
+        "overall",
+        "channel",
+        "contractor_id",
+        "equipment_category",
+        "model_name",
+        "location_id",
+        "event_type",
+        "payer"
+      ],
+      "title": "Group Dimension",
+      "type": "string"
+    },
+    "group_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Group Value"
+    },
+    "cost_event_count": {
+      "minimum": 1,
+      "title": "Cost Event Count",
+      "type": "integer"
+    },
+    "cases_with_eligible_cost": {
+      "minimum": 1,
+      "title": "Cases With Eligible Cost",
+      "type": "integer"
+    },
+    "total_actual_cost_toman": {
+      "ge": 0,
+      "title": "Total Actual Cost Toman",
+      "type": "number"
+    },
+    "mean_case_cost_toman": {
+      "ge": 0,
+      "title": "Mean Case Cost Toman",
+      "type": "number"
+    },
+    "median_case_cost_toman": {
+      "ge": 0,
+      "title": "Median Case Cost Toman",
+      "type": "number"
+    },
+    "p90_case_cost_toman": {
+      "ge": 0,
+      "title": "P90 Case Cost Toman",
+      "type": "number"
+    },
+    "minimum_case_cost_toman": {
+      "ge": 0,
+      "title": "Minimum Case Cost Toman",
+      "type": "number"
+    },
+    "maximum_case_cost_toman": {
+      "ge": 0,
+      "title": "Maximum Case Cost Toman",
+      "type": "number"
+    }
+  },
+  "required": [
+    "group_dimension",
+    "cost_event_count",
+    "cases_with_eligible_cost",
+    "total_actual_cost_toman",
+    "mean_case_cost_toman",
+    "median_case_cost_toman",
+    "p90_case_cost_toman",
+    "minimum_case_cost_toman",
+    "maximum_case_cost_toman"
+  ],
+  "title": "OutsourcedServiceCostDistribution",
+  "type": "object"
+}

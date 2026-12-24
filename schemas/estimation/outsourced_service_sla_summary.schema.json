@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "description": "Deadline performance, keeping unresolved and terminated cases separate.",
+  "properties": {
+    "measure": {
+      "enum": [
+        "response",
+        "contractor_turnaround"
+      ],
+      "title": "Measure",
+      "type": "string"
+    },
+    "group_dimension": {
+      "enum": [
+        "overall",
+        "channel",
+        "contractor_id",
+        "equipment_category",
+        "model_name",
+        "location_id"
+      ],
+      "title": "Group Dimension",
+      "type": "string"
+    },
+    "group_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Group Value"
+    },
+    "cases_with_deadline": {
+      "minimum": 1,
+      "title": "Cases With Deadline",
+      "type": "integer"
+    },
+    "observed_outcomes": {
+      "minimum": 0,
+      "title": "Observed Outcomes",
+      "type": "integer"
+    },
+    "met_deadline": {
+      "minimum": 0,
+      "title": "Met Deadline",
+      "type": "integer"
+    },
+    "breached_deadline": {
+      "minimum": 0,
+      "title": "Breached Deadline",
+      "type": "integer"
+    },
+    "pending_overdue_at_cutoff": {
+      "minimum": 0,
+      "title": "Pending Overdue At Cutoff",
+      "type": "integer"
+    },
+    "pending_not_yet_due_at_cutoff": {
+      "minimum": 0,
+      "title": "Pending Not Yet Due At Cutoff",
+      "type": "integer"
+    },
+    "terminated_before_completion": {
+      "minimum": 0,
+      "title": "Terminated Before Completion",
+      "type": "integer"
+    },
+    "observed_on_time_rate": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed On Time Rate"
+    }
+  },
+  "required": [
+    "measure",
+    "group_dimension",
+    "cases_with_deadline",
+    "observed_outcomes",
+    "met_deadline",
+    "breached_deadline",
+    "pending_overdue_at_cutoff",
+    "pending_not_yet_due_at_cutoff",
+    "terminated_before_completion",
+    "observed_on_time_rate"
+  ],
+  "title": "OutsourcedServiceSLASummary",
+  "type": "object"
+}
