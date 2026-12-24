@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "available_from_period": {
+      "minimum": 1,
+      "title": "Available From Period",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "asset_id",
+    "available_from_period"
+  ],
+  "title": "ServiceReturnAvailability",
+  "type": "object"
+}

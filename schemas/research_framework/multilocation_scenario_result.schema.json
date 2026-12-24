@@ -1,0 +1,783 @@
+{
+  "$defs": {
+    "AssetLifecycleValuation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "useful_life_months": {
+          "title": "Useful Life Months",
+          "type": "integer"
+        },
+        "acquisition_cost_toman": {
+          "ge": 0,
+          "title": "Acquisition Cost Toman",
+          "type": "number"
+        },
+        "installation_commissioning_cost_toman": {
+          "ge": 0,
+          "title": "Installation Commissioning Cost Toman",
+          "type": "number"
+        },
+        "initial_capex_toman": {
+          "ge": 0,
+          "title": "Initial Capex Toman",
+          "type": "number"
+        },
+        "planned_maintenance_pv_toman": {
+          "ge": 0,
+          "title": "Planned Maintenance Pv Toman",
+          "type": "number"
+        },
+        "expected_repair_pv_toman": {
+          "ge": 0,
+          "title": "Expected Repair Pv Toman",
+          "type": "number"
+        },
+        "insurance_pv_toman": {
+          "ge": 0,
+          "title": "Insurance Pv Toman",
+          "type": "number"
+        },
+        "downtime_pv_toman": {
+          "ge": 0,
+          "title": "Downtime Pv Toman",
+          "type": "number"
+        },
+        "disposal_cost_pv_toman": {
+          "ge": 0,
+          "title": "Disposal Cost Pv Toman",
+          "type": "number"
+        },
+        "residual_value_pv_toman": {
+          "ge": 0,
+          "title": "Residual Value Pv Toman",
+          "type": "number"
+        },
+        "net_terminal_cost_pv_toman": {
+          "title": "Net Terminal Cost Pv Toman",
+          "type": "number"
+        },
+        "lifecycle_npv_cost_toman": {
+          "title": "Lifecycle Npv Cost Toman",
+          "type": "number"
+        },
+        "equivalent_monthly_ownership_cost_toman": {
+          "title": "Equivalent Monthly Ownership Cost Toman",
+          "type": "number"
+        },
+        "equivalent_daily_ownership_cost_toman": {
+          "title": "Equivalent Daily Ownership Cost Toman",
+          "type": "number"
+        },
+        "straight_line_economic_depreciation_per_month_toman": {
+          "ge": 0,
+          "title": "Straight Line Economic Depreciation Per Month Toman",
+          "type": "number"
+        },
+        "annual_discount_rate": {
+          "ge": 0,
+          "le": 1,
+          "title": "Annual Discount Rate",
+          "type": "number"
+        },
+        "monthly_discount_rate": {
+          "ge": 0,
+          "title": "Monthly Discount Rate",
+          "type": "number"
+        },
+        "calculation_hash": {
+          "title": "Calculation Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "useful_life_months",
+        "acquisition_cost_toman",
+        "installation_commissioning_cost_toman",
+        "initial_capex_toman",
+        "planned_maintenance_pv_toman",
+        "expected_repair_pv_toman",
+        "insurance_pv_toman",
+        "downtime_pv_toman",
+        "disposal_cost_pv_toman",
+        "residual_value_pv_toman",
+        "net_terminal_cost_pv_toman",
+        "lifecycle_npv_cost_toman",
+        "equivalent_monthly_ownership_cost_toman",
+        "equivalent_daily_ownership_cost_toman",
+        "straight_line_economic_depreciation_per_month_toman",
+        "annual_discount_rate",
+        "monthly_discount_rate",
+        "calculation_hash"
+      ],
+      "title": "AssetLifecycleValuation",
+      "type": "object"
+    },
+    "IntegratedAssetBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Zone Id"
+        },
+        "present_in_zone": {
+          "title": "Present In Zone",
+          "type": "boolean"
+        },
+        "available_for_new_rental": {
+          "title": "Available For New Rental",
+          "type": "boolean"
+        },
+        "occupied_by_rental": {
+          "title": "Occupied By Rental",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "period",
+        "zone_id",
+        "present_in_zone",
+        "available_for_new_rental",
+        "occupied_by_rental"
+      ],
+      "title": "IntegratedAssetBalance",
+      "type": "object"
+    },
+    "IntegratedAssetMove": {
+      "additionalProperties": false,
+      "properties": {
+        "transfer_id": {
+          "title": "Transfer Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "lane_id": {
+          "title": "Lane Id",
+          "type": "string"
+        },
+        "origin_zone_id": {
+          "title": "Origin Zone Id",
+          "type": "string"
+        },
+        "destination_zone_id": {
+          "title": "Destination Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "vehicle_id": {
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "trip_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Trip Number",
+          "type": "integer"
+        },
+        "asset_lock_time_hours": {
+          "ge": 0,
+          "title": "Asset Lock Time Hours",
+          "type": "number"
+        },
+        "departure_time_hours": {
+          "ge": 0,
+          "title": "Departure Time Hours",
+          "type": "number"
+        },
+        "planned_arrival_time_hours": {
+          "ge": 0,
+          "title": "Planned Arrival Time Hours",
+          "type": "number"
+        },
+        "non_vehicle_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Non Vehicle Transfer Cost Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "asset_id",
+        "equipment_category",
+        "lane_id",
+        "origin_zone_id",
+        "destination_zone_id",
+        "period",
+        "vehicle_id",
+        "asset_lock_time_hours",
+        "departure_time_hours",
+        "planned_arrival_time_hours",
+        "non_vehicle_transfer_cost_toman"
+      ],
+      "title": "IntegratedAssetMove",
+      "type": "object"
+    },
+    "IntegratedDemandOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "zone_id": {
+          "title": "Zone Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "demand_units": {
+          "title": "Demand Units",
+          "type": "integer"
+        },
+        "served_units": {
+          "title": "Served Units",
+          "type": "integer"
+        },
+        "unmet_units": {
+          "title": "Unmet Units",
+          "type": "integer"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        }
+      },
+      "required": [
+        "equipment_category",
+        "zone_id",
+        "period",
+        "demand_units",
+        "served_units",
+        "unmet_units",
+        "unmet_penalty_toman"
+      ],
+      "title": "IntegratedDemandOutcome",
+      "type": "object"
+    },
+    "IntegratedOperationsPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "optimal",
+            "feasible_limit",
+            "infeasible",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "scenario_id": {
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "equipment_category": {
+          "title": "Equipment Category",
+          "type": "string"
+        },
+        "equipment_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Equipment Categories",
+          "type": "array"
+        },
+        "objective_cost_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Objective Cost Toman"
+        },
+        "platform_service_contribution_toman": {
+          "title": "Platform Service Contribution Toman",
+          "type": "number"
+        },
+        "purchase_cost_toman": {
+          "ge": 0,
+          "title": "Purchase Cost Toman",
+          "type": "number"
+        },
+        "purchase_capex_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Purchase Capex Toman",
+          "type": "number"
+        },
+        "lifecycle_ownership_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Lifecycle Ownership Cost Toman",
+          "type": "number"
+        },
+        "economic_depreciation_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Economic Depreciation Toman",
+          "type": "number"
+        },
+        "lifecycle_mode": {
+          "default": "legacy_capex",
+          "enum": [
+            "legacy_capex",
+            "equivalent_daily_ownership_cost"
+          ],
+          "title": "Lifecycle Mode",
+          "type": "string"
+        },
+        "lifecycle_valuations": {
+          "items": {
+            "$ref": "#/$defs/AssetLifecycleValuation"
+          },
+          "title": "Lifecycle Valuations",
+          "type": "array"
+        },
+        "vehicle_route_cost_toman": {
+          "ge": 0,
+          "title": "Vehicle Route Cost Toman",
+          "type": "number"
+        },
+        "non_vehicle_transfer_cost_toman": {
+          "ge": 0,
+          "title": "Non Vehicle Transfer Cost Toman",
+          "type": "number"
+        },
+        "unmet_penalty_toman": {
+          "ge": 0,
+          "title": "Unmet Penalty Toman",
+          "type": "number"
+        },
+        "purchased_asset_count": {
+          "title": "Purchased Asset Count",
+          "type": "integer"
+        },
+        "moved_asset_count": {
+          "title": "Moved Asset Count",
+          "type": "integer"
+        },
+        "total_served_units": {
+          "title": "Total Served Units",
+          "type": "integer"
+        },
+        "total_unmet_units": {
+          "title": "Total Unmet Units",
+          "type": "integer"
+        },
+        "route_columns_generated": {
+          "title": "Route Columns Generated",
+          "type": "integer"
+        },
+        "purchase_decisions": {
+          "items": {
+            "$ref": "#/$defs/IntegratedPurchaseDecision"
+          },
+          "title": "Purchase Decisions",
+          "type": "array"
+        },
+        "route_selections": {
+          "items": {
+            "$ref": "#/$defs/IntegratedRouteSelection"
+          },
+          "title": "Route Selections",
+          "type": "array"
+        },
+        "asset_moves": {
+          "items": {
+            "$ref": "#/$defs/IntegratedAssetMove"
+          },
+          "title": "Asset Moves",
+          "type": "array"
+        },
+        "demand_outcomes": {
+          "items": {
+            "$ref": "#/$defs/IntegratedDemandOutcome"
+          },
+          "title": "Demand Outcomes",
+          "type": "array"
+        },
+        "asset_balances": {
+          "items": {
+            "$ref": "#/$defs/IntegratedAssetBalance"
+          },
+          "title": "Asset Balances",
+          "type": "array"
+        },
+        "simulation_schedule": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Simulation Schedule",
+          "type": "array"
+        },
+        "solver_gap": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Solver Gap"
+        },
+        "run_metadata": {
+          "additionalProperties": true,
+          "title": "Run Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "message",
+        "scenario_id",
+        "equipment_category",
+        "objective_cost_toman",
+        "platform_service_contribution_toman",
+        "purchase_cost_toman",
+        "vehicle_route_cost_toman",
+        "non_vehicle_transfer_cost_toman",
+        "unmet_penalty_toman",
+        "purchased_asset_count",
+        "moved_asset_count",
+        "total_served_units",
+        "total_unmet_units",
+        "route_columns_generated",
+        "purchase_decisions",
+        "route_selections",
+        "asset_moves",
+        "demand_outcomes",
+        "asset_balances",
+        "simulation_schedule",
+        "solver_gap",
+        "run_metadata"
+      ],
+      "title": "IntegratedOperationsPlan",
+      "type": "object"
+    },
+    "IntegratedPurchaseDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "home_zone_id": {
+          "title": "Home Zone Id",
+          "type": "string"
+        },
+        "available_from_period": {
+          "title": "Available From Period",
+          "type": "integer"
+        },
+        "purchase_cost_toman": {
+          "ge": 0,
+          "title": "Purchase Cost Toman",
+          "type": "number"
+        },
+        "installation_commissioning_cost_toman": {
+          "default": 0.0,
+          "ge": 0,
+          "title": "Installation Commissioning Cost Toman",
+          "type": "number"
+        },
+        "total_capex_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Capex Toman"
+        },
+        "lifecycle_npv_cost_toman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifecycle Npv Cost Toman"
+        },
+        "equivalent_daily_ownership_cost_toman": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equivalent Daily Ownership Cost Toman"
+        }
+      },
+      "required": [
+        "asset_id",
+        "home_zone_id",
+        "available_from_period",
+        "purchase_cost_toman"
+      ],
+      "title": "IntegratedPurchaseDecision",
+      "type": "object"
+    },
+    "IntegratedRouteSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "route_column_id": {
+          "title": "Route Column Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "vehicle_id": {
+          "title": "Vehicle Id",
+          "type": "string"
+        },
+        "moved_asset_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Moved Asset Ids",
+          "type": "array"
+        },
+        "equipment_categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Equipment Categories",
+          "type": "array"
+        },
+        "route_cost_toman": {
+          "ge": 0,
+          "title": "Route Cost Toman",
+          "type": "number"
+        },
+        "stops": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stops",
+          "type": "array"
+        },
+        "trip_count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Trip Count",
+          "type": "integer"
+        },
+        "trips": {
+          "items": {
+            "$ref": "#/$defs/IntegratedTripSelection"
+          },
+          "title": "Trips",
+          "type": "array"
+        }
+      },
+      "required": [
+        "route_column_id",
+        "period",
+        "vehicle_id",
+        "moved_asset_ids",
+        "route_cost_toman",
+        "stops"
+      ],
+      "title": "IntegratedRouteSelection",
+      "type": "object"
+    },
+    "IntegratedTripSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "trip_number": {
+          "minimum": 1,
+          "title": "Trip Number",
+          "type": "integer"
+        },
+        "departure_min": {
+          "ge": 0,
+          "title": "Departure Min",
+          "type": "number"
+        },
+        "return_min": {
+          "ge": 0,
+          "title": "Return Min",
+          "type": "number"
+        },
+        "elapsed_min": {
+          "ge": 0,
+          "title": "Elapsed Min",
+          "type": "number"
+        },
+        "total_distance_km": {
+          "ge": 0,
+          "title": "Total Distance Km",
+          "type": "number"
+        },
+        "stops": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stops",
+          "type": "array"
+        }
+      },
+      "required": [
+        "trip_number",
+        "departure_min",
+        "return_min",
+        "elapsed_min",
+        "total_distance_km",
+        "stops"
+      ],
+      "title": "IntegratedTripSelection",
+      "type": "object"
+    },
+    "ServiceReturnAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "available_from_period": {
+          "minimum": 1,
+          "title": "Available From Period",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "asset_id",
+        "available_from_period"
+      ],
+      "title": "ServiceReturnAvailability",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "probability": {
+      "ge": 0,
+      "le": 1,
+      "title": "Probability",
+      "type": "number"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "objective_cost_toman": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Objective Cost Toman"
+    },
+    "served_units": {
+      "minimum": 0,
+      "title": "Served Units",
+      "type": "integer"
+    },
+    "unmet_units": {
+      "minimum": 0,
+      "title": "Unmet Units",
+      "type": "integer"
+    },
+    "purchased_asset_count": {
+      "minimum": 0,
+      "title": "Purchased Asset Count",
+      "type": "integer"
+    },
+    "moved_asset_count": {
+      "minimum": 0,
+      "title": "Moved Asset Count",
+      "type": "integer"
+    },
+    "asset_return_availability": {
+      "items": {
+        "$ref": "#/$defs/ServiceReturnAvailability"
+      },
+      "title": "Asset Return Availability",
+      "type": "array"
+    },
+    "plan": {
+      "$ref": "#/$defs/IntegratedOperationsPlan"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "probability",
+    "status",
+    "objective_cost_toman",
+    "served_units",
+    "unmet_units",
+    "purchased_asset_count",
+    "moved_asset_count",
+    "asset_return_availability",
+    "plan"
+  ],
+  "title": "MultiLocationScenarioResult",
+  "type": "object"
+}
